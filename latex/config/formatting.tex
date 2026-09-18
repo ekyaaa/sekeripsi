@@ -1,0 +1,55 @@
+% Formatting Configuration
+
+% Line Spacing (1.5 Spacing)
+\onehalfspacing
+
+% Hyperref Setup (All Black / Hide Links)
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    filecolor=black,
+    hidelinks=true,
+    pdftitle={Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Parameter Kualitas Lead, Personalisasi, dan Efisiensi},
+    pdfauthor={Ekya Muhammad Hasfi Fadlilurrahman}
+}
+
+% Section Titles: Centered, Bold, Uppercase, Unnumbered Label
+% Subsections: Numbered (1.1, 1.2, 2.1, 2.2...)
+\setcounter{secnumdepth}{2}
+
+% Make every \section start on a new page
+\newcommand{\sectionbreak}{\clearpage}
+
+\titleformat{\section}[block]{\centering\Large\bfseries\MakeUppercase}{}{0pt}{\MakeUppercase}
+\titleformat{\subsection}[block]{\large\bfseries}{\thesubsection\quad}{0pt}{}
+\titleformat{\subsubsection}[block]{\bfseries}{\thesubsubsection\quad}{0pt}{}
+
+% Table of Contents (Daftar Isi) Formatting
+% Centered Title: DAFTAR ISI
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries\MakeUppercase}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+
+% Dense dot leaders for all entries (titik-titik padat)
+\renewcommand{\cftdotsep}{0.5}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+% Remove section number for major section titles in TOC
+\newcommand{\cftignore}[1]{}
+\renewcommand{\cftsecpresnum}{\cftignore}
+\setlength{\cftsecnumwidth}{0pt}
+
+% Section font in TOC: Bold Uppercase
+\renewcommand{\cftsecfont}{\normalfont\bfseries}
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries}
+
+% Rename Bibliography Header to DAFTAR PUSTAKA
+\addto\captionsindonesian{
+  \renewcommand{\refname}{DAFTAR PUSTAKA}
+}
+
+% Paragraph Spacing
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}

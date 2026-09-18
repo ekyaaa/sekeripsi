@@ -1,0 +1,27 @@
+# LaTeX Build Auxiliary Files
+*.aux
+*.log
+*.bbl
+*.blg
+*.brf
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out
+*.lof
+*.lot
+*.run.xml
+*-blx.bib
+
+# Compiled Output (keep output directory structure tracked via .gitkeep if desired)
+output/*
+!output/.gitkeep
+
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
