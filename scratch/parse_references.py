@@ -3,7 +3,8 @@ import os
 import json
 
 def parse_bib():
-    with open('latex/references.bib', 'r', encoding='utf-8') as f:
+    bib_path = 'latex/article-review/references.bib' if os.path.exists('latex/article-review/references.bib') else 'latex/references.bib'
+    with open(bib_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
     # Split by @article or @inproceedings etc
@@ -54,7 +55,8 @@ def parse_bib():
     return bib_data
 
 def get_bbl_order():
-    with open('latex/main.bbl', 'r', encoding='utf-8') as f:
+    bbl_path = 'latex/article-review/main.bbl' if os.path.exists('latex/article-review/main.bbl') else 'latex/main.bbl'
+    with open(bbl_path, 'r', encoding='utf-8') as f:
         content = f.read()
     
     # match \bibitem[...]{key}

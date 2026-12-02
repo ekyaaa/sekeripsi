@@ -1,0 +1,12 @@
+% Custom LaTeX Commands (Harvard Author-Year Style + Web Evidence Support)
+
+\newcommand{\notreported}{\textit{Not reported}}
+\newcommand{\notverified}{\textit{Not verified}}
+
+% Evidence-backed Harvard citation macros
+% \citeev{key}{ev-id}            -> (Kaplan et al., 2025)
+% \citetev{key}{ev-id}           -> Kaplan et al. (2025)
+% \citeclaim{text}{key}{ev-id}   -> text (Kaplan et al., 2025)
+\newcommand{\citeev}[2]{\citep{#1}}
+\newcommand{\citetev}[2]{\citet{#1}}
+\newcommand{\citeclaim}[3]{#1~\citep{#2}}

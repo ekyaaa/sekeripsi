@@ -1,0 +1,24 @@
+{
+  "citation-evidence-guard": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/citation_guard.py post-tool",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/citation_guard.py post-invocation",
+        "timeout": 15
+      }
+    ]
+  }
+}

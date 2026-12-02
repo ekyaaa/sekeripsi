@@ -1,0 +1,29 @@
+\section{LANDASAN TEORI DAN KONSEP UTAMA}
+\label{sec:landasan-teori}
+
+\subsection{Alur Kerja Akuisisi Prospek B2B}
+\textit{Sales funnel} akuisisi B2B mengalihkan entitas pasar mentah menjadi prospek berkualifikasi dan calon klien yang terikat melalui pembagian peran antara kapabilitas AI dan keputusan manusia di setiap tahapan penjualan \citeev{Paschen2020Collaborative,Joshi2025Data-Driven}{ev-paschen-01,ev-joshi-01}. Arsitektur sistem akuisisi B2B berbasis AI memformalkan alur kerja ini ke dalam sepuluh tahapan operasional, di mana intervensi manusia secara khusus dibatasi hanya pada masukan parameter awal di Tahap 1:
+
+\begin{enumerate}
+    \item \textbf{Definisi Target \& Penawaran Produk (\textit{Human Parameter Input})}: Pengguna memasukkan tiga parameter awal: jenis bisnis target, lokasi target, dan produk/layanan yang ditawarkan.
+    \item \textbf{Penemuan Prospek Otomatis via Google Maps (\textit{Lead Discovery})}: Perayapan otomatis pada Google Maps berdasarkan parameter lokasi dan jenis bisnis untuk mengekstrak entitas calon klien.
+    \item \textbf{Pengumpulan Data Multi-Sumber (\textit{Multi-Source Deep Scraping})}: Mengekstrak secara otomatis seluruh informasi bisnis dari situs web resmi, profil media sosial (LinkedIn, Instagram, Facebook, Twitter/X), deskripsi bisnis, hingga rincian kontak (\textit{email}, nomor telepon).
+    \item \textbf{Kualifikasi Prospek Otomatis (\textit{AI-assisted Lead Qualification})}: Menilai relevansi prospek terhadap parameter kriteria sasaran secara otomatis.
+    \item \textbf{Analisis Prospek \& Pain Points (\textit{AI-assisted Lead Analysis})}: Menginferensikan titik permasalahan (\textit{pain points}) dari profil bisnis dan media sosial yang terekstrak.
+    \item \textbf{Generasi Pesan Berbasis Hasil Scraping (\textit{LLM Message Generation})}: Menyusun draf naskah pesan \textit{outreach} terpersonalisasi yang memanfaatkan seluruh konteks data hasil perayapan web dan media sosial.
+    \item \textbf{Penyimpanan Jejak Penalaran \& Log Audit (\textit{AI Reasoning Logging \& Audit Trail})}: Mencatat konteks penalaran LLM, skor kualifikasi, dan parameter keputusan secara terstruktur.
+    \item \textbf{Eksekusi Outreach Otomatis}: Mengirimkan pesan secara otonom tanpa penundaan koreksi manual.
+    \item \textbf{Pemrosesan Respons Otomatis (\textit{AI-assisted Response Processing})}: Mengklasifikasikan respons prospek yang masuk.
+    \item \textbf{Analisis \& Evaluasi Post-Hoc}: Menganalisis efektivitas komunikasi dan mengorelasikan jejak penalaran dengan metrik konversi.
+\end{enumerate}
+
+\subsection{Dimensi Evaluasi Otomasi AI}
+Evaluasi efektivitas otomasi akuisisi B2B memerlukan pengukuran multi-dimensi yang membedakan antara kapabilitas teknis, transparansi operasional AI, dan dampak bisnis \citeev{Abass2021A,Anozie2024Advancements}{ev-abass-03,ev-anozie-01}:
+\begin{enumerate}
+    \item \textbf{Kapabilitas Otomasi Penuh Berbasis Parameter}: Eksekusi otonom alur kerja setelah menerima 3 input parameter awal dari manusia.
+    \item \textbf{Kualitas Data Multi-Sumber}: Keberhasilan ekstraksi Google Maps, web, media sosial, kontak, akurasi, dan kelengkapan data.
+    \item \textbf{Kualitas Prospek (\textit{Lead Quality})}: Presisi kualifikasi AI, relevansi prospek, dan keselarasan kriteria masukan pengguna.
+    \item \textbf{Personalisasi Pesan \& Penalaran (\textit{Message Personalization \& Reasoning Traceability})}: Relevansi draf LLM berbasis data hasil \textit{scraping} serta akuntabilitas jejak penalaran AI.
+    \item \textbf{Efisiensi Operasional Penuh (\textit{Operational Efficiency})}: Maksimalisasi \textit{throughput} dan pembatasan beban kerja manusia hanya di Tahap 1.
+    \item \textbf{Efektivitas Outreach \& Analisis Post-Hoc}: Tingkat pengiriman, tingkat respons, dan konversi positif yang terhubung dengan data riwayat penalaran.
+\end{enumerate}

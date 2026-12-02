@@ -1,0 +1,43 @@
+% Packages Configuration (Exact match: docs/templates/contoh proposal 1.pdf)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Times New Roman 12pt
+
+% Indonesian Language Support
+\usepackage[indonesian]{babel}
+\usepackage{csquotes}
+
+% Paper & Margin: A4, Body Left 3.17cm, Right 3.20cm, Top 2.80cm, Bottom 3.12cm
+\usepackage[a4paper,left=3.17cm,right=3.20cm,top=2.80cm,bottom=3.12cm,headheight=15pt,headsep=0.95cm,footskip=1.25cm]{geometry}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+
+% Math & Symbols
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+
+% Figures, Tables & Captions (Gambar 2.1 ..., Tabel 2.1 ..., no colon)
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+
+% Author-Year APA/Harvard Style matching contoh proposal 1.pdf (&, DOI URLs, 1.27cm hanging indent)
+\usepackage[backend=biber,style=apa,sorting=nyt,doi=true,url=true]{biblatex}
+\DeclareLanguageMapping{indonesian}{american-apa}
+\addbibresource{references.bib}
+
+% Table of Contents, List of Figures, List of Tables Formatting
+\usepackage{tocloft}
+
+% Section Title Formatting
+\usepackage{titlesec}
+
+% URL line breaks & Hyperlinks (all black)
+\usepackage{xurl}
+\usepackage{hyperref}

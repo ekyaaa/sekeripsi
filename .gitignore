@@ -25,3 +25,7 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Web Preview Dependencies & Build Output
+web/node_modules/
+web/dist/

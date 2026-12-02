@@ -1,0 +1,23 @@
+{
+  "ev-abass-01": {
+    "citekey": "Abass2021A",
+    "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+    "page": 2,
+    "quote": "Despite increased investment in sales enablement technologies, many organizations continue to struggle with low conversion rates, misaligned messaging, and inconsistent buyer engagement",
+    "section": "Introduction"
+  },
+  "ev-kaplan-01": {
+    "citekey": "Kaplan2025A",
+    "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+    "page": 1,
+    "quote": "lead qualification (achieving ~90% precision and recall), and summary usefulness.",
+    "section": "Abstract"
+  },
+  "ev-lee-01": {
+    "citekey": "Lee2024Developing",
+    "pdf": "18 - Lee et al. (2024) - Developing Personalized Marketing Service Using GenAI.pdf",
+    "page": 3,
+    "quote": "The Persuasive Message Intelligence service proposed in this study utilizes Generative AI to deliver personalized, automated marketing messages that promote products selected by merchants",
+    "section": "Main Discussion"
+  }
+}

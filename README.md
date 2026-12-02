@@ -20,7 +20,7 @@ The fundamental architectural principle governing this project is:
 
 ```text
 research/*.md = SOURCE OF TRUTH
-latex/*.tex    = PRESENTATION / FINAL DOCUMENT
+latex/**/*.tex = PRESENTATION / FINAL DOCUMENT
 ```
 
 - **Research First**: All research findings, metadata, extractions, analyses, synthesis themes, and gap evaluations MUST be recorded in Markdown under `research/` before being incorporated into LaTeX.
@@ -66,28 +66,28 @@ literature-review/
 │   ├── search-log.md            # Log of search queries, sources, and screening reasoning
 │   └── research-status.md       # High-level tracking of literature review progress
 │
-├── latex/                       # LaTeX source files for producing final document
-│   ├── main.tex                 # Primary LaTeX entry point
-│   ├── references.bib           # Verified BibTeX citations
-│   │
-│   ├── config/                  # Document packages, formatting, and macros
-│   │   ├── packages.tex
-│   │   ├── formatting.tex
-│   │   └── commands.tex
-│   │
-│   ├── sections/                # Individual thesis literature review chapters/sections
-│   │   ├── 01-introduction.tex
-│   │   ├── 02-background.tex
-│   │   ├── 03-literature-review.tex
-│   │   ├── 04-comparison.tex
-│   │   ├── 05-research-gap.tex
-│   │   ├── 06-positioning.tex
-│   │   └── 07-conclusion.tex
-│   │
-│   ├── tables/                  # LaTeX table definitions
-│   │   └── article-comparison.tex
-│   │
-│   └── figures/                 # Diagrams, figures, and plots
+├── latex/                       # LaTeX documents collection (multi-document root)
+│   ├── article-review/          # Article / Literature Review manuscript
+│   │   ├── main.tex             # Primary LaTeX entry point
+│   │   ├── references.bib       # Verified BibTeX citations
+│   │   ├── config/              # Document packages, formatting, and macros
+│   │   │   ├── packages.tex
+│   │   │   ├── formatting.tex
+│   │   │   └── commands.tex
+│   │   ├── sections/            # Literature review chapters/sections
+│   │   │   ├── 01-introduction.tex
+│   │   │   ├── 02-background.tex
+│   │   │   ├── 03-literature-review.tex
+│   │   │   ├── 04-comparison.tex
+│   │   │   ├── 05-research-gap.tex
+│   │   │   ├── 06-positioning.tex
+│   │   │   └── 07-conclusion.tex
+│   │   ├── tables/              # LaTeX table definitions
+│   │   │   └── article-comparison.tex
+│   │   ├── figures/             # Diagrams, figures, and plots
+│   │   └── assets/              # Institutional branding & document assets
+│   ├── proposal/                # Future: Thesis proposal manuscript
+│   └── skripsi/                 # Future: Final thesis report manuscript
 │
 ├── output/                      # Compiled PDF artifacts (e.g. main.pdf)
 │

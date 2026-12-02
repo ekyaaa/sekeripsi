@@ -1,0 +1,26 @@
+\section{POSISI PENELITIAN (\textit{THESIS POSITIONING})}
+\label{sec:posisi-penelitian}
+
+\subsection{Kerangka Pemikiran Posisi Penelitian}
+Penelitian skripsi ini memposisikan kerangka kerjanya sebagai studi empiris yang mengisi gap integrasi dan evaluasi operasional yang telah diidentifikasi dari literatur.
+
+Alih-alih membutuhkan intervensi manual manusia di setiap tahap akuisisi yang memperlambat alur kerja, penelitian ini mengevaluasi arsitektur \textbf{otomasi AI berparameter (\textit{parameter-driven autonomous execution})} di mana masukan manusia dibatasi hanya pada tiga parameter awal di Tahap 1: \textbf{(1) Jenis Bisnis Target, (2) Lokasi Target, dan (3) Produk/Layanan yang Ditawarkan}.
+
+Setelah tiga parameter ini dimasukkan oleh pengguna, sistem mengeksekusi perayapan otomatis secara terstruktur:
+\begin{enumerate}
+    \item \textbf{Penemuan Bisnis via Google Maps}: Sistem mengeksekusi perayapan otomatis pada Google Maps berdasarkan parameter jenis bisnis dan lokasi untuk mengidentifikasi seluruh daftar entitas bisnis target beserta data dasar lokasi dan URL situs web.
+    \item \textbf{Pengumpulan Data Lanjutan (\textit{Multi-Source Deep Scraping})}: Sistem melanjutkan perayapan mendalam mengekstrak seluruh informasi dari situs web resmi perusahaan, profil media sosial (seperti LinkedIn, Instagram, Facebook, Twitter/X), deskripsi bisnis, hingga rincian kontak (\textit{email}, nomor telepon/WhatsApp).
+    \item \textbf{Generasi Pesan Berbasis Konteks Hasil \textit{Scraping}}: Draf pesan \textit{outreach} LLM disusun secara khusus berbasis konteks mendalam yang diperoleh dari hasil perayapan multi-sumber tersebut, menghubungkan penawaran produk pengguna secara presisi dengan karakteristik dan kebutuhan spesifik bisnis target.
+    \item \textbf{Pencatatan Jejak Penalaran \& Eksekusi}: Sistem mencatat seluruh jejak penalaran keputusan (\textit{AI reasoning audit trail}), mengeksekusi pengiriman pesan otomatis, dan menyediakan antarmuka analisis efektivitas pasca-eksekusi (\textit{post-hoc analytics}).
+\end{enumerate}
+
+\subsection{Parameter Evaluasi Komparatif}
+Penelitian ini mengevaluasi alur kerja otomasi B2B terhadap baseline pencarian manual pada enam dimensi evaluasi kinerja:
+\begin{enumerate}
+    \item \textbf{Kapabilitas Otomasi Penuh Berbasis Parameter}: Eksekusi alur kerja otonom mulai dari perayapan Google Maps hingga pengiriman pesan setelah penerimaan 3 masukan parameter awal.
+    \item \textbf{Kualitas Data}: Keberhasilan \textit{scraping} multi-sumber (Google Maps, web, media sosial, kontak), akurasi, dan kelengkapan data.
+    \item \textbf{Kualitas Prospek (\textit{Lead Quality})}: Presisi relevansi, akurasi kualifikasi, tingkat \textit{false positive/negative}.
+    \item \textbf{Personalisasi \& Penalaran Pesan}: Keselarasan draf LLM dengan data empiris hasil \textit{scraping}, kejelasan, keselarasan alami, serta transparansi jejak penalaran keputusan.
+    \item \textbf{Efisiensi Operasional Penuh}: Maksimalisasi \textit{throughput} dan efisiensi waktu (usaha manusia hanya di Tahap 1).
+    \item \textbf{Efektivitas Outreach \& Analisis Post-Hoc}: Tingkat pengiriman, tingkat respons, dan konversi positif yang terhubung dengan riwayat penalaran AI.
+\end{enumerate}

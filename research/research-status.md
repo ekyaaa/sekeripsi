@@ -13,16 +13,16 @@ Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Par
 
 ## Tujuan Penelitian
 
-Mengevaluasi lanskap literatur ilmiah mengenai otomasi alur kerja *lead generation* dan *outreach* berbasis AI, menganalisis metode pencarian web terbuka, kualifikasi prospek, penambangan *pain points*, dan personalisasi pesan LLM, serta merumuskan *research gap* berbasis bukti dan kerangka evaluasi komparatif.
+Mengevaluasi lanskap literatur ilmiah mengenai otomasi alur kerja *lead generation* dan *outreach* berbasis AI, menganalisis metode pencarian web terbuka, kualifikasi prospek, penambangan *pain points*, dan personalisasi pesan LLM, serta merumuskan *research gap* berbasis bukti dan kerangka evaluasi komparatif berdasarkan korpus artikel PDF lokal yang terverifikasi penuh.
 
 ## Target Artikel
 
 15
 
-## Artikel Terpilih
+## Artikel Terpilih (Terverifikasi PDF Lokal)
 
-20
+17 (seluruh berkas fisik tersedia di `articles/pdf/` dan terverifikasi pada tingkat halaman serta kutipan verbatim; 14 kandidat berbayar/terproteksi sebelumnya dikeluarkan dari sitasi aktif LaTeX hingga PDF penuh tersedia)
 
 ## Terakhir Diperbarui
 
-2026-08-18
+2026-12-01

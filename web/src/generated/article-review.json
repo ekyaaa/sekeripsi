@@ -1,0 +1,4296 @@
+{
+  "meta": {
+    "slug": "article-review",
+    "title": "Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Parameter Kualitas Lead, Personalisasi, dan Efisiensi",
+    "shortTitle": "Studi Literatur",
+    "type": "article-review",
+    "author": "Ekya Muhammad Hasfi Fadlilurrahman",
+    "nim": "2341720111",
+    "institution": "Politeknik Negeri Malang",
+    "year": 2026,
+    "order": 1,
+    "entry": "main.tex",
+    "bibliography": "references.bib",
+    "evidenceFile": "citations-evidence.json",
+    "logoUrl": "/assets/article-review/polinema-logo.png",
+    "compiledPdfUrl": "/compiled/article-review.pdf"
+  },
+  "sourceHash": "5813cde0363d93af",
+  "citationStyle": "harvard",
+  "toc": [
+    {
+      "id": "abstrak",
+      "level": 1,
+      "number": "",
+      "title": "ABSTRAK"
+    },
+    {
+      "id": "sec-pendahuluan",
+      "level": 1,
+      "number": "1",
+      "title": "PENDAHULUAN"
+    },
+    {
+      "id": "latar-belakang",
+      "level": 2,
+      "number": "1.1",
+      "title": "Latar Belakang"
+    },
+    {
+      "id": "perumusan-masalah",
+      "level": 2,
+      "number": "1.2",
+      "title": "Perumusan Masalah"
+    },
+    {
+      "id": "tujuan-penelitian",
+      "level": 2,
+      "number": "1.3",
+      "title": "Tujuan Penelitian"
+    },
+    {
+      "id": "manfaat-penelitian",
+      "level": 2,
+      "number": "1.4",
+      "title": "Manfaat Penelitian"
+    },
+    {
+      "id": "sec-landasan-teori",
+      "level": 1,
+      "number": "2",
+      "title": "LANDASAN TEORI DAN KONSEP UTAMA"
+    },
+    {
+      "id": "alur-kerja-akuisisi-prospek-b2b",
+      "level": 2,
+      "number": "2.1",
+      "title": "Alur Kerja Akuisisi Prospek B2B"
+    },
+    {
+      "id": "dimensi-evaluasi-otomasi-ai",
+      "level": 2,
+      "number": "2.2",
+      "title": "Dimensi Evaluasi Otomasi AI"
+    },
+    {
+      "id": "sec-tinjauan-pustaka",
+      "level": 1,
+      "number": "3",
+      "title": "TINJAUAN PUSTAKA TEMATIK"
+    },
+    {
+      "id": "penemuan-prospek-web-terbuka-dan-penambangan-data",
+      "level": 2,
+      "number": "3.1",
+      "title": "Penemuan Prospek Web Terbuka dan Penambangan Data"
+    },
+    {
+      "id": "pemprofilan-dan-segmentasi-pelanggan",
+      "level": 2,
+      "number": "3.2",
+      "title": "Pemprofilan dan Segmentasi Pelanggan"
+    },
+    {
+      "id": "penambangan-kebutuhan-dan-deteksi-niat",
+      "level": 2,
+      "number": "3.3",
+      "title": "Penambangan Kebutuhan dan Deteksi Niat"
+    },
+    {
+      "id": "personalisasi-pesan-llm-tata-kelola-dan-kolaborasi-manusia-ai",
+      "level": 2,
+      "number": "3.4",
+      "title": "Personalisasi Pesan LLM, Tata Kelola, dan Kolaborasi Manusia-AI"
+    },
+    {
+      "id": "sec-perbandingan",
+      "level": 1,
+      "number": "4",
+      "title": "PERBANDINGAN METODOLOGI DAN STUDI TERKAIT"
+    },
+    {
+      "id": "matriks-perbandingan-studi",
+      "level": 2,
+      "number": "4.1",
+      "title": "Matriks Perbandingan Studi"
+    },
+    {
+      "id": "analisis-komparatif-sub-tahap",
+      "level": 2,
+      "number": "4.2",
+      "title": "Analisis Komparatif Sub-Tahap"
+    },
+    {
+      "id": "sec-gap-penelitian",
+      "level": 1,
+      "number": "5",
+      "title": "ANALISIS GAP PENELITIAN (RESEARCH GAP)"
+    },
+    {
+      "id": "integrasi-alur-kerja-terputus-primary-integration-gap",
+      "level": 2,
+      "number": "5.1",
+      "title": "Integrasi Alur Kerja Terputus (Primary Integration Gap)"
+    },
+    {
+      "id": "fragmentasi-rezim-data-dan-tolok-ukur-efisiensi",
+      "level": 2,
+      "number": "5.2",
+      "title": "Fragmentasi Rezim Data dan Tolok Ukur Efisiensi"
+    },
+    {
+      "id": "sec-posisi-penelitian",
+      "level": 1,
+      "number": "6",
+      "title": "POSISI PENELITIAN (THESIS POSITIONING)"
+    },
+    {
+      "id": "kerangka-pemikiran-posisi-penelitian",
+      "level": 2,
+      "number": "6.1",
+      "title": "Kerangka Pemikiran Posisi Penelitian"
+    },
+    {
+      "id": "parameter-evaluasi-komparatif",
+      "level": 2,
+      "number": "6.2",
+      "title": "Parameter Evaluasi Komparatif"
+    },
+    {
+      "id": "sec-kesimpulan",
+      "level": 1,
+      "number": "7",
+      "title": "KESIMPULAN"
+    },
+    {
+      "id": "rangkuman-sintesis-literatur",
+      "level": 2,
+      "number": "7.1",
+      "title": "Rangkuman Sintesis Literatur"
+    },
+    {
+      "id": "rekomendasi-arah-penelitian",
+      "level": 2,
+      "number": "7.2",
+      "title": "Rekomendasi Arah Penelitian"
+    }
+  ],
+  "citationNumbers": {
+    "Abass2021A": 1,
+    "2024Proactive": 2,
+    "Anozie2024Advancements": 3,
+    "Houde2020Business": 4,
+    "Joshi2025Data-Driven": 5,
+    "Kaplan2025A": 6,
+    "Kedi2024AI": 7,
+    "Kilroy2022Using": 8,
+    "Kilroy2024Prediction": 9,
+    "Lee2024Developing": 10,
+    "Paschen2020Collaborative": 11,
+    "Rahman2011Business": 12,
+    "2024Case": 13,
+    "Salminen2022Detecting": 14,
+    "Suh2025Discovering": 15,
+    "Ugbaja2023Revolutionizing": 16,
+    "Wang2025Customer": 17
+  },
+  "citationLabels": {
+    "Abass2021A": {
+      "parenthetical": "Abass et al., 2021",
+      "narrative": "Abass et al. (2021)"
+    },
+    "2024Proactive": {
+      "parenthetical": "Alexander, 2024",
+      "narrative": "Alexander (2024)"
+    },
+    "Anozie2024Advancements": {
+      "parenthetical": "Anozie et al., 2024",
+      "narrative": "Anozie et al. (2024)"
+    },
+    "Houde2020Business": {
+      "parenthetical": "Houde et al., 2020",
+      "narrative": "Houde et al. (2020)"
+    },
+    "Joshi2025Data-Driven": {
+      "parenthetical": "Joshi, 2025",
+      "narrative": "Joshi (2025)"
+    },
+    "Kaplan2025A": {
+      "parenthetical": "Kaplan et al., 2025",
+      "narrative": "Kaplan et al. (2025)"
+    },
+    "Kedi2024AI": {
+      "parenthetical": "Kedi et al., 2024",
+      "narrative": "Kedi et al. (2024)"
+    },
+    "Kilroy2022Using": {
+      "parenthetical": "Kilroy et al., 2022",
+      "narrative": "Kilroy et al. (2022)"
+    },
+    "Kilroy2024Prediction": {
+      "parenthetical": "Kilroy et al., 2024",
+      "narrative": "Kilroy et al. (2024)"
+    },
+    "Lee2024Developing": {
+      "parenthetical": "Lee et al., 2024",
+      "narrative": "Lee et al. (2024)"
+    },
+    "Paschen2020Collaborative": {
+      "parenthetical": "Paschen et al., 2020",
+      "narrative": "Paschen et al. (2020)"
+    },
+    "Rahman2011Business": {
+      "parenthetical": "Rahman et al., 2012",
+      "narrative": "Rahman et al. (2012)"
+    },
+    "2024Case": {
+      "parenthetical": "Ravimohan & Sahasrabudhe, 2024",
+      "narrative": "Ravimohan & Sahasrabudhe (2024)"
+    },
+    "Salminen2022Detecting": {
+      "parenthetical": "Salminen et al., 2022",
+      "narrative": "Salminen et al. (2022)"
+    },
+    "Suh2025Discovering": {
+      "parenthetical": "Suh, 2025",
+      "narrative": "Suh (2025)"
+    },
+    "Ugbaja2023Revolutionizing": {
+      "parenthetical": "Ugbaja et al., 2023",
+      "narrative": "Ugbaja et al. (2023)"
+    },
+    "Wang2025Customer": {
+      "parenthetical": "Wang, 2025",
+      "narrative": "Wang (2025)"
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "abstrak",
+      "level": 1,
+      "number": "",
+      "unnumbered": true,
+      "children": [
+        {
+          "type": "text",
+          "value": "ABSTRAK"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Perkembangan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Artificial Intelligence"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (AI), "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Natural Language Processing"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (NLP), dan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Large Language Models"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (LLM) telah mendorong transformasi signifikan pada alur kerja akuisisi pelanggan dan pencarian prospek ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead generation"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") B2B. Penelitian studi literatur ini bertujuan menganalisis secara komprehensif lanskap penelitian mengenai otomasi proses "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead generation"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dan komunikasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berbasis AI dengan mengkaji parameter kualitas prospek ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead quality"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), personalisasi pesan ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "message personalization"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), transparansi penalaran ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "reasoning traceability"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), dan efisiensi operasional ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "operational efficiency"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "). Berdasarkan sintesis sistematis terhadap 17 artikel ilmiah ber-PDF penuh yang terverifikasi, literatur saat ini menunjukkan kapabilitas algoritmik yang kuat pada sub-tahap terisolasi, seperti ekstraksi data web terbuka ("
+        },
+        {
+          "type": "math_inline",
+          "value": "\\sim"
+        },
+        {
+          "type": "text",
+          "value": "90% presisi/recall), pemprofilan klaster pelanggan ("
+        },
+        {
+          "type": "math_inline",
+          "value": ">"
+        },
+        {
+          "type": "text",
+          "value": "95% akurasi), deteksi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "pain points"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berbasis jaringan saraf dan RoBERTa, serta generasi draf naskah terpersonalisasi berlandaskan teori persuasi. Namun, analisis mengungkapkan satu "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "research gap"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " utama: belum adanya integrasi dan evaluasi empiris terhadap alur kerja B2B "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "end-to-end"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " yang menghubungkan masukan parameter awal manusia (jenis bisnis, lokasi, penawaran produk) secara langsung ke perayapan otomatis Google Maps, ekstraksi mendalam situs web dan media sosial, kualifikasi AI, serta generasi pesan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " LLM berbasis konteks lengkap yang dilengkapi jejak penalaran terjejak ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "reasoning audit trail"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "). Studi literatur ini merumuskan pemetaan metodologi, keterbatasan rezim data, serta tolok ukur komparatif untuk mengarahkan pengembangan dan penelitian empiris pada tahap proposal skripsi."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "bold",
+          "children": [
+            {
+              "type": "text",
+              "value": "Kata Kunci"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ": Otomasi Lead Generation, Outreach Berbasis AI, Google Maps Scraping, Kualitas Lead, Personalisasi LLM, Efisiensi Operasional, Studi Literatur."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-pendahuluan",
+      "level": 1,
+      "number": "1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "PENDAHULUAN"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "latar-belakang",
+      "level": 2,
+      "number": "1.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Latar Belakang"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Dalam pasar "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Business-to-Business"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (B2B) yang kompetitif, akuisisi pelanggan dan pencarian prospek ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead generation"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") merupakan fungsi operasional yang krusial namun membutuhkan sumber daya besar. Pencarian prospek penjualan tradisional sangat bergantung pada aktivitas manual oleh "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Sales Development Representatives"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (SDR) untuk menemukan perusahaan prospek, mengekstrak rincian kontak, menilai kualifikasi prospek, meneliti titik permasalahan ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "pain points"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") bisnis, dan menyusun pesan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " secara individual, sementara "
+        },
+        {
+          "type": "claim_citation",
+          "children": [
+            {
+              "type": "text",
+              "value": "banyak organisasi masih mengalami tingkat konversi rendah, pesan yang tidak selaras, dan keterikatan pembeli yang tidak konsisten"
+            }
+          ],
+          "keys": [
+            "Abass2021A"
+          ],
+          "evidenceIds": [
+            "ev-abass-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Di sisi lain, penyampaian pesan pemasaran generik tanpa personalisasi berbasis konteks pelanggan menghasilkan tingkat respons yang rendah dan gagal memenuhi kebutuhan spesifik calon klien "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Lee2024Developing",
+            "Kedi2024AI"
+          ],
+          "evidenceIds": [
+            "ev-lee-01",
+            "ev-kedi-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Kemajuan terkini dalam bidang "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Artificial Intelligence"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (AI), "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Natural Language Processing"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (NLP), dan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Large Language Models"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (LLM) membuka peluang untuk mengotomatisasi alur kerja akuisisi B2B secara otonom berlandaskan masukan parameter pengguna ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "parameter-driven autonomous pipeline"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Kaplan2025A",
+            "Lee2024Developing"
+          ],
+          "evidenceIds": [
+            "ev-kaplan-02",
+            "ev-lee-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Pada arsitektur sistem ini, masukan dari manusia secara spesifik dibatasi hanya pada tahap definisi awal, yaitu memasukkan parameter jenis bisnis target, lokasi geografi, dan produk/layanan yang ditawarkan. Setelah parameter tersebut ditentukan, seluruh tahapan perayapan web ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "scraping"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), kualifikasi AI, inferensi kebutuhan, penyusunan draf pesan LLM, pencatatan jejak penalaran ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "reasoning audit trail"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), hingga eksekusi pengiriman "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berjalan secara otomatis tanpa penundaan intervensi manual."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "perumusan-masalah",
+      "level": 2,
+      "number": "1.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Perumusan Masalah"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Berdasarkan latar belakang tersebut, perumusan masalah dalam studi literatur ini meliputi:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "text",
+            "value": "Seberapa akurat komponen AI dalam mengkualifikasi prospek B2B dan mendeteksi "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "pain points"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " dari web terbuka secara otomatis berdasarkan parameter jenis bisnis dan lokasi masukan pengguna?"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Sejauh mana personalisasi pesan otomatis berbasis LLM yang menghubungkan produk penawaran pengguna dengan kebutuhan prospek terinferensi mampu menghasilkan keterikatan prospek yang tinggi?"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Peningkatan efisiensi operasional dan skalabilitas "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "throughput"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " apa yang dicapai dengan membatasi intervensi manusia hanya pada masukan parameter di awal proses dibandingkan alur kerja manual?"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Bagaimana mekanisme jejak audit penalaran AI ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "AI reasoning audit trail"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ") dimanfaatkan untuk menganalisis dan mengoptimalkan efektivitas komunikasi secara pasca-eksekusi?"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "tujuan-penelitian",
+      "level": 2,
+      "number": "1.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Tujuan Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Tujuan dari studi literatur ini adalah:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "text",
+            "value": "Menganalisis kapabilitas algoritmik dan metodologi ilmiah yang digunakan dalam otomasi alur kerja "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "lead generation"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " dan "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "outreach"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " B2B berbasis AI secara otonom berparameter."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Mengevaluasi parameter kualitas prospek ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "lead quality"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": "), personalisasi pesan ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "message personalization"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": "), transparansi penalaran ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "reasoning traceability"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": "), dan efisiensi operasional ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "operational efficiency"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ")."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Mengidentifikasi "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "research gap"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " berbasis bukti PDF terverifikasi dan memposisikan arah penelitian masa depan dalam bidang otomasi pemasaran B2B terjejak."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "manfaat-penelitian",
+      "level": 2,
+      "number": "1.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Manfaat Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penelitian ini diharapkan memberikan manfaat akademis dalam memetakan sintesis literatur otomasi AI akuisisi B2B serta manfaat praktis bagi praktisi dalam menerapkan otomasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berparameter yang dapat diaudit dan dianalisis efektivitasnya secara efisien."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-landasan-teori",
+      "level": 1,
+      "number": "2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "LANDASAN TEORI DAN KONSEP UTAMA"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "alur-kerja-akuisisi-prospek-b2b",
+      "level": 2,
+      "number": "2.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Alur Kerja Akuisisi Prospek B2B"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Sales funnel"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " akuisisi B2B mengalihkan entitas pasar mentah menjadi prospek berkualifikasi dan calon klien yang terikat melalui pembagian peran antara kapabilitas AI dan keputusan manusia di setiap tahapan penjualan "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Paschen2020Collaborative",
+            "Joshi2025Data-Driven"
+          ],
+          "evidenceIds": [
+            "ev-paschen-01",
+            "ev-joshi-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Arsitektur sistem akuisisi B2B berbasis AI memformalkan alur kerja ini ke dalam sepuluh tahapan operasional, di mana intervensi manusia secara khusus dibatasi hanya pada masukan parameter awal di Tahap 1:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Definisi Target & Penawaran Produk ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Human Parameter Input"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Pengguna memasukkan tiga parameter awal: jenis bisnis target, lokasi target, dan produk/layanan yang ditawarkan."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Penemuan Prospek Otomatis via Google Maps ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Lead Discovery"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Perayapan otomatis pada Google Maps berdasarkan parameter lokasi dan jenis bisnis untuk mengekstrak entitas calon klien."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Pengumpulan Data Multi-Sumber ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Multi-Source Deep Scraping"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Mengekstrak secara otomatis seluruh informasi bisnis dari situs web resmi, profil media sosial (LinkedIn, Instagram, Facebook, Twitter/X), deskripsi bisnis, hingga rincian kontak ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "email"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", nomor telepon)."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kualifikasi Prospek Otomatis ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "AI-assisted Lead Qualification"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Menilai relevansi prospek terhadap parameter kriteria sasaran secara otomatis."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Analisis Prospek & Pain Points ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "AI-assisted Lead Analysis"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Menginferensikan titik permasalahan ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "pain points"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ") dari profil bisnis dan media sosial yang terekstrak."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Generasi Pesan Berbasis Hasil Scraping ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "LLM Message Generation"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Menyusun draf naskah pesan "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "outreach"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " terpersonalisasi yang memanfaatkan seluruh konteks data hasil perayapan web dan media sosial."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Penyimpanan Jejak Penalaran & Log Audit ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "AI Reasoning Logging & Audit Trail"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Mencatat konteks penalaran LLM, skor kualifikasi, dan parameter keputusan secara terstruktur."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Eksekusi Outreach Otomatis"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Mengirimkan pesan secara otonom tanpa penundaan koreksi manual."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Pemrosesan Respons Otomatis ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "AI-assisted Response Processing"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Mengklasifikasikan respons prospek yang masuk."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Analisis & Evaluasi Post-Hoc"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Menganalisis efektivitas komunikasi dan mengorelasikan jejak penalaran dengan metrik konversi."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "dimensi-evaluasi-otomasi-ai",
+      "level": 2,
+      "number": "2.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Dimensi Evaluasi Otomasi AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Evaluasi efektivitas otomasi akuisisi B2B memerlukan pengukuran multi-dimensi yang membedakan antara kapabilitas teknis, transparansi operasional AI, dan dampak bisnis "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Abass2021A",
+            "Anozie2024Advancements"
+          ],
+          "evidenceIds": [
+            "ev-abass-03",
+            "ev-anozie-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ":"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kapabilitas Otomasi Penuh Berbasis Parameter"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Eksekusi otonom alur kerja setelah menerima 3 input parameter awal dari manusia."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kualitas Data Multi-Sumber"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Keberhasilan ekstraksi Google Maps, web, media sosial, kontak, akurasi, dan kelengkapan data."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kualitas Prospek ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Lead Quality"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Presisi kualifikasi AI, relevansi prospek, dan keselarasan kriteria masukan pengguna."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Personalisasi Pesan & Penalaran ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Message Personalization & Reasoning Traceability"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Relevansi draf LLM berbasis data hasil "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "scraping"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " serta akuntabilitas jejak penalaran AI."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Efisiensi Operasional Penuh ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Operational Efficiency"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Maksimalisasi "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "throughput"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " dan pembatasan beban kerja manusia hanya di Tahap 1."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Efektivitas Outreach & Analisis Post-Hoc"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Tingkat pengiriman, tingkat respons, dan konversi positif yang terhubung dengan data riwayat penalaran."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-tinjauan-pustaka",
+      "level": 1,
+      "number": "3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "TINJAUAN PUSTAKA TEMATIK"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "penemuan-prospek-web-terbuka-dan-penambangan-data",
+      "level": 2,
+      "number": "3.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Penemuan Prospek Web Terbuka dan Penambangan Data"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Otomasi pencarian dan kualifikasi prospek mengurangi beban kerja manual tim penjualan melalui asisten virtual, analitik prediktif, dan ekstraksi data terstruktur "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ugbaja2023Revolutionizing",
+            "Joshi2025Data-Driven"
+          ],
+          "evidenceIds": [
+            "ev-ugbaja-01",
+            "ev-joshi-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Kaplan2025A"
+          ],
+          "evidenceIds": [
+            "ev-kaplan-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " mendemonstrasikan melalui sistem Scrapus bahwa "
+        },
+        {
+          "type": "claim_citation",
+          "children": [
+            {
+              "type": "text",
+              "value": "penggabungan "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "RL crawling"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": ", "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "BERT NER"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": ", dan pengayaan "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Knowledge Graph"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " mencapai presisi dan recall kualifikasi prospek sekitar 90%"
+            }
+          ],
+          "keys": [
+            "Kaplan2025A"
+          ],
+          "evidenceIds": [
+            "ev-kaplan-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " serta menyusun ringkasan prospek yang mengaitkan keunggulan penjualan secara eksplisit terhadap kebutuhan pengguna "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Kaplan2025A"
+          ],
+          "evidenceIds": [
+            "ev-kaplan-03"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Pada studi kasus sebelumnya, "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Rahman2011Business"
+          ],
+          "evidenceIds": [
+            "ev-rahman-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " membangun mesin "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead generation"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " otomatis berbasis integrasi data, klasifikasi, dan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "association rule mining"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " pada layanan properti daring. Secara lebih luas, "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Anozie2024Advancements"
+          ],
+          "evidenceIds": [
+            "ev-anozie-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menegaskan bahwa integrasi analitik prediktif dan otomasi AI tidak hanya meningkatkan akurasi prediksi preferensi pelanggan, tetapi juga menyederhanakan alur kerja operasional secara signifikan."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "pemprofilan-dan-segmentasi-pelanggan",
+      "level": 2,
+      "number": "3.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Pemprofilan dan Segmentasi Pelanggan"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Studi pemprofilan pelanggan memanfaatkan perangkat lunak AI dan analitik prediktif untuk mengubah data perilaku menjadi segmen terarah yang mendukung personalisasi skala besar "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Kedi2024AI",
+            "2024Proactive"
+          ],
+          "evidenceIds": [
+            "ev-kedi-01",
+            "ev-alexander-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Wang2025Customer"
+          ],
+          "evidenceIds": [
+            "ev-wang-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menggabungkan algoritma "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Q-learning differential evolution"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dengan K-means hingga "
+        },
+        {
+          "type": "claim_citation",
+          "children": [
+            {
+              "type": "text",
+              "value": "seluruh model klasifikasi uji melampaui akurasi 95%"
+            }
+          ],
+          "keys": [
+            "Wang2025Customer"
+          ],
+          "evidenceIds": [
+            "ev-wang-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Sementara itu, "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Suh2025Discovering"
+          ],
+          "evidenceIds": [
+            "ev-suh-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menyoroti bahwa pendekatan segmentasi pasar tradisional umumnya bergantung pada pemodelan RFM berbasis demografi dan riwayat transaksi dasar, sehingga perlu diperkaya dengan perilaku interaksi pelanggan. Ketergantungan pada riwayat transaksi dan basis data CRM internal tersebut menciptakan tantangan tersendiri bagi pencarian prospek dingin ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "cold prospecting"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") di web terbuka "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "2024Proactive",
+            "Suh2025Discovering"
+          ],
+          "evidenceIds": [
+            "ev-alexander-01",
+            "ev-suh-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "penambangan-kebutuhan-dan-deteksi-niat",
+      "level": 2,
+      "number": "3.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Penambangan Kebutuhan dan Deteksi Niat"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Kemampuan AI dalam menggali wawasan pelanggan dari teks dan pola perilaku merupakan elemen penting untuk memprediksi kebutuhan calon klien "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ugbaja2023Revolutionizing"
+          ],
+          "evidenceIds": [
+            "ev-ugbaja-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Salminen2022Detecting"
+          ],
+          "evidenceIds": [
+            "ev-salminen-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menganalisis 4,2 juta unggahan tweet terhadap 20 merek global pada lima industri dan menunjukkan bahwa "
+        },
+        {
+          "type": "claim_citation",
+          "children": [
+            {
+              "type": "text",
+              "value": "jaringan saraf mencapai akurasi 85% (F1 = 0,80) pada deteksi "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "pain points"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " umum, sementara model RoBERTa memberikan performa terbaik untuk lima kategori "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "pain points"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " spesifik"
+            }
+          ],
+          "keys": [
+            "Salminen2022Detecting"
+          ],
+          "evidenceIds": [
+            "ev-salminen-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Melengkapi pendekatan tersebut, "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Kilroy2022Using"
+          ],
+          "evidenceIds": [
+            "ev-kilroy22-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menunjukkan bahwa "
+        },
+        {
+          "type": "claim_citation",
+          "children": [
+            {
+              "type": "text",
+              "value": "penambangan frasa kunci temporal mampu menangkap kebutuhan pelanggan baru hingga 25 bulan sebelum menjadi tren di pasar"
+            }
+          ],
+          "keys": [
+            "Kilroy2022Using"
+          ],
+          "evidenceIds": [
+            "ev-kilroy22-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", serta memperluasnya melalui model klasifikasi frasa kunci tersupervisi untuk memprediksi kebutuhan produk masa depan lintas kategori "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Kilroy2024Prediction"
+          ],
+          "evidenceIds": [
+            "ev-kilroy24-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "personalisasi-pesan-llm-tata-kelola-dan-kolaborasi-manusia-ai",
+      "level": 2,
+      "number": "3.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Personalisasi Pesan LLM, Tata Kelola, dan Kolaborasi Manusia-AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pemanfaatan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Generative AI"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dan LLM dalam bisnis terus berkembang untuk mendukung pengambilan keputusan manajerial dan komunikasi pemasaran "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "2024Case",
+            "Houde2020Business"
+          ],
+          "evidenceIds": [
+            "ev-ravimohan-01",
+            "ev-houde-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Lee2024Developing"
+          ],
+          "evidenceIds": [
+            "ev-lee-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " merancang layanan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Persuasive Message Intelligence"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berbasis GPT-4 yang mengintegrasikan teori persuasi untuk menghasilkan pesan pemasaran otomatis terpersonalisasi, dengan hasil regresi menunjukkan "
+        },
+        {
+          "type": "claim_citation",
+          "children": [
+            {
+              "type": "text",
+              "value": "penambahan konteks waktu acara meningkatkan nilai "
+            },
+            {
+              "type": "math_inline",
+              "value": "R^2"
+            },
+            {
+              "type": "text",
+              "value": " termodifikasi menjadi 0,100 secara signifikan"
+            }
+          ],
+          "keys": [
+            "Lee2024Developing"
+          ],
+          "evidenceIds": [
+            "ev-lee-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Di sisi tata kelola, "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Abass2021A"
+          ],
+          "evidenceIds": [
+            "ev-abass-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dan "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Paschen2020Collaborative"
+          ],
+          "evidenceIds": [
+            "ev-paschen-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menekankan pentingnya kolaborasi manusia-AI dan transparansi mekanisme rekomendasi agar praktisi memahami dasar keputusan AI "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Abass2021A"
+          ],
+          "evidenceIds": [
+            "ev-abass-03"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Selain itu, "
+        },
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Houde2020Business"
+          ],
+          "evidenceIds": [
+            "ev-houde-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menggarisbawahi meningkatnya kebutuhan forensik digital dan jejak bukti pada sistem generatif untuk mencegah penyalahgunaan serta menjaga akuntabilitas bisnis."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-perbandingan",
+      "level": 1,
+      "number": "4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "PERBANDINGAN METODOLOGI DAN STUDI TERKAIT"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "matriks-perbandingan-studi",
+      "level": 2,
+      "number": "4.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Matriks Perbandingan Studi"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Untuk mengevaluasi bagaimana penelitian eksisting mendukung alur kerja akuisisi B2B berbasis AI, Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:article-comparison",
+          "value": "1"
+        },
+        {
+          "type": "text",
+          "value": " menyajikan ringkasan komparatif dari studi-studi utama terverifikasi PDF yang mencakup metode, dataset, hasil, dan keterbatasan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:article-comparison",
+      "number": 1,
+      "caption": [
+        {
+          "type": "text",
+          "value": "Matriks Perbandingan Artikel Penelitian Utama Terverifikasi PDF di Sepanjang Alur Akuisisi"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Artikel"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Metode / AI Tech"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Dataset"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Hasil Utama"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Keterbatasan"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Kaplan2025A"
+              ],
+              "evidenceIds": [
+                "ev-kaplan-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "RL Crawling, BERT NER, KG Enrichment, LLM"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Data situs web terbuka perusahaan"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\sim"
+            },
+            {
+              "type": "text",
+              "value": "90% presisi/recall kualifikasi, ringkasan prospek terarah"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pelaporan ringkasan prospek; tanpa eksekusi pesan "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "outreach"
+                }
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Rahman2011Business"
+              ],
+              "evidenceIds": [
+                "ev-rahman-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Integrasi Data, Klasifikasi, Association Rules"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Layanan properti daring ("
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "real estate"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": ")"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Mesin "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "lead generation"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " otomatis terarah"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Terbatas pada domain properti daring dan data internal"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Abass2021A"
+              ],
+              "evidenceIds": [
+                "ev-abass-02"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Kerangka Kolaborasi Manusia-AI, Analitik Prediktif"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Studi alur kerja "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "sales funnel"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " B2B"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Alur kerja ko-adaptif dan prioritas transparansi AI"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Berawal dari data CRM, bukan "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "open-web discovery"
+                }
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Lee2024Developing"
+              ],
+              "evidenceIds": [
+                "ev-lee-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Prompt GPT-4 + Teori Persuasi + Aligo API"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Data survei efektivitas pesan pemasaran"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Generasi naskah otomatis signifikan meningkatkan efektivitas"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Berfokus pada pesan pelanggan terdaftar; tanpa perayapan web"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Salminen2022Detecting"
+              ],
+              "evidenceIds": [
+                "ev-salminen-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "NLP, Jaringan Saraf, RoBERTa + Augmentasi"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "4,2 juta tweet dari 20 merek"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Akurasi 85% (F1 = 0,80) deteksi "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "pain points"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Data media sosial B2C, bukan profil web korporat B2B"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Kilroy2022Using"
+              ],
+              "evidenceIds": [
+                "ev-kilroy22-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Penambangan Temporal, Ekstraksi Frasa Kunci"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Unggahan Reddit & spesifikasi produk"
+            }
+          ],
+          [
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Lead time"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " hingga 25 bulan untuk kebutuhan baru"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Berfokus pada penambangan tren; tanpa draf "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "outreach"
+                }
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Wang2025Customer"
+              ],
+              "evidenceIds": [
+                "ev-wang-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "PCA, Q-Learning DE, K-means, ANN/SVM"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Dataset segmentasi pemasaran Kaggle"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Akurasi klasifikasi klaster melampaui 95%"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Membutuhkan data terstruktur; tanpa evaluasi "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "outreach"
+                }
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "narrative_citation",
+              "keys": [
+                "Suh2025Discovering"
+              ],
+              "evidenceIds": [
+                "ev-suh-01"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Analisis Perilaku Interaksi, Pengelompokan"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Data interaksi pelanggan peralatan rumah"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Mengatasi keterbatasan RFM berbasis transaksi dasar"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Domain B2C dengan riwayat interaksi internal"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "analisis-komparatif-sub-tahap",
+      "level": 2,
+      "number": "4.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Analisis Komparatif Sub-Tahap"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Perbandingan ini memperlihatkan bahwa studi-studi terdahulu mengevaluasi tahapan alur kerja secara terpisah: studi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "prospecting"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berfokus pada penemuan dan kualifikasi daftar prospek "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Kaplan2025A",
+            "Rahman2011Business"
+          ],
+          "evidenceIds": [
+            "ev-kaplan-01",
+            "ev-rahman-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", studi segmentasi berfokus pada pengelompokan data pelanggan internal "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Wang2025Customer",
+            "Suh2025Discovering"
+          ],
+          "evidenceIds": [
+            "ev-wang-01",
+            "ev-suh-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", studi penambangan kebutuhan berfokus pada klasifikasi teks media sosial "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Salminen2022Detecting",
+            "Kilroy2022Using"
+          ],
+          "evidenceIds": [
+            "ev-salminen-01",
+            "ev-kilroy22-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", dan studi personalisasi berfokus pada generasi draf naskah "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Lee2024Developing"
+          ],
+          "evidenceIds": [
+            "ev-lee-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-gap-penelitian",
+      "level": 1,
+      "number": "5",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "ANALISIS GAP PENELITIAN ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "RESEARCH GAP"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ")"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "integrasi-alur-kerja-terputus-primary-integration-gap",
+      "level": 2,
+      "number": "5.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Integrasi Alur Kerja Terputus ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Primary Integration Gap"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ")"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Sintesis terhadap 17 artikel ilmiah terverifikasi mengungkapkan satu "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "research gap"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " utama berbasis bukti:"
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "children": [
+        {
+          "type": "bold",
+          "children": [
+            {
+              "type": "text",
+              "value": "Gap Integrasi Utama"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ": Penelitian eksisting meneliti penjelajahan bisnis ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "prospecting"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), pemprofilan pelanggan ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "profiling"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), penambangan kebutuhan ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "need mining"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), dan generasi teks LLM sebagai tahapan yang terpisah dan terisolasi, namun masih kekurangan penelitian empiris yang mengevaluasi alur kerja akuisisi B2B terintegrasi secara "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "end-to-end"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " yang menghubungkan masukan parameter awal manusia (jenis bisnis, lokasi, penawaran produk) secara langsung ke kualifikasi AI otomatis, penambangan kebutuhan terinferensi, dan eksekusi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " LLM otonom yang dilengkapi jejak penalaran terjejak ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "reasoning audit trail"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Kaplan2025A",
+            "Paschen2020Collaborative"
+          ],
+          "evidenceIds": [
+            "ev-kaplan-02",
+            "ev-paschen-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "fragmentasi-rezim-data-dan-tolok-ukur-efisiensi",
+      "level": 2,
+      "number": "5.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Fragmentasi Rezim Data dan Tolok Ukur Efisiensi"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Sub-gap yang diidentifikasi dari literatur meliputi:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Fragmentasi Rezim Data"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Studi "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "prospecting"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " menggunakan data web terbuka "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Kaplan2025A"
+            ],
+            "evidenceIds": [
+              "ev-kaplan-02"
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", penambangan kebutuhan menggunakan unggahan media sosial konsumen B2C "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Salminen2022Detecting"
+            ],
+            "evidenceIds": [
+              "ev-salminen-02"
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", dan pemprofilan pelanggan mengandalkan riwayat interaksi atau dataset transaksi terstruktur "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Suh2025Discovering",
+              "Wang2025Customer"
+            ],
+            "evidenceIds": [
+              "ev-suh-01",
+              "ev-wang-01"
+            ]
+          },
+          {
+            "type": "text",
+            "value": ". Terdapat kelangkaan alur data terpadu yang mengekstrak kebutuhan bisnis B2B langsung dari profil web korporat publik berlandaskan parameter target pengguna."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Keterputusan antara Kualifikasi Pra-Penjualan dan Eksekusi Outreach"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Kajian "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "pre-sales"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " dan "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "lead generation"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " menekankan peningkatan efisiensi kualifikasi prospek "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Joshi2025Data-Driven",
+              "Kaplan2025A"
+            ],
+            "evidenceIds": [
+              "ev-joshi-01",
+              "ev-kaplan-03"
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", sedangkan kajian personalisasi LLM berfokus pada generasi pesan bagi daftar pelanggan eksisting "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Lee2024Developing"
+            ],
+            "evidenceIds": [
+              "ev-lee-01"
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", sehingga evaluasi empiris dampak integrasi keduanya terhadap konversi "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "cold outreach"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " B2B masih terbatas."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kelangkaan Auditabilitas Penalaran AI ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "AI Reasoning Traceability"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Meskipun transparansi rekomendasi AI "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Abass2021A"
+            ],
+            "evidenceIds": [
+              "ev-abass-03"
+            ]
+          },
+          {
+            "type": "text",
+            "value": " dan kebutuhan jejak bukti pada sistem generatif "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Houde2020Business"
+            ],
+            "evidenceIds": [
+              "ev-houde-02"
+            ]
+          },
+          {
+            "type": "text",
+            "value": " telah disoroti secara konseptual, literatur belum menyediakan tolok ukur empiris yang menghubungkan riwayat penalaran LLM secara langsung dengan performa tingkat respons prospek pasca-eksekusi ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "post-hoc analytics"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ")."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-posisi-penelitian",
+      "level": 1,
+      "number": "6",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "POSISI PENELITIAN ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "THESIS POSITIONING"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ")"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "kerangka-pemikiran-posisi-penelitian",
+      "level": 2,
+      "number": "6.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Kerangka Pemikiran Posisi Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penelitian skripsi ini memposisikan kerangka kerjanya sebagai studi empiris yang mengisi gap integrasi dan evaluasi operasional yang telah diidentifikasi dari literatur."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Alih-alih membutuhkan intervensi manual manusia di setiap tahap akuisisi yang memperlambat alur kerja, penelitian ini mengevaluasi arsitektur "
+        },
+        {
+          "type": "bold",
+          "children": [
+            {
+              "type": "text",
+              "value": "otomasi AI berparameter ("
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "parameter-driven autonomous execution"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": ")"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " di mana masukan manusia dibatasi hanya pada tiga parameter awal di Tahap 1: "
+        },
+        {
+          "type": "bold",
+          "children": [
+            {
+              "type": "text",
+              "value": "(1) Jenis Bisnis Target, (2) Lokasi Target, dan (3) Produk/Layanan yang Ditawarkan"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Setelah tiga parameter ini dimasukkan oleh pengguna, sistem mengeksekusi perayapan otomatis secara terstruktur:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Penemuan Bisnis via Google Maps"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Sistem mengeksekusi perayapan otomatis pada Google Maps berdasarkan parameter jenis bisnis dan lokasi untuk mengidentifikasi seluruh daftar entitas bisnis target beserta data dasar lokasi dan URL situs web."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Pengumpulan Data Lanjutan ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Multi-Source Deep Scraping"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Sistem melanjutkan perayapan mendalam mengekstrak seluruh informasi dari situs web resmi perusahaan, profil media sosial (seperti LinkedIn, Instagram, Facebook, Twitter/X), deskripsi bisnis, hingga rincian kontak ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "email"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", nomor telepon/WhatsApp)."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Generasi Pesan Berbasis Konteks Hasil "
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Scraping"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Draf pesan "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "outreach"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " LLM disusun secara khusus berbasis konteks mendalam yang diperoleh dari hasil perayapan multi-sumber tersebut, menghubungkan penawaran produk pengguna secara presisi dengan karakteristik dan kebutuhan spesifik bisnis target."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Pencatatan Jejak Penalaran & Eksekusi"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Sistem mencatat seluruh jejak penalaran keputusan ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "AI reasoning audit trail"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": "), mengeksekusi pengiriman pesan otomatis, dan menyediakan antarmuka analisis efektivitas pasca-eksekusi ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "post-hoc analytics"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ")."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "parameter-evaluasi-komparatif",
+      "level": 2,
+      "number": "6.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Parameter Evaluasi Komparatif"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penelitian ini mengevaluasi alur kerja otomasi B2B terhadap baseline pencarian manual pada enam dimensi evaluasi kinerja:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kapabilitas Otomasi Penuh Berbasis Parameter"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Eksekusi alur kerja otonom mulai dari perayapan Google Maps hingga pengiriman pesan setelah penerimaan 3 masukan parameter awal."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kualitas Data"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Keberhasilan "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "scraping"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " multi-sumber (Google Maps, web, media sosial, kontak), akurasi, dan kelengkapan data."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kualitas Prospek ("
+              },
+              {
+                "type": "italic",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "Lead Quality"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": ")"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Presisi relevansi, akurasi kualifikasi, tingkat "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "false positive/negative"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": "."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Personalisasi & Penalaran Pesan"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Keselarasan draf LLM dengan data empiris hasil "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "scraping"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ", kejelasan, keselarasan alami, serta transparansi jejak penalaran keputusan."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Efisiensi Operasional Penuh"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Maksimalisasi "
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "throughput"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " dan efisiensi waktu (usaha manusia hanya di Tahap 1)."
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Efektivitas Outreach & Analisis Post-Hoc"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ": Tingkat pengiriman, tingkat respons, dan konversi positif yang terhubung dengan riwayat penalaran AI."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-kesimpulan",
+      "level": 1,
+      "number": "7",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "KESIMPULAN"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "rangkuman-sintesis-literatur",
+      "level": 2,
+      "number": "7.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Rangkuman Sintesis Literatur"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Tinjauan pustaka ini berhasil membangun landasan akademis yang kokoh untuk menganalisis otomasi alur kerja "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead generation"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dan komunikasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "outreach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " berbasis AI. Sintesis terhadap 17 artikel ilmiah ber-PDF penuh yang terverifikasi membuktikan bahwa meskipun masing-masing tahapan alur kerja ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "prospecting"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "profiling"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "need mining"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", generasi teks LLM) memiliki dukungan algoritmik yang kuat, masih terdapat kelangkaan penelitian empiris yang mengevaluasi alur kerja 10 tahap secara terintegrasi dan otonom berparameter (dengan masukan awal jenis bisnis, lokasi, dan penawaran produk) yang dilengkapi transparansi pencatatan jejak penalaran AI ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "AI reasoning logging"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ")."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "rekomendasi-arah-penelitian",
+      "level": 2,
+      "number": "7.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Rekomendasi Arah Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Berdasarkan analisis parameter kualitas prospek ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "lead quality"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), personalisasi pesan ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "message personalization"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), transparansi penalaran ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "reasoning traceability"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), dan efisiensi operasional ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "operational efficiency"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), penelitian empiris mendatang pada tahap proposal skripsi direkomendasikan untuk memfokuskan evaluasi pada pengujian komparatif alur kerja AI berparameter otonom terhadap alur kerja pencarian manual tradisional guna mengukur efektivitas dan batas kemampuan otomasi terjejak secara terukur."
+        }
+      ]
+    }
+  ],
+  "bibliography": [
+    {
+      "key": "Abass2021A",
+      "type": "article",
+      "title": "A Human-AI Collaboration Framework for Building High-Conversion Sales Funnels in B2B Environments",
+      "author": "Abass, Ololade Shukrah and Balogun, Oluwatosin and Didi, Paul Uche",
+      "journal": "Journal of Frontiers in Multidisciplinary Research",
+      "year": "2021",
+      "volume": "2",
+      "number": 1,
+      "pages": "401-415",
+      "doi": "10.54660/.jfmr.2021.2.1.401-415",
+      "harvardAuthors": "Abass, O. S., Balogun, O., & Didi, P. U.",
+      "harvardShort": "Abass et al., 2021",
+      "harvardNarrative": "Abass et al. (2021)",
+      "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+      "defaultEvidenceId": "ev-abass-01"
+    },
+    {
+      "key": "2024Proactive",
+      "type": "article",
+      "title": "Proactive Customer Support: Re-Architecting A Customer Support/Relationship Management Software System Leveraging Predictive Analysis/AI and Machine Learning",
+      "author": "Alexander, Thomson",
+      "journal": "Engineering: Open Access",
+      "year": "2024",
+      "volume": "2",
+      "number": 2,
+      "pages": "39-50",
+      "doi": "10.33140/eoa.02.01.04",
+      "harvardAuthors": "Alexander, T.",
+      "harvardShort": "Alexander, 2024",
+      "harvardNarrative": "Alexander (2024)",
+      "pdf": "01 - Proactive Customer Support (2024).pdf",
+      "defaultEvidenceId": "ev-alexander-01"
+    },
+    {
+      "key": "Anozie2024Advancements",
+      "type": "article",
+      "title": "Advancements in artificial intelligence for omnichannel marketing and customer service: Enhancing predictive analytics, automation, and operational efficiency",
+      "author": "Anozie, Uchechukwu Christopher and Onyenahazi, Obinna Barnabas and Ekeocha, Prince Chukwuemeka and Adekola, Adeleke Damilola and Ukadike, Chifum Ann and Oloko, Omodunni Adejoke",
+      "journal": "International Journal of Science and Research Archive",
+      "year": "2024",
+      "volume": "12",
+      "number": 3,
+      "pages": "1621-1629",
+      "doi": "10.30574/ijsra.2024.12.2.1436",
+      "harvardAuthors": "Anozie, U. C., Onyenahazi, O. B., Ekeocha, P. C., Adekola, A. D., Ukadike, C. A., & Oloko, O. A.",
+      "harvardShort": "Anozie et al., 2024",
+      "harvardNarrative": "Anozie et al. (2024)",
+      "pdf": "03 - Anozie et al. (2024) - AI for Omnichannel Marketing.pdf",
+      "defaultEvidenceId": "ev-anozie-01"
+    },
+    {
+      "key": "Houde2020Business",
+      "type": "article",
+      "title": "Business (mis)Use Cases of Generative AI",
+      "author": "Houde, Stephanie and Liao, Vera and Martino, Jacquelyn and Muller, Michael and Piorkowski, David and Richards, John and Weisz, Justin and Zhang, Yunfeng",
+      "journal": "arXiv preprint arXiv:2003.07679",
+      "year": "2020",
+      "doi": "10.48550/arxiv.2003.07679",
+      "number": 4,
+      "harvardAuthors": "Houde, S., Liao, V., Martino, J., Muller, M., Piorkowski, D., Richards, J., Weisz, J., & Zhang, Y.",
+      "harvardShort": "Houde et al., 2020",
+      "harvardNarrative": "Houde et al. (2020)",
+      "pdf": "10 - Houde et al. (2020) - Business (mis)Use Cases of Generative AI.pdf",
+      "defaultEvidenceId": "ev-houde-01"
+    },
+    {
+      "key": "Joshi2025Data-Driven",
+      "type": "article",
+      "title": "Data-Driven Transformation of Technical Pre-Sales Engineering through AI and Machine Learning",
+      "author": "Joshi, Divyanshu",
+      "journal": "International Journal of Computer Applications",
+      "year": "2025",
+      "volume": "187",
+      "number": 5,
+      "pages": "13-18",
+      "doi": "10.5120/ijca2025925719",
+      "harvardAuthors": "Joshi, D.",
+      "harvardShort": "Joshi, 2025",
+      "harvardNarrative": "Joshi (2025)",
+      "pdf": "12 - Joshi (2025) - Transformation of Technical Pre-Sales Engineering.pdf",
+      "defaultEvidenceId": "ev-joshi-01"
+    },
+    {
+      "key": "Kaplan2025A",
+      "type": "article",
+      "title": "A review of AI-based business lead generation: Scrapus as a case study",
+      "author": "Kaplan, Ahmet and Şeker, Şadi Evren and Yoruk, Rabia",
+      "journal": "Frontiers in Artificial Intelligence",
+      "year": "2025",
+      "volume": "8",
+      "doi": "10.3389/frai.2025.1606431",
+      "number": 6,
+      "harvardAuthors": "Kaplan, A., Şeker, Ş. E., & Yoruk, R.",
+      "harvardShort": "Kaplan et al., 2025",
+      "harvardNarrative": "Kaplan et al. (2025)",
+      "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+      "defaultEvidenceId": "ev-kaplan-01"
+    },
+    {
+      "key": "Kedi2024AI",
+      "type": "article",
+      "title": "AI software for personalized marketing automation in SMEs: Enhancing customer experience and sales",
+      "author": "Kedi, Wagobera Edgar and Ejimuda, Chibundom and Idemudia, Courage and Ijomah, Tochukwu Ignatius",
+      "journal": "World Journal of Advanced Research and Reviews",
+      "year": "2024",
+      "volume": "23",
+      "number": 7,
+      "pages": "1981-1990",
+      "doi": "10.30574/wjarr.2024.23.1.2159",
+      "harvardAuthors": "Kedi, W. E., Ejimuda, C., Idemudia, C., & Ijomah, T. I.",
+      "harvardShort": "Kedi et al., 2024",
+      "harvardNarrative": "Kedi et al. (2024)",
+      "pdf": "15 - Kedi et al. (2024) - AI Software for Personalized Marketing Automation.pdf",
+      "defaultEvidenceId": "ev-kedi-01"
+    },
+    {
+      "key": "Kilroy2022Using",
+      "type": "article",
+      "title": "Using Machine Learning to Improve Lead Times in the Identification of Emerging Customer Needs",
+      "author": "Kilroy, David and Healy, Graham and Caton, Simon",
+      "journal": "IEEE Access",
+      "year": "2022",
+      "volume": "10",
+      "pages": "37774-37795",
+      "doi": "10.1109/access.2022.3165043",
+      "number": 8,
+      "harvardAuthors": "Kilroy, D., Healy, G., & Caton, S.",
+      "harvardShort": "Kilroy et al., 2022",
+      "harvardNarrative": "Kilroy et al. (2022)",
+      "pdf": "16 - Kilroy et al. (2022) - Using ML to Improve Lead Times in Emerging Needs.pdf",
+      "defaultEvidenceId": "ev-kilroy22-01"
+    },
+    {
+      "key": "Kilroy2024Prediction",
+      "type": "article",
+      "title": "Prediction of future customer needs using machine learning across multiple product categories",
+      "author": "Kilroy, David and Healy, Graham and Caton, Simon",
+      "journal": "PLOS ONE",
+      "year": "2024",
+      "volume": "19",
+      "pages": "e0307180",
+      "doi": "10.1371/journal.pone.0307180",
+      "number": 9,
+      "harvardAuthors": "Kilroy, D., Healy, G., & Caton, S.",
+      "harvardShort": "Kilroy et al., 2024",
+      "harvardNarrative": "Kilroy et al. (2024)",
+      "pdf": "17 - Kilroy et al. (2024) - Prediction of Future Customer Needs Across Categories.pdf",
+      "defaultEvidenceId": "ev-kilroy24-01"
+    },
+    {
+      "key": "Lee2024Developing",
+      "type": "article",
+      "title": "Developing Personalized Marketing Service Using Generative AI",
+      "author": "Lee, Gun Ho and Lee, Kyoung Jun and Jeong, Baek and Kim, Tae Kyoung",
+      "journal": "IEEE Access",
+      "year": "2024",
+      "volume": "12",
+      "pages": "22394-22402",
+      "doi": "10.1109/access.2024.3361946",
+      "number": 10,
+      "harvardAuthors": "Lee, G. H., Lee, K. J., Jeong, B., & Kim, T. K.",
+      "harvardShort": "Lee et al., 2024",
+      "harvardNarrative": "Lee et al. (2024)",
+      "pdf": "18 - Lee et al. (2024) - Developing Personalized Marketing Service Using GenAI.pdf",
+      "defaultEvidenceId": "ev-lee-01"
+    },
+    {
+      "key": "Paschen2020Collaborative",
+      "type": "article",
+      "title": "Collaborative intelligence: How human and artificial intelligence create value along the B2B sales funnel",
+      "author": "Paschen, Jeannette and Wilson, Matthew and Ferreira, João J.",
+      "journal": "Business Horizons",
+      "year": "2020",
+      "volume": "63",
+      "number": 11,
+      "pages": "403-414",
+      "doi": "10.1016/j.bushor.2020.01.003",
+      "harvardAuthors": "Paschen, J., Wilson, M., & Ferreira, J. J.",
+      "harvardShort": "Paschen et al., 2020",
+      "harvardNarrative": "Paschen et al. (2020)",
+      "pdf": "20 - Paschen et al. (2020) - Collaborative Intelligence in B2B Sales Funnel.pdf",
+      "defaultEvidenceId": "ev-paschen-01"
+    },
+    {
+      "key": "Rahman2011Business",
+      "type": "inproceedings",
+      "title": "Business Lead Generation for Online Real Estate Services: A Case Study",
+      "author": "Rahman, Md. Abdur and Zhao, Xinghui and Mosquera, Maria Gabriella and Gao, Qigang and Keselj, Vlado and Wang, Hai",
+      "booktitle": "Proceedings of the Fourth International Conference on Advances in Databases, Knowledge, and Data Applications (DBKDA 2012)",
+      "year": "2012",
+      "number": 12,
+      "harvardAuthors": "Rahman, M. A., Zhao, X., Mosquera, M. G., Gao, Q., Keselj, V., & Wang, H.",
+      "harvardShort": "Rahman et al., 2012",
+      "harvardNarrative": "Rahman et al. (2012)",
+      "pdf": "23 - Rahman et al. (2012) - Business Lead Generation for Real Estate Services.pdf",
+      "defaultEvidenceId": "ev-rahman-01"
+    },
+    {
+      "key": "2024Case",
+      "type": "article",
+      "title": "Case Study of Skilful Use of LLM-Based Generative AI in Management of A Hypothetical Business",
+      "author": "Ravimohan, A. L. and Sahasrabudhe, Vikas",
+      "journal": "International Journal for Multidisciplinary Research",
+      "year": "2024",
+      "volume": "6",
+      "number": 13,
+      "doi": "10.36948/ijfmr.2024.v06i03.19697",
+      "harvardAuthors": "Ravimohan, A. L. & Sahasrabudhe, V.",
+      "harvardShort": "Ravimohan & Sahasrabudhe, 2024",
+      "harvardNarrative": "Ravimohan & Sahasrabudhe (2024)",
+      "pdf": "24 - Ravimohan & Sahasrabudhe (2024) - Generative AI in Business Management.pdf",
+      "defaultEvidenceId": "ev-ravimohan-01"
+    },
+    {
+      "key": "Salminen2022Detecting",
+      "type": "article",
+      "title": "Detecting Pain Points from User-Generated Social Media Posts Using Machine Learning",
+      "author": "Salminen, Joni and Mustak, Mekhail and Corporán, Juan and Jung, Soon-gyo and Jansen, Bernard J.",
+      "journal": "Journal of Interactive Marketing",
+      "year": "2022",
+      "volume": "57",
+      "pages": "517-539",
+      "doi": "10.1177/10949968221095556",
+      "number": 14,
+      "harvardAuthors": "Salminen, J., Mustak, M., Corporán, J., Jung, S. g., & Jansen, B. J.",
+      "harvardShort": "Salminen et al., 2022",
+      "harvardNarrative": "Salminen et al. (2022)",
+      "pdf": "25 - Salminen et al. (2022) - Detecting Pain Points from Social Media Using ML.pdf",
+      "defaultEvidenceId": "ev-salminen-01"
+    },
+    {
+      "key": "Suh2025Discovering",
+      "type": "article",
+      "title": "Discovering customer segments through interaction behaviors for home appliance business",
+      "author": "Suh, Youngjung",
+      "journal": "Journal of Big Data",
+      "year": "2025",
+      "volume": "12",
+      "pages": "57",
+      "doi": "10.1186/s40537-025-01111-y",
+      "number": 15,
+      "harvardAuthors": "Suh, Y.",
+      "harvardShort": "Suh, 2025",
+      "harvardNarrative": "Suh (2025)",
+      "pdf": "28 - Suh (2025) - Discovering Customer Segments Through Interaction Behaviors.pdf",
+      "defaultEvidenceId": "ev-suh-01"
+    },
+    {
+      "key": "Ugbaja2023Revolutionizing",
+      "type": "article",
+      "title": "Revolutionizing Sales Strategies through AI-Driven Customer Insights, Market Intelligence, and Automated Engagement Tools",
+      "author": "Ugbaja, Unomah Success and Nwabekee, Uloma Stella and Owobu, Wilfred Oseremen and Abieba, Olumese Anthony",
+      "journal": "International Journal of Social Science Exceptional Research",
+      "year": "2023",
+      "volume": "2",
+      "number": 16,
+      "pages": "193-210",
+      "doi": "10.54660/ijsser.2023.2.1.193-210",
+      "harvardAuthors": "Ugbaja, U. S., Nwabekee, U. S., Owobu, W. O., & Abieba, O. A.",
+      "harvardShort": "Ugbaja et al., 2023",
+      "harvardNarrative": "Ugbaja et al. (2023)",
+      "pdf": "29 - Ugbaja et al. (2023) - Revolutionizing Sales Strategies Through AI Insights.pdf",
+      "defaultEvidenceId": "ev-ugbaja-01"
+    },
+    {
+      "key": "Wang2025Customer",
+      "type": "article",
+      "title": "Customer segmentation in the digital marketing using a Q-learning based differential evolution algorithm integrated with K-means clustering",
+      "author": "Wang, Guanqun",
+      "journal": "PLOS ONE",
+      "year": "2025",
+      "volume": "20",
+      "doi": "10.1371/journal.pone.0318519",
+      "number": 17,
+      "harvardAuthors": "Wang, G.",
+      "harvardShort": "Wang, 2025",
+      "harvardNarrative": "Wang (2025)",
+      "pdf": "30 - Wang (2025) - Customer Segmentation Using Q-Learning and K-Means.pdf",
+      "defaultEvidenceId": "ev-wang-01"
+    }
+  ],
+  "evidences": {
+    "ev-abass-01": {
+      "citekey": "Abass2021A",
+      "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+      "page": 2,
+      "quote": "Despite increased investment in sales enablement technologies, many organizations continue to struggle with low conversion rates, misaligned messaging, and inconsistent buyer engagement",
+      "section": "Introduction"
+    },
+    "ev-abass-02": {
+      "citekey": "Abass2021A",
+      "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+      "page": 7,
+      "quote": "Sales representatives use AI recommendations as a guide but retain autonomy to accept, reject, or modify the suggestions based on their contextual understanding of the prospect.",
+      "section": "Framework Operations"
+    },
+    "ev-abass-03": {
+      "citekey": "Abass2021A",
+      "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+      "page": 10,
+      "quote": "To maintain ethical integrity, organizations must prioritize transparency in AI operations. Sales professionals should understand how AI recommendations are generated",
+      "section": "Ethical Framework"
+    },
+    "ev-alexander-01": {
+      "citekey": "2024Proactive",
+      "pdf": "01 - Proactive Customer Support (2024).pdf",
+      "page": 1,
+      "quote": "This scholarly article explores the transformative evolution of customer relationship management (CRM) systems by integrating predictive analysis, artificial intelligence (AI), and machine learning.",
+      "section": "Abstract"
+    },
+    "ev-anozie-01": {
+      "citekey": "Anozie2024Advancements",
+      "pdf": "03 - Anozie et al. (2024) - AI for Omnichannel Marketing.pdf",
+      "page": 2,
+      "quote": "organizations are empowered to not only predict customer preferences with greater accuracy but also to streamline their operational workflows significantly.",
+      "section": "Introduction"
+    },
+    "ev-houde-01": {
+      "citekey": "Houde2020Business",
+      "pdf": "10 - Houde et al. (2020) - Business (mis)Use Cases of Generative AI.pdf",
+      "page": 1,
+      "quote": "Generative AI is a class of machine learning technology that learns to generate new data from training data.",
+      "section": "Abstract"
+    },
+    "ev-houde-02": {
+      "citekey": "Houde2020Business",
+      "pdf": "10 - Houde et al. (2020) - Business (mis)Use Cases of Generative AI.pdf",
+      "page": 3,
+      "quote": "digital forensics in cases of disputed ownership and other matters of evidence might cause this to become an emerging business opportunity.",
+      "section": "Design Fiction Analysis"
+    },
+    "ev-joshi-01": {
+      "citekey": "Joshi2025Data-Driven",
+      "pdf": "12 - Joshi (2025) - Transformation of Technical Pre-Sales Engineering.pdf",
+      "page": 1,
+      "quote": "simplifying deal qualification, improving predictions, and enhancing customer engagements.",
+      "section": "Abstract"
+    },
+    "ev-kaplan-01": {
+      "citekey": "Kaplan2025A",
+      "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+      "page": 1,
+      "quote": "lead qualification (achieving ~90% precision and recall), and summary usefulness.",
+      "section": "Abstract"
+    },
+    "ev-kaplan-02": {
+      "citekey": "Kaplan2025A",
+      "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+      "page": 1,
+      "quote": "The exponential growth of open web data provides unprecedented opportunities for business-to-business (B2B) lead generation. However, automating the discovery and qualification of new leads from unstructured web content is a complex challenge",
+      "section": "Abstract"
+    },
+    "ev-kaplan-03": {
+      "citekey": "Kaplan2025A",
+      "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+      "page": 13,
+      "quote": "Scrapus summaries explicitly mention the selling points relative to the user's needs (because we include that in the prompt).",
+      "section": "Discussion"
+    },
+    "ev-kedi-01": {
+      "citekey": "Kedi2024AI",
+      "pdf": "15 - Kedi et al. (2024) - AI Software for Personalized Marketing Automation.pdf",
+      "page": 4,
+      "quote": "AI software tools and platforms have revolutionized how businesses approach marketing, making it possible to deliver highly personalized experiences at scale.",
+      "section": "Overview of AI Tools and Platforms"
+    },
+    "ev-kilroy22-01": {
+      "citekey": "Kilroy2022Using",
+      "pdf": "16 - Kilroy et al. (2022) - Using ML to Improve Lead Times in Emerging Needs.pdf",
+      "page": 1,
+      "quote": "capture important customer needs identified by a large multinational company with lead times of up to 25 months ahead of them trending in the marketplace.",
+      "section": "Abstract"
+    },
+    "ev-kilroy24-01": {
+      "citekey": "Kilroy2024Prediction",
+      "pdf": "17 - Kilroy et al. (2024) - Prediction of Future Customer Needs Across Categories.pdf",
+      "page": 1,
+      "quote": "Therefore, this study presents a supervised keyphrase classification model which predicts needs that will become popular in real products in the marketplace.",
+      "section": "Abstract"
+    },
+    "ev-lee-01": {
+      "citekey": "Lee2024Developing",
+      "pdf": "18 - Lee et al. (2024) - Developing Personalized Marketing Service Using GenAI.pdf",
+      "page": 3,
+      "quote": "The Persuasive Message Intelligence service proposed in this study utilizes Generative AI to deliver personalized, automated marketing messages that promote products selected by merchants",
+      "section": "Main Discussion"
+    },
+    "ev-lee-02": {
+      "citekey": "Lee2024Developing",
+      "pdf": "18 - Lee et al. (2024) - Developing Personalized Marketing Service Using GenAI.pdf",
+      "page": 7,
+      "quote": "the modified R-squared value increased to 0.100, the R-squared change was 0.015",
+      "section": "Results"
+    },
+    "ev-paschen-01": {
+      "citekey": "Paschen2020Collaborative",
+      "pdf": "20 - Paschen et al. (2020) - Collaborative Intelligence in B2B Sales Funnel.pdf",
+      "page": 1,
+      "quote": "In this article, we describe how AI affects the B2B sales funnel. For each stage of the funnel, we describe key sales tasks, explain the specific contributions AI can bring, and clarify the role humans play.",
+      "section": "Abstract"
+    },
+    "ev-rahman-01": {
+      "citekey": "Rahman2011Business",
+      "pdf": "23 - Rahman et al. (2012) - Business Lead Generation for Real Estate Services.pdf",
+      "page": 1,
+      "quote": "developed an automatic business lead generation system which includes data integration as well as data mining tasks of classification and association rule mining.",
+      "section": "Abstract"
+    },
+    "ev-ravimohan-01": {
+      "citekey": "2024Case",
+      "pdf": "24 - Ravimohan & Sahasrabudhe (2024) - Generative AI in Business Management.pdf",
+      "page": 1,
+      "quote": "Now that generative AI technology products are already spreading worldwide and are improving their capabilities very fast, it is high time we examine what it can do to decision making, which is the essence of managing businesses.",
+      "section": "Abstract"
+    },
+    "ev-salminen-01": {
+      "citekey": "Salminen2022Detecting",
+      "pdf": "25 - Salminen et al. (2022) - Detecting Pain Points from Social Media Using ML.pdf",
+      "page": 2,
+      "quote": "neural networks show the best performance at overall pain point detection with an accuracy of 85% (F1 score = 0.80). The best model for detecting five specific pain points was RoBERTa",
+      "section": "Abstract"
+    },
+    "ev-salminen-02": {
+      "citekey": "Salminen2022Detecting",
+      "pdf": "25 - Salminen et al. (2022) - Detecting Pain Points from Social Media Using ML.pdf",
+      "page": 6,
+      "quote": "we collect and analyze 4.2 million customer-generated tweets targeted at 20 globally established brands from five different industries",
+      "section": "Introduction"
+    },
+    "ev-suh-01": {
+      "citekey": "Suh2025Discovering",
+      "pdf": "28 - Suh (2025) - Discovering Customer Segments Through Interaction Behaviors.pdf",
+      "page": 2,
+      "quote": "Traditional market segmentation approaches have primarily relied on RFM modeling utilizing customer demographics and basic purchasing behavior",
+      "section": "Introduction"
+    },
+    "ev-ugbaja-01": {
+      "citekey": "Ugbaja2023Revolutionizing",
+      "pdf": "29 - Ugbaja et al. (2023) - Revolutionizing Sales Strategies Through AI Insights.pdf",
+      "page": 6,
+      "quote": "Virtual sales assistants go a step further by engaging potential customers in real-time, qualifying leads, and scheduling appointments for human sales representatives",
+      "section": "Automated Engagement Tools"
+    },
+    "ev-ugbaja-02": {
+      "citekey": "Ugbaja2023Revolutionizing",
+      "pdf": "29 - Ugbaja et al. (2023) - Revolutionizing Sales Strategies Through AI Insights.pdf",
+      "page": 2,
+      "quote": "The ability of AI to provide customer insights is crucial for understanding purchasing patterns and predicting future behavior.",
+      "section": "Introduction"
+    },
+    "ev-wang-01": {
+      "citekey": "Wang2025Customer",
+      "pdf": "30 - Wang (2025) - Customer Segmentation Using Q-Learning and K-Means.pdf",
+      "page": 3,
+      "quote": "The experimental results demonstrate that all four methods achieve over 95% classification accuracy on the test set.",
+      "section": "Introduction"
+    }
+  }
+}

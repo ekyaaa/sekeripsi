@@ -1,0 +1,26 @@
+{
+  "documents": [
+    {
+      "slug": "article-review",
+      "title": "Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Parameter Kualitas Lead, Personalisasi, dan Efisiensi",
+      "shortTitle": "Studi Literatur",
+      "type": "article-review",
+      "order": 1,
+      "sourceHash": "5813cde0363d93af",
+      "citationCount": 17,
+      "evidenceCount": 25,
+      "compiledPdfUrl": "/compiled/article-review.pdf"
+    },
+    {
+      "slug": "proposal",
+      "title": "Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Parameter Kualitas Lead, Personalisasi, dan Efisiensi",
+      "shortTitle": "Proposal Skripsi",
+      "type": "proposal",
+      "order": 2,
+      "sourceHash": "09e598fd5f5b10ba",
+      "citationCount": 3,
+      "evidenceCount": 3,
+      "compiledPdfUrl": "/compiled/proposal.pdf"
+    }
+  ]
+}

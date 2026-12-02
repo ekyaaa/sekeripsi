@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+
+% Konfigurasi Persis contoh proposal 1.pdf (A4, Margin 3.17/3.20/2.80/3.12cm, Times 12pt, 1.5 spasi, biblatex-apa)
+\input{config/packages.tex}
+\input{config/formatting.tex}
+\input{config/commands.tex}
+
+\begin{document}
+
+% ==================== HALAMAN 1: COVER (MARGIN KIRI 4CM, JUDUL 18PT TITLE CASE) ====================
+\newgeometry{left=4.00cm,right=3.20cm,top=3.07cm,bottom=3.12cm,headheight=15pt,footskip=1.25cm}
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{0.1cm}
+
+    {\fontsize{18}{24}\selectfont\bfseries Analisis Otomasi Proses \textit{Lead Generation} dan \textit{Outreach} Berbasis AI Menggunakan Parameter Kualitas \textit{Lead}, Personalisasi, dan Efisiensi\par}
+
+    \vspace{1.6cm}
+
+    {\fontsize{14}{17}\selectfont\bfseries PROPOSAL SKRIPSI\par}
+
+    \vspace{1.4cm}
+
+    {\fontsize{12}{16}\selectfont\bfseries Oleh:\par}
+    \vspace{0.15cm}
+    {\fontsize{12}{16}\selectfont\bfseries Ekya Muhammad Hasfi Fadlilurrahman \quad NIM. 2341720111\par}
+
+    \vspace{1.4cm}
+
+    \includegraphics[width=4.4cm]{assets/polinema-logo.png}
+
+    \vfill
+
+    {\fontsize{14}{20}\selectfont\bfseries PROGRAM STUDI TEKNIK INFORMATIKA\par}
+    {\fontsize{14}{20}\selectfont\bfseries JURUSAN TEKNOLOGI INFORMASI\par}
+    {\fontsize{14}{20}\selectfont\bfseries POLITEKNIK NEGERI MALANG\par}
+    {\fontsize{14}{20}\selectfont\bfseries 2026\par}
+\end{titlepage}
+
+% Penomoran Arab berlanjut mulai halaman 2 (persis contoh proposal 1.pdf)
+\pagenumbering{arabic}
+\setcounter{page}{2}
+\pagestyle{frontpage}
+
+% WEB_SKIP_START
+% ==================== HALAMAN 2: HALAMAN PENGESAHAN ====================
+\begin{center}
+    {\fontsize{14}{18}\selectfont\bfseries HALAMAN PENGESAHAN\par}
+    \vspace{0.25cm}
+    {\fontsize{14}{20}\selectfont\bfseries ANALISIS OTOMASI PROSES \textit{LEAD GENERATION} DAN \textit{OUTREACH} BERBASIS AI MENGGUNAKAN PARAMETER KUALITAS \textit{LEAD}, PERSONALISASI, DAN EFISIENSI\par}
+    \vspace{0.8cm}
+    {\fontsize{12}{16}\selectfont\bfseries Disusun oleh:\par}
+    \vspace{0.1cm}
+    {\fontsize{12}{16}\selectfont\bfseries Ekya Muhammad Hasfi Fadlilurrahman \quad NIM. 2341720111\par}
+    \vspace{0.8cm}
+    {\fontsize{12}{16}\selectfont\bfseries Proposal Skripsi ini telah diuji pada tanggal [Tanggal Ujian]\par}
+    \vspace{0.15cm}
+    {\fontsize{12}{16}\selectfont\bfseries Disetujui oleh:\par}
+\end{center}
+
+\vspace{0.8cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}l l X r@{}}
+1. & Pembimbing & : [Nama Pembimbing Utama] & \\
+   & Utama      & \phantom{: }NIP. [NIP Pembimbing Utama] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\[0.5cm]
+2. & Pembahas I & : [Nama Pembahas I] & \\
+   &            & \phantom{: }NIP. [NIP Pembahas I] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\[0.5cm]
+3. & Pembahas II & : [Nama Pembahas II] & \\
+   &             & \phantom{: }NIP. [NIP Pembahas II] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\
+\end{tabularx}
+
+\vspace{0.8cm}
+\begin{center}
+Mengetahui,\\[0.5cm]
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+Ketua Jurusan & Ketua Program Studi \\
+Teknologi Informasi & Teknik Informatika \\[2.0cm]
+Mungki Astiningrum, S.T., M.Kom. & Dr. Ely Setyo Astuti, ST., MT. \\
+NIP. 197710302005012001 & NIP. 197605152009122001
+\end{tabularx}
+\end{center}
+
+\newpage
+% WEB_SKIP_END
+
+% Kembali ke margin isi (Kiri 3.17cm, Kanan 3.20cm, Atas 2.80cm, Bawah 3.12cm)
+\restoregeometry
+
+% ==================== HALAMAN 3: DAFTAR ISI ====================
+\phantomsection
+\addcontentsline{toc}{section}{DAFTAR ISI}
+{\singlespacing\tableofcontents}
+\newpage
+
+% ==================== HALAMAN 4: DAFTAR GAMBAR ====================
+\phantomsection
+\addcontentsline{toc}{section}{DAFTAR GAMBAR}
+{\singlespacing\listoffigures}
+\newpage
+
+% ==================== HALAMAN 5: DAFTAR TABEL ====================
+\phantomsection
+\addcontentsline{toc}{section}{DAFTAR TABEL}
+{\singlespacing\listoftables}
+\newpage
+
+% ==================== HALAMAN 6..N: ISI PROPOSAL (NOMOR KANAN ATAS) ====================
+\pagestyle{bodypage}
+
+\input{sections/01-pendahuluan.tex}
+\input{sections/02-landasan-teori.tex}
+\input{sections/03-metodologi.tex}
+\input{sections/04-jadwal.tex}
+
+% ==================== DAFTAR PUSTAKA (SPASI GANDA, HANGING INDENT 1.27CM) ====================
+\begingroup
+\doublespacing
+\printbibliography[heading=polinemabib,title={DAFTAR PUSTAKA}]
+\endgroup
+
+\end{document}

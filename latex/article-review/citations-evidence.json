@@ -1,0 +1,177 @@
+{
+  "ev-abass-01": {
+    "citekey": "Abass2021A",
+    "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+    "page": 2,
+    "quote": "Despite increased investment in sales enablement technologies, many organizations continue to struggle with low conversion rates, misaligned messaging, and inconsistent buyer engagement",
+    "section": "Introduction"
+  },
+  "ev-abass-02": {
+    "citekey": "Abass2021A",
+    "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+    "page": 7,
+    "quote": "Sales representatives use AI recommendations as a guide but retain autonomy to accept, reject, or modify the suggestions based on their contextual understanding of the prospect.",
+    "section": "Framework Operations"
+  },
+  "ev-abass-03": {
+    "citekey": "Abass2021A",
+    "pdf": "02 - Abass et al. (2021) - Human-AI Collaboration Framework.pdf",
+    "page": 10,
+    "quote": "To maintain ethical integrity, organizations must prioritize transparency in AI operations. Sales professionals should understand how AI recommendations are generated",
+    "section": "Ethical Framework"
+  },
+  "ev-alexander-01": {
+    "citekey": "2024Proactive",
+    "pdf": "01 - Proactive Customer Support (2024).pdf",
+    "page": 1,
+    "quote": "This scholarly article explores the transformative evolution of customer relationship management (CRM) systems by integrating predictive analysis, artificial intelligence (AI), and machine learning.",
+    "section": "Abstract"
+  },
+  "ev-anozie-01": {
+    "citekey": "Anozie2024Advancements",
+    "pdf": "03 - Anozie et al. (2024) - AI for Omnichannel Marketing.pdf",
+    "page": 2,
+    "quote": "organizations are empowered to not only predict customer preferences with greater accuracy but also to streamline their operational workflows significantly.",
+    "section": "Introduction"
+  },
+  "ev-houde-01": {
+    "citekey": "Houde2020Business",
+    "pdf": "10 - Houde et al. (2020) - Business (mis)Use Cases of Generative AI.pdf",
+    "page": 1,
+    "quote": "Generative AI is a class of machine learning technology that learns to generate new data from training data.",
+    "section": "Abstract"
+  },
+  "ev-houde-02": {
+    "citekey": "Houde2020Business",
+    "pdf": "10 - Houde et al. (2020) - Business (mis)Use Cases of Generative AI.pdf",
+    "page": 3,
+    "quote": "digital forensics in cases of disputed ownership and other matters of evidence might cause this to become an emerging business opportunity.",
+    "section": "Design Fiction Analysis"
+  },
+  "ev-joshi-01": {
+    "citekey": "Joshi2025Data-Driven",
+    "pdf": "12 - Joshi (2025) - Transformation of Technical Pre-Sales Engineering.pdf",
+    "page": 1,
+    "quote": "simplifying deal qualification, improving predictions, and enhancing customer engagements.",
+    "section": "Abstract"
+  },
+  "ev-kaplan-01": {
+    "citekey": "Kaplan2025A",
+    "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+    "page": 1,
+    "quote": "lead qualification (achieving ~90% precision and recall), and summary usefulness.",
+    "section": "Abstract"
+  },
+  "ev-kaplan-02": {
+    "citekey": "Kaplan2025A",
+    "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+    "page": 1,
+    "quote": "The exponential growth of open web data provides unprecedented opportunities for business-to-business (B2B) lead generation. However, automating the discovery and qualification of new leads from unstructured web content is a complex challenge",
+    "section": "Abstract"
+  },
+  "ev-kaplan-03": {
+    "citekey": "Kaplan2025A",
+    "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
+    "page": 13,
+    "quote": "Scrapus summaries explicitly mention the selling points relative to the user's needs (because we include that in the prompt).",
+    "section": "Discussion"
+  },
+  "ev-kedi-01": {
+    "citekey": "Kedi2024AI",
+    "pdf": "15 - Kedi et al. (2024) - AI Software for Personalized Marketing Automation.pdf",
+    "page": 4,
+    "quote": "AI software tools and platforms have revolutionized how businesses approach marketing, making it possible to deliver highly personalized experiences at scale.",
+    "section": "Overview of AI Tools and Platforms"
+  },
+  "ev-kilroy22-01": {
+    "citekey": "Kilroy2022Using",
+    "pdf": "16 - Kilroy et al. (2022) - Using ML to Improve Lead Times in Emerging Needs.pdf",
+    "page": 1,
+    "quote": "capture important customer needs identified by a large multinational company with lead times of up to 25 months ahead of them trending in the marketplace.",
+    "section": "Abstract"
+  },
+  "ev-kilroy24-01": {
+    "citekey": "Kilroy2024Prediction",
+    "pdf": "17 - Kilroy et al. (2024) - Prediction of Future Customer Needs Across Categories.pdf",
+    "page": 1,
+    "quote": "Therefore, this study presents a supervised keyphrase classification model which predicts needs that will become popular in real products in the marketplace.",
+    "section": "Abstract"
+  },
+  "ev-lee-01": {
+    "citekey": "Lee2024Developing",
+    "pdf": "18 - Lee et al. (2024) - Developing Personalized Marketing Service Using GenAI.pdf",
+    "page": 3,
+    "quote": "The Persuasive Message Intelligence service proposed in this study utilizes Generative AI to deliver personalized, automated marketing messages that promote products selected by merchants",
+    "section": "Main Discussion"
+  },
+  "ev-lee-02": {
+    "citekey": "Lee2024Developing",
+    "pdf": "18 - Lee et al. (2024) - Developing Personalized Marketing Service Using GenAI.pdf",
+    "page": 7,
+    "quote": "the modified R-squared value increased to 0.100, the R-squared change was 0.015",
+    "section": "Results"
+  },
+  "ev-paschen-01": {
+    "citekey": "Paschen2020Collaborative",
+    "pdf": "20 - Paschen et al. (2020) - Collaborative Intelligence in B2B Sales Funnel.pdf",
+    "page": 1,
+    "quote": "In this article, we describe how AI affects the B2B sales funnel. For each stage of the funnel, we describe key sales tasks, explain the specific contributions AI can bring, and clarify the role humans play.",
+    "section": "Abstract"
+  },
+  "ev-rahman-01": {
+    "citekey": "Rahman2011Business",
+    "pdf": "23 - Rahman et al. (2012) - Business Lead Generation for Real Estate Services.pdf",
+    "page": 1,
+    "quote": "developed an automatic business lead generation system which includes data integration as well as data mining tasks of classification and association rule mining.",
+    "section": "Abstract"
+  },
+  "ev-ravimohan-01": {
+    "citekey": "2024Case",
+    "pdf": "24 - Ravimohan & Sahasrabudhe (2024) - Generative AI in Business Management.pdf",
+    "page": 1,
+    "quote": "Now that generative AI technology products are already spreading worldwide and are improving their capabilities very fast, it is high time we examine what it can do to decision making, which is the essence of managing businesses.",
+    "section": "Abstract"
+  },
+  "ev-salminen-01": {
+    "citekey": "Salminen2022Detecting",
+    "pdf": "25 - Salminen et al. (2022) - Detecting Pain Points from Social Media Using ML.pdf",
+    "page": 2,
+    "quote": "neural networks show the best performance at overall pain point detection with an accuracy of 85% (F1 score = 0.80). The best model for detecting five specific pain points was RoBERTa",
+    "section": "Abstract"
+  },
+  "ev-salminen-02": {
+    "citekey": "Salminen2022Detecting",
+    "pdf": "25 - Salminen et al. (2022) - Detecting Pain Points from Social Media Using ML.pdf",
+    "page": 6,
+    "quote": "we collect and analyze 4.2 million customer-generated tweets targeted at 20 globally established brands from five different industries",
+    "section": "Introduction"
+  },
+  "ev-suh-01": {
+    "citekey": "Suh2025Discovering",
+    "pdf": "28 - Suh (2025) - Discovering Customer Segments Through Interaction Behaviors.pdf",
+    "page": 2,
+    "quote": "Traditional market segmentation approaches have primarily relied on RFM modeling utilizing customer demographics and basic purchasing behavior",
+    "section": "Introduction"
+  },
+  "ev-ugbaja-01": {
+    "citekey": "Ugbaja2023Revolutionizing",
+    "pdf": "29 - Ugbaja et al. (2023) - Revolutionizing Sales Strategies Through AI Insights.pdf",
+    "page": 6,
+    "quote": "Virtual sales assistants go a step further by engaging potential customers in real-time, qualifying leads, and scheduling appointments for human sales representatives",
+    "section": "Automated Engagement Tools"
+  },
+  "ev-ugbaja-02": {
+    "citekey": "Ugbaja2023Revolutionizing",
+    "pdf": "29 - Ugbaja et al. (2023) - Revolutionizing Sales Strategies Through AI Insights.pdf",
+    "page": 2,
+    "quote": "The ability of AI to provide customer insights is crucial for understanding purchasing patterns and predicting future behavior.",
+    "section": "Introduction"
+  },
+  "ev-wang-01": {
+    "citekey": "Wang2025Customer",
+    "pdf": "30 - Wang (2025) - Customer Segmentation Using Q-Learning and K-Means.pdf",
+    "page": 3,
+    "quote": "The experimental results demonstrate that all four methods achieve over 95% classification accuracy on the test set.",
+    "section": "Introduction"
+  }
+}
