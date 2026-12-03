@@ -1,15 +1,19 @@
-% Formatting Configuration (Exact match: docs/templates/contoh proposal 1.pdf)
+% Formatting Configuration (Shared spec: docs/layout-presets/polinema-penelitian-proposal.json)
+% Technical baseline: Template Skripsi Penelitian 2020-2021 Rev3.1.docx
+% Proposal layout reference: docs/templates/contoh proposal 2.pdf
 
-% Jarak baris 1,5 spasi Word (20.7pt pada Times New Roman 12pt)
+% Word 1.5 line spacing calibrated to measured 20.7 pt baseline step at 12 pt
 \setstretch{1.43}
 \emergencystretch=1.5em
 
-% Pencegahan baris yatim/janda dan heading terpisah dari paragraf
+% Widow/orphan line protection
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
 
-% Nomor halaman kanan atas pada isi (hal. 6..N) & bawah tengah pada halaman depan (hal. 2..5)
+% Page numbering styles:
+% - frontpage (preliminary pages ii..v): lowercase Roman centered at bottom
+% - bodypage (main content 1..N): Arabic at top right
 \fancypagestyle{bodypage}{
     \fancyhf{}
     \fancyhead[R]{\thepage}
@@ -34,25 +38,28 @@
     pdfauthor={Ekya Muhammad Hasfi Fadlilurrahman}
 }
 
-% Judul Bab: 14pt Bold Uppercase Centered; Subbab: 12pt Bold rata kiri; Sub-subbab: 12pt Bold menjorok 0.74cm
+% Heading styles verified from Rev 3.1 OOXML & Proposal 2 PDF:
+% - Heading 1 (BAB I..IV): 14 pt Bold Uppercase Centered, 18 pt after
+% - Heading 2 (1.1, 2.1):  12 pt Bold Left-aligned, 12 pt before, 0 pt after
+% - Heading 3 (2.2.1):     12 pt Regular (non-bold) Left-aligned flush at 0 cm, 6 pt before, 0 pt after
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
 \newcommand{\sectionbreak}{\clearpage}
 
 \titleformat{\section}[block]{\centering\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}{}{0pt}{\MakeUppercase}
 \titleformat{\subsection}[block]{\fontsize{12}{15}\selectfont\bfseries}{\thesubsection\quad}{0pt}{}
-\titleformat{\subsubsection}[block]{\hspace{0.74cm}\fontsize{12}{15}\selectfont\bfseries}{\thesubsubsection.\quad}{0pt}{}
+\titleformat{\subsubsection}[block]{\fontsize{12}{15}\selectfont\normalfont}{\thesubsubsection\quad}{0pt}{}
 
-\titlespacing*{\section}{0pt}{0pt}{14pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
-\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\titlespacing*{\section}{0pt}{0pt}{18pt}
+\titlespacing*{\subsection}{0pt}{12pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0pt}
 
-% Penomoran Gambar & Tabel per BAB (Gambar 2.1, Tabel 2.1, Tabel 4.1) tanpa titik dua
+% Chapter-numbered figures & tables (Gambar 2.1 ..., Tabel 2.1 ...) centered, 12 pt regular, single spacing
 \numberwithin{figure}{section}
 \numberwithin{table}{section}
-\captionsetup{labelsep=space,justification=centering,font=normalsize,labelfont=normalfont}
+\captionsetup{labelsep=space,justification=centering,font={normalsize,singlespacing},labelfont=normalfont,skip=4pt}
 
-% Nama Daftar Bahasa Indonesia
+% Indonesian list & caption names
 \addto\captionsindonesian{
     \renewcommand{\contentsname}{DAFTAR ISI}
     \renewcommand{\listfigurename}{DAFTAR GAMBAR}
@@ -62,7 +69,7 @@
     \renewcommand{\refname}{DAFTAR PUSTAKA}
 }
 
-% Formatting Daftar Isi, Daftar Gambar, Daftar Tabel (14pt Bold Centered, titik-titik rapat)
+% TOC, LOF, LOT formatting (Rev 3.1 baseline: single spacing, 14 pt bold centered title with 18 pt after, 12 pt regular entries)
 \renewcommand{\cfttoctitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}
 \renewcommand{\cftaftertoctitle}{\hfill\null}
 \renewcommand{\cftloftitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}
@@ -70,7 +77,14 @@
 \renewcommand{\cftlottitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}
 \renewcommand{\cftafterlottitle}{\hfill\null}
 
-\renewcommand{\cftdotsep}{0.5}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{18pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{18pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{18pt}
+
+\renewcommand{\cftdotsep}{1.0}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
@@ -80,30 +94,33 @@
 \newcommand{\cftignore}[1]{}
 \renewcommand{\cftsecpresnum}{\cftignore}
 \setlength{\cftsecnumwidth}{0pt}
-\renewcommand{\cftsecfont}{\normalfont\bfseries}
-\renewcommand{\cftsecpagefont}{\normalfont\bfseries}
-\setlength{\cftsubsecindent}{0.63cm}
-\setlength{\cftsubsubsecindent}{1.37cm}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{6pt}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftbeforesubsubsecskip}{0pt}
+\setlength{\cftsubsecindent}{0.65cm}
+\setlength{\cftsubsubsecindent}{1.30cm}
 
-% Prefix "Gambar " dan "Tabel " di Daftar Gambar & Daftar Tabel (sesuai contoh proposal 1.pdf)
+% Prefix "Gambar " (2.25 cm) & "Tabel " (2.00 cm) flush at left margin matching Rev 3.1 & Proposal 2
+\setlength{\cftfigindent}{0pt}
 \renewcommand{\cftfigpresnum}{Gambar~}
-\setlength{\cftfignumwidth}{2.2cm}
+\setlength{\cftfignumwidth}{2.25cm}
+\setlength{\cfttabindent}{0pt}
 \renewcommand{\cfttabpresnum}{Tabel~}
-\setlength{\cfttabnumwidth}{2.0cm}
+\setlength{\cfttabnumwidth}{2.00cm}
 
-% Daftar Pustaka: Hanging indent 1.27cm & spasi ganda (sesuai contoh proposal 1.pdf hal. 39)
-\setlength{\bibhang}{1.27cm}
+% Daftar Pustaka (Rev 3.1 DaftarPustaka style: 1.00 cm hanging indent + 1.5 line spacing matching Proposal 2 & Normal base)
+\setlength{\bibhang}{1.00cm}
 \setlength{\bibitemsep}{0pt}
 \defbibheading{polinemabib}[\refname]{%
     \clearpage
     \phantomsection
     \addcontentsline{toc}{section}{DAFTAR PUSTAKA}%
-    \begin{center}
-        {\fontsize{14}{17}\selectfont\bfseries\MakeUppercase{#1}\par}
-    \end{center}
-    \vspace{6pt}
+    {\centering\fontsize{14}{17}\selectfont\bfseries\MakeUppercase{#1}\par}%
+    \vspace{18pt}%
 }
 
-% Indentasi awal paragraf 0.74cm & jarak antar paragraf rapat (sesuai contoh proposal 1.pdf hal. 6)
-\setlength{\parindent}{0.74cm}
+% First-line paragraph indent 1.00 cm & 0 pt paragraph spacing after (verified in Rev 3.1 & Proposal 2)
+\setlength{\parindent}{1.00cm}
 \setlength{\parskip}{0pt}

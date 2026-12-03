@@ -86,20 +86,30 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
   const activeEvId =
     activeSelection && activeSelection.evidenceIds[activeSelection.activeIndex];
   const activeCiteKey = activeEvId ? doc.evidences[activeEvId]?.citekey : null;
-  const isProposal1 = doc.meta.layoutPreset === "polinema-proposal-1";
-  const maxBodyHeight = isProposal1 ? 878 : A4_MAX_BODY_HEIGHT;
+  const spec = doc.layoutSpec;
+  const isPenelitianPreset =
+    doc.meta.layoutPreset === "polinema-penelitian-proposal" ||
+    spec?.id === "polinema-penelitian-proposal";
+  const maxBodyHeight = A4_MAX_BODY_HEIGHT;
   const fm = doc.frontmatter;
   const hasApprovalPage = Boolean(fm?.hasApprovalPage && fm.approval);
-  const hasTocPage = Boolean(fm?.hasTocPage && isProposal1);
+  const hasTocPage = Boolean(fm?.hasTocPage);
   const hasLofPage = Boolean(fm?.hasListOfFiguresPage);
   const hasLotPage = Boolean(fm?.hasListOfTablesPage);
+  const prelimFormat = spec?.pageNumbering.preliminaryFormat ?? "lowerRoman";
+  const bodyStartsAt = spec?.pageNumbering.bodyStart ?? 1;
+  const formatPrelimPage = (num: number): string =>
+    prelimFormat === "lowerRoman" ? toRoman(num) : String(num);
 
-  // Compute frontmatter pages dynamically (supports multi-page TOC/LOF/LOT and compiled LaTeX pagination)
+  // Compute frontmatter pages dynamically (supports multi-page TOC/LOF/LOT and compiled LaTeX Roman/Arabic pagination)
   const MAX_FRONTLIST_ROWS_PER_PAGE = 26;
   const tocChunks = useMemo(() => {
     if (!hasTocPage) return [];
     const totalFrontRows =
-      (hasTocPage ? 1 : 0) + (hasLofPage ? 1 : 0) + (hasLotPage ? 1 : 0);
+      (hasApprovalPage ? 1 : 0) +
+      (hasTocPage ? 1 : 0) +
+      (hasLofPage ? 1 : 0) +
+      (hasLotPage ? 1 : 0);
     const firstLimit = Math.max(8, MAX_FRONTLIST_ROWS_PER_PAGE - totalFrontRows);
     const chunks: Array<{ startIdx: number; entries: typeof doc.toc; isFirst: boolean }> = [];
     if (doc.toc.length <= firstLimit) {
@@ -117,41 +127,38 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
       offset += MAX_FRONTLIST_ROWS_PER_PAGE;
     }
     return chunks;
-  }, [hasTocPage, hasLofPage, hasLotPage, doc.toc]);
+  }, [hasApprovalPage, hasTocPage, hasLofPage, hasLotPage, doc.toc]);
 
   const frontPageNumbers = useMemo(() => {
     const compiledFm = doc.compiledPagination?.frontmatterPages;
-    let cursor = 1; // Cover is page 1 (unnumbered)
-    const approval = hasApprovalPage ? ++cursor : null;
-    const tocStart = hasTocPage ? ++cursor : null;
+    let cursor = spec?.pageNumbering.coverCountsAsPage ?? 1; // Cover counts as page i (unnumbered visually)
+    const approvalNum = hasApprovalPage ? ++cursor : null;
+    const tocStartNum = hasTocPage ? ++cursor : null;
     const tocPageCount = hasTocPage ? Math.max(1, tocChunks.length) : 0;
     if (tocPageCount > 1) {
       cursor += tocPageCount - 1;
     }
-    const lof = hasLofPage ? ++cursor : null;
-    const lot = hasLotPage ? ++cursor : null;
+    const lofNum = hasLofPage ? ++cursor : null;
+    const lotNum = hasLotPage ? ++cursor : null;
 
-    const compiledToc = compiledFm?.toc ? Number(compiledFm.toc) : null;
-    const compiledLof = compiledFm?.lof ? Number(compiledFm.lof) : null;
-    const compiledLot = compiledFm?.lot ? Number(compiledFm.lot) : null;
-    const resolvedToc = compiledToc && !Number.isNaN(compiledToc) ? compiledToc : tocStart;
-    const resolvedLof = compiledLof && !Number.isNaN(compiledLof) ? compiledLof : lof;
-    const resolvedLot = compiledLot && !Number.isNaN(compiledLot) ? compiledLot : lot;
-    const lastFrontPage = Math.max(
-      cursor,
-      resolvedToc ?? 0,
-      resolvedLof ?? 0,
-      resolvedLot ?? 0
-    );
+    const approval =
+      compiledFm?.approval ?? (approvalNum !== null ? formatPrelimPage(approvalNum) : null);
+    const toc =
+      compiledFm?.toc ?? (tocStartNum !== null ? formatPrelimPage(tocStartNum) : null);
+    const lof =
+      compiledFm?.lof ?? (lofNum !== null ? formatPrelimPage(lofNum) : null);
+    const lot =
+      compiledFm?.lot ?? (lotNum !== null ? formatPrelimPage(lotNum) : null);
 
     return {
       approval,
-      toc: resolvedToc,
-      lof: resolvedLof,
-      lot: resolvedLot,
-      lastFrontPage,
+      toc,
+      tocStartNum,
+      lof,
+      lot,
+      lastFrontPage: cursor,
     };
-  }, [hasApprovalPage, hasTocPage, hasLofPage, hasLotPage, tocChunks.length, doc.compiledPagination]);
+  }, [hasApprovalPage, hasTocPage, hasLofPage, hasLotPage, tocChunks.length, doc.compiledPagination, spec, prelimFormat]);
 
   const flowItems = useMemo<FlowItem[]>(() => {
     const items: FlowItem[] = [];
@@ -253,7 +260,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
     let currentHeight = 0;
     let currentMode: "roman" | "arabic" = "arabic";
     let romanCounter = 0;
-    let arabicCounter = isProposal1 ? frontPageNumbers.lastFrontPage : 0;
+    let arabicCounter = bodyStartsAt - 1;
 
     const commitPage = () => {
       if (currentItems.length === 0) return;
@@ -299,7 +306,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
 
     commitPage();
     return result;
-  }, [flowItems, itemHeights, isProposal1, maxBodyHeight, frontPageNumbers.lastFrontPage]);
+  }, [flowItems, itemHeights, bodyStartsAt, maxBodyHeight]);
 
   // Map heading/figure/table/bibliography ID -> compiled LaTeX page if available, otherwise measured HTML page
   const idToPageMap = useMemo(() => {
@@ -343,7 +350,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
     if (item.kind === "bib_empty") {
       return (
         <p key={item.key} className="bib-empty-note">
-          [Draft kosong: belum ada referensi aktif yang disitasi. Daftar pustaka gaya APA/Harvard dengan hanging indent 1,27 cm dan spasi ganda akan tampil otomatis setelah sitasi berbasis PDF lokal ditambahkan.]
+          [Draft kosong: belum ada referensi aktif yang disitasi. Daftar pustaka gaya APA dengan hanging indent 1,00 cm dan spasi 1,5 akan tampil otomatis setelah sitasi berbasis PDF lokal ditambahkan.]
         </p>
       );
     }
@@ -377,7 +384,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
               </>
             ) : null}
             {entry.pages ? `, ${entry.pages}` : ""}.
-            {isProposal1 && entry.doi ? ` https://doi.org/${entry.doi}` : ""}
+            {entry.doi ? ` https://doi.org/${entry.doi}` : ""}
           </div>
           <div className="bib-actions">
             {evIdsForKey.length > 0 && (
@@ -525,7 +532,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
           >
             <figcaption className="doc-table-caption">
               Tabel {block.number}
-              {isProposal1 ? " " : ". "}
+              {spec?.captions.separator === "period" ? ". " : " "}
               <InlineRenderer
                 nodes={block.caption}
                 keyPrefix={isMeasurePass ? `m-${key}-cap` : `${key}-cap`}
@@ -596,7 +603,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
     content: React.ReactNode,
     extraClass = ""
   ) => {
-    const presetClass = isProposal1 ? " is-proposal-1" : "";
+    const presetClass = isPenelitianPreset ? " is-polinema-penelitian" : "";
     if (isMobileFluid) {
       return (
         <div key={sheetKey} className={`a4-sheet is-mobile-fluid${presetClass}${extraClass}`}>
@@ -625,16 +632,20 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
     );
   };
 
+  const marginSummary = spec
+    ? `${spec.marginsCm.left}-${spec.marginsCm.right}-${spec.marginsCm.top}-${spec.marginsCm.bottom} cm`
+    : "4-3-3-3 cm";
+
   return (
     <div
       ref={hostRef}
-      className={`a4-document-stack${isProposal1 ? " preset-proposal-1" : ""}`}
+      className={`a4-document-stack${isPenelitianPreset ? " preset-polinema-penelitian" : ""}`}
       aria-labelledby="doc-main-title"
     >
       {/* Off-screen exact printable measurement column */}
       <div
         ref={measureRef}
-        className={`a4-measure-sandbox manuscript-body${isProposal1 ? " is-proposal-1" : ""}`}
+        className={`a4-measure-sandbox manuscript-body${isPenelitianPreset ? " is-polinema-penelitian" : ""}`}
         aria-hidden="true"
       >
         {flowItems.map((item) => renderFlowItem(item, true))}
@@ -666,8 +677,6 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
                   activeSelection={null}
                   onSelectCitation={onSelectCitation}
                 />
-              ) : isProposal1 ? (
-                doc.meta.title
               ) : (
                 doc.meta.title.toUpperCase()
               )}
@@ -686,8 +695,8 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
             <img
               src={doc.meta.logoUrl}
               alt={`Logo ${doc.meta.institution || "Institusi"}`}
-              width={136}
-              height={136}
+              width={151}
+              height={151}
               fetchPriority="high"
               className="cover-logo"
             />
@@ -696,7 +705,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
           <div className="cover-bottom">
             <p className="cover-inst-line">
               {doc.meta.programStudi ||
-                "PROGRAM STUDI SARJANA TERAPAN TEKNIK INFORMATIKA"}
+                "PROGRAM STUDI TEKNIK INFORMATIKA"}
             </p>
             <p className="cover-inst-line">
               {doc.meta.jurusan || "JURUSAN TEKNOLOGI INFORMASI"}
@@ -707,12 +716,8 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
             <p className="cover-inst-line">{doc.meta.year || 2026}</p>
 
             <div className="monograph-parity-bar">
-              <span>
-                {isProposal1
-                  ? "A4 • Margin 3,17-3,20-2,80-3,12 cm"
-                  : "A4 • Margin 4-3-3-3 cm"}
-              </span>
-              <span>Sitasi: {isProposal1 ? "APA/Harvard" : "Harvard"}</span>
+              <span>A4 • Margin {marginSummary}</span>
+              <span>Sitasi: APA</span>
               <span>{doc.bibliography.length} PDF Terverifikasi</span>
               <span>Hash: {doc.sourceHash}</span>
             </div>
@@ -798,11 +803,15 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
           " is-cover-sheet"
         )}
 
-      {/* Sheet 3..: DAFTAR ISI (supports multi-page TOC cleanly) */}
+      {/* Sheet 3..: DAFTAR ISI (supports multi-page TOC and Roman/Arabic labels) */}
       {hasTocPage &&
         tocChunks.map((chunk, chunkIdx) => {
-          const tocSheetPageNum =
-            frontPageNumbers.toc !== null ? frontPageNumbers.toc + chunkIdx : null;
+          const tocSheetPageLabel =
+            chunkIdx === 0 && frontPageNumbers.toc
+              ? frontPageNumbers.toc
+              : frontPageNumbers.tocStartNum !== null
+                ? formatPrelimPage(frontPageNumbers.tocStartNum + chunkIdx)
+                : null;
           const isLastChunk = chunkIdx === tocChunks.length - 1;
           return wrapA4Sheet(
             `sheet-toc-${chunkIdx}`,
@@ -813,6 +822,15 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
             >
               {chunk.isFirst && <h2 className="doc-h2">DAFTAR ISI</h2>}
               <ul className="frontlist-rows">
+                {chunk.isFirst && frontPageNumbers.approval && (
+                  <li className="frontlist-row is-level-1">
+                    <a href="#halaman-pengesahan" className="frontlist-link">
+                      <span className="frontlist-label">HALAMAN PENGESAHAN</span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">{frontPageNumbers.approval}</span>
+                    </a>
+                  </li>
+                )}
                 {chunk.isFirst && frontPageNumbers.toc && (
                   <li className="frontlist-row is-level-1">
                     <a href="#daftar-isi" className="frontlist-link">
@@ -847,9 +865,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
                   >
                     <a href={`#${entry.id}`} className="frontlist-link">
                       <span className="frontlist-label">
-                        {entry.number
-                          ? `${entry.number}${entry.level === 3 ? "." : ""} `
-                          : ""}
+                        {entry.number ? `${entry.number} ` : ""}
                         {entry.title}
                       </span>
                       <span className="frontlist-dots" aria-hidden="true" />
@@ -872,9 +888,9 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
                 )}
               </ul>
 
-              {tocSheetPageNum && (
+              {tocSheetPageLabel && (
                 <span className="a4-page-number-bottom" aria-hidden="true">
-                  {tocSheetPageNum}
+                  {tocSheetPageLabel}
                 </span>
               )}
             </section>

@@ -88,6 +88,12 @@ class SyncDocsRegressionTests(unittest.TestCase):
     ) -> Path:
         corpus = root / "articles" / "proposal"
         corpus.mkdir(parents=True, exist_ok=True)
+        preset_dir = root / "docs" / "layout-presets"
+        preset_dir.mkdir(parents=True, exist_ok=True)
+        real_preset = Path(__file__).resolve().parents[4] / "docs" / "layout-presets" / "polinema-penelitian-proposal.json"
+        (preset_dir / "polinema-penelitian-proposal.json").write_text(
+            real_preset.read_text(encoding="utf-8"), encoding="utf-8"
+        )
         doc = root / "latex" / "proposal"
         (doc / "sections").mkdir(parents=True, exist_ok=True)
         (doc / "tables").mkdir(parents=True, exist_ok=True)
@@ -102,7 +108,7 @@ class SyncDocsRegressionTests(unittest.TestCase):
                     "title": title,
                     "shortTitle": "Proposal Skripsi",
                     "type": "proposal",
-                    "layoutPreset": "polinema-proposal-1",
+                    "layoutPreset": "polinema-penelitian-proposal",
                     "author": author,
                     "nim": nim,
                     "programStudi": "PROGRAM STUDI TEKNIK INFORMATIKA",
@@ -121,9 +127,9 @@ class SyncDocsRegressionTests(unittest.TestCase):
             "\\documentclass[12pt,a4paper]{article}\n"
             "\\begin{document}\n"
             "\\begin{titlepage}\n"
-            f"  {{\\fontsize{{18}}{{24}}\\selectfont\\bfseries {title}\\par}}\n"
-            f"  {{\\fontsize{{12}}{{16}}\\selectfont\\bfseries {author} \\quad NIM. {nim}\\par}}\n"
-            f"  {{\\fontsize{{14}}{{20}}\\selectfont\\bfseries {year}\\par}}\n"
+            f"  {{\\fontsize{{14}}{{24}}\\selectfont\\bfseries {title.upper()}\\par}}\n"
+            f"  {{\\fontsize{{12}}{{20.7}}\\selectfont\\bfseries {author} \\quad NIM. {nim}\\par}}\n"
+            f"  {{\\fontsize{{14}}{{24}}\\selectfont\\bfseries {year}\\par}}\n"
             "\\end{titlepage}\n"
             "% WEB_SKIP_START\n"
             "HALAMAN PENGESAHAN\n"
@@ -197,15 +203,16 @@ class SyncDocsRegressionTests(unittest.TestCase):
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / "main.pdf").write_bytes(build_minimal_pdf("Compiled proposal draft."))
             (out_dir / "main.aux").write_text(
-                "\\newlabel{sec:bab1-pendahuluan}{{1}{6}{}{}{}}\n"
-                "\\newlabel{tab:studi-literatur}{{1.1}{6}{}{}{}}\n",
+                "\\newlabel{sec:bab1-pendahuluan}{{1}{1}{}{}{}}\n"
+                "\\newlabel{tab:studi-literatur}{{1.1}{1}{}{}{}}\n",
                 encoding="utf-8",
             )
             (out_dir / "main.toc").write_text(
-                "\\contentsline {section}{DAFTAR ISI}{3}{}\n"
-                "\\contentsline {section}{DAFTAR GAMBAR}{4}{}\n"
-                "\\contentsline {section}{DAFTAR TABEL}{5}{}\n"
-                "\\contentsline {section}{DAFTAR PUSTAKA}{7}{}\n",
+                "\\contentsline {section}{HALAMAN PENGESAHAN}{ii}{}\n"
+                "\\contentsline {section}{DAFTAR ISI}{iii}{}\n"
+                "\\contentsline {section}{DAFTAR GAMBAR}{iv}{}\n"
+                "\\contentsline {section}{DAFTAR TABEL}{v}{}\n"
+                "\\contentsline {section}{DAFTAR PUSTAKA}{2}{}\n",
                 encoding="utf-8",
             )
 
@@ -218,13 +225,16 @@ class SyncDocsRegressionTests(unittest.TestCase):
             self.assertEqual(index["documents"][0]["compiledPdfUrl"], "/compiled/proposal.pdf")
 
             payload = json.loads((root / "web/src/generated/proposal.json").read_text(encoding="utf-8"))
+            self.assertEqual(payload["layoutSpec"]["id"], "polinema-penelitian-proposal")
+            self.assertEqual(payload["layoutSpec"]["marginsCm"]["left"], 4.0)
             approval = payload["frontmatter"]["approval"]
             self.assertEqual(approval["kajur"]["name"], "[Nama Ketua Jurusan]")
             self.assertEqual(approval["kaprodi"]["name"], "[Nama Ketua Program Studi]")
             self.assertEqual(approval["approvers"][0]["name"], "[Nama Pembimbing Utama]")
             self.assertIn("Draf template kosong", approval["draftNotice"])
-            self.assertEqual(payload["compiledPagination"]["frontmatterPages"]["toc"], "3")
-            self.assertEqual(payload["compiledPagination"]["idToPage"]["tab:studi-literatur"], "6")
+            self.assertEqual(payload["compiledPagination"]["frontmatterPages"]["approval"], "ii")
+            self.assertEqual(payload["compiledPagination"]["frontmatterPages"]["toc"], "iii")
+            self.assertEqual(payload["compiledPagination"]["idToPage"]["tab:studi-literatur"], "1")
 
             table_blocks = [b for b in payload["blocks"] if b["type"] == "table"]
             self.assertEqual(len(table_blocks), 1)
@@ -306,6 +316,23 @@ class SyncDocsRegressionTests(unittest.TestCase):
             proc_clean = run_sync(root)
             self.assertEqual(proc_clean.returncode, 0, proc_clean.stderr)
             self.assertFalse((root / "web/public/pdfs" / pdf_name).exists())
+
+    def test_shared_layout_spec_matches_actual_latex_config(self) -> None:
+        repo_root = Path(__file__).resolve().parents[4]
+        spec = json.loads(
+            (repo_root / "docs/layout-presets/polinema-penelitian-proposal.json").read_text(encoding="utf-8")
+        )
+        pkg = (repo_root / "latex/proposal/config/packages.tex").read_text(encoding="utf-8")
+        fmt = (repo_root / "latex/proposal/config/formatting.tex").read_text(encoding="utf-8")
+        self.assertIn(f"left={spec['marginsCm']['left']:.2f}cm", pkg)
+        self.assertIn(f"right={spec['marginsCm']['right']:.2f}cm", pkg)
+        self.assertIn(f"top={spec['marginsCm']['top']:.2f}cm", pkg)
+        self.assertIn(f"bottom={spec['marginsCm']['bottom']:.2f}cm", pkg)
+        self.assertIn(f"\\setlength{{\\parindent}}{{{spec['typography']['paragraphIndentCm']:.2f}cm}}", fmt)
+        self.assertIn(f"\\setlength{{\\bibhang}}{{{spec['bibliography']['hangingIndentCm']:.2f}cm}}", fmt)
+        self.assertIn(f"\\titlespacing*{{\\section}}{{0pt}}{{0pt}}{{{spec['headings']['h1']['afterPt']}pt}}", fmt)
+        self.assertIn(f"\\titlespacing*{{\\subsection}}{{0pt}}{{{spec['headings']['h2']['beforePt']}pt}}{{0pt}}", fmt)
+        self.assertIn(f"\\titlespacing*{{\\subsubsection}}{{0pt}}{{{spec['headings']['h3']['beforePt']}pt}}{{0pt}}", fmt)
 
 
 if __name__ == "__main__":

@@ -1168,72 +1168,126 @@ select:disabled,
     min-height: 297mm !important;
     padding: 30mm 30mm 30mm 40mm !important;
   }
-
-  .a4-sheet.is-proposal-1 {
-    padding: 28mm 32mm 31.2mm 31.7mm !important;
-  }
-
-  .a4-sheet.is-proposal-1.is-cover-sheet {
-    padding: 30.7mm 32mm 31.2mm 40mm !important;
-  }
 }
 
-/* Exact Preset: docs/templates/contoh proposal 1.pdf (A4, 3.17/3.20/2.80/3.12cm, indent 0.74cm, dapus 1.27cm double) */
-.a4-measure-sandbox.is-proposal-1 {
-  width: 553px; /* 210mm - 31.7mm - 32.0mm = 146.3mm */
+/* Shared Preset: docs/layout-presets/polinema-penelitian-proposal.json
+   Technical baseline: Template Skripsi Penelitian 2020-2021 Rev3.1.docx
+   Proposal layout reference: docs/templates/contoh proposal 2.pdf
+   A4 (794x1123px @ 96DPI), margins L 4cm (151px) / R,T,B 3cm (113px), indent 1cm (38px),
+   body 12pt (16px) 1.5 spacing (20.7pt = 27.6px), H1 14pt bold uppercase 18pt after (24px),
+   H2 12pt bold 12pt before (16px), H3 12pt regular flush-left 6pt before (8px),
+   bibliography APA 1.00cm hanging indent (38px) & 1.5 line spacing. */
+.a4-measure-sandbox.is-polinema-penelitian {
+  width: 530px; /* 210mm - 40mm left - 30mm right = 140mm */
 }
 
-.a4-sheet.is-proposal-1 {
-  padding: 106px 121px 118px 120px; /* T 2.80cm, R 3.20cm, B 3.12cm, L 3.17cm */
+.a4-sheet.is-polinema-penelitian {
+  padding: 113px 113px 113px 151px; /* T 3cm, R 3cm, B 3cm, L 4cm */
 }
 
-.a4-sheet.is-proposal-1.is-cover-sheet {
-  padding: 116px 121px 118px 151px; /* Cover L 4.00cm, T 3.07cm */
-}
-
-.a4-sheet.is-proposal-1.is-mobile-fluid {
+.a4-sheet.is-polinema-penelitian.is-mobile-fluid {
   padding: 28px 20px 32px;
 }
 
-.a4-sheet.is-proposal-1 .a4-page-number {
-  top: 50px;
-  right: 121px;
+.a4-sheet.is-polinema-penelitian .a4-page-number {
+  top: 48px; /* 1.27cm header from top */
+  right: 113px; /* 3.00cm right margin */
 }
 
-.a4-sheet.is-proposal-1 .cover-title {
-  font-size: 1.5rem; /* 18pt Bold Title Case */
-  line-height: 1.38;
+.a4-sheet.is-polinema-penelitian .a4-page-number-bottom {
+  bottom: 48px; /* 1.27cm footer from bottom */
 }
 
-.a4-sheet.is-proposal-1 .cover-inst-line {
-  font-size: 1.16rem; /* 14pt Bold Uppercase */
+.a4-sheet.is-polinema-penelitian .cover-title {
+  font-size: 1.167rem; /* 14pt Bold Uppercase */
+  line-height: 1.71; /* ~24pt step matching Proposal 2 */
+  text-transform: uppercase;
 }
 
-.a4-sheet.is-proposal-1 .doc-p {
-  text-indent: 28px; /* 0.74cm indent */
+.a4-sheet.is-polinema-penelitian .cover-type,
+.a4-sheet.is-polinema-penelitian .cover-inst-line {
+  font-size: 1.167rem; /* 14pt Bold Uppercase */
+  line-height: 1.71;
 }
 
-.a4-sheet.is-proposal-1 .doc-h4 {
-  padding-left: 28px; /* 0.74cm indented sub-subsection */
+.a4-sheet.is-polinema-penelitian .cover-logo {
+  width: 151px; /* 4.00cm at 96 DPI */
+  height: 151px;
 }
 
-.a4-sheet.is-proposal-1 .bib-harvard-item {
+.a4-sheet.is-polinema-penelitian .manuscript-body {
+  font-family: "Times New Roman", "Liberation Serif", var(--font-serif);
+  font-size: 1rem; /* 12pt */
+  line-height: 1.725; /* 20.7pt baseline step = Word 1.5 */
+}
+
+.a4-sheet.is-polinema-penelitian .doc-h2 {
+  font-size: 1.167rem; /* 14pt Bold Uppercase Centered */
+  margin: 0 0 24px; /* 18pt after */
+}
+
+.a4-sheet.is-polinema-penelitian .doc-h3 {
+  font-size: 1rem; /* 12pt Bold Left */
+  font-weight: 700;
+  margin: 16px 0 0; /* 12pt before, 0pt after */
+}
+
+.a4-sheet.is-polinema-penelitian .doc-h4 {
+  font-size: 1rem; /* 12pt Regular Left, flush at 0cm */
+  font-weight: 400;
+  padding-left: 0;
+  margin: 8px 0 0; /* 6pt before, 0pt after */
+}
+
+.a4-sheet.is-polinema-penelitian .doc-h4 .heading-num {
+  font-weight: 400;
+}
+
+.a4-sheet.is-polinema-penelitian .doc-p {
+  margin: 0;
+  text-indent: 38px; /* 1.00cm first-line indent */
+}
+
+.a4-sheet.is-polinema-penelitian .frontlist-rows {
+  line-height: 1.35; /* Single spacing for TOC/LOF/LOT */
+  gap: 2px;
+}
+
+.a4-sheet.is-polinema-penelitian .frontlist-row.is-level-1 {
+  font-weight: 400; /* Regular chapter entries in TOC per Rev 3.1 & Proposal 2 */
+  margin-top: 6px;
+}
+
+.a4-sheet.is-polinema-penelitian .frontlist-row.is-level-2 {
+  padding-left: 25px; /* 0.65cm */
+  margin-top: 3px;
+}
+
+.a4-sheet.is-polinema-penelitian .frontlist-row.is-level-3 {
+  padding-left: 49px; /* 1.30cm */
+}
+
+.a4-sheet.is-polinema-penelitian .frontlist-row.is-caption-row {
+  padding-left: 0; /* Flush left at 4.00cm margin */
+}
+
+.a4-sheet.is-polinema-penelitian .bib-harvard-item {
   background: transparent;
   border: 0;
-  padding: 0 0 6px;
-  margin-bottom: 4px;
+  padding: 0;
+  margin-bottom: 0;
   font-size: 1rem;
-  line-height: 2.0; /* Double spacing matching p.39 */
+  line-height: 1.725; /* 1.5 Word spacing matching Rev 3.1 Normal base & Proposal 2 */
 }
 
-.a4-sheet.is-proposal-1 .bib-harvard-text {
-  padding-left: 48px; /* 1.27cm hanging indent */
-  text-indent: -48px;
+.a4-sheet.is-polinema-penelitian .bib-harvard-text {
+  padding-left: 38px; /* 1.00cm hanging indent per Rev 3.1 DaftarPustaka style */
+  text-indent: -38px;
 }
 
-.a4-sheet.is-proposal-1 .bib-actions {
-  padding-left: 48px;
-  margin-top: 4px;
+.a4-sheet.is-polinema-penelitian .bib-actions {
+  padding-left: 38px;
+  margin: 4px 0 8px;
   line-height: 1.3;
 }
 

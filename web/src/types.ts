@@ -163,10 +163,90 @@ export interface EvidenceRecord {
   section?: string;
 }
 
+export interface LayoutSpec {
+  id: string;
+  name: string;
+  references?: {
+    technicalBaseline?: string;
+    proposalLayoutReference?: string;
+  };
+  paper: {
+    name: string;
+    widthMm: number;
+    heightMm: number;
+    widthPx96: number;
+    heightPx96: number;
+  };
+  marginsCm: {
+    left: number;
+    right: number;
+    top: number;
+    bottom: number;
+    headerFromTop?: number;
+    footerFromBottom?: number;
+  };
+  typography: {
+    preferredFont: string;
+    linuxFallbackFont?: string;
+    bodySizePt: number;
+    bodyLineSpacingWord: number;
+    bodyBaselineStepPt: number;
+    paragraphIndentCm: number;
+    paragraphAfterPt: number;
+    bodyAlign: string;
+  };
+  cover: {
+    titleSizePt: number;
+    titleBold: boolean;
+    titleUppercase: boolean;
+    subtitle: string;
+    subtitleSizePt: number;
+    authorSizePt: number;
+    logoWidthCm: number;
+    institutionSizePt: number;
+    showPageNumber: boolean;
+  };
+  headings: {
+    h1: { sizePt: number; bold: boolean; uppercase: boolean; align: string; beforePt: number; afterPt: number };
+    h2: { sizePt: number; bold: boolean; align: string; beforePt: number; afterPt: number; trailingPeriod?: boolean };
+    h3: { sizePt: number; bold: boolean; align: string; indentCm: number; beforePt: number; afterPt: number; trailingPeriod?: boolean };
+  };
+  pageNumbering: {
+    preliminaryFormat: "lowerRoman" | "arabic";
+    preliminaryPosition: string;
+    coverCountsAsPage: number;
+    coverVisibleNumber: boolean;
+    bodyFormat: "arabic" | "lowerRoman";
+    bodyStart: number;
+    bodyPosition: string;
+  };
+  toc?: {
+    lineSpacing: string;
+    chapterBold: boolean;
+    levelIndentsCm: number[];
+  };
+  captions: {
+    numbering: "chapter" | "sequential";
+    separator: "space" | "period";
+    tablePosition: "top" | "bottom";
+    figurePosition: "top" | "bottom";
+    align: string;
+    sizePt: number;
+    bold: boolean;
+  };
+  bibliography: {
+    style: string;
+    hangingIndentCm: number;
+    lineSpacingWord: number;
+    entryGapPt: number;
+  };
+}
+
 export interface SyncedDocument {
   meta: DocumentMeta;
   sourceHash: string;
   citationStyle?: string;
+  layoutSpec?: LayoutSpec | null;
   frontmatter?: DocumentFrontmatter;
   compiledPagination?: CompiledPagination | null;
   toc: TocEntry[];

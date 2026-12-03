@@ -1,14 +1,27 @@
-% Packages Configuration (Exact match: docs/templates/contoh proposal 1.pdf)
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{mathptmx} % Times New Roman 12pt
+% Packages Configuration (Shared spec: docs/layout-presets/polinema-penelitian-proposal.json)
+% Technical baseline: Template Skripsi Penelitian 2020-2021 Rev3.1.docx
+% Proposal layout reference: docs/templates/contoh proposal 2.pdf
+\usepackage{iftex}
+\ifTUTeX
+    \usepackage{fontspec}
+    \IfFontExistsTF{Times New Roman}{%
+        \setmainfont{Times New Roman}%
+    }{%
+        % Metric-compatible TrueType fallback on Linux when proprietary Times New Roman is unavailable
+        \setmainfont{Liberation Serif}%
+    }
+\else
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{mathptmx}
+\fi
 
 % Indonesian Language Support
 \usepackage[indonesian]{babel}
 \usepackage{csquotes}
 
-% Paper & Margin: A4, Body Left 3.17cm, Right 3.20cm, Top 2.80cm, Bottom 3.12cm
-\usepackage[a4paper,left=3.17cm,right=3.20cm,top=2.80cm,bottom=3.12cm,headheight=15pt,headsep=0.95cm,footskip=1.25cm]{geometry}
+% Paper & Margins: A4, Left 4.00 cm, Right/Top/Bottom 3.00 cm, Header 1.27 cm from top, Footer ~1.27-1.55 cm from bottom
+\usepackage[a4paper,left=4.00cm,right=3.00cm,top=3.00cm,bottom=3.00cm,headheight=15pt,headsep=1.20cm,footskip=1.45cm]{geometry}
 \IfFileExists{microtype.sty}{\usepackage{microtype}}{}
 \usepackage{setspace}
 \usepackage{indentfirst}
@@ -19,7 +32,7 @@
 \usepackage{amssymb}
 \usepackage{amsfonts}
 
-% Figures, Tables & Captions (Gambar 2.1 ..., Tabel 2.1 ..., no colon)
+% Figures, Tables & Captions (Chapter-numbered: Gambar 2.1 ..., Tabel 2.1 ...)
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -27,7 +40,7 @@
 \usepackage{longtable}
 \usepackage{caption}
 
-% Author-Year APA/Harvard Style matching contoh proposal 1.pdf (&, DOI URLs, 1.27cm hanging indent)
+% Author-Year APA Style (per Rev 3.1 footer15/footer20 & Proposal 2 Daftar Pustaka)
 \usepackage[backend=biber,style=apa,sorting=nyt,doi=true,url=true]{biblatex}
 \DeclareLanguageMapping{indonesian}{american-apa}
 \addbibresource{references.bib}
@@ -38,6 +51,6 @@
 % Section Title Formatting
 \usepackage{titlesec}
 
-% URL line breaks & Hyperlinks (all black)
+% URL line breaks & Hyperlinks (pure black text)
 \usepackage{xurl}
 \usepackage{hyperref}

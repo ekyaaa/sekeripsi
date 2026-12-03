@@ -14,7 +14,7 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
   "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
   "shortTitle": "Proposal Skripsi",
   "type": "proposal",
-  "layoutPreset": "polinema-proposal-1",
+  "layoutPreset": "polinema-penelitian-proposal",
   "author": "Ekya Muhammad Hasfi Fadlilurrahman",
   "nim": "2341720111",
   "programStudi": "PROGRAM STUDI TEKNIK INFORMATIKA",
@@ -33,6 +33,7 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
 - `active` / `status`: Set `"active": false` and `"status": "inactive"` on hidden scaffolds so `sync_docs.py` and `verify_citations.py` skip them by default (producing a clean empty state when zero documents are active). Set `"active": true` and `"status": "active"` when the document or template preview is explicitly activated.
 - `academicStatus` / `academicStatusLabel` (optional): Distinguishes technical preview activation (`active: true`) from academic approval (e.g., `"draft-template"` -> `"Draf Template Kosong (Belum Disahkan)"` or `"draft-konsultasi"`).
 - `type`: Document category (`proposal`, `skripsi`, `paper`, etc.).
+- `layoutPreset`: Shared layout preset slug resolving to `docs/layout-presets/<layoutPreset>.json` (default for research proposals: `"polinema-penelitian-proposal"`). `sync_docs.py` loads this preset and embeds it as `layoutSpec` in `web/src/generated/<slug>.json`.
 - `order`: Integer controlling display order in the website document switcher.
 
 ## 2. `latex/<doc-slug>/citations-evidence.json`
@@ -60,7 +61,7 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
 ## 3. Required Author-Year Macros in `latex/<doc-slug>/config/commands.tex`
 
 ```latex
-% Evidence-backed citation macros (render cleanly via biblatex-apa in pdflatex)
+% Evidence-backed citation macros (render cleanly via biblatex-apa in XeLaTeX / pdfLaTeX)
 \newcommand{\citeev}[2]{\parencite{#1}}
 \newcommand{\citetev}[2]{\textcite{#1}}
 \newcommand{\citeclaim}[3]{#1~\parencite{#2}}

@@ -790,7 +790,9 @@ def parse_compiled_pagination(compiled_dir: Path, compiled_pdf: Path) -> Optiona
             plain = strip_latex_inline_wrappers(
                 re.sub(r"\\numberline\s*\{[^}]*\}", "", raw_title)
             ).upper()
-            if plain == "DAFTAR ISI":
+            if plain == "HALAMAN PENGESAHAN":
+                frontmatter_pages["approval"] = pg
+            elif plain == "DAFTAR ISI":
                 frontmatter_pages["toc"] = pg
             elif plain == "DAFTAR GAMBAR":
                 frontmatter_pages["lof"] = pg
@@ -827,7 +829,7 @@ def parse_frontmatter_from_tex(main_tex_raw: str) -> dict:
     tp_m = re.search(r"\\begin\{titlepage\}(.*?)\\end\{titlepage\}", main_tex_raw, flags=re.DOTALL)
     if tp_m:
         title_m = re.search(
-            r"\\fontsize\{18\}\{[^}]+\}\\selectfont\\bfseries\s+(.+?)\\par",
+            r"\\fontsize\{(?:14|18)\}\{[^}]+\}\\selectfont\\bfseries\s+(.+?)\\par",
             tp_m.group(1),
             flags=re.DOTALL,
         )
@@ -918,6 +920,19 @@ def inline_nodes_to_plain(nodes: List[dict]) -> str:
     return "".join(out).strip()
 
 
+def load_layout_spec(repo_root: Path, preset_id: Optional[str]) -> Tuple[Optional[dict], Optional[str]]:
+    """Load shared layout specification JSON from docs/layout-presets/<preset_id>.json."""
+    if not preset_id:
+        return None, None
+    preset_path = repo_root / "docs" / "layout-presets" / f"{preset_id}.json"
+    if not preset_path.is_file():
+        return None, f"Shared layout preset '{preset_id}' not found at {preset_path}."
+    try:
+        return json.loads(preset_path.read_text(encoding="utf-8")), None
+    except json.JSONDecodeError as exc:
+        return None, f"Invalid JSON in layout preset '{preset_id}': {exc}"
+
+
 def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dict, set, List[str]]:
     manifest = json.loads((doc_dir / "document.json").read_text(encoding="utf-8"))
     slug = manifest["slug"]
@@ -927,6 +942,9 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
 
     raw_entry_tex = entry_file.read_text(encoding="utf-8", errors="replace") if entry_file.exists() else ""
     sync_errors = validate_manifest_consistency(manifest, raw_entry_tex, slug)
+    layout_spec, layout_err = load_layout_spec(repo_root, manifest.get("layoutPreset"))
+    if layout_err:
+        sync_errors.append(f"[{slug}] {layout_err}")
     frontmatter = parse_frontmatter_from_tex(raw_entry_tex)
 
     expanded_tex = expand_inputs(entry_file, doc_dir)
@@ -934,7 +952,10 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
     body = extract_document_body(expanded_tex)
 
     cite_order: List[str] = []
-    chapter_numbered = manifest.get("layoutPreset") == "polinema-proposal-1"
+    if layout_spec:
+        chapter_numbered = layout_spec.get("captions", {}).get("numbering") == "chapter"
+    else:
+        chapter_numbered = True
     blocks, toc = parse_blocks(body, cite_order, chapter_numbered=chapter_numbered)
     figures = [
         {
@@ -1029,6 +1050,7 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
         },
         "sourceHash": source_hash,
         "citationStyle": "harvard",
+        "layoutSpec": layout_spec,
         "frontmatter": frontmatter,
         "compiledPagination": compiled_pagination,
         "toc": toc,
