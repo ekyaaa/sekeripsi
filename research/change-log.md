@@ -2,6 +2,15 @@
 
 Mencatat migrasi dan perubahan substansial pada konteks penelitian, tooling, dan struktur repositori.
 
+## 2026-12-04: Prompt 7A Proposal Template & Interactive Citation Preview (Template Penelitian Kosong)
+
+- **Klasifikasi perubahan**: Minor/Tooling (menyiapkan template kosong **Proposal Skripsi Penelitian** di `latex/proposal/` dan mengintegrasikan pratinjau web + inspektor sitasi PDF tanpa menulis substansi BAB I-IV dan tanpa mengubah metodologi Prompt 6C maupun korpus PDF `articles/proposal/`).
+- **Ringkasan perubahan**:
+  - `latex/proposal/`: Menyelaraskan template kosong dengan acuan visual `contoh proposal 1.pdf` dan penamaan bab penelitian (`BAB III. METODOLOGI PENELITIAN`, `BAB IV. JADWAL PENELITIAN`) sesuai arahan pengguna; mengganti seluruh nama/NIP pejabat yang sebelumnya tersalin dari contoh dengan placeholder eksplisit dan penanda draf belum disahkan; mengosongkan centang jadwal rekaan dan menyelaraskan heading BAB III serta tahap jadwal dengan Prompt 6C (`Dry-Run Internal`, tanpa pilot eksternal); menjadikan `Tabel 2.1` menggunakan `longtable` border-only; menambahkan fallback tampilan heading `DAFTAR PUSTAKA` saat 0 sitasi aktif; mengaktifkan pratinjau teknis di `document.json` (`active: true`, `status: active`, `academicStatus: draft-template`, `academicStatusLabel: Draf Template Kosong (Belum Disahkan)`) dengan `references.bib` kosong (0 entri) dan `citations-evidence.json` = `{}`.
+  - `.agents/skills/latex-to-web-sync/` & `.agents/skills/citation-evidence-verifier/`: Menghapus fallback nama/NIP pejabat hardcoded pada `sync_docs.py`, menambahkan validasi konsistensi metadata `document.json` vs `main.tex`, dukungan parsing `longtable`, penemuan `output/<slug>/main.pdf` beserta pembacaan paginasi terkompilasi (`.aux`/`.toc`), *fail-closed* untuk PDF bukti yang hilang, serta menambahkan regression tests (`test_sync_docs.py` dan tambahan kasus pada `test_verify_citations.py`).
+  - `web/`: Menampilkan label status akademik draf konsultasi dan keterangan acuan cetak PDF LaTeX tanpa mengubah halaman cetak, menampilkan state kosong `DAFTAR PUSTAKA` dan paginasi TOC dinamis/sinkron LaTeX, memperbaiki kejujuran status kegagalan sorotan *text layer* PDF.js pada `PdfEvidenceInspector.tsx`, menambahkan *bottom sheet* mobile (`<= 640px`), target sentuh `>= 44px`, pemulihan fokus keyboard saat menutup drawer/inspektor, serta kontras WCAG AA terverifikasi.
+  - Verifikasi *smoke test* sitasi terisolasi dengan 1 record `VERIFIED` (`ev-srivastava-01`, ID `55`) lolos validator ketat, `latexmk` + `biber`, `sync_docs.py`, `npm run build`, dan pencocokan *text layer* PDF.js, lalu seluruh berkas fixture dibersihkan kembali.
+
 ## 2026-12-03: Prompt 6C Evidence Synthesis & Methodology Finalization (`N = 5` Exploratory Design)
 
 - **Klasifikasi perubahan**: Major (finalisasi sintesis literatur 44 artikel terverifikasi dan penyederhanaan rancangan penelitian dari studi konfirmatori skala menengah 20-30 prospek menjadi **studi eksperimen eksploratori `N = 5` perusahaan prospek independen** yang *feasible* untuk skripsi D4 berdasarkan keputusan terbaru pengguna `2026-12-03`).

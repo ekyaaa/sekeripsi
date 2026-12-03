@@ -1,16 +1,23 @@
-% Templat Tabel 2.1 (BAB II - Border penuh tanpa background sesuai contoh proposal 2.pdf)
-% Status: DRAFT KOSONG (isi hanya setelah verifikasi full-text PDF di articles/proposal/)
-\begin{table}[htbp]
-\centering
+% Templat Tabel 2.1 (BAB II - Border penuh tanpa background, longtable untuk tabel lintas halaman)
+% Status: DRAFT KOSONG (isi hanya setelah penulisan substansi berbasis PDF terverifikasi di articles/proposal/)
+\begingroup
 \singlespacing\small
 \renewcommand{\arraystretch}{1.25}
-\caption{[Templat Tabel Ringkasan Studi Literatur]}
-\label{tab:studi-literatur}
-\begin{tabularx}{\textwidth}{|p{3.0cm}|X|X|X|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
+\caption{Ringkasan Studi Literatur} \label{tab:studi-literatur} \\
 \hline
-\textbf{Peneliti} & \textbf{Metode} & \textbf{Temuan Utama} & \textbf{Keterbatasan} \\
+\textbf{Peneliti (Tahun)} & \textbf{Metode} & \textbf{Temuan Utama} & \textbf{Keterbatasan} \\
 \hline
+\endfirsthead
+\multicolumn{4}{c}{\textit{Lanjutan Tabel \thetable}} \\
+\hline
+\textbf{Peneliti (Tahun)} & \textbf{Metode} & \textbf{Temuan Utama} & \textbf{Keterbatasan} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
 [Belum diisi] & [Belum diisi] & [Belum diisi] & [Belum diisi] \\
-\hline
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup

@@ -1,5 +1,8 @@
 % Custom LaTeX Commands (APA/Harvard Author-Year Style + Web Evidence Support)
 
+\newif\ifhasactivecitations
+\hasactivecitationsfalse
+
 \newcommand{\notreported}{\textit{Not reported}}
 \newcommand{\notverified}{\textit{Not verified}}
 
@@ -7,9 +10,9 @@
 % \citeev{key}{ev-id}            -> (Author et al., 2025)
 % \citetev{key}{ev-id}           -> Author et al. (2025)
 % \citeclaim{text}{key}{ev-id}   -> text (Author et al., 2025)
-\newcommand{\citeev}[2]{\parencite{#1}}
-\newcommand{\citetev}[2]{\textcite{#1}}
-\newcommand{\citeclaim}[3]{#1~\parencite{#2}}
+\newcommand{\citeev}[2]{\global\hasactivecitationstrue\parencite{#1}}
+\newcommand{\citetev}[2]{\global\hasactivecitationstrue\textcite{#1}}
+\newcommand{\citeclaim}[3]{\global\hasactivecitationstrue#1~\parencite{#2}}
 
 % Placeholder visual box for figures not yet created
 \newcommand{\placeholderfigure}[1]{%

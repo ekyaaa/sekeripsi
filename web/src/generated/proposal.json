@@ -1,0 +1,1212 @@
+{
+  "meta": {
+    "slug": "proposal",
+    "active": true,
+    "status": "active",
+    "academicStatus": "draft-template",
+    "academicStatusLabel": "Draf Template Kosong (Belum Disahkan)",
+    "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
+    "shortTitle": "Proposal Skripsi",
+    "type": "proposal",
+    "layoutPreset": "polinema-proposal-1",
+    "author": "Ekya Muhammad Hasfi Fadlilurrahman",
+    "nim": "2341720111",
+    "programStudi": "PROGRAM STUDI TEKNIK INFORMATIKA",
+    "jurusan": "JURUSAN TEKNOLOGI INFORMASI",
+    "institution": "Politeknik Negeri Malang",
+    "year": 2026,
+    "order": 1,
+    "entry": "main.tex",
+    "bibliography": "references.bib",
+    "evidenceFile": "citations-evidence.json",
+    "logoUrl": "/assets/proposal/polinema-logo.png",
+    "compiledPdfUrl": "/compiled/proposal.pdf"
+  },
+  "sourceHash": "24cfb9ad404f23ce",
+  "citationStyle": "harvard",
+  "frontmatter": {
+    "hasApprovalPage": true,
+    "hasTocPage": true,
+    "hasListOfFiguresPage": true,
+    "hasListOfTablesPage": true,
+    "coverTitleNodes": [
+      {
+        "type": "text",
+        "value": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan "
+      },
+      {
+        "type": "italic",
+        "children": [
+          {
+            "type": "text",
+            "value": "Context Ablation"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": " pada "
+      },
+      {
+        "type": "italic",
+        "children": [
+          {
+            "type": "text",
+            "value": "Large Language Model"
+          }
+        ]
+      }
+    ],
+    "approval": {
+      "examDate": "[Tanggal Ujian]",
+      "draftNotice": "Status naskah: Draf template kosong untuk konsultasi (belum disahkan)",
+      "approvers": [
+        {
+          "number": "1",
+          "role": "Pembimbing Utama",
+          "name": "[Nama Pembimbing Utama]",
+          "nip": "[NIP Pembimbing Utama]"
+        },
+        {
+          "number": "2",
+          "role": "Pembahas I",
+          "name": "[Nama Pembahas I]",
+          "nip": "[NIP Pembahas I]"
+        },
+        {
+          "number": "3",
+          "role": "Pembahas II",
+          "name": "[Nama Pembahas II]",
+          "nip": "[NIP Pembahas II]"
+        }
+      ],
+      "kajur": {
+        "titleLine1": "Ketua Jurusan",
+        "titleLine2": "Teknologi Informasi",
+        "name": "[Nama Ketua Jurusan]",
+        "nip": "[NIP Ketua Jurusan]"
+      },
+      "kaprodi": {
+        "titleLine1": "Ketua Program Studi",
+        "titleLine2": "Teknik Informatika",
+        "name": "[Nama Ketua Program Studi]",
+        "nip": "[NIP Ketua Program Studi]"
+      }
+    }
+  },
+  "compiledPagination": {
+    "source": "latex",
+    "totalPages": 10,
+    "frontmatterPages": {
+      "toc": "3",
+      "lof": "4",
+      "lot": "5",
+      "daftarPustaka": "10"
+    },
+    "idToPage": {
+      "sec:bab1-pendahuluan": "6",
+      "sec-bab1-pendahuluan": "6",
+      "sec:bab2-landasan-teori": "7",
+      "sec-bab2-landasan-teori": "7",
+      "tab:studi-literatur": "7",
+      "tab-studi-literatur": "7",
+      "sec:bab3-metodologi": "8",
+      "sec-bab3-metodologi": "8",
+      "sec:bab4-jadwal": "9",
+      "sec-bab4-jadwal": "9",
+      "tab:jadwal-penelitian": "9",
+      "tab-jadwal-penelitian": "9",
+      "daftar-pustaka-heading": "10"
+    }
+  },
+  "toc": [
+    {
+      "id": "sec-bab1-pendahuluan",
+      "level": 1,
+      "number": "",
+      "title": "BAB I. PENDAHULUAN"
+    },
+    {
+      "id": "latar-belakang",
+      "level": 2,
+      "number": "1.1",
+      "title": "Latar Belakang"
+    },
+    {
+      "id": "rumusan-masalah",
+      "level": 2,
+      "number": "1.2",
+      "title": "Rumusan Masalah"
+    },
+    {
+      "id": "batasan-masalah",
+      "level": 2,
+      "number": "1.3",
+      "title": "Batasan Masalah"
+    },
+    {
+      "id": "tujuan",
+      "level": 2,
+      "number": "1.4",
+      "title": "Tujuan"
+    },
+    {
+      "id": "manfaat",
+      "level": 2,
+      "number": "1.5",
+      "title": "Manfaat"
+    },
+    {
+      "id": "sec-bab2-landasan-teori",
+      "level": 1,
+      "number": "",
+      "title": "BAB II. LANDASAN TEORI"
+    },
+    {
+      "id": "studi-literatur",
+      "level": 2,
+      "number": "2.1",
+      "title": "Studi Literatur"
+    },
+    {
+      "id": "dasar-teori",
+      "level": 2,
+      "number": "2.2",
+      "title": "Dasar Teori"
+    },
+    {
+      "id": "teori-utama-1",
+      "level": 3,
+      "number": "2.2.1",
+      "title": "[Teori Utama 1]"
+    },
+    {
+      "id": "teori-utama-2",
+      "level": 3,
+      "number": "2.2.2",
+      "title": "[Teori Utama 2]"
+    },
+    {
+      "id": "teori-utama-3",
+      "level": 3,
+      "number": "2.2.3",
+      "title": "[Teori Utama 3]"
+    },
+    {
+      "id": "sec-bab3-metodologi",
+      "level": 1,
+      "number": "",
+      "title": "BAB III. METODOLOGI PENELITIAN"
+    },
+    {
+      "id": "waktu-dan-tempat-penelitian",
+      "level": 2,
+      "number": "3.1",
+      "title": "Waktu dan Tempat Penelitian"
+    },
+    {
+      "id": "tahapan-penelitian",
+      "level": 2,
+      "number": "3.2",
+      "title": "Tahapan Penelitian"
+    },
+    {
+      "id": "pengumpulan-dan-penyusunan-data",
+      "level": 2,
+      "number": "3.3",
+      "title": "Pengumpulan dan Penyusunan Data"
+    },
+    {
+      "id": "desain-eksperimen-context-ablation",
+      "level": 2,
+      "number": "3.4",
+      "title": "Desain Eksperimen Context Ablation"
+    },
+    {
+      "id": "protokol-evaluasi-praktisi-dan-audit-klaim",
+      "level": 2,
+      "number": "3.5",
+      "title": "Protokol Evaluasi Praktisi dan Audit Klaim"
+    },
+    {
+      "id": "rencana-analisis-data",
+      "level": 2,
+      "number": "3.6",
+      "title": "Rencana Analisis Data"
+    },
+    {
+      "id": "sec-bab4-jadwal",
+      "level": 1,
+      "number": "",
+      "title": "BAB IV. JADWAL PENELITIAN"
+    }
+  ],
+  "figures": [],
+  "tables": [
+    {
+      "id": "tab:studi-literatur",
+      "number": "2.1",
+      "title": "Ringkasan Studi Literatur"
+    },
+    {
+      "id": "tab:jadwal-penelitian",
+      "number": "4.1",
+      "title": "Jadwal Penelitian Tugas Akhir"
+    }
+  ],
+  "citationNumbers": {},
+  "citationLabels": {},
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-bab1-pendahuluan",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB I. PENDAHULUAN"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "latar-belakang",
+      "level": 2,
+      "number": "1.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Latar Belakang"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Latar Belakang belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "rumusan-masalah",
+      "level": 2,
+      "number": "1.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Rumusan Masalah"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Rumusan Masalah belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "batasan-masalah",
+      "level": 2,
+      "number": "1.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Batasan Masalah"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Batasan Masalah belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "tujuan",
+      "level": 2,
+      "number": "1.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Tujuan"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Tujuan belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "manfaat",
+      "level": 2,
+      "number": "1.5",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Manfaat"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Manfaat belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-bab2-landasan-teori",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB II. LANDASAN TEORI"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "studi-literatur",
+      "level": 2,
+      "number": "2.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Studi Literatur"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Studi Literatur belum ditulis. Ringkasan penelitian terdahulu akan mengacu pada Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:studi-literatur",
+          "value": "2.1"
+        },
+        {
+          "type": "text",
+          "value": ".]"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:studi-literatur",
+      "number": "2.1",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Ringkasan Studi Literatur"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Peneliti (Tahun)"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Metode"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Temuan Utama"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Keterbatasan"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "[Belum diisi]"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Belum diisi]"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Belum diisi]"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Belum diisi]"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "dasar-teori",
+      "level": 2,
+      "number": "2.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Dasar Teori"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Dasar Teori belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "teori-utama-1",
+      "level": 3,
+      "number": "2.2.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "[Teori Utama 1]"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Uraian Teori Utama 1 belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "teori-utama-2",
+      "level": 3,
+      "number": "2.2.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "[Teori Utama 2]"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Uraian Teori Utama 2 belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "teori-utama-3",
+      "level": 3,
+      "number": "2.2.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "[Teori Utama 3]"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Uraian Teori Utama 3 belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-bab3-metodologi",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB III. METODOLOGI PENELITIAN"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "waktu-dan-tempat-penelitian",
+      "level": 2,
+      "number": "3.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Waktu dan Tempat Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Waktu dan tempat penelitian belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "tahapan-penelitian",
+      "level": 2,
+      "number": "3.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Tahapan Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Alur tahapan penelitian eksploratori belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "pengumpulan-dan-penyusunan-data",
+      "level": 2,
+      "number": "3.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Pengumpulan dan Penyusunan Data"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Pengumpulan data, peran sistem pendukung NexLeads, seleksi 5 prospek independen, "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "frozen snapshot"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", dan dokumentasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "datasheet"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "desain-eksperimen-context-ablation",
+      "level": 2,
+      "number": "3.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Desain Eksperimen "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Context Ablation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Taksonomi enam blok konteks ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "P"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Ca"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Co"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Ct"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "I"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "B"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), konfigurasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "E0"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " sampai "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "E6"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", kontrol "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "anti-leakage"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", dan protokol generasi pada satu LLM belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "protokol-evaluasi-praktisi-dan-audit-klaim",
+      "level": 2,
+      "number": "3.5",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Protokol Evaluasi Praktisi dan Audit Klaim"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Protokol evaluasi praktisi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "condition-blinded"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dalam batas 15 sampai 30 menit, "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "dry-run"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " internal, dan audit klaim dua kerangka oleh peneliti belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "rencana-analisis-data",
+      "level": 2,
+      "number": "3.6",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Rencana Analisis Data"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Rencana analisis deskriptif ordinal berpasangan pada 5 prospek, ringkasan kesepakatan penilai, ringkasan faktualitas, dan opsi inferensial kondisional belum ditulis.]"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-bab4-jadwal",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB IV. JADWAL PENELITIAN"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "[Draft kosong: Jadwal Penelitian belum ditulis. Templat tabel jadwal tersedia pada Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:jadwal-penelitian",
+          "value": "4.1"
+        },
+        {
+          "type": "text",
+          "value": ".]"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:jadwal-penelitian",
+      "number": "4.1",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Jadwal Penelitian Tugas Akhir"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "No"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kegiatan"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "[B1]"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "[B2]"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "[B3]"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "[B4]"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "[B5]"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "[B6]"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "1"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Tahap 1: Studi Literatur dan Penyusunan Proposal]"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "2"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Tahap 2: Konfirmasi Mitra, Produk, dan Model LLM]"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "3"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Tahap 3: Konstruksi "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Frozen Snapshot"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " dan "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Dry-Run"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " Internal]"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "4"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Tahap 4: Generasi Email "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "E0"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": " sampai "
+            },
+            {
+              "type": "italic",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "E6"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "value": ", Evaluasi Praktisi, dan Audit Klaim]"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "5"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "[Tahap 5: Analisis Data dan Penulisan Laporan Skripsi]"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ]
+    }
+  ],
+  "bibliography": [],
+  "evidences": {}
+}

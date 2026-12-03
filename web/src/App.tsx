@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DocumentPaper } from "./components/DocumentPaper";
 import { PdfEvidenceInspector } from "./components/PdfEvidenceInspector";
 import { TocDrawer } from "./components/TocDrawer";
@@ -48,6 +48,8 @@ export const App: React.FC = () => {
   const [tocOpen, setTocOpen] = useState<boolean>(false);
   const [activeSelection, setActiveSelection] =
     useState<ActiveCitationSelection | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const tocBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const activeDoc = useMemo(
     () => (activeSlug ? loadSyncedDocument(activeSlug) : null),
@@ -77,9 +79,26 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   }, []);
 
+  const handleCloseEvidence = useCallback(() => {
+    setActiveSelection(null);
+    requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const handleCloseToc = useCallback(() => {
+    setTocOpen(false);
+    requestAnimationFrame(() => {
+      tocBtnRef.current?.focus();
+    });
+  }, []);
+
   const handleSelectCitation = useCallback(
     (instanceId: string, evidenceIds: string[]) => {
       if (evidenceIds.length === 0) return;
+      if (document.activeElement instanceof HTMLElement) {
+        lastTriggerRef.current = document.activeElement;
+      }
       setActiveSelection((prev) => {
         if (prev && prev.instanceId === instanceId) {
           return null;
@@ -98,15 +117,15 @@ export const App: React.FC = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (tocOpen) {
-          setTocOpen(false);
+          handleCloseToc();
         } else if (activeSelection) {
-          setActiveSelection(null);
+          handleCloseEvidence();
         }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [tocOpen, activeSelection]);
+  }, [tocOpen, activeSelection, handleCloseToc, handleCloseEvidence]);
 
   const isSplit = Boolean(activeSelection && activeDoc);
 
@@ -145,6 +164,7 @@ export const App: React.FC = () => {
         <div className="top-bar-right">
           {activeDoc && (
             <button
+              ref={tocBtnRef}
               type="button"
               className={`toolbar-btn${tocOpen ? " is-active" : ""}`}
               aria-expanded={tocOpen}
@@ -160,6 +180,7 @@ export const App: React.FC = () => {
               target="_blank"
               rel="noreferrer"
               className="toolbar-btn"
+              title="Buka PDF hasil kompilasi LaTeX sebagai acuan cetak"
             >
               <span>PDF LaTeX</span>
             </a>
@@ -179,7 +200,8 @@ export const App: React.FC = () => {
       <TocDrawer
         open={tocOpen}
         entries={activeDoc?.toc ?? []}
-        onClose={() => setTocOpen(false)}
+        frontmatter={activeDoc?.frontmatter}
+        onClose={handleCloseToc}
       />
 
       <main
@@ -213,7 +235,7 @@ export const App: React.FC = () => {
                 prev ? { ...prev, activeIndex: idx } : null
               )
             }
-            onClose={() => setActiveSelection(null)}
+            onClose={handleCloseEvidence}
           />
         )}
       </main>

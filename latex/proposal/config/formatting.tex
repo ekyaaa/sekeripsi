@@ -4,6 +4,11 @@
 \setstretch{1.43}
 \emergencystretch=1.5em
 
+% Pencegahan baris yatim/janda dan heading terpisah dari paragraf
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
 % Nomor halaman kanan atas pada isi (hal. 6..N) & bawah tengah pada halaman depan (hal. 2..5)
 \fancypagestyle{bodypage}{
     \fancyhf{}
@@ -24,7 +29,7 @@
     citecolor=black,
     urlcolor=black,
     filecolor=black,
-    hidelinks=true,
+    hidelinks,
     pdftitle={Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model},
     pdfauthor={Ekya Muhammad Hasfi Fadlilurrahman}
 }

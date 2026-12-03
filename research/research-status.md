@@ -1,6 +1,6 @@
 # Research Status, Audit Konsistensi, & Kesiapan Bertingkat
 
-Terakhir diperbarui: `2026-12-03` (pasca-penyelesaian **Prompt 6C: Evidence Synthesis & Methodology Finalization**, berbasis keputusan pengguna `2026-12-03` untuk studi eksploratori `N = 5` kasus prospek).
+Terakhir diperbarui: `2026-12-04` (pasca-penyelesaian **Prompt 7A: Proposal Template & Interactive Citation Preview** di atas desain eksploratori `N = 5` Prompt 6C tanpa mengubah metodologi riset).
 
 ## 1. Status Umum Repositori & Hitungan Korpus Aktual
 
@@ -12,8 +12,8 @@ Terakhir diperbarui: `2026-12-03` (pasca-penyelesaian **Prompt 6C: Evidence Synt
 | Evidence matrix (`research/synthesis/evidence-matrix.md`) | `VERIFIED` (**202 baris `VERIFIED`, 0 `PENDING`**) | 202/202 lolos cek struktural & `pypdf` exact match; **72 kutipan inti aktif** lintas 41 artikel diaudit ulang pada tingkat paragraf PDF selama Prompt 6C (plus verifikasi visual PNG untuk pindaian/OCR ID `87` p. 2 & ID `91` pp. 2, 4, 5). Pemetaan bukti aktif 6C vs histori/opsi kondisional telah ditambahkan. |
 | Sintesis & research gap (`research/synthesis/research-gap.md`) | `VERIFIED` (sintesis) / `PROPOSED` (posisi) | Sintesis tematik 44 full-text, matriks `klaim -> evidence_id -> implikasi desain -> batas transfer`, pembanding terdekat, kontra-bukti, & gap eksploratori sempit selesai diselaraskan. |
 | Templat artefak kosong (`research/templates/`) | `READY` (kosong) | 3 templat kosong siap pakai tanpa data fiktif: `datasheet-template.md`, `evaluator-rating-form.csv`, `claim-audit-sheet.csv`. |
-| Naskah proposal (`latex/proposal/`) | `INACTIVE` (scaffold kosong) | `document.json` tetap `"active": false` / `"status": "inactive"`; `references.bib` 0 entri; `citations-evidence.json` = `{}`. |
-| Web preview (`web/`) | `READY` (empty state) | `web/src/generated/index.json` = `{"documents": []}`. |
+| Naskah proposal (`latex/proposal/`) | `READY` (template kosong aktif) | Template kosong **Proposal Skripsi Penelitian** (`BAB III. METODOLOGI PENELITIAN`, `BAB IV. JADWAL PENELITIAN`, heading konsisten 6C, semua placeholder tanpa isi substansi/nama pejabat rekaan) aktif secara teknis untuk pratinjau (`active: true`, `academicStatus: draft-template`), terkompilasi ke `output/proposal/main.pdf` (10 hal.), `references.bib` 0 entri, `citations-evidence.json` = `{}`. |
+| Web preview (`web/`) | `READY` (template preview aktif) | Tersinkronisasi dengan `latex/proposal/` (`web/src/generated/index.json` memuat `proposal` berstatus akademik `Draf Template Kosong (Belum Disahkan)`), `PDF LaTeX` terhubung ke `output/proposal/main.pdf`, 0 PDF artikel disalin saat belum ada sitasi, fitur klik sitasi & text-layer PDF.js terverifikasi via fixture terisolasi yang sudah dibersihkan. |
 
 ## 2. Daftar Keputusan `DECIDED`, Pilihan Teknis `PROPOSED`, dan Item `PENDING`
 
@@ -37,7 +37,7 @@ Terakhir diperbarui: `2026-12-03` (pasca-penyelesaian **Prompt 6C: Evidence Synt
 | Tingkat Kesiapan | Putusan | Alasan & Prasyarat Minimum |
 | :--- | :---: | :--- |
 | **(a) Diskusi dengan pembimbing / penulisan draft Latar Belakang** | **SIAP** | Arah riset, 3 RQ, sintesis 44 PDF lokal terverifikasi (202 kutipan, 0 celah korpus kritis), pembanding terdekat (SDR-Arena, AuPEL, SalesLLM, AI-Salesman), kontra-bukti, dan batasan studi sudah sinkron sepenuhnya. Tidak perlu batch literatur tambahan. |
-| **(b) Penulisan draft Proposal lengkap (dengan placeholder eksplisit)** | **SIAP (menunggu instruksi eksplisit aktivasi)** | Seluruh Bab I-III secara metodologis sudah konsisten untuk desain eksploratori `N = 5` dengan placeholder jujur untuk produk `P`, model LLM, identitas PT mitra kedua, bobot WSM, dan identitas pembimbing. `latex/proposal/` **tetap `inactive`** sampai pengguna memberi instruksi eksplisit (Prompt 7). |
+| **(b) Penulisan draft Proposal lengkap (dengan placeholder eksplisit)** | **SIAP (template kosong siap diisi pada Prompt 7B)** | Template kosong LaTeX (`latex/proposal/`), kompilasi `output/proposal/main.pdf`, dan pratinjau web interaktif + inspektor bukti PDF sudah terverifikasi siap pakai (Prompt 7A). Substansi BAB I-IV belum ditulis dan siap dimulai pada Prompt 7B dengan placeholder jujur untuk produk `P`, model LLM, identitas PT mitra kedua, bobot WSM, dan identitas pembimbing/pejabat. |
 | **(c) Proposal resmi untuk diseminarkan/disahkan** | **BELUM SIAP** | Memerlukan: (1) persetujuan dosen pembimbing atas desain eksploratori `N = 5`, 3 RQ, tidak adanya pilot eksternal besar, dan pendekatan analisis deskriptif berpasangan; (2) konfirmasi tertulis mitra (Venturo & mitra kedua) mengenai kesediaan, kompetensi evaluator, COI, dan produk `P`; serta (3) kelengkapan format administratif Polinema (nama pembimbing/penguji, jadwal, syarat hipotesis kampus). |
 | **(d) Eksekusi eksperimen utama (generasi 35 email & rating)** | **BELUM SIAP** | Memerlukan seluruh syarat (c) plus: (1) spesifikasi produk `P` + `prohibited_claims` & konfigurasi kampanye/ICP/WSM dikunci; (2) 1 model LLM (`DeepSeek` atau `Gemini`) + versi/API/kebijakan data terverifikasi dan terkunci; (3) izin/ToS sumber & *informed consent*/NDA selesai; (4) *dry-run* internal pada 1-2 kasus sintetis/non-utama selesai untuk mengunci rubrik, dimensi sekunder, dan *full* vs *partial overlap* dalam 15-30 menit; serta (5) 5 perusahaan prospek nyata dengan `Co/Ct/B` terverifikasi berhasil dibekukan (*frozen snapshot* + *Datasheet*). |
 

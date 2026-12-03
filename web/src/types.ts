@@ -3,6 +3,8 @@ export interface DocumentIndexEntry {
   title: string;
   shortTitle: string;
   type: string;
+  academicStatus?: string | null;
+  academicStatusLabel?: string | null;
   order: number;
   sourceHash: string;
   citationCount: number;
@@ -19,6 +21,8 @@ export interface DocumentMeta {
   title: string;
   shortTitle: string;
   type: string;
+  academicStatus?: string | null;
+  academicStatusLabel?: string | null;
   layoutPreset?: string;
   author: string;
   nim?: string;
@@ -60,6 +64,7 @@ export interface OfficialSigner {
 
 export interface ApprovalPageData {
   examDate: string;
+  draftNotice?: string | null;
   approvers: ApprovalPerson[];
   kajur: OfficialSigner;
   kaprodi: OfficialSigner;
@@ -70,7 +75,15 @@ export interface DocumentFrontmatter {
   hasTocPage: boolean;
   hasListOfFiguresPage: boolean;
   hasListOfTablesPage: boolean;
+  coverTitleNodes?: InlineNode[] | null;
   approval?: ApprovalPageData | null;
+}
+
+export interface CompiledPagination {
+  source: string;
+  totalPages?: number | null;
+  frontmatterPages: Record<string, string>;
+  idToPage: Record<string, string>;
 }
 
 export type InlineNode =
@@ -155,6 +168,7 @@ export interface SyncedDocument {
   sourceHash: string;
   citationStyle?: string;
   frontmatter?: DocumentFrontmatter;
+  compiledPagination?: CompiledPagination | null;
   toc: TocEntry[];
   figures?: CaptionListEntry[];
   tables?: CaptionListEntry[];

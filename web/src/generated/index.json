@@ -1,3 +1,17 @@
 {
-  "documents": []
+  "documents": [
+    {
+      "slug": "proposal",
+      "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
+      "shortTitle": "Proposal Skripsi",
+      "type": "proposal",
+      "academicStatus": "draft-template",
+      "academicStatusLabel": "Draf Template Kosong (Belum Disahkan)",
+      "order": 1,
+      "sourceHash": "24cfb9ad404f23ce",
+      "citationCount": 0,
+      "evidenceCount": 0,
+      "compiledPdfUrl": "/compiled/proposal.pdf"
+    }
+  ]
 }

@@ -1,7 +1,9 @@
 {
   "slug": "proposal",
-  "active": false,
-  "status": "inactive",
+  "active": true,
+  "status": "active",
+  "academicStatus": "draft-template",
+  "academicStatusLabel": "Draf Template Kosong (Belum Disahkan)",
   "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
   "shortTitle": "Proposal Skripsi",
   "type": "proposal",

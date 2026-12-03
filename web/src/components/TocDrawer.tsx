@@ -1,13 +1,19 @@
 import React, { useEffect, useRef } from "react";
-import type { TocEntry } from "../types";
+import type { DocumentFrontmatter, TocEntry } from "../types";
 
 interface TocDrawerProps {
   open: boolean;
   entries: TocEntry[];
+  frontmatter?: DocumentFrontmatter;
   onClose: () => void;
 }
 
-export const TocDrawer: React.FC<TocDrawerProps> = ({ open, entries, onClose }) => {
+export const TocDrawer: React.FC<TocDrawerProps> = ({
+  open,
+  entries,
+  frontmatter,
+  onClose,
+}) => {
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -40,6 +46,34 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({ open, entries, onClose }) 
           </button>
         </div>
         <ul className="toc-list">
+          {frontmatter?.hasApprovalPage && (
+            <li>
+              <a href="#halaman-pengesahan" className="toc-link level-1" onClick={onClose}>
+                <span>HALAMAN PENGESAHAN</span>
+              </a>
+            </li>
+          )}
+          {frontmatter?.hasTocPage && (
+            <li>
+              <a href="#daftar-isi" className="toc-link level-1" onClick={onClose}>
+                <span>DAFTAR ISI</span>
+              </a>
+            </li>
+          )}
+          {frontmatter?.hasListOfFiguresPage && (
+            <li>
+              <a href="#daftar-gambar" className="toc-link level-1" onClick={onClose}>
+                <span>DAFTAR GAMBAR</span>
+              </a>
+            </li>
+          )}
+          {frontmatter?.hasListOfTablesPage && (
+            <li>
+              <a href="#daftar-tabel" className="toc-link level-1" onClick={onClose}>
+                <span>DAFTAR TABEL</span>
+              </a>
+            </li>
+          )}
           {entries.map((entry) => (
             <li key={entry.id}>
               <a

@@ -1,14 +1,16 @@
 \documentclass[12pt,a4paper]{article}
 
-% Scaffold Format Proposal Polinema (A4, Margin 3.17/3.20/2.80/3.12cm, Times 12pt, 1.5 spasi, biblatex-apa)
-% Status naskah: INACTIVE / DRAFT KOSONG (isi bab belum ditulis)
+% Template Proposal Skripsi Penelitian Polinema
+% Acuan layout visual: docs/templates/contoh proposal 1.pdf (A4, body 3.17/3.20/2.80/3.12cm, Times-compatible 12pt, 1.5 spasi, biblatex-apa)
+% Acuan penamaan bab penelitian: BAB III. METODOLOGI PENELITIAN & BAB IV. JADWAL PENELITIAN
+% Status akademik: DRAF TEMPLATE KOSONG (BELUM DISAHKAN)
 \input{config/packages.tex}
 \input{config/formatting.tex}
 \input{config/commands.tex}
 
 \begin{document}
 
-% ==================== HALAMAN 1: COVER (MARGIN KIRI 4CM, JUDUL 18PT TITLE CASE) ====================
+% ==================== HALAMAN 1: SAMPUL / COVER (MARGIN KIRI 4CM, JUDUL 18PT TITLE CASE) ====================
 \newgeometry{left=4.00cm,right=3.20cm,top=3.07cm,bottom=3.12cm,headheight=15pt,footskip=1.25cm}
 \begin{titlepage}
     \thispagestyle{empty}
@@ -39,47 +41,52 @@
     {\fontsize{14}{20}\selectfont\bfseries 2026\par}
 \end{titlepage}
 
-% Penomoran Arab berlanjut mulai halaman 2 (sesuai template contoh proposal 1.pdf)
+% Penomoran Arab berlanjut mulai halaman 2 (sesuai docs/templates/contoh proposal 1.pdf)
 \pagenumbering{arabic}
 \setcounter{page}{2}
 \pagestyle{frontpage}
 
 % WEB_SKIP_START
-% ==================== HALAMAN 2: HALAMAN PENGESAHAN ====================
+% ==================== HALAMAN 2: HALAMAN PENGESAHAN (DRAF BELUM DISAHKAN) ====================
 \begin{center}
     {\fontsize{14}{18}\selectfont\bfseries HALAMAN PENGESAHAN\par}
     \vspace{0.25cm}
     {\fontsize{14}{20}\selectfont\bfseries ANALISIS KONTRIBUSI INFORMASI KONTEKSTUAL TERHADAP KUALITAS PESAN PENAWARAN B2B MENGGUNAKAN \textit{CONTEXT ABLATION} PADA \textit{LARGE LANGUAGE MODEL}\par}
-    \vspace{0.8cm}
+    \vspace{0.65cm}
     {\fontsize{12}{16}\selectfont\bfseries Disusun oleh:\par}
     \vspace{0.1cm}
     {\fontsize{12}{16}\selectfont\bfseries Ekya Muhammad Hasfi Fadlilurrahman \quad NIM. 2341720111\par}
-    \vspace{0.8cm}
+    \vspace{0.65cm}
     {\fontsize{12}{16}\selectfont\bfseries Proposal Skripsi ini telah diuji pada tanggal [Tanggal Ujian]\par}
     \vspace{0.15cm}
     {\fontsize{12}{16}\selectfont\bfseries Disetujui oleh:\par}
 \end{center}
 
-\vspace{0.8cm}
+\vspace{0.65cm}
 \noindent
 \begin{tabularx}{\textwidth}{@{}l l X r@{}}
-1. & Pembimbing & : [Nama Pembimbing Utama] & \\
-   & Utama      & \phantom{: }NIP. [NIP Pembimbing Utama] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\[0.5cm]
-2. & Pembahas I & : [Nama Pembahas I] & \\
-   &            & \phantom{: }NIP. [NIP Pembahas I] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\[0.5cm]
-3. & Pembahas II & : [Nama Pembahas II] & \\
+1. & Pembimbing & : \underline{[Nama Pembimbing Utama]} & \\
+   & Utama      & \phantom{: }NIP. [NIP Pembimbing Utama] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\[0.45cm]
+2. & Pembahas I & : \underline{[Nama Pembahas I]} & \\
+   &            & \phantom{: }NIP. [NIP Pembahas I] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\[0.45cm]
+3. & Pembahas II & : \underline{[Nama Pembahas II]} & \\
    &             & \phantom{: }NIP. [NIP Pembahas II] & \ldots\ldots\ldots\ldots\ldots\ldots\ldots \\
 \end{tabularx}
 
-\vspace{0.8cm}
+\vspace{0.65cm}
 \begin{center}
-Mengetahui,\\[0.5cm]
+Mengetahui,\\[0.45cm]
 \begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
 Ketua Jurusan & Ketua Program Studi \\
-Teknologi Informasi & Teknik Informatika \\[2.0cm]
-Mungki Astiningrum, S.T., M.Kom. & Dr. Ely Setyo Astuti, ST., MT. \\
-NIP. 197710302005012001 & NIP. 197605152009122001
+Teknologi Informasi & Teknik Informatika \\[1.8cm]
+\underline{[Nama Ketua Jurusan]} & \underline{[Nama Ketua Program Studi]} \\
+NIP. [NIP Ketua Jurusan] & NIP. [NIP Ketua Program Studi]
 \end{tabularx}
+\end{center}
+
+\vfill
+\begin{center}
+    {\fontsize{10}{13}\selectfont\textit{[Status naskah: Draf template kosong untuk konsultasi (belum disahkan)]}\par}
 \end{center}
 
 \newpage
@@ -115,9 +122,20 @@ NIP. 197710302005012001 & NIP. 197605152009122001
 \input{sections/04-jadwal.tex}
 
 % ==================== DAFTAR PUSTAKA (SPASI GANDA, HANGING INDENT 1.27CM) ====================
-\begingroup
-\doublespacing
-\printbibliography[heading=polinemabib,title={DAFTAR PUSTAKA}]
-\endgroup
+\ifhasactivecitations
+    \begingroup
+    \doublespacing
+    \printbibliography[heading=polinemabib,title={DAFTAR PUSTAKA}]
+    \endgroup
+\else
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{DAFTAR PUSTAKA}
+    \begin{center}
+        {\fontsize{14}{17}\selectfont\bfseries DAFTAR PUSTAKA\par}
+    \end{center}
+    \vspace{6pt}
+    \noindent\textit{[Draft kosong: belum ada referensi aktif yang disitasi. Daftar pustaka gaya APA dengan hanging indent 1,27 cm dan spasi ganda akan tampil otomatis setelah sitasi berbasis PDF lokal ditambahkan.]}
+\fi
 
 \end{document}

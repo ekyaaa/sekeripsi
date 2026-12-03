@@ -160,6 +160,7 @@ def extract_document_body(full_tex: str) -> str:
     body = full_tex[start + len(r"\begin{document}") : end] if start != -1 and end != -1 else full_tex
     body = re.sub(r"\\begin\{titlepage\}.*?\\end\{titlepage\}", "", body, flags=re.DOTALL)
     body = re.sub(r"% WEB_SKIP_START.*?% WEB_SKIP_END", "", body, flags=re.DOTALL)
+    body = re.sub(r"\\ifhasactivecitations.*?\\fi", "", body, flags=re.DOTALL)
     for directive in [
         r"\\cleardoublepage",
         r"\\newpage",
@@ -175,7 +176,11 @@ def extract_document_body(full_tex: str) -> str:
         r"\\restoregeometry",
         r"\\begingroup",
         r"\\endgroup",
+        r"\\singlespacing",
         r"\\doublespacing",
+        r"\\small\b",
+        r"\\footnotesize\b",
+        r"\\renewcommand\{\\arraystretch\}\{[^}]*\}",
         r"\\printbibliography(?:\[[^\]]*\])?",
         r"\\thispagestyle\{[^}]*\}",
         r"\\pagestyle\{[^}]*\}",
@@ -363,31 +368,49 @@ def parse_latex_table(
 
     # Extract content inside tabular / tabularx / longtable
     inner = raw_table
-    tab_match = re.search(r"\\begin\{(?:tabularx|tabular|longtable)\}", raw_table)
+    tab_env = ""
+    tab_match = re.search(r"\\begin\{(tabularx|tabular|longtable)\}", raw_table)
     if tab_match:
+        tab_env = tab_match.group(1)
         pos = tab_match.end()
-        # Skip {width} and {colspec} brace groups
-        for _ in range(2):
+        # tabularx has {width}{colspec}; tabular and longtable have {colspec}
+        skip_groups = 2 if tab_env == "tabularx" else 1
+        for _ in range(skip_groups):
             grp = read_balanced(raw_table, pos)
             if grp:
                 pos = grp[1]
-        end_m = re.search(r"\\end\{(?:tabularx|tabular|longtable)\}", raw_table[pos:])
+        end_m = re.search(rf"\\end\{{{tab_env}\}}", raw_table[pos:])
         inner = raw_table[pos : pos + end_m.start()] if end_m else raw_table[pos:]
 
     headers: List[List[dict]] = []
     rows: List[List[List[dict]]] = []
 
-    mid_idx = inner.find(r"\midrule")
-    top_idx = inner.find(r"\toprule")
-    bot_idx = inner.find(r"\bottomrule")
-
     header_part = ""
     body_part = inner
-    if mid_idx != -1:
-        header_start = top_idx + len(r"\toprule") if top_idx != -1 else 0
-        header_part = inner[header_start:mid_idx]
-        body_end = bot_idx if bot_idx != -1 else len(inner)
-        body_part = inner[mid_idx + len(r"\midrule") : body_end]
+    if tab_env == "longtable" and r"\endfirsthead" in inner:
+        first_head_idx = inner.find(r"\endfirsthead")
+        raw_head = inner[:first_head_idx]
+        # Remove \caption{...} and \label{...} line inside longtable header
+        raw_head = re.sub(r"\\caption\s*\{[^}]*\}", "", raw_head)
+        raw_head = re.sub(r"\\label\s*\{[^}]*\}", "", raw_head)
+        raw_head = raw_head.replace(r"\hline", "").strip()
+        head_rows = [r.strip() for r in re.split(r"\\\\", raw_head) if r.strip()]
+        header_part = head_rows[-1] if head_rows else ""
+
+        for marker in (r"\endlastfoot", r"\endfoot", r"\endhead"):
+            m_idx = inner.find(marker)
+            if m_idx != -1:
+                body_part = inner[m_idx + len(marker) :]
+                break
+    else:
+        mid_idx = inner.find(r"\midrule")
+        top_idx = inner.find(r"\toprule")
+        bot_idx = inner.find(r"\bottomrule")
+        if mid_idx != -1:
+            header_start = top_idx + len(r"\toprule") if top_idx != -1 else 0
+            header_part = inner[header_start:mid_idx]
+            body_end = bot_idx if bot_idx != -1 else len(inner)
+            body_part = inner[mid_idx + len(r"\midrule") : body_end]
 
     if header_part.strip():
         h_clean = header_part.replace(r"\addlinespace", "").replace(r"\hline", "").strip()
@@ -687,12 +710,129 @@ def parse_blocks(body: str, cite_order: List[str], chapter_numbered: bool = Fals
     return blocks, toc
 
 
+def strip_latex_inline_wrappers(text: str) -> str:
+    """Strip simple formatting commands like \\underline{...} or \\textit{...} to plain text."""
+    prev = None
+    cur = text
+    while prev != cur:
+        prev = cur
+        cur = re.sub(r"\\(?:underline|textit|textbf|emph|texttt)\{([^{}]*)\}", r"\1", cur)
+    return re.sub(r"\s+", " ", cur).strip()
+
+
+def validate_manifest_consistency(manifest: dict, raw_entry_tex: str, slug: str) -> List[str]:
+    """Verify key manifest fields do not silently drift from main.tex titlepage."""
+    errors: List[str] = []
+    for req in ("slug", "title", "entry"):
+        if not manifest.get(req):
+            errors.append(f"[{slug}] document.json missing required field '{req}'.")
+
+    tp_m = re.search(r"\\begin\{titlepage\}(.*?)\\end\{titlepage\}", raw_entry_tex, flags=re.DOTALL)
+    if not tp_m:
+        return errors
+
+    tp_plain = strip_latex_inline_wrappers(strip_comments(tp_m.group(1)))
+    tp_norm = re.sub(r"\s+", " ", tp_plain).lower()
+
+    title = str(manifest.get("title", "")).strip()
+    if title and re.sub(r"\s+", " ", title).lower() not in tp_norm:
+        errors.append(
+            f"[{slug}] Metadata drift: document.json 'title' does not match main.tex titlepage."
+        )
+
+    author = str(manifest.get("author", "")).strip()
+    if author and author.lower() not in tp_norm:
+        errors.append(
+            f"[{slug}] Metadata drift: document.json 'author' ('{author}') not found in main.tex titlepage."
+        )
+
+    nim = str(manifest.get("nim", "")).strip()
+    if nim and nim not in tp_plain:
+        errors.append(
+            f"[{slug}] Metadata drift: document.json 'nim' ('{nim}') not found in main.tex titlepage."
+        )
+
+    year = manifest.get("year")
+    if year is not None and str(year) not in tp_plain:
+        errors.append(
+            f"[{slug}] Metadata drift: document.json 'year' ('{year}') not found in main.tex titlepage."
+        )
+
+    return errors
+
+
+def parse_compiled_pagination(compiled_dir: Path, compiled_pdf: Path) -> Optional[dict]:
+    """Read exact compiled page numbers from LaTeX .aux and .toc files alongside main.pdf."""
+    aux_path = compiled_dir / "main.aux"
+    toc_path = compiled_dir / "main.toc"
+    if not aux_path.is_file() and not toc_path.is_file():
+        return None
+
+    id_to_page: Dict[str, str] = {}
+    frontmatter_pages: Dict[str, str] = {}
+
+    if aux_path.is_file():
+        aux_text = aux_path.read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r"\\newlabel\{([^}]+)\}\{\{[^}]*\}\{([^}]+)\}", aux_text):
+            lbl = m.group(1).strip()
+            pg = m.group(2).strip()
+            id_to_page[lbl] = pg
+            id_to_page[slugify(lbl)] = pg
+
+    if toc_path.is_file():
+        toc_text = toc_path.read_text(encoding="utf-8", errors="replace")
+        for line in toc_text.splitlines():
+            m = re.search(r"\\contentsline\s*\{section\}\{(.+?)\}\{([^}]+)\}", line)
+            if not m:
+                continue
+            raw_title = m.group(1)
+            pg = m.group(2).strip()
+            plain = strip_latex_inline_wrappers(
+                re.sub(r"\\numberline\s*\{[^}]*\}", "", raw_title)
+            ).upper()
+            if plain == "DAFTAR ISI":
+                frontmatter_pages["toc"] = pg
+            elif plain == "DAFTAR GAMBAR":
+                frontmatter_pages["lof"] = pg
+            elif plain == "DAFTAR TABEL":
+                frontmatter_pages["lot"] = pg
+            elif plain == "DAFTAR PUSTAKA":
+                frontmatter_pages["daftarPustaka"] = pg
+                id_to_page["daftar-pustaka-heading"] = pg
+
+    total_pages: Optional[int] = None
+    try:
+        from pypdf import PdfReader
+
+        total_pages = len(PdfReader(str(compiled_pdf)).pages)
+    except Exception:
+        total_pages = None
+
+    return {
+        "source": "latex",
+        "totalPages": total_pages,
+        "frontmatterPages": frontmatter_pages,
+        "idToPage": id_to_page,
+    }
+
+
 def parse_frontmatter_from_tex(main_tex_raw: str) -> dict:
     """Detect frontmatter pages (Approval, TOC, LOF, LOT) directly from main.tex."""
     has_approval = "HALAMAN PENGESAHAN" in main_tex_raw
     has_toc = r"\tableofcontents" in main_tex_raw
     has_lof = r"\listoffigures" in main_tex_raw
     has_lot = r"\listoftables" in main_tex_raw
+
+    cover_title_nodes: Optional[List[dict]] = None
+    tp_m = re.search(r"\\begin\{titlepage\}(.*?)\\end\{titlepage\}", main_tex_raw, flags=re.DOTALL)
+    if tp_m:
+        title_m = re.search(
+            r"\\fontsize\{18\}\{[^}]+\}\\selectfont\\bfseries\s+(.+?)\\par",
+            tp_m.group(1),
+            flags=re.DOTALL,
+        )
+        if title_m:
+            cover_title_nodes = tokenize_inline(title_m.group(1).strip(), [], {})
 
     approval_data = None
     if has_approval:
@@ -701,37 +841,43 @@ def parse_frontmatter_from_tex(main_tex_raw: str) -> dict:
 
         def extract_approver(idx_num: str, default_role: str) -> dict:
             name_m = re.search(
-                rf"{idx_num}\.\s*&[^&]+&\s*:\s*([^&\n\\]+)",
+                rf"{idx_num}\.\s*&[^&]+&\s*:\s*([^&\n]+)",
                 main_tex_raw,
             )
             nip_m = re.search(
                 rf"{idx_num}\.\s*&.*?\n[^&]*&[^&]*&\s*(?:\\phantom\{{[^}}]*\}})?NIP\.\s*([^&\n\\]+)",
                 main_tex_raw,
             )
+            raw_name = name_m.group(1).strip() if name_m else f"[Nama {default_role}]"
+            clean_name = strip_latex_inline_wrappers(raw_name.split(r"\\")[0].strip())
             return {
                 "number": idx_num,
                 "role": default_role,
-                "name": name_m.group(1).strip() if name_m else f"[Nama {default_role}]",
+                "name": clean_name or f"[Nama {default_role}]",
                 "nip": nip_m.group(1).strip() if nip_m else f"[NIP {default_role}]",
             }
 
-        kajur_name = "Mungki Astiningrum, S.T., M.Kom."
-        kajur_nip = "197710302005012001"
-        kaprodi_name = "Dr. Ely Setyo Astuti, ST., MT."
-        kaprodi_nip = "197605152009122001"
+        kajur_name = "[Nama Ketua Jurusan]"
+        kajur_nip = "[NIP Ketua Jurusan]"
+        kaprodi_name = "[Nama Ketua Program Studi]"
+        kaprodi_nip = "[NIP Ketua Program Studi]"
 
         sign_m = re.search(
-            r"Teknologi Informasi\s*&\s*Teknik Informatika\s*\\\\\[[^\]]*\]\s*\n\s*([^&\n]+?)\s*&\s*([^\\\n]+?)\s*\\\\\s*\n\s*NIP\.\s*([^&\n]+?)\s*&\s*NIP\.\s*([^\n\\]+)",
+            r"Teknologi Informasi\s*&\s*Teknik Informatika\s*\\\\\[[^\]]*\]\s*\n\s*([^&\n]+?)\s*&\s*([^\n]+?)\s*\\\\\s*\n\s*NIP\.\s*([^&\n]+?)\s*&\s*NIP\.\s*([^\n\\]+)",
             main_tex_raw,
         )
         if sign_m:
-            kajur_name = sign_m.group(1).strip()
-            kaprodi_name = sign_m.group(2).strip()
+            kajur_name = strip_latex_inline_wrappers(sign_m.group(1).strip())
+            kaprodi_name = strip_latex_inline_wrappers(sign_m.group(2).strip())
             kajur_nip = sign_m.group(3).strip()
             kaprodi_nip = sign_m.group(4).strip()
 
+        draft_m = re.search(r"\[(Status naskah:[^\]]+)\]", main_tex_raw)
+        draft_notice = draft_m.group(1).strip() if draft_m else None
+
         approval_data = {
             "examDate": exam_date,
+            "draftNotice": draft_notice,
             "approvers": [
                 extract_approver("1", "Pembimbing Utama"),
                 extract_approver("2", "Pembahas I"),
@@ -756,6 +902,7 @@ def parse_frontmatter_from_tex(main_tex_raw: str) -> dict:
         "hasTocPage": has_toc,
         "hasListOfFiguresPage": has_lof,
         "hasListOfTablesPage": has_lot,
+        "coverTitleNodes": cover_title_nodes,
         "approval": approval_data,
     }
 
@@ -771,7 +918,7 @@ def inline_nodes_to_plain(nodes: List[dict]) -> str:
     return "".join(out).strip()
 
 
-def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
+def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dict, set, List[str]]:
     manifest = json.loads((doc_dir / "document.json").read_text(encoding="utf-8"))
     slug = manifest["slug"]
     entry_file = doc_dir / manifest.get("entry", "main.tex")
@@ -779,6 +926,7 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
     ev_file = doc_dir / manifest.get("evidenceFile", "citations-evidence.json")
 
     raw_entry_tex = entry_file.read_text(encoding="utf-8", errors="replace") if entry_file.exists() else ""
+    sync_errors = validate_manifest_consistency(manifest, raw_entry_tex, slug)
     frontmatter = parse_frontmatter_from_tex(raw_entry_tex)
 
     expanded_tex = expand_inputs(entry_file, doc_dir)
@@ -814,9 +962,11 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
         evidences = raw_ev.get("evidences", raw_ev) if isinstance(raw_ev, dict) else {}
 
     referenced_pdfs: set = set()
-    for ev in evidences.values():
+    for ev_id, ev in evidences.items():
         if isinstance(ev, dict) and ev.get("pdf"):
             referenced_pdfs.add(ev["pdf"])
+        else:
+            sync_errors.append(f"[{slug}] Evidence '{ev_id}' missing required 'pdf' field.")
 
     # Copy Polinema logo if present
     logo_rel = None
@@ -827,16 +977,20 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
         shutil.copy2(logo_src, dst)
         logo_rel = f"/assets/{slug}/polinema-logo.png"
 
-    # Copy compiled LaTeX PDF if present
+    # Copy compiled LaTeX PDF if present (prefer output/<slug>/main.pdf, fallback to doc_dir/main.pdf)
     compiled_pdf_rel = None
-    compiled_src = doc_dir / "main.pdf"
-    if compiled_src.is_file():
+    compiled_pagination = None
+    out_compiled = repo_root / "output" / slug / "main.pdf"
+    local_compiled = doc_dir / "main.pdf"
+    compiled_src = out_compiled if out_compiled.is_file() else (local_compiled if local_compiled.is_file() else None)
+    if compiled_src is not None:
         dst = public_dir / "compiled" / f"{slug}.pdf"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(compiled_src, dst)
         compiled_pdf_rel = f"/compiled/{slug}.pdf"
+        compiled_pagination = parse_compiled_pagination(compiled_src.parent, compiled_src)
 
-    # Sort bibliography alphabetically by author surname (matching plainnat)
+    # Sort bibliography alphabetically by author surname (matching APA/Harvard)
     def bib_sort_key(k: str) -> str:
         entry = bib_entries.get(k, {})
         author = entry.get("author", k).lower()
@@ -876,6 +1030,7 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
         "sourceHash": source_hash,
         "citationStyle": "harvard",
         "frontmatter": frontmatter,
+        "compiledPagination": compiled_pagination,
         "toc": toc,
         "figures": figures,
         "tables": tables,
@@ -885,7 +1040,7 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
         "bibliography": bibliography,
         "evidences": evidences,
     }
-    return payload, referenced_pdfs
+    return payload, referenced_pdfs, sync_errors
 
 
 def is_manifest_active(doc_dir: Path) -> bool:
@@ -958,20 +1113,23 @@ def main() -> int:
     index_items: List[dict] = []
     all_pdfs: set = set()
     active_slugs: set = set()
+    all_errors: List[str] = []
+    pending_payloads: List[Tuple[str, dict]] = []
 
     for doc_dir in doc_dirs:
-        payload, pdfs = sync_document(doc_dir, public_dir)
+        payload, pdfs, doc_errors = sync_document(doc_dir, public_dir, repo_root)
+        all_errors.extend(doc_errors)
         slug = payload["meta"]["slug"]
         active_slugs.add(slug)
-        (out_dir / f"{slug}.json").write_text(
-            json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
+        pending_payloads.append((slug, payload))
         index_items.append(
             {
                 "slug": slug,
                 "title": payload["meta"].get("title", slug),
                 "shortTitle": payload["meta"].get("shortTitle", slug),
                 "type": payload["meta"].get("type", "document"),
+                "academicStatus": payload["meta"].get("academicStatus"),
+                "academicStatusLabel": payload["meta"].get("academicStatusLabel"),
                 "order": payload["meta"].get("order", 99),
                 "sourceHash": payload["sourceHash"],
                 "citationCount": len(payload["bibliography"]),
@@ -980,6 +1138,25 @@ def main() -> int:
             }
         )
         all_pdfs.update(pdfs)
+
+    # Fail closed if any referenced evidence PDF is missing from the protected corpus
+    if all_pdfs:
+        for pdf_name in sorted(all_pdfs):
+            src = articles_pdf_dir / pdf_name
+            if not src.is_file() or src.stat().st_size == 0:
+                all_errors.append(
+                    f"Referenced evidence PDF missing or empty in {args.corpus_dir}: {pdf_name}"
+                )
+
+    if all_errors:
+        for err in all_errors:
+            print(f"SYNC ERROR: {err}", file=sys.stderr)
+        return 1
+
+    for slug, payload in pending_payloads:
+        (out_dir / f"{slug}.json").write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
 
     index_items.sort(key=lambda item: (item["order"], item["slug"]))
     (out_dir / "index.json").write_text(
@@ -994,10 +1171,9 @@ def main() -> int:
         for pdf_name in sorted(all_pdfs):
             src = articles_pdf_dir / pdf_name
             dst = pdf_dir / pdf_name
-            if src.is_file():
-                if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
-                    shutil.copy2(src, dst)
-                    copied += 1
+            if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
+                shutil.copy2(src, dst)
+                copied += 1
 
     skipped_note = f" (skipped inactive: {', '.join(skipped)})" if skipped else ""
     print(f"Synced {len(index_items)} active document(s) to {out_dir} ({copied} PDF(s) updated){skipped_note}.")

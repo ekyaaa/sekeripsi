@@ -29,6 +29,8 @@ function toCompactAlnum(text: string): string {
     .replace(/[^a-z0-9]+/g, "");
 }
 
+type HighlightStatus = "matching" | "matched" | "failed";
+
 interface PdfPageSheetProps {
   pdfDoc: pdfjsLib.PDFDocumentProxy;
   pageNumber: number;
@@ -36,7 +38,7 @@ interface PdfPageSheetProps {
   quoteToMatch: string | null;
   targetWidthPx: number;
   viewportEl: HTMLDivElement | null;
-  onHighlightStatus: (matched: boolean) => void;
+  onHighlightStatus: (status: HighlightStatus) => void;
   registerNode: (pageNumber: number, node: HTMLDivElement | null) => void;
 }
 
@@ -197,14 +199,16 @@ const PdfPageSheet: React.FC<PdfPageSheetProps> = ({
               });
             }
           }
-          onHighlightStatus(matched);
+          onHighlightStatus(matched ? "matched" : "failed");
         }
 
         if (!cancelled) {
           setRendered(true);
         }
       } catch {
-        // Ignore cancellation errors triggered during zoom or source switch
+        if (!cancelled && isTargetPage && quoteToMatch) {
+          onHighlightStatus("failed");
+        }
       }
     }
 
@@ -278,7 +282,8 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
   const [viewportWidth, setViewportWidth] = useState<number>(560);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [highlightFound, setHighlightFound] = useState<boolean>(false);
+  const [highlightStatus, setHighlightStatus] =
+    useState<HighlightStatus>("matching");
   const [retryToken, setRetryToken] = useState<number>(0);
 
   const loadedPdfUrlRef = useRef<string>("");
@@ -334,7 +339,7 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
     async function loadPdf() {
       setStatus("loading");
       setErrorMessage("");
-      setHighlightFound(false);
+      setHighlightStatus("matching");
       setCurrentPage(evidence!.page);
 
       try {
@@ -462,6 +467,7 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
                 {bibEntry?.author ? `${bibEntry.author}` : evidence.citekey}
                 {bibEntry?.year ? ` (${bibEntry.year})` : ""}
                 {bibEntry?.journal ? ` • ${bibEntry.journal}` : ""}
+                {bibEntry?.title ? ` • ${evidence.pdf}` : ""}
               </p>
             </div>
             <button
@@ -507,12 +513,19 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
             <div className="evidence-quote-meta">
               <span>Kutipan Verbatim Terverifikasi</span>
               <span>
-                {highlightFound
-                  ? `Tersorot di Hal. ${evidence.page}`
-                  : `Target Hal. ${evidence.page}`}
+                {highlightStatus === "matched"
+                  ? `Tersorot di text layer (Hal. ${evidence.page})`
+                  : highlightStatus === "failed"
+                    ? `Sorotan text layer tidak cocok (Hal. ${evidence.page})`
+                    : `Mencocokkan text layer Hal. ${evidence.page}...`}
               </span>
             </div>
             &ldquo;{evidence.quote}&rdquo;
+            {highlightStatus === "failed" && (
+              <p className="evidence-highlight-warning" role="status">
+                Pencocokan otomatis text layer PDF.js gagal menyorot kutipan ini pada halaman {evidence.page}. Periksa kutipan secara manual pada halaman target di bawah.
+              </p>
+            )}
           </div>
         </div>
 
@@ -621,7 +634,7 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
                   quoteToMatch={pgNum === evidence.page ? evidence.quote : null}
                   targetWidthPx={targetWidthPx}
                   viewportEl={viewportRef.current}
-                  onHighlightStatus={setHighlightFound}
+                  onHighlightStatus={setHighlightStatus}
                   registerNode={registerPageNode}
                 />
               ))}

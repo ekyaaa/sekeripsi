@@ -371,6 +371,51 @@ class VerifyCitationsRegressionTests(unittest.TestCase):
             self.assertNotEqual(code_fail, 0)
             self.assertFalse(data_fail["ok"])
 
+    def test_active_empty_template_passes_strict_while_missing_evidence_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = self._setup_base_repo(root)
+            pdf1 = "01 - Valid.pdf"
+            (corpus / pdf1).write_bytes(build_minimal_pdf("Valid reference corpus document."))
+            (corpus / "article-list.md").write_text(
+                f"- [x] **01. Valid (2025) - Corpus** - Utama. | **Status:** Tersedia (`{pdf1}`, 1 hal.)\n",
+                encoding="utf-8",
+            )
+
+            doc = root / "latex" / "proposal"
+            doc.mkdir(parents=True, exist_ok=True)
+            (doc / "document.json").write_text(
+                json.dumps(
+                    {
+                        "slug": "proposal",
+                        "active": True,
+                        "status": "active",
+                        "academicStatus": "draft-template",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (doc / "main.tex").write_text(
+                "\\documentclass{article}\\begin{document}[Draft kosong]\\end{document}\n",
+                encoding="utf-8",
+            )
+            (doc / "references.bib").write_text("% empty\n", encoding="utf-8")
+            (doc / "citations-evidence.json").write_text("{}\n", encoding="utf-8")
+
+            code_ok, data_ok = run_verifier(root, "--doc", "proposal", "--strict")
+            self.assertEqual(code_ok, 0)
+            self.assertTrue(data_ok["ok"])
+            self.assertEqual(data_ok["results"][0]["cited_keys_count"], 0)
+
+            # Negative case: citation to unregistered evidence ID must still fail closed
+            (doc / "main.tex").write_text(
+                "\\documentclass{article}\\begin{document}\\citeev{Missing2025}{ev-missing}\\end{document}\n",
+                encoding="utf-8",
+            )
+            code_bad, data_bad = run_verifier(root, "--doc", "proposal", "--strict")
+            self.assertNotEqual(code_bad, 0)
+            self.assertFalse(data_bad["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

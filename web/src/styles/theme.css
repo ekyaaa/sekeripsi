@@ -6,7 +6,7 @@
   --bg-toolbar: #f7f3ea;
   --bg-pdf-canvas: #e9e3d5;
   --border-subtle: #dcd4c4;
-  --border-strong: #b6ab96;
+  --border-strong: #766a55;
 
   --ink-primary: #000000;
   --ink-secondary: #000000;
@@ -24,6 +24,10 @@
 
   --pdf-match-bg: rgba(244, 213, 118, 0.58);
   --pdf-match-border: #9a5b00;
+
+  --status-warn-bg: #fef3c7;
+  --status-warn-ink: #7c2d12;
+  --status-warn-border: #9a5b00;
 
   --status-error-bg: #fdecec;
   --status-error-ink: #8a1c1c;
@@ -46,7 +50,7 @@
   --bg-toolbar: #161a20;
   --bg-pdf-canvas: #0e1115;
   --border-subtle: #2e3540;
-  --border-strong: #4d5766;
+  --border-strong: #7c889b;
 
   --ink-primary: #eceae4;
   --ink-secondary: #d4d8de;
@@ -64,6 +68,10 @@
 
   --pdf-match-bg: rgba(244, 213, 118, 0.45);
   --pdf-match-border: #d49a2a;
+
+  --status-warn-bg: #3b2a10;
+  --status-warn-ink: #fde68a;
+  --status-warn-border: #d49a2a;
 
   --status-error-bg: #361b1b;
   --status-error-ink: #f8b4b4;
@@ -742,6 +750,29 @@ select:disabled,
     z-index: 100;
     border-left: 1px solid var(--border-strong);
   }
+
+  .evidence-source-tab,
+  .pdf-ctrl-btn,
+  .bib-open-btn,
+  .bib-doi-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .evidence-pane {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 85dvh;
+    border-left: 0;
+    border-top: 2px solid var(--border-strong);
+    border-radius: 12px 12px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 }
 
 .evidence-header {
@@ -1062,6 +1093,12 @@ select:disabled,
   color: var(--ink-secondary);
 }
 
+.toc-link.level-3 {
+  padding-left: 40px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
 .toc-link:hover {
   background-color: var(--bg-elevated);
   color: var(--accent-navy);
@@ -1099,6 +1136,7 @@ select:disabled,
   .evidence-backdrop,
   .toc-drawer,
   .toc-backdrop,
+  .draft-status-banner,
   .monograph-parity-bar,
   .bib-actions {
     display: none !important;
@@ -1129,6 +1167,14 @@ select:disabled,
     height: 297mm !important;
     min-height: 297mm !important;
     padding: 30mm 30mm 30mm 40mm !important;
+  }
+
+  .a4-sheet.is-proposal-1 {
+    padding: 28mm 32mm 31.2mm 31.7mm !important;
+  }
+
+  .a4-sheet.is-proposal-1.is-cover-sheet {
+    padding: 30.7mm 32mm 31.2mm 40mm !important;
   }
 }
 
@@ -1395,4 +1441,69 @@ select:disabled,
   text-align: center;
   font-style: italic;
   margin-top: 24px;
+}
+
+/* Academic Draft Status & Print Reference Strip (non-printable) */
+.draft-status-banner {
+  width: min(100%, 794px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.draft-status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background-color: var(--badge-bg);
+  border: 1px solid var(--highlight-border);
+  color: var(--badge-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.draft-status-note {
+  color: var(--ink-secondary);
+}
+
+.approval-name-underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.approval-draft-note {
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--doc-ink);
+}
+
+.bib-empty-note {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-align: justify;
+  color: var(--doc-ink);
+}
+
+.evidence-highlight-warning {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-warn-bg);
+  border: 1px solid var(--status-warn-border);
+  color: var(--status-warn-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.4;
 }

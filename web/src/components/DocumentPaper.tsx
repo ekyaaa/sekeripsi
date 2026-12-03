@@ -41,6 +41,12 @@ type FlowItem =
       entry: BibEntry;
       startsNewPage: boolean;
       isSubheading: boolean;
+    }
+  | {
+      kind: "bib_empty";
+      key: string;
+      startsNewPage: boolean;
+      isSubheading: boolean;
     };
 
 interface PaginatedSheet {
@@ -88,15 +94,64 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
   const hasLofPage = Boolean(fm?.hasListOfFiguresPage);
   const hasLotPage = Boolean(fm?.hasListOfTablesPage);
 
-  // Compute exact frontmatter page numbers matching contoh proposal 1.pdf (Cover=1, Pengesahan=2, TOC=3, LOF=4, LOT=5)
+  // Compute frontmatter pages dynamically (supports multi-page TOC/LOF/LOT and compiled LaTeX pagination)
+  const MAX_FRONTLIST_ROWS_PER_PAGE = 26;
+  const tocChunks = useMemo(() => {
+    if (!hasTocPage) return [];
+    const totalFrontRows =
+      (hasTocPage ? 1 : 0) + (hasLofPage ? 1 : 0) + (hasLotPage ? 1 : 0);
+    const firstLimit = Math.max(8, MAX_FRONTLIST_ROWS_PER_PAGE - totalFrontRows);
+    const chunks: Array<{ startIdx: number; entries: typeof doc.toc; isFirst: boolean }> = [];
+    if (doc.toc.length <= firstLimit) {
+      chunks.push({ startIdx: 0, entries: doc.toc, isFirst: true });
+      return chunks;
+    }
+    chunks.push({ startIdx: 0, entries: doc.toc.slice(0, firstLimit), isFirst: true });
+    let offset = firstLimit;
+    while (offset < doc.toc.length) {
+      chunks.push({
+        startIdx: offset,
+        entries: doc.toc.slice(offset, offset + MAX_FRONTLIST_ROWS_PER_PAGE),
+        isFirst: false,
+      });
+      offset += MAX_FRONTLIST_ROWS_PER_PAGE;
+    }
+    return chunks;
+  }, [hasTocPage, hasLofPage, hasLotPage, doc.toc]);
+
   const frontPageNumbers = useMemo(() => {
-    let cursor = 1; // Cover is page 1
+    const compiledFm = doc.compiledPagination?.frontmatterPages;
+    let cursor = 1; // Cover is page 1 (unnumbered)
     const approval = hasApprovalPage ? ++cursor : null;
-    const toc = hasTocPage ? ++cursor : null;
+    const tocStart = hasTocPage ? ++cursor : null;
+    const tocPageCount = hasTocPage ? Math.max(1, tocChunks.length) : 0;
+    if (tocPageCount > 1) {
+      cursor += tocPageCount - 1;
+    }
     const lof = hasLofPage ? ++cursor : null;
     const lot = hasLotPage ? ++cursor : null;
-    return { approval, toc, lof, lot, lastFrontPage: cursor };
-  }, [hasApprovalPage, hasTocPage, hasLofPage, hasLotPage]);
+
+    const compiledToc = compiledFm?.toc ? Number(compiledFm.toc) : null;
+    const compiledLof = compiledFm?.lof ? Number(compiledFm.lof) : null;
+    const compiledLot = compiledFm?.lot ? Number(compiledFm.lot) : null;
+    const resolvedToc = compiledToc && !Number.isNaN(compiledToc) ? compiledToc : tocStart;
+    const resolvedLof = compiledLof && !Number.isNaN(compiledLof) ? compiledLof : lof;
+    const resolvedLot = compiledLot && !Number.isNaN(compiledLot) ? compiledLot : lot;
+    const lastFrontPage = Math.max(
+      cursor,
+      resolvedToc ?? 0,
+      resolvedLof ?? 0,
+      resolvedLot ?? 0
+    );
+
+    return {
+      approval,
+      toc: resolvedToc,
+      lof: resolvedLof,
+      lot: resolvedLot,
+      lastFrontPage,
+    };
+  }, [hasApprovalPage, hasTocPage, hasLofPage, hasLotPage, tocChunks.length, doc.compiledPagination]);
 
   const flowItems = useMemo<FlowItem[]>(() => {
     const items: FlowItem[] = [];
@@ -131,15 +186,24 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
       isSubheading: false,
     });
 
-    doc.bibliography.forEach((entry) => {
+    if (doc.bibliography.length === 0) {
       items.push({
-        kind: "bib_item",
-        key: `bib-item-${entry.key}`,
-        entry,
+        kind: "bib_empty",
+        key: "bib-empty",
         startsNewPage: false,
         isSubheading: false,
       });
-    });
+    } else {
+      doc.bibliography.forEach((entry) => {
+        items.push({
+          kind: "bib_item",
+          key: `bib-item-${entry.key}`,
+          entry,
+          startsNewPage: false,
+          isSubheading: false,
+        });
+      });
+    }
 
     return items;
   }, [doc]);
@@ -214,7 +278,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
         commitPage();
       }
 
-      if (item.kind !== "bib_item" && item.numberingMode) {
+      if ((item.kind === "block" || item.kind === "bib_heading") && item.numberingMode) {
         currentMode = item.numberingMode;
       }
 
@@ -237,7 +301,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
     return result;
   }, [flowItems, itemHeights, isProposal1, maxBodyHeight, frontPageNumbers.lastFrontPage]);
 
-  // Live map from heading/figure/table/bibliography ID -> exact A4 page number label
+  // Map heading/figure/table/bibliography ID -> compiled LaTeX page if available, otherwise measured HTML page
   const idToPageMap = useMemo(() => {
     const map: Record<string, string> = {};
     sheets.forEach((sheet) => {
@@ -255,8 +319,13 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
         }
       });
     });
+    if (doc.compiledPagination?.idToPage) {
+      Object.entries(doc.compiledPagination.idToPage).forEach(([k, v]) => {
+        if (v) map[k] = v;
+      });
+    }
     return map;
-  }, [sheets]);
+  }, [sheets, doc.compiledPagination]);
 
   const renderFlowItem = (item: FlowItem, isMeasurePass = false) => {
     if (item.kind === "bib_heading") {
@@ -268,6 +337,14 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
         >
           DAFTAR PUSTAKA
         </h2>
+      );
+    }
+
+    if (item.kind === "bib_empty") {
+      return (
+        <p key={item.key} className="bib-empty-note">
+          [Draft kosong: belum ada referensi aktif yang disitasi. Daftar pustaka gaya APA/Harvard dengan hanging indent 1,27 cm dan spasi ganda akan tampil otomatis setelah sitasi berbasis PDF lokal ditambahkan.]
+        </p>
       );
     }
 
@@ -563,13 +640,37 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
         {flowItems.map((item) => renderFlowItem(item, true))}
       </div>
 
+      {/* Non-printable Academic Status & Print Reference Banner */}
+      <div className="draft-status-banner" role="status">
+        {doc.meta.academicStatusLabel && (
+          <span className="draft-status-badge">{doc.meta.academicStatusLabel}</span>
+        )}
+        <span className="draft-status-note">
+          {doc.compiledPagination?.source === "latex"
+            ? `Pratinjau HTML sinkron dengan sumber LaTeX${doc.compiledPagination.totalPages ? ` (${doc.compiledPagination.totalPages} halaman terkompilasi)` : ""}. PDF LaTeX adalah acuan cetak dan penomoran resmi.`
+            : "Penomoran halaman pada pratinjau HTML bersifat perkiraan. Gunakan PDF hasil kompilasi LaTeX sebagai acuan cetak."}
+        </span>
+      </div>
+
       {/* Sheet 1: Polinema A4 Cover Page */}
       {wrapA4Sheet(
         "sheet-cover",
         <section className="a4-cover-sheet" aria-label="Halaman Sampul">
           <div className="cover-top">
             <h1 id="doc-main-title" className="cover-title">
-              {isProposal1 ? doc.meta.title : doc.meta.title.toUpperCase()}
+              {fm?.coverTitleNodes && fm.coverTitleNodes.length > 0 ? (
+                <InlineRenderer
+                  nodes={fm.coverTitleNodes}
+                  keyPrefix="cover-title"
+                  citationLabels={doc.citationLabels}
+                  activeSelection={null}
+                  onSelectCitation={onSelectCitation}
+                />
+              ) : isProposal1 ? (
+                doc.meta.title
+              ) : (
+                doc.meta.title.toUpperCase()
+              )}
             </h1>
             <p className="cover-type">{doc.meta.shortTitle.toUpperCase()}</p>
             <div className="cover-author-block">
@@ -651,7 +752,9 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
                   <span className="approval-role">{person.role}</span>
                   <span className="approval-colon">:</span>
                   <div className="approval-person-detail">
-                    <div className="approval-person-name">{person.name}</div>
+                    <div className="approval-person-name approval-name-underline">
+                      {person.name}
+                    </div>
                     <div className="approval-person-nip-row">
                       <span>NIP. {person.nip}</span>
                       <span className="approval-sign-dots" aria-hidden="true">
@@ -670,17 +773,20 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
                   <p>{fm.approval.kajur.titleLine1}</p>
                   <p>{fm.approval.kajur.titleLine2}</p>
                   <div className="approval-sign-space" aria-hidden="true" />
-                  <p>{fm.approval.kajur.name}</p>
+                  <p className="approval-name-underline">{fm.approval.kajur.name}</p>
                   <p>NIP. {fm.approval.kajur.nip}</p>
                 </div>
                 <div className="approval-official">
                   <p>{fm.approval.kaprodi.titleLine1}</p>
                   <p>{fm.approval.kaprodi.titleLine2}</p>
                   <div className="approval-sign-space" aria-hidden="true" />
-                  <p>{fm.approval.kaprodi.name}</p>
+                  <p className="approval-name-underline">{fm.approval.kaprodi.name}</p>
                   <p>NIP. {fm.approval.kaprodi.nip}</p>
                 </div>
               </div>
+              {fm.approval.draftNotice && (
+                <p className="approval-draft-note">[{fm.approval.draftNotice}]</p>
+              )}
             </div>
 
             {frontPageNumbers.approval && (
@@ -692,77 +798,88 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
           " is-cover-sheet"
         )}
 
-      {/* Sheet 3: DAFTAR ISI */}
+      {/* Sheet 3..: DAFTAR ISI (supports multi-page TOC cleanly) */}
       {hasTocPage &&
-        wrapA4Sheet(
-          "sheet-toc",
-          <section id="daftar-isi" className="a4-frontlist-sheet" aria-label="Daftar Isi">
-            <h2 className="doc-h2">DAFTAR ISI</h2>
-            <ul className="frontlist-rows">
-              {frontPageNumbers.toc && (
-                <li className="frontlist-row is-level-1">
-                  <a href="#daftar-isi" className="frontlist-link">
-                    <span className="frontlist-label">DAFTAR ISI</span>
-                    <span className="frontlist-dots" aria-hidden="true" />
-                    <span className="frontlist-page">{frontPageNumbers.toc}</span>
-                  </a>
-                </li>
-              )}
-              {frontPageNumbers.lof && (
-                <li className="frontlist-row is-level-1">
-                  <a href="#daftar-gambar" className="frontlist-link">
-                    <span className="frontlist-label">DAFTAR GAMBAR</span>
-                    <span className="frontlist-dots" aria-hidden="true" />
-                    <span className="frontlist-page">{frontPageNumbers.lof}</span>
-                  </a>
-                </li>
-              )}
-              {frontPageNumbers.lot && (
-                <li className="frontlist-row is-level-1">
-                  <a href="#daftar-tabel" className="frontlist-link">
-                    <span className="frontlist-label">DAFTAR TABEL</span>
-                    <span className="frontlist-dots" aria-hidden="true" />
-                    <span className="frontlist-page">{frontPageNumbers.lot}</span>
-                  </a>
-                </li>
-              )}
-              {doc.toc.map((entry) => (
-                <li
-                  key={`page-toc-${entry.id}`}
-                  className={`frontlist-row is-level-${entry.level}`}
-                >
-                  <a href={`#${entry.id}`} className="frontlist-link">
-                    <span className="frontlist-label">
-                      {entry.number
-                        ? `${entry.number}${entry.level === 3 ? "." : ""} `
-                        : ""}
-                      {entry.title}
-                    </span>
-                    <span className="frontlist-dots" aria-hidden="true" />
-                    <span className="frontlist-page">
-                      {idToPageMap[entry.id] ?? ""}
-                    </span>
-                  </a>
-                </li>
-              ))}
-              <li className="frontlist-row is-level-1">
-                <a href="#daftar-pustaka-heading" className="frontlist-link">
-                  <span className="frontlist-label">DAFTAR PUSTAKA</span>
-                  <span className="frontlist-dots" aria-hidden="true" />
-                  <span className="frontlist-page">
-                    {idToPageMap["daftar-pustaka-heading"] ?? ""}
-                  </span>
-                </a>
-              </li>
-            </ul>
+        tocChunks.map((chunk, chunkIdx) => {
+          const tocSheetPageNum =
+            frontPageNumbers.toc !== null ? frontPageNumbers.toc + chunkIdx : null;
+          const isLastChunk = chunkIdx === tocChunks.length - 1;
+          return wrapA4Sheet(
+            `sheet-toc-${chunkIdx}`,
+            <section
+              id={chunk.isFirst ? "daftar-isi" : undefined}
+              className="a4-frontlist-sheet"
+              aria-label={chunk.isFirst ? "Daftar Isi" : `Daftar Isi (Lanjutan ${chunkIdx + 1})`}
+            >
+              {chunk.isFirst && <h2 className="doc-h2">DAFTAR ISI</h2>}
+              <ul className="frontlist-rows">
+                {chunk.isFirst && frontPageNumbers.toc && (
+                  <li className="frontlist-row is-level-1">
+                    <a href="#daftar-isi" className="frontlist-link">
+                      <span className="frontlist-label">DAFTAR ISI</span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">{frontPageNumbers.toc}</span>
+                    </a>
+                  </li>
+                )}
+                {chunk.isFirst && frontPageNumbers.lof && (
+                  <li className="frontlist-row is-level-1">
+                    <a href="#daftar-gambar" className="frontlist-link">
+                      <span className="frontlist-label">DAFTAR GAMBAR</span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">{frontPageNumbers.lof}</span>
+                    </a>
+                  </li>
+                )}
+                {chunk.isFirst && frontPageNumbers.lot && (
+                  <li className="frontlist-row is-level-1">
+                    <a href="#daftar-tabel" className="frontlist-link">
+                      <span className="frontlist-label">DAFTAR TABEL</span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">{frontPageNumbers.lot}</span>
+                    </a>
+                  </li>
+                )}
+                {chunk.entries.map((entry) => (
+                  <li
+                    key={`page-toc-${entry.id}`}
+                    className={`frontlist-row is-level-${entry.level}`}
+                  >
+                    <a href={`#${entry.id}`} className="frontlist-link">
+                      <span className="frontlist-label">
+                        {entry.number
+                          ? `${entry.number}${entry.level === 3 ? "." : ""} `
+                          : ""}
+                        {entry.title}
+                      </span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">
+                        {idToPageMap[entry.id] ?? ""}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+                {isLastChunk && (
+                  <li className="frontlist-row is-level-1">
+                    <a href="#daftar-pustaka-heading" className="frontlist-link">
+                      <span className="frontlist-label">DAFTAR PUSTAKA</span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">
+                        {idToPageMap["daftar-pustaka-heading"] ?? ""}
+                      </span>
+                    </a>
+                  </li>
+                )}
+              </ul>
 
-            {frontPageNumbers.toc && (
-              <span className="a4-page-number-bottom" aria-hidden="true">
-                {frontPageNumbers.toc}
-              </span>
-            )}
-          </section>
-        )}
+              {tocSheetPageNum && (
+                <span className="a4-page-number-bottom" aria-hidden="true">
+                  {tocSheetPageNum}
+                </span>
+              )}
+            </section>
+          );
+        })}
 
       {/* Sheet 4: DAFTAR GAMBAR */}
       {hasLofPage &&

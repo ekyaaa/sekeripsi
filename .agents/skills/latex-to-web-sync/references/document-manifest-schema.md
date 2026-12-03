@@ -7,8 +7,10 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
 ```json
 {
   "slug": "proposal",
-  "active": false,
-  "status": "inactive",
+  "active": true,
+  "status": "active",
+  "academicStatus": "draft-template",
+  "academicStatusLabel": "Draf Template Kosong (Belum Disahkan)",
   "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
   "shortTitle": "Proposal Skripsi",
   "type": "proposal",
@@ -28,7 +30,8 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
 
 ### Field Notes
 - `slug`: URL-safe identifier matching the folder name under `latex/`.
-- `active` / `status`: Set `"active": false` and `"status": "inactive"` on empty or unfinished scaffolds so `sync_docs.py` and `verify_citations.py` skip them by default. Set `"active": true` and `"status": "active"` when the manuscript is actively written.
+- `active` / `status`: Set `"active": false` and `"status": "inactive"` on hidden scaffolds so `sync_docs.py` and `verify_citations.py` skip them by default (producing a clean empty state when zero documents are active). Set `"active": true` and `"status": "active"` when the document or template preview is explicitly activated.
+- `academicStatus` / `academicStatusLabel` (optional): Distinguishes technical preview activation (`active: true`) from academic approval (e.g., `"draft-template"` -> `"Draf Template Kosong (Belum Disahkan)"` or `"draft-konsultasi"`).
 - `type`: Document category (`proposal`, `skripsi`, `paper`, etc.).
 - `order`: Integer controlling display order in the website document switcher.
 
