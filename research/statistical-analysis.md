@@ -1,82 +1,330 @@
 # Statistical Analysis Plan
 
-Dokumen ini adalah otoritas kanonis untuk rencana analisis statistik, estimand, ukuran efek, reliabilitas penilai, power analysis, dan batas interpretasi hasil penelitian. Desain eksperimen dan definisi variabel ditetapkan di [methodology.md](methodology.md).
+Dokumen ini adalah otoritas kanonis tunggal untuk rencana analisis statistik, estimand, ukuran efek, *inter-rater agreement* dan reliabilitas, pemodelan audit klaim, *simulation-based power analysis*, aturan fallback a priori, serta batas interpretasi hasil penelitian. Desain eksperimen, definisi variabel, rubrik 1-5, dan protokol audit klaim ditetapkan pada [methodology.md](methodology.md).
 
-Seluruh rencana analisis pada dokumen ini berstatus `PROPOSED` sampai studi pilot selesai, struktur efek acak diverifikasi terhadap data pilot, dan protokol akhir dikunci sebelum eksperimen utama dimulai.
+> **Status Dokumen (`PROPOSED`, diperbarui pasca-Batch 4, `2026-12-03`)**: Seluruh spesifikasi pemodelan, aturan *gatekeeping*, family koreksi multiplisitas, dan grid simulasi *power analysis* pada dokumen ini berstatus **`PROPOSED`**. Spesifikasi final dan ukuran sampel utama **belum dikunci** hingga studi pilot (5 sampai 10 prospek) selesai, diagnostik model pada data pilot dievaluasi, dan protokol akhir disetujui pembimbing sebelum eksperimen utama berjalan.
+>
+> **Disiplin Atribusi Literatur**: Dasar pemodelan ordinal/CLMM, interpretasi parameter, simulasi power, dan *agreement/reliability* multi-observer pada desain lengkap ditopang oleh 6 artikel Utama Batch 4 (`62`, `64`, `66`, `68`, `76`, `77`; lihat [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md)). Prosedur yang **tidak** dicakup oleh keenam PDF tersebut (koreksi *step-down* Holm 1979, *Krippendorff's alpha* / desain *partial overlap*, uji nonparametrik Friedman/Wilcoxon, GLMM binomial/hitungan, serta TOST frequentist) ditandai eksplisit sebagai **butuh verifikasi referensi tambahan pada Batch 5** dan tidak diatribusikan ke PDF Batch 4.
 
 ## 1. Statistik Deskriptif
 
-- Distribusi frekuensi dan proporsi skor ordinal 1 sampai 5 per kondisi (`E0` sampai `E6`) untuk setiap dimensi evaluasi manusia.
-- Median dan interquartile range (IQR) per kondisi dan per dimensi.
-- Ringkasan deskriptif audit klaim faktual: jumlah klaim per pesan, jumlah pesan tanpa klaim, serta proporsi `supported`, `contradicted`, dan `not found` untuk *factual support* dan *faithfulness*.
-- Ringkasan deskriptif opsional untuk panjang prompt (token), panjang output, estimasi biaya, dan latensi generasi per kondisi.
+Sebelum inferensi, seluruh data eksperimen diringkas secara deskriptif pada skala yang sesuai jenis datanya:
 
-## 2. Inter-Rater Agreement dan Reliabilitas
+- **Rating manusia ordinal (skala 1 sampai 5)** per kondisi (`E0` sampai `E6`) dan per dimensi (`Relevance`, `Personalization`, `Product-customer alignment`, `General message quality`):
+  - Distribusi frekuensi dan proporsi untuk setiap kategori skor `1`, `2`, `3`, `4`, dan `5`, serta proporsi skor tinggi `P(Y >= 4)`.
+  - Median dan *interquartile range* (IQR).
+  - **Larangan interpretasi metrik**: jangan menafsirkan selisih rata-rata (*mean*) atau simpangan baku (*SD*) mentah skor Likert seolah-olah skala ordinal berjarak interval seragam, karena pola respons non-linear dan efek lantai/langit-langit mendistorsi mean, SD, dan jarak relatif antar kondisi (`ev-liddell-01`, `ev-liddell-03`, `ev-taylor-01`).
+- **Audit klaim faktual dan faithfulness (`verdict_full` dan `verdict_prompt`)**:
+  - Distribusi jumlah klaim verifiabel per pesan (`N_m`: median, IQR, min-maks), **proporsi pesan tanpa klaim (`ZeroClaimRate`)**, jumlah klaim tidak didukung per pesan (`Unsup_{m,k} = X_{m,k} + U_{m,k}`), jumlah kontradiksi per pesan (`X_{m,k}`), serta proporsi *extrinsic factual match* (lihat Bagian 7).
+  - Ringkasan terpisah untuk **macro-average** (rata-rata proporsi per pesan dengan `N_m > 0`) dan **micro-average** (proporsi terpool tingkat klaim), dengan pesan `N_m = 0` dicatat `NA` pada proporsi (tidak pernah diberi `100%` atau `0%`).
+- **Log operasional generasi (deskriptif opsional)**:
+  - Ringkasan panjang prompt (token), panjang output (token/kata), latensi generasi, dan estimasi biaya API per kondisi (`E0-E6`). Metrik ini tidak dipakai sebagai ukuran efektivitas penjualan.
 
-- Estimasi kesepakatan antar evaluator praktisi untuk rating ordinal menggunakan **ordinal Krippendorff's alpha** atau **generalized weighted kappa**, disertai justifikasi pemilihan metrik dan confidence interval.
-- Untuk audit dekomposisi dan anotasi klaim faktual/faithfulness, laporkan kesepakatan antar anotator manusia pada sampel validasi.
+## 2. Hierarki Unit Observasi dan Rasional Pemilihan CLMM (`PROPOSED`)
 
-## 3. Pemodelan Utama untuk Rating Ordinal (`PROPOSED`)
+### 2.1 Hierarki Data Eksperimen (Pencegahan Pseudoreplikasi)
 
-- **Model utama**: Cumulative Link Mixed Model (CLMM) karena outcome kualitas pesan berskala ordinal (1 sampai 5) dan tidak mengasumsikan jarak interval antar tingkat skor sama secara otomatis.
-- **Efek tetap (*fixed effect*)**: `context_configuration` (tujuh tingkat: `E0` sampai `E6`, dengan `E1` sebagai acuan untuk kontras terencana).
-- **Struktur efek acak (*random effects*)**:
-  - `prospect` sebagai random effect (blok pengukuran berulang).
-  - `evaluator` dimodelkan sesuai desain dan jumlah penilai; jika jumlah evaluator sangat sedikit (misalnya 2 sampai 3 praktisi), pertimbangkan memodelkan `evaluator` sebagai fixed effect dengan catatan eksplisit mengenai batas generalisasi ke populasi penilai.
-  - `message` sebagai random effect apabila satu pesan dinilai berulang oleh beberapa evaluator.
-  - `run` dimodelkan bila terdapat beberapa pengulangan generasi per kondisi-prospek.
-- **Finalisasi pasca-pilot**: struktur akhir random effects ditentukan setelah analisis data pilot untuk mencegah pseudoreplikasi sekaligus menjaga stabilitas estimasi.
-- **Diagnostik model wajib**: pemeriksaan asumsi *proportional odds*, konvergensi optimasi, *identifiability*, dan kecocokan model (*goodness-of-fit*).
+Eksperimen *Leave-One-Context-Out* menghasilkan struktur data bertingkat (*hierarchical / crossed*) berikut:
 
-## 4. Hierarki Pengujian Hipotesis dan Planned Contrasts (`PROPOSED`)
+1. **Tingkat prospek (`prospect`)**: unit eksperimental utama dan blok pengukuran berulang (*within-prospect*). Setiap prospek yang sama diuji pada seluruh 7 kondisi (`E0` sampai `E6`).
+2. **Tingkat pesan (`message`)**: satu email penawaran utuh yang dihasilkan untuk kombinasi `(prospect, condition, run)`. Apabila jumlah pengulangan generasi `R_gen = 1`, terdapat tepat 7 pesan per prospek; bila `R_gen > 1`, terdapat `7 * R_gen` pesan per prospek.
+3. **Tingkat rating (`rating`)**: satu baris penilaian ordinal 1 sampai 5 oleh seorang `evaluator` praktisi terhadap satu `message` pada satu dimensi kualitas (disimpan dalam format panjang / *long format*, `ev-burkner-04`).
+4. **Tingkat unit klaim (`claim_unit`)**: satu klaim atomik verifiabel hasil dekomposisi dari satu `message`, yang menerima label 3 kelas independen pada `verdict_full` dan `verdict_prompt`.
 
-### 4.1 Primary Omnibus Test (`Relevance`)
-- Menguji pengaruh konfigurasi konteks (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` menggunakan CLMM dan **Likelihood Ratio Test (LRT)** yang membandingkan model dengan `context_configuration` terhadap model nested tanpa `context_configuration` (dengan struktur random effect yang identik), apabila model memenuhi persyaratan diagnostik dan konvergensi.
-- `H0`: Tidak terdapat pengaruh `context_configuration` (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` dalam model.
-- `H1`: Setidaknya satu konfigurasi konteks menghasilkan distribusi rating ordinal `Relevance` yang berbeda secara sistematis.
+> **Aturan anti-pseudoreplikasi**: Banyak rating dari beberapa evaluator atas pesan yang sama, beberapa `run` pada prospek yang sama, maupun banyak klaim atomik dalam satu pesan **bukan** observasi perusahaan independen. Seluruh model inferensial wajib memodelkan struktur pengelompokan yang relevan secara eksplisit (`ev-burkner-04`, `ev-taylor-02`).
 
-### 4.2 Primary Planned Contrasts (`Relevance`)
-Enam perbandingan terencana pada outcome utama `Relevance` (bukan hipotesis sekunder):
-1. `E1 vs E0`: full context vs baseline
-2. `E1 vs E2`: kontribusi marginal Campaign Context
-3. `E1 vs E3`: kontribusi marginal Company Context
-4. `E1 vs E4`: kontribusi marginal Contact Context
-5. `E1 vs E5`: kontribusi marginal ICP Context
-6. `E1 vs E6`: kontribusi marginal Buying Signal Context
+### 2.2 Rasional CLMM Dibanding Model Metrik (LME / ANOVA / Rata-Rata Likert)
 
-- **Koreksi multiplisitas primer**: terapkan prosedur **Holm** pada family enam primary planned contrasts ini sebagaimana ditetapkan sebelum pengumpulan data utama.
-- **Aturan gatekeeping (`PENDING`)**: apakah interpretasi konfirmatori primary planned contrasts mensyaratkan hasil omnibus LRT signifikan (*hierarchical/gatekeeping rule*) atau dilaporkan bersama dengan koreksi Holm wajib diputuskan secara eksplisit sebelum eksperimen utama, bukan berdasarkan p-value hasil eksperimen.
+Pemilihan **Cumulative Link Mixed Model (CLMM)** sebagai model utama didasarkan pada empat bukti metodologis terverifikasi (dengan catatan batas transfer bahwa bukti empiris berasal dari psikologi, psikolinguistik, dan evaluasi NLG umum, lalu diadaptasi ke evaluasi pesan B2B NexLeads):
 
-### 4.3 Secondary Analyses dan Family Pengujian Sekunder (`PROPOSED` / `PENDING`)
-- Mencakup analisis untuk `Personalization`, `Product-customer alignment`, `General message quality`, `Factual support`, dan `Faithfulness`.
-- Family pengujian dan strategi koreksi multiplisitas untuk outcome sekunder dipisahkan dari family primer `Relevance` dan wajib dikunci sebelum pengumpulan data utama (`PENDING`).
+1. **Kesesuaian teoretis dengan skala Likert 1-5**: Skor 1-5 pada rubrik kualitas pesan merupakan kategorisasi terurut dari konstruk persepsi laten kontinu; model kumulatif adalah kelas model ordinal paling natural untuk proses kategorisasi tersebut tanpa memaksakan jarak interval seragam (`ev-burkner-01`, `ev-burkner-02`).
+2. **Menghindari inflasi galat Tipe I dan distorsi ukuran efek**: Analisis data ordinal dengan model metrik (*t*-test, ANOVA, LME) memicu distorsi ukuran efek, penurunan daya deteksi, dan inflasi *false alarm* tajam (mis. 0,182 dibanding nominal 0,05 pada simulasi asimetri batas skala + varians laten tak sama, `ev-liddell-01`, `ev-liddell-02`). Merata-ratakan beberapa item atau rating menjadi skor gabungan **tidak** menyelesaikan bias ini dan bahkan dapat memperburuk *false alarm* (`ev-liddell-03`). Karena distorsi laten tidak selalu terlihat pada skor teramati, penggunaan model ordinal sejak awal adalah default yang paling aman (`ev-liddell-04`).
+3. **Efisiensi *statistical power* pada evaluasi teks manusia**: Pada evaluasi manusia NLG bervarians tinggi dengan ukuran sampel terbatas, CLMM selalu mencapai *statistical power* lebih tinggi daripada *linear mixed-effects model* (LME), terutama untuk efek kecil dan varians tinggi; pada simulasi ID `66`, CLMM dengan 50 item menyamai *power* LME dengan 100 item (`ev-howcroft-01`, `ev-howcroft-02`, `ev-howcroft-03`).
+4. **Pemisahan sinyal kondisi dari bias gaya respons penilai**: CLMM dengan *flexible thresholds* dan efek penilai serta item memulihkan lokasi laten secara linier sambil melepaskan diri dari pola respons non-linear penilai (*edge-biased*, *left/right-biased*, *centre-biased*; `ev-taylor-01`, `ev-taylor-02`, `ev-taylor-04`).
 
-## 5. Estimand dan Effect Size
+## 3. Spesifikasi Kandidat CLMM, Efek Acak, dan Diagnostik (`PROPOSED`)
 
-Laporkan ukuran efek yang mudah ditafsirkan bersama confidence interval:
-- **Odds ratio (OR)** dan 95% CI untuk setiap kontras terencana.
-- **Probabilitas prediksi rating tinggi (skor 4 sampai 5)** per kondisi dan **selisih probabilitas (dalam percentage points)** beserta confidence interval.
-- Jangan menafsirkan selisih skor rata-rata mentah seolah-olah skala Likert ordinal bersifat interval secara otomatis.
+### 3.1 Formulasi Umum, Link Function, dan Ambang (*Thresholds*)
 
-## 6. Analisis Data Audit Faktualitas dan Faithfulness
+Untuk rating ordinal `Y_{imr} in {1, 2, 3, 4, 5}` pada prospek `i`, pesan `m`, dan evaluator `r`, model kumulatif memodelkan probabilitas kumulatif:
 
-- Laporkan ringkasan deskriptif untuk kedua kerangka (*factual support* dan *faithfulness*), dengan memisahkan pesan tanpa klaim faktual (penyebut nol tidak diubah menjadi 100% atau 0%).
-- Apabila jumlah klaim dan struktur data memadai, gunakan **mixed-effects binomial** (misalnya `supported` vs tidak) atau **mixed-effects multinomial** (`supported` / `contradicted` / `not found`) dengan memperhitungkan pengelompokan klaim per `message` dan `prospect` serta perbedaan jumlah klaim antar pesan.
-- **Larangan pseudoreplikasi**: jangan menghitung klaim individual sebagai sampel perusahaan independen.
+```text
+P(Y_{imr} <= k | X, Z) = g^{-1}(tau_k - eta_{imr}),   k = 1, 2, 3, 4
+P(Y_{imr} = k | X, Z)  = P(Y_{imr} <= k) - P(Y_{imr} <= k - 1)
+```
 
-## 7. Power Analysis dan Penentuan Ukuran Sampel (`PENDING`)
+dengan `-inf = tau_0 < tau_1 < tau_2 < tau_3 < tau_4 < tau_5 = +inf`. Penggunaan tanda minus pada `- eta_{imr}` memastikan koefisien positif (`beta > 0`) berarti peluang lebih tinggi berada pada kategori skor yang lebih tinggi (`ev-gambarota-01`, `ev-burkner-02`).
 
-- Ukuran sampel perusahaan utama dan jumlah pengulangan ditentukan melalui **simulasi berbasis data pilot** (5 sampai 10 perusahaan) dengan menetapkan ukuran efek minimum yang bermakna secara praktis (*minimum meaningful effect size*).
-- Ukuran sampel akhir wajib dikunci sebelum eksperimen utama berjalan.
-- Angka 30 perusahaan yang disebut dalam perencanaan awal semata-mata merupakan ilustrasi, bukan hasil perhitungan power analysis.
+- **Link function utama (`PROPOSED`)**: **Logit** (`g(p) = log(p / (1 - p))`, *cumulative logit / proportional odds*), karena merupakan link kanonis dan menghasilkan **cumulative odds ratio (OR)** yang lebih intuitif dikomunikasikan kepada praktisi dibanding selisih *z-score* probit (`ev-gambarota-01`).
+- **Pemeriksaan sensitivitas link**: jalankan perbandingan dengan **link probit** (`Phi^{-1}(p)`) pada spesifikasi identik dan laporkan *log-likelihood* serta konsistensi arah/signifikansi kontras (`ev-burkner-05`).
+- **Struktur ambang**: gunakan **`threshold = "flexible"`** (4 ambang bebas `tau_1..tau_4` tanpa paksaan simetri atau jarak seragam) sebagai default paling generalizable (`ev-taylor-04`).
+- **Implementasi utama vs alternatif**:
+  - **Utama**: *Maximum Likelihood* CLMM pada R `ordinal::clmm()` (dengan asumsi *equal latent variance* sebagai model lokasi primer karena secara komputasi sangat efisien dan memberi estimasi lokasi hampir identik dengan model distribusional saat varians laten tidak terlalu ekstrem, `ev-taylor-03`).
+  - **Sensitivitas *unequal latent variance***: karena `ev-liddell-06` membuktikan model ordinal *equal variance* dapat mengalami bias dan inflasi *false alarm* jika varians laten antar kondisi sangat berbeda, jalankan pemeriksaan sensitivitas *location-scale* (mis. `brms` Bayesian CLMM dengan `disc ~ 0 + condition` atau `ordinal::clm(..., scale = ~ condition)` sebagai diagnostik) pada data pilot dan data utama.
 
-## 8. Rencana Fallback dan Integritas Analisis
+### 3.2 Kandidat Struktur Efek Tetap dan Efek Acak (Finalisasi Pasca-Pilot)
 
-- Apabila CLMM tidak konvergen atau tidak feasible pada data aktual (misalnya karena separasi sempurna atau ukuran kelompok acak yang terlalu kecil), terapkan alternatif metode berpasangan/hierarkis yang sesuai skala ordinal dan struktur ketergantungan data, yang kriterianya ditetapkan sebelum eksperimen utama dimulai (`PENDING`).
-- **Larangan p-hacking**: dilarang mengganti metode analisis atau family koreksi hanya karena p-value tidak sesuai harapan.
+Faktor eksperimental `condition` (`E0` sampai `E6`) dikodekan dengan **`E1` (Full Context) sebagai level referensi**, sehingga 6 koefisien kontras terhadap `E1` langsung memetakan estimand utama (`E1 vs E0` dan kontribusi marginal `E1 vs E2..E6`). Struktur efek acak ditentukan berdasarkan desain aktual pasca-pilot agar menghindari pseudoreplikasi sekaligus menjaga *identifiability*:
 
-## 9. Batas Interpretasi Hasil
+| Skenario Desain Aktual | Struktur Kandidat Prediktor Linear `eta` (`PROPOSED`) | Rasional & Batas Generalisasi |
+| :--- | :--- | :--- |
+| **Kandidat Utama A** (jumlah praktisi kecil, mis. `R_eval = 2-3`; setiap pesan dinilai oleh `>= 2` praktisi; `R_gen = 1`) | `condition + evaluator + (1 | prospect) + (1 | message)` | `prospect` memodelkan korelasi *within-prospect*; `message` mencegah pseudoreplikasi multi-rating pada pesan yang sama; **`evaluator` sebagai *fixed effect*** menghindari estimasi varians *random intercept* yang tidak stabil/singular pada 2-3 penilai (dengan catatan batas generalisasi: inferensi berlaku untuk panel praktisi terkalibrasi tersebut, bukan sampel acak dari seluruh populasi SDR). |
+| **Kandidat B** (panel praktisi besar, mis. `R_eval >= 8-10` dari populasi praktisi; `R_gen = 1`) | `condition + (1 | prospect) + (1 | evaluator) + (1 | message)` | Memodelkan varians antar-penilai sebagai *random intercept* (`ev-burkner-04`, `ev-taylor-02`) sehingga memungkinkan generalisasi lebih luas lintas penilai bila jumlah penilai memadai. |
+| **Kandidat C** (pengulangan generasi `R_gen > 1` per sel `prospect x condition`, sehingga *random slope* kondisi teridentifikasi) | `condition + evaluator + (1 + condition | prospect) + (1 | message)` *(atau `(1 | prospect) + (1 | prospect:condition) + (1 | message)` bila *maximal slope* tidak konvergen)* | Menangkap heterogenitas efek ablasi antar-prospek; **`run`** hanya dimasukkan bila beberapa pengulangan dilakukan pada kondisi-prospek yang sama dan teridentifikasi tanpa kolinearitas penuh dengan `message` (jika `R_gen = 1`, `message` identik dengan `prospect:condition`, sehingga *random slope* penuh tidak teridentifikasi). |
+| **Kandidat D** (alternatif Bayesian regularisasi / *unequal variance*, `brms`) | `bf(rating ~ 1 + condition + evaluator + (1 | prospect) + (1 | message), disc ~ 0 + condition)` | Dipakai untuk pemeriksaan sensitivitas heterogenitas varians laten (`ev-liddell-06`) atau fallback saat ML `clmm` tidak konvergen/singular (`ev-burkner-04`). |
 
-- Hasil tidak signifikan secara statistik (`p >= alpha`) bukan bukti bahwa dua kondisi setara.
-- Klaim **Minimum Effective Context (MEC)** bersifat opsional dan hanya dapat dibuat apabila dilakukan pengujian kombinasi konteks tambahan menggunakan desain **equivalence** atau **non-inferiority** dengan margin yang ditetapkan sebelum analisis.
-- Konfigurasi full context (`E1`) tidak harus terbukti unggul agar penelitian valid; temuan bahwa penghilangan blok tertentu tidak menurunkan atau justru meningkatkan kualitas/faithfulness tetap merupakan hasil empiris yang sah.
+### 3.3 Diagnostik Model Wajib Sebelum Inferensi
+
+Sebelum melaporkan p-value atau CI dari CLMM utama, seluruh diagnostik berikut wajib dijalankan dan dicatat:
+1. **Konvergensi optimasi**: periksa `max.grad` (mendekati 0, mis. `< 1e-4`), angka kondisi matriks Hessian (`cond.H`, tidak sangat besar / tidak singular), dan status konvergensi iterasi pada `ordinal::clmm`.
+2. **Identifiability & singularitas efek acak**: pastikan komponen varians `prospect` dan `message` tidak kolaps ke batas nol secara artifisial akibat *over-parameterization*.
+3. **Pemeriksaan asumsi *proportional odds* (PO)**: evaluasi apakah efek `condition` seragam lintas keempat batas ambang `1|2`, `2|3`, `3|4`, `4|5` (`ev-gambarota-02`, `ev-gambarota-03`) melalui perbandingan *log-likelihood* / grafik *empirical cumulative log-odds* per ambang dan uji pelonggaran PO (*partial proportional odds* / `nominal_test` pada model tanpa *random effects* atau perbandingan dengan model *adjacent-category* `cs()` pada `brms`, `ev-burkner-03`).
+4. **Pemeriksaan kecocokan (*goodness-of-fit*) dan heterogenitas skala**: bandingkan probabilitas prediksi kategori model terhadap proporsi teramati per kondisi (analog pemeriksaan visual/KL pada `ev-liddell-01`), dan cek apakah memasukkan efek skala (`disc`/`scale`) mengubah kesimpulan kontras lokasi secara material (`ev-liddell-06`, `ev-taylor-03`).
+
+## 4. Estimand Formal, Effect Size, 95% CI, dan Disiplin Interpretasi (`PROPOSED`)
+
+### 4.1 Estimand Primer dan Arah Kontras
+
+Pada outcome utama `Relevance` (dan secara paralel pada tiga dimensi ordinal sekunder):
+- **Estimand distribusi per kondisi**: vektor probabilitas kategori `P(Y = k | condition = E_c)` untuk `k = 1..5` dan probabilitas rating tinggi **`P(Y >= 4 | condition = E_c)`** untuk tiap `E_c in {E0..E6}`.
+- **Estimand efek keseluruhan (`RQ1`)**: perbedaan distribusi ordinal antara konfigurasi penuh (`E1`) dan baseline tanpa konteks prospek (`E0`).
+- **Estimand kontribusi marginal tiap blok (`RQ2`)**: perubahan distribusi ordinal `Relevance` ketika tepat satu blok konteks dihilangkan dari `E1`:
+  - `E1 vs E2`: kontribusi marginal **Campaign Context (`Ca`)**
+  - `E1 vs E3`: kontribusi marginal **Company Context (`Co`)**
+  - `E1 vs E4`: kontribusi marginal **Contact Context (`Ct`)**
+  - `E1 vs E5`: kontribusi marginal **ICP Context (`I`)**
+  - `E1 vs E6`: kontribusi marginal **Buying Signal Context (`B`)**
+- **Konvensi arah kontras yang wajib konsisten**: seluruh kontras dinyatakan sebagai **`E1 - E_k`** (atau rasio odds `E1 / E_k` untuk peluang memperoleh skor lebih tinggi `Y > j`):
+  - `OR(E1 vs E_k) > 1` (dan `Delta P(Y >= 4) = P_{E1} - P_{E_k} > 0` dalam *percentage points*) berarti **`E1` lebih tinggi daripada `E_k`**, yaitu penghilangan blok tersebut **menurunkan** kualitas (kontribusi marginal blok positif).
+  - `OR(E1 vs E_k) < 1` (dan `Delta P(Y >= 4) < 0`) berarti **`E_k` lebih tinggi daripada `E1`**, yaitu penghilangan blok justru **meningkatkan** kualitas (efek gangguan/beban konteks, temuan empiris sah).
+
+### 4.2 Ukuran Efek, 95% CI, dan Agregasi Kondisional vs Marginal
+
+Setiap kontras wajib dilaporkan lengkap (bukan sekadar p-value):
+1. **Cumulative Odds Ratio (`OR = exp(beta_{E1 - E_k})`)** beserta **95% CI** pada skala logit (`ev-gambarota-01`).
+2. **Probabilitas prediksi kategori** (`P(Y = 1..5)` dan **`P(Y >= 4)`**) per kondisi beserta **95% CI** (`ev-burkner-02`).
+3. **Selisih probabilitas rating tinggi (`Delta P(Y >= 4)`) dalam *percentage points* (pp)** beserta **95% CI** (diperoleh melalui *delta method* / *parametric bootstrap* / sampel posterior).
+4. **Pembedaan agregasi kondisional (*subject-specific*) vs marginal (*population-averaged*)**:
+   - Koefisien `beta` dan `OR` langsung dari CLMM bersifat **kondisional pada efek acak prospek/pesan tertentu (`u = 0`)**.
+   - Untuk pelaporan probabilitas prediksi `P(Y >= 4 | condition)` yang mewakili rata-rata populasi prospek (alih-alih prospek hipotetis dengan `u = 0`), hitung **probabilitas marginal (*population-averaged*)** dengan mengintegrasikan/merata-ratakan prediksi melintasi distribusi *random effects* `prospect`/`message` dan merata-ratakan secara seimbang melintasi panel `evaluator` (mis. melalui *marginal standardization* / *G-computation* pada `emmeans`/sampel posterior). Jelaskan secara eksplisit pada tabel hasil apakah nilai yang ditampilkan adalah estimasi kondisional atau marginal.
+
+### 4.3 Larangan Pemeringkatan Blok Berdasarkan Estimasi Titik Semata
+
+Dilarang menyimpulkan peringkat absolut antar blok konteks (misalnya mengklaim *"Company Context lebih penting daripada Buying Signal Context"*) semata-mata karena estimasi titik `OR(E1 vs E3) > OR(E1 vs E6)` tanpa memeriksa tumpang tindih/lebar 95% CI atau melakukan **kontras berpasangan langsung antar kondisi ablasi (`E_a vs E_b`)** yang dilabeli sebagai analisis eksploratori (atau dikoreksi multiplisitasnya secara terpisah).
+
+## 5. Matriks Pengujian Hipotesis, Hierarki, dan Koreksi Multiplisitas (`PROPOSED`)
+
+### 5.1 Pemetaan Lengkap RQ -> Outcome -> Unit -> Model/Uji -> Effect Size & CI -> Multiplicity Family
+
+| RQ | Outcome | Tingkat & Status | Unit Analisis | Model / Uji Utama (`PROPOSED`) | Ukuran Efek & 95% CI | Family Multiplisitas (`PROPOSED` / `PENDING`) |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RQ1** | `Relevance` (skala 1-5) | **Primary** (`PROPOSED`) | `rating` (nested dlm `message`, `prospect`; disilangkan dgn `evaluator`) | **CLMM logit** (*flexible thresholds*) + **Omnibus LRT** (model penuh vs model tanpa `condition`) + kontras terencana `E1 vs E0` | Cumulative `OR` (`E1 vs E0`), `P(Y >= 4)` per kondisi, `Delta P(Y >= 4)` (pp), semua dgn 95% CI | **Family Primer (`Relevance`)**: 1 omnibus LRT + 6 primary planned contrasts (`E1 vs E0, E2..E6`) dgn **Holm** *(ref. Holm 1979 -> Batch 5)* |
+| **RQ2** | `Relevance` (skala 1-5) | **Primary** (`PROPOSED`) | `rating` | **CLMM logit** sama seperti RQ1; 5 kontras terencana `E1 vs E2..E6` (kontribusi marginal `Ca, Co, Ct, I, B`) | Cumulative `OR` (`E1 vs E_k`), `P(Y >= 4)`, `Delta P(Y >= 4)` (pp), semua dgn 95% CI | Bagian dari **Family Primer (`Relevance`)** yang sama (total 6 kontras primer, dikoreksi Holm) |
+| **RQ1, RQ2** | `Personalization` (skala 1-5) | **Secondary** (`PROPOSED`) | `rating` | **CLMM logit** identik strukturnya dengan `Relevance` + omnibus LRT + 6 kontras `E1 vs E0, E2..E6` | Cumulative `OR`, `P(Y >= 4)`, `Delta P(Y >= 4)` (pp) + 95% CI | **Family Sekunder 1 (`Personalization`)**: 6 kontras dgn Holm, terpisah dari family primer *(status: `PENDING` kunci pra-eksperimen)* |
+| **RQ1, RQ2** | `Product-customer alignment` (skala 1-5) | **Secondary** (`PROPOSED`) | `rating` | **CLMM logit** + omnibus LRT + 6 kontras `E1 vs E0, E2..E6` | Cumulative `OR`, `P(Y >= 4)`, `Delta P(Y >= 4)` (pp) + 95% CI | **Family Sekunder 2 (`Alignment`)**: 6 kontras dgn Holm, terpisah dari family primer |
+| **RQ1, RQ2** | `General message quality` (skala 1-5) | **Secondary** (`PROPOSED`) | `rating` | **CLMM logit** + omnibus LRT + 6 kontras `E1 vs E0, E2..E6` | Cumulative `OR`, `P(Y >= 4)`, `Delta P(Y >= 4)` (pp) + 95% CI | **Family Sekunder 3 (`General quality`)**: 6 kontras dgn Holm, terpisah dari family primer |
+| **RQ3** | `Factual support` (`verdict_full`: `supported`, `contradicted`, `not found`) | **Secondary** (`PROPOSED`) | `claim_unit` (bersarang dlm `message`, `prospect`) & `message` (untuk `Unsup`, `ZeroClaimRate`) | **Mixed-effects binomial GLMM** (`supported` vs lainnya; `contradicted` vs lainnya) atau **multinomial mixed** + **model hitungan** (*Poisson/NB mixed*) untuk `Unsup_{m,full}` *(ref. GLMM -> Batch 5)* | `OR` peluang klaim didukung/kontradiksi, `IRR` laju klaim tak didukung, selisih proporsi (*pp*, *macro* & *micro*) + 95% CI | **Family Sekunder 4 (`Factual support`)**: 6 kontras `E1 vs E0, E2..E6` dgn Holm per estimand utama audit |
+| **RQ3** | `Context faithfulness` (`verdict_prompt`: `supported`, `contradicted`, `not found`) & *extrinsic factual match* | **Secondary** (`PROPOSED`) | `claim_unit` & `message` | **Mixed-effects binomial/multinomial GLMM** pada `verdict_prompt` + **model hitungan** untuk `Unsup_{m,prompt}` + deskriptif *extrinsic factual match* | `OR`, `IRR`, selisih proporsi (*pp*, *macro* & *micro*), proporsi *extrinsic match* + 95% CI | **Family Sekunder 5 (`Faithfulness`)**: 6 kontras `E1 vs E0, E2..E6` dgn Holm per estimand utama audit |
+| **RQ4** | Rekomendasi pemanfaatan konteks | **Sintesis Empiris** | Lintas dimensi kualitas & audit klaim | Sintesis terpadu hasil estimand RQ1-RQ3 (bukan uji hipotesis tunggal baru); kontras antar blok `E_a vs E_b` (bila dilakukan) dilabeli **eksploratori** | Ringkasan profil efek & trade-off kualitas vs *faithfulness* beserta 95% CI (plus log token/biaya deskriptif opsional) | Analisis kontras antar-ablasi (`E_a vs E_b`) bersifat **eksploratori** (bila diuji, pakai koreksi Holm pada 10 pasangan eksploratori) |
+
+### 5.2 Taraf Signifikansi dan Pilihan Aturan Gatekeeping (`PENDING`, Wajib Dikunci Pra-Eksperimen)
+
+- **Usulan taraf signifikansi & interval**: `alpha = 0,05` (dua sisi) dan **95% CI** untuk seluruh estimand primer dan sekunder (dikunci sebelum eksperimen utama).
+- **Primary Omnibus Test (`Relevance`)**: membandingkan CLMM penuh (dengan `condition`) terhadap CLMM null (tanpa `condition`, struktur *random effects* identik) melalui **Likelihood Ratio Test (LRT)** (`H0`: tidak ada pengaruh `condition` terhadap distribusi ordinal `Relevance`; `H1`: setidaknya satu kondisi berbeda secara sistematis).
+- **Dua kandidat aturan *gatekeeping* untuk dikunci sebelum eksperimen utama (`PENDING`)**:
+  - **Opsi A (*Hierarchical Gatekeeping*, usulan konservatif)**: Interpretasi konfirmatori 6 primary planned contrasts (`E1 vs E0, E2..E6`, dikoreksi Holm pada `alpha = 0,05`) hanya dilakukan apabila Primary Omnibus LRT signifikan (`p < 0,05`); jika omnibus tidak signifikan, estimasi kontras tetap dilaporkan secara deskriptif beserta 95% CI tanpa klaim konfirmatori.
+  - **Opsi B (*Direct Holm Family Control*)**: Omnibus LRT dan 6 primary planned contrasts terkoreksi Holm (`alpha = 0,05`) dilaporkan bersama tanpa gerbang keras, karena prosedur Holm pada family 6 kontras primer telah mengontrol *family-wise error rate* (FWER) untuk keenam hipotesis spesifik.
+- **Disiplin kunci keputusan**: pilihan antara Opsi A dan Opsi B serta definisi family outcome sekunder (per dimensi vs gabungan lintas dimensi) wajib ditetapkan tertulis bersama pembimbing **sebelum data eksperimen utama dibuka**, tidak pernah berdasarkan p-value hasil eksperimen.
+
+## 6. Protokol Inter-Rater Agreement dan Reliabilitas (`PROPOSED`)
+
+Mengikuti panduan ID `77` (Vanbelle et al., 2024), penelitian ini memisahkan secara tegas dua konstruk yang sering dicampuradukkan:
+- **Agreement (*kesepakatan*)**: seberapa dekat skor yang diberikan para penilai pada objek yang sama (`ev-vanbelle-07`).
+- **Reliability (*reliabilitas*)**: kemampuan instrumen membedakan antar-objek dalam suatu populasi meski ada galat pengukuran, yang sangat bergantung pada heterogenitas populasi objek (`ev-vanbelle-01`).
+
+Pada populasi pesan yang homogen (misalnya hampir semua pesan `E1` memperoleh skor 4-5 atau hampir semua `E0` memperoleh skor 1-2), *weighted kappa* dapat tampak kecil meskipun kesepakatan teramati tinggi (*kappa paradox*, `ev-vanbelle-02`). Karena itu, **distribusi kategori skor** dan pasangan metrik *unscaled + scaled* wajib selalu dilaporkan bersama (`ev-vanbelle-03`).
+
+### 6.1 Rating Ordinal Praktisi (Skala 1-5, Empat Dimensi Kualitas)
+
+- **Unit perhitungan *agreement***: tingkat `message` secara terpisah untuk masing-masing dari 4 dimensi (`Relevance`, `Personalization`, `Product-customer alignment`, `General message quality`), dihitung pada keseluruhan korpus uji dan dilaporkan pula ringkasan per kondisi untuk mendeteksi *kappa paradox*.
+- **Pilihan metrik berdasarkan skema penugasan (*overlap design*)**:
+  1. **Desain *full overlap* (direkomendasikan pada ronde kalibrasi/pilot dan pada eksperimen utama apabila beban penilai memungkinkan, yaitu seluruh `R_eval` praktisi menilai himpunan pesan yang sama)**:
+     - **Distribusi skor**: tabel proporsi skor 1-5 per penilai dan keseluruhan.
+     - **Metrik *unscaled agreement* (wajib minimal satu)**: proporsi kesepakatan eksak (`p_o`) dan **Mean Absolute Deviation (`MAD`)** (rata-rata jarak absolut antar pasangan penilai pada skala 1-5) beserta **95% Wald CI berbasis *delta method*** (catatan validitas asimtotik `N > 20` objek, `ev-vanbelle-04`).
+     - **Metrik *scaled agreement***: **multi-observer linear weighted kappa dengan definisi *chance* 2 (`kappa_w2, linear`)** beserta **95% CI transformasi *Fisher-Z*** (`ev-vanbelle-04`), karena definisi *chance* 2 mengizinkan perbedaan gaya rating antar-praktisi (mis. praktisi lebih ketat vs lebih longgar).
+     - **Metrik *reliability* & diagnostik gaya rating**: **multi-observer quadratic weighted kappa dengan definisi *chance* 2 (`kappa_w2, quadratic`, estimator ICC *two-way ANOVA*)** + 95% *Fisher-Z* CI, disertai pembandingan `kappa_w2` vs `kappa_w3` untuk mendiagnosis apakah ada perbedaan sistematis gaya rating antar praktisi (yang kemudian diserap oleh efek `evaluator` pada CLMM).
+  2. **Desain *partial overlap* / penugasan tidak lengkap (apabila pada eksperimen utama setiap praktisi hanya menilai sebagian subset pesan, dengan tumpang tindih minimal 25-30% pesan berstrata lintas `E0-E6` dinilai oleh `>= 2` praktisi)**:
+     - Pada subset tumpang tindih lengkap antar pasangan/panel tetap: laporkan pasangan `p_o`/`MAD` + *linear/quadratic weighted kappa* Def. 2 + 95% CI (`ev-vanbelle-04`).
+     - Pada seluruh dataset tidak lengkap: laporkan **ICC untuk desain observasional tidak lengkap berbasis *Generalizability Theory*** (`ICC(Q, k_hat)` untuk konsistensi relatif dan `ICC(A, k_hat)` untuk kesepakatan absolut dengan rata-rata harmonik `k_hat` dan proporsi *nonoverlap* `q`) beserta **komponen varians dan 95% CI/CrI**, yang kini **terverifikasi lokal pada ID `65`** (ten Hove, Jorgensen, & van der Ark, 2024, `ev-tenhove-01`, `ev-tenhove-02`, `ev-tenhove-04`, dengan catatan perluasan variabel laten untuk skala ordinal), dan dipasangkan dengan **ordinal Krippendorff's alpha** bila referensi primer Krippendorff (2011/2018, kandidat eksternal `PENDING` di [search-log.md](search-log.md)) telah diperoleh lokal.
+     - **Larangan penghitungan reliabilitas pada skor konsensus**: sesuai `ev-tenhove-03`, seluruh indeks ICC dan *agreement* wajib dihitung **hanya dari penilaian independen asli**, tidak pernah dari skor hasil diskusi kalibrasi atau adjudikasi konsensus.
+- **Penolakan ambang kaku Landis & Koch & aturan tindakan saat *agreement* rendah**:
+  - Sesuai `ev-vanbelle-05`, interpretasi tidak boleh menggunakan label tetap Landis & Koch secara mekanis karena nilai kappa berubah drastis antara bobot nominal, linear, dan kuadratik serta mengabaikan lebar 95% CI.
+  - **Kriteria operasional pilot (`PROPOSED`, dikunci pra-pilot)**: pemeriksaan kecukupan instrumen menggunakan **kombinasi metrik dan batas bawah 95% CI** (mis. `MAD <= 0,60` poin pada skala 1-5 serta batas bawah 95% CI *linear weighted kappa* tidak jatuh di zona ketidaksepakatan parah, dengan pemeriksaan matriks kebingungan `5 x 5` lintas kondisi).
+  - **Aturan tindakan (*low-agreement remediation*)**:
+    - *Pada tahap kalibrasi/pilot*: apabila ketidaksepakatan terkonsentrasi pada batas kategori tertentu (mis. 3 vs 4 pada `Relevance`), revisi deskriptor rubrik dan tambah contoh jangkar, lalu jalankan ronde kalibrasi ulang pada pesan baru; **dilarang** mengubah rating asli secara retrospektif agar tampak seragam.
+    - *Pada tahap eksperimen utama*: rating asli tiap praktisi dipertahankan utuh (`methodology.md` Bagian 7.3); jika *agreement* ternyata rendah pada suatu dimensi, laporkan secara transparan beserta 95% CI dan jalankan **analisis sensitivitas *per-evaluator*** serta *leave-one-evaluator-out* untuk menguji apakah kesimpulan kontras `E1 vs E_k` stabil.
+
+### 6.2 Anotasi Nominal 3 Kelas pada Audit Klaim (`verdict_full` & `verdict_prompt`)
+
+- **Pemisahan tegas dari evaluasi dekomposisi**: Kesepakatan anotator atas label verifikasi (`supported`, `contradicted`, `not found`) **wajib dihitung pada himpunan unit klaim atomik yang identik** hasil Tahap 2 [methodology.md](methodology.md) Bagian 8.1 (`ev-wanner-01`). Kualitas dan kesepakatan dekomposisi klaim (apakah dua anotator mengekstrak jumlah/batasan klaim yang sepadan dan bebas sub-klaim tidak koheren, `ev-wanner-03`) diaudit dan dilaporkan secara terpisah.
+- **Metrik nominal (sesuai `ev-vanbelle-06`)**: Karena ketiga label bersifat **nominal tak terurut**, tidak ada ukuran reliabilitas berbasis jarak ordinal; laporkan secara terpisah untuk `verdict_full` dan `verdict_prompt`:
+  1. Distribusi frekuensi & proporsi kelas (`supported`, `contradicted`, `not found`) per anotator.
+  2. Proporsi kesepakatan mentah (`p_o`) beserta 95% Wald/bootstrap CI.
+  3. **Nominal weighted kappa** (`kappa_w2` nominal jika anotator tetap yang sama; `kappa_w3` nominal / Fleiss' kappa bila himpunan anotator bervariasi antar sampel) beserta 95% *Fisher-Z* atau bootstrap CI (dan **nominal Krippendorff's alpha** bila terjadi *partial overlap*, referensi Batch 5).
+  4. Matriks kebingungan `3 x 3` antar anotator untuk membedakan ketidaksepakatan kecil (`supported` vs `not found`) dari ketidaksepakatan kritis (`supported` vs `contradicted`).
+
+## 7. Analisis Statistik Data Audit Faktualitas dan Faithfulness (`PROPOSED`)
+
+Bagian ini menyempurnakan usulan Batch 3 dengan disiplin inferensi berklaster Batch 4 (catatan: referensi teknis formal untuk GLMM binomial/multinomial dan model hitungan diverifikasi pada Batch 5):
+
+1. **Pelaporan deskriptif wajib untuk kedua kerangka (`verdict_full` dan `verdict_prompt`)**:
+   - Laporkan terpisah per kondisi (`E0-E6`): `N_m` (median, IQR, min-maks), **`ZeroClaimRate`** (proporsi pesan dengan `N_m = 0`), `Unsup_{m,k}` (`X_{m,k} + U_{m,k}`), `X_{m,k}`, serta proporsi ***extrinsic factual match*** (`verdict_full = supported` dan `verdict_prompt = not found` pada `E0`, `E2-E6`).
+   - **Aturan penyebut nol**: pesan dengan `N_m = 0` tidak boleh diberi skor proporsi `100%` atau `0%`; dicatat `NA` pada proporsi dan diwakili melalui `ZeroClaimRate` serta analisis hitungan tingkat pesan (`Unsup`).
+   - **Pelaporan ganda *macro* vs *micro***: laporkan keduanya (macro = bobot sama per pesan `N_m > 0`; micro = bobot sama per klaim `sum S / sum N`) untuk memeriksa apakah perubahan kepadatan klaim `N_m` antar kondisi menggeser hasil. Metrik `F1@K` VeriScore **tidak dipakai** sebagai estimand utama karena bias panjang (`ev-song-03`).
+2. **Model inferensial sekunder berklaster (`PROPOSED`)**:
+   - **Tingkat klaim (`claim_unit`, bersarang dalam `message` dan `prospect`)**:
+     - **Binomial GLMM** terpisah untuk (a) peluang klaim didukung `P(verdict = supported)` dan (b) peluang kontradiksi `P(verdict = contradicted)` dengan prediktor tetap `condition` (referensi `E1`) dan efek acak `(1 | prospect) + (1 | message)` untuk menangani pengelompokan klaim dalam pesan/prospek dan variasi `N_m`.
+     - Sebagai alternatif satu model serempak bila seluruh 3 kategori cukup terisi: **multinomial mixed-effects model** (`supported` sebagai referensi vs `not found` dan `contradicted`, mis. via `brms` `categorical()`).
+   - **Tingkat pesan (`message`, mencakup pesan dengan `N_m = 0`)**:
+     - **Model hitungan berklaster** (*mixed-effects Poisson* dengan cek overdispersi; beralih ke *mixed-effects negative binomial* bila rasio varians/mean > 1 secara bermakna) untuk `Unsup_{m,k}` dan `X_{m,k}` dengan `(1 | prospect)` dan opsi *offset* `log(word_count)` sebagai sensitivitas agar pesan dengan `N_m = 0` tetap masuk dalam inferensi tanpa distorsi penyebut nol.
+3. **Fallback kejadian langka / sparsitas / separasi (`PROPOSED`)**:
+   - Apabila kejadian `contradicted` atau `not found` sangat jarang (mis. 0 kejadian pada kondisi tertentu sehingga ML binomial GLMM mengalami *complete/quasi-complete separation*), terapkan urutan fallback a priori: (1) **Bayesian binomial/multinomial mixed model (`brms`)** dengan prior regularisasi lemah (mis. `normal(0, 2.5)` pada log-odds), atau (2) apabila jumlah kejadian tetap terlalu rendah untuk pemodelan stabil, laporkan **ringkasan deskriptif eksak + selisih proporsi (*risk difference*, pp) dengan 95% CI *cluster bootstrap* pada tingkat `prospect`** (mengambil ulang blok prospek utuh agar korelasi *within-prospect* terjaga).
+4. **Disiplin interpretasi bebas jebakan pesan kosong**:
+   - Seluruh estimand `Factual support` dan `Faithfulness` wajib dibaca berdampingan dengan `Relevance` dan `Personalization` agar kondisi minim klaim/generik (mis. `E0`) tidak keliru disimpulkan sebagai kondisi terbaik hanya karena jarang menghasilkan klaim yang salah (`ev-min-03`, `ev-bayat-05`, `ev-rashkin-05`).
+
+## 8. Studi Pilot (5-10 Prospek) dan Rencana Simulation-Based Power Analysis (`PROPOSED` / `PENDING`)
+
+> **Peringatan Penguncian Sampel**: Ukuran sampel akhir (`N_prospect`, jumlah pengulangan `R_gen`, dan skema *overlap* evaluator) **BELUM DIKUNCI**. Angka **30 prospek** dan **3 evaluator praktisi** yang disebut pada dokumen perencanaan awal semata-mata merupakan **asumsi perencanaan awal**, bukan hasil perhitungan *power analysis*.
+
+### 8.1 Alur 6 Langkah Simulasi Power Pasca-Pilot
+
+Mengadaptasi kerangka simulasi Monte Carlo ID `64` (`ev-gambarota-04`, `ev-gambarota-05`) dan evaluasi NLG berbasis CLMM ID `66` (`ev-howcroft-02`, `ev-howcroft-03`, `ev-howcroft-05`), penentuan ukuran sampel utama dilaksanakan setelah studi pilot pada **5 sampai 10 prospek** (x 7 kondisi = 35 sampai 70 pesan pilot):
+
+1. **Ekstraksi parameter empiris dari pilot**:
+   - Distribusi kategori baseline pada `E1` (`prob0 = (p_1, p_2, p_3, p_4, p_5)`) -> dikonversi ke ambang `tau_1..tau_4` (`ev-gambarota-04`).
+   - Komponen varians `sigma_prospect` (dan `sigma_message` bila diestimasi), kisaran selisih sistematis antar evaluator (`delta_evaluator`), tingkat *missingness* / `insufficient_context_flag`, serta estimasi waktu evaluasi per pesan (untuk menghitung batas beban kerja praktisi).
+   - Evaluasi kebisingan rating pilot: sesuai `ev-howcroft-04`, perbaikan kejelasan rubrik dan kalibrasi pilot berpotensi menurunkan varians antar-penilai dan menaikkan *power* secara langsung sebelum menambah sampel.
+2. **Penetapan *Minimum Meaningful Effect Size* (MMES) bersama praktisi & pembimbing**:
+   - MMES ditetapkan sebelum simulasi pada skala yang bermakna secara operasional penjualan (mis. penurunan `P(Y >= 4)` pada `Relevance` sebesar 10 sampai 15 *percentage points* ketika satu blok konteks penting dihilangkan, lalu diterjemahkan ke `beta = log(OR)` terhadap `prob0` pilot).
+3. **Pembangkitan data simulasi berstruktur hierarkis NexLeads**:
+   - Simulasikan variabel laten `Y*_{imr} = eta_{condition} + delta_{evaluator} + u_{prospect,i} + v_{message,m} + eps_{imr}` (dengan `eps ~ Logistic(0, 1)`), potong pada ambang `tau_1..tau_4` menjadi skor 1-5, terapkan pola *overlap* evaluator dan skenario *missingness* (mis. 0% dan 5%).
+4. **Pemasangan CLMM dan pengujian lengkap (termasuk koreksi Holm)**:
+   - Pada setiap replikasi (`nsim >= 1.000` untuk grid awal; `>= 2.000` untuk kandidat final), pasang model CLMM target, jalankan omnibus LRT dan 6 kontras terencana `E1 vs E0, E2..E6` dengan koreksi **Holm**, lalu catat konvergensi dan status penolakan `H0`.
+5. **Analisis sensitivitas lintas skenario**:
+   - Evaluasi kurva power pada variasi: (a) jumlah prospek `N_prospect`, (b) jumlah pengulangan generasi `R_gen = 1 vs 2`, (c) skema *full overlap* (3 praktisi menilai semua pesan) vs *partial overlap*, (d) varians `prospect` (estimasi pilot, `0,75x`, dan `1,5x` sebagai skenario konservatif karena pilot `N = 5-10` memiliki ketidakpastian estimasi varians yang lebar), dan (e) tiga tingkat MMES.
+6. **Keputusan trade-off daya uji vs beban praktisi & biaya**:
+   - Pilih kombinasi `(N_prospect, R_gen, overlap)` yang mencapai target *power* (usulan `>= 80%` pada MMES target untuk kontras individual terkoreksi Holm) sekaligus menjaga total beban baca praktisi tetap realistis (menghindari kelelahan penilai yang justru menaikkan *noise* rating) dan dalam batas anggaran API/waktu penelitian.
+
+### 8.2 Contoh Skenario Grid Simulasi Power (`[ILUSTRASI SINTETIS - BUKAN DATA PILOT DAN BUKAN PENENTUAN N FINAL]`)
+
+Tabel berikut semata-mata **ilustrasi parameter sintetis** untuk memetakan ruang simulasi yang akan dijalankan setelah parameter empiris pilot tersedia (tidak ada angka power hasil eksekusi yang diklaim di sini):
+
+| Dimensi Skenario Simulasi | Skenario Optimis (Sintetis) | Skenario Moderat (Sintetis) | Skenario Konservatif (Sintetis) | Catatan Pertimbangan |
+| :--- | :--- | :--- | :--- | :--- |
+| Distribusi baseline `E1` (`prob0`, skor 1-5) | `(0,05; 0,10; 0,25; 0,35; 0,25)` (`P >= 4 = 60%`) | `(0,05; 0,15; 0,30; 0,30; 0,20)` (`P >= 4 = 50%`) | `(0,10; 0,20; 0,35; 0,25; 0,10)` (`P >= 4 = 35%`) | Diperbarui dari proporsi aktual pilot (`E1`) |
+| Target MMES (`E1 vs E_k`) | `OR = 2,50` (~`+20 pp` pada skor 4-5) | `OR = 2,00` (~`+15 pp` pada skor 4-5) | `OR = 1,75` (~`+12 pp` pada skor 4-5) | Ditetapkan bersama praktisi & pembimbing |
+| SD *random intercept* `prospect` (skala logit) | `0,50` | `0,80` | `1,20` | Diperbarui dari pilot + inflasi konservatif |
+| SD *random intercept* `message` (skala logit) | `0,25` | `0,40` | `0,60` | Mengukur variabilitas antar pesan |
+| Efek sistematis `evaluator` (3 praktisi, logit) | `(-0,20; 0,00; +0,20)` | `(-0,40; 0,00; +0,40)` | `(-0,60; 0,00; +0,60)` | Diperbarui dari kalibrasi/pilot |
+| Grid ukuran sampel & beban evaluasi | `N = 20, 30, 40, 50, 60` prospek; `R_gen = 1 vs 2`; `3` praktisi (*full* vs *partial overlap*) | Sama | Sama | Contoh beban: `30` prospek x `7` kondisi x `1` run = `210` pesan/praktisi (full overlap); `50` prospek = `350` pesan/praktisi |
+| *Missingness* rating | `0%` | `3%` acak | `5%` acak | Untuk menguji ketahanan terhadap data hilang |
+| Koreksi multiplisitas dalam simulasi | Holm atas 6 kontras primer (`alpha = 0,05`) | Sama | Sama | Power dihitung **pasca-koreksi Holm**, bukan p-value mentah |
+
+## 9. Aturan Fallback A Priori dan Integritas Analisis (`PROPOSED`)
+
+> **Larangan *p-hacking* dan pemilihan berbasis hasil**: Seluruh kriteria pemicu fallback di bawah ini wajib dikunci **sebelum data eksperimen utama dianalisis**. Dilarang mengganti model, link function, family koreksi, atau aturan fallback hanya karena p-value tidak sesuai harapan.
+
+| Pemicu Diagnostik Objektif (Pra-Inferensi) | Langkah Fallback Terurut (A Priori) | Dampak terhadap Estimand & Catatan Bukti |
+| :--- | :--- | :--- |
+| **1. *Non-convergence* atau *singular fit* pada `ordinal::clmm()`** (Hessian singular, `max.grad` besar, atau varians acak kolaps) | (1a) Sederhanakan *random slopes* (kembali ke `(1 | prospect) + (1 | message)` dan pastikan `evaluator` sebagai *fixed effect*); (1b) bila masih gagal, beralih ke **Bayesian CLMM (`brms`)** dengan prior regularisasi lemah (mis. `normal(0, 2.5)` pada `b`, `student_t(3, 0, 2.5)` pada `sd`) dan cek `Rhat <= 1,01` serta `ESS > 1.000` (`ev-burkner-04`). | Menjaga estimand skala ordinal (`OR` & probabilitas prediksi kategori) tetap utuh; interval ketidakpastian dinyatakan sebagai 95% credible interval (CrI). |
+| **2. Pelanggaran asumsi *Proportional Odds* (PO)** yang substansial pada `condition` | (2a) Periksa dulu apakah pelanggaran dipicu varians laten heterogen -> pasang **location-scale CLMM** (`brms` dengan `disc ~ 0 + condition`, `ev-liddell-06`, `ev-burkner-01`); (2b) jika efek tetap bervariasi antar ambang, pasang **partial proportional odds** (relaksasi hanya pada kondisi melanggar, `ev-gambarota-03`, sambil memeriksa ketiadaan probabilitas prediksi negatif, `ev-burkner-03`) atau **adjacent-category multilevel model** dengan `cs(condition)` di `brms` (`ev-burkner-03`). | Estimand bergeser dari satu *cumulative OR* tunggal menjadi profil probabilitas prediksi kategori `P(Y = 1..5)` dan `P(Y >= 4)` (atau *adjacent-category odds ratio* per transisi kategori), yang tetap terinterpretasi jernih. |
+| **3. Jumlah level pengelompokan kecil** (mis. hanya 2-3 praktisi) | Sudah ditangani sejak spesifikasi awal dengan memodelkan `evaluator` sebagai **fixed effect** (Kandidat Utama A pada Bagian 3.2), bukan *random intercept*. | Membatasi generalisasi statistik pada panel praktisi terkalibrasi yang berpartisipasi (wajib dinyatakan eksplisit pada batasan studi). |
+| **4. Kategori kosong, sparsitas ekstrem, atau *complete separation*** pada sel kondisi x skor | (4a) Gunakan **Bayesian ordinal multilevel (`brms`)** dengan prior regularisasi lemah sehingga skala 1-5 tetap dipertahankan; (4b) apabila tetap tidak teridentifikasi karena suatu kategori tidak teramati di seluruh kondisi, gabungkan kategori ekstrem yang kosong secara transparan (mis. 1-2) dan laporkan distribusi 1-5 asli secara deskriptif. | Mengurangi jumlah ambang yang diestimasi hanya jika benar-benar kosong; perubahan aturan dicatat lengkap pada log analisis. |
+| **5. Kegagalan total seluruh model ordinal hierarkis** (fallback ekstrem terakhir) | Uji nonparametrik berpasangan **Friedman** (omnibus lintas `E0-E6`) diikuti 6 uji **Wilcoxon *signed-rank*** berpasangan (`E1 vs E0, E2..E6`) dengan koreksi Holm pada skor ringkasan per prospek *(ref. Friedman/Wilcoxon -> Batch 5)*. | **Kehilangan informasi & perubahan estimand (lihat tabel perbandingan di bawah)**: hanya digunakan sebagai pilihan terakhir bila semua alternatif ordinal gagal. |
+
+### Perbandingan Alternatif Ordinal vs Fallback Ekstrem Nonparametrik (Friedman / Wilcoxon)
+
+| Aspek | Alternatif Ordinal Hierarkis (`brms` CLMM / `disc` / PPO / `acat`) | Fallback Ekstrem Nonparametrik (Friedman + Wilcoxon pada Ringkasan per Prospek) |
+| :--- | :--- | :--- |
+| **Penggunaan informasi data** | Mempertahankan seluruh rating individual lintas `evaluator` dan `message` tanpa agregasi paksa (`ev-burkner-04`). | Memaksa agregasi rating lintas evaluator/run menjadi satu nilai per `prospect x condition` (kehilangan variasi antar-penilai & penurunan *power*). |
+| **Estimand** | Tetap pada distribusi kategori ordinal, *cumulative/adjacent OR*, serta `P(Y >= 4)` dan `Delta P` (pp) + 95% CI/CrI. | Bergeser menjadi uji beda peringkat distribusi ringkasan per prospek (*pseudomedian* / *rank-biserial correlation*), tidak menghasilkan probabilitas prediksi kategori 1-5. |
+| **Kontrol efek evaluator** | Mengendalikan bias ketat/longgar tiap evaluator secara eksplisit (`ev-taylor-02`). | Tidak memodelkan perbedaan skala antar-evaluator (rentan jika ada *missingness* atau *partial overlap*). |
+| **Kapan digunakan** | Pilihan utama fallback saat `ordinal::clmm` tidak konvergen, PO dilanggar, atau terjadi sparsitas. | **Hanya** pilihan terakhir bila seluruh model ordinal hierarkis (ML maupun Bayesian) tidak dapat diestimasi secara valid. |
+
+## 10. Ilustrasi Pseudocode Implementasi R (`[ILUSTRASI IMPLEMENTASI - BELUM DIUJI]`)
+
+> **Status Blok Kode**: Seluruh cuplikan R di bawah ini bersifat **ilustrasi konseptual untuk dokumentasi rancangan (`PROPOSED`)**, **belum pernah dijalankan**, dan **belum diuji terhadap data aktual**. Nama paket merujuk pada pustaka yang disebut dalam artikel terverifikasi (`ordinal`, `brms`, `weightagree`/`irrCAC`) serta ekosistem standar R (`emmeans`, `lme4`/`glmmTMB` untuk verifikasi Batch 5).
+
+```r
+# [ILUSTRASI IMPLEMENTASI - BELUM DIUJI PADA DATA AKTUAL]
+# 1. CLMM utama untuk rating ordinal (Kandidat Utama A: evaluator sebagai fixed effect)
+library(ordinal)
+library(emmeans)
+
+df_ratings$rating    <- ordered(df_ratings$rating, levels = 1:5)
+df_ratings$condition <- relevel(factor(df_ratings$condition), ref = "E1")
+
+fit_full <- clmm(
+  rating ~ condition + evaluator + (1 | prospect) + (1 | message),
+  data = df_ratings,
+  link = "logit",
+  threshold = "flexible"
+)
+
+fit_null <- clmm(
+  rating ~ evaluator + (1 | prospect) + (1 | message),
+  data = df_ratings,
+  link = "logit",
+  threshold = "flexible"
+)
+
+# Omnibus LRT & 6 primary planned contrasts (E1 vs E0, E2..E6) dengan koreksi Holm
+anova(fit_null, fit_full)
+emm_cond <- emmeans(fit_full, ~ condition)
+contrast(emm_cond, method = "trt.vs.ctrl", ref = "E1", adjust = "holm")
+
+# 2. Sensitivitas unequal latent variance & fallback Bayesian ordinal (brms)
+library(brms)
+fit_brm_scale <- brm(
+  formula = bf(rating ~ 1 + condition + evaluator + (1 | prospect) + (1 | message)) +
+            lf(disc ~ 0 + condition, cmc = FALSE),
+  data = df_ratings,
+  family = cumulative("logit"),
+  prior = c(prior(normal(0, 2.5), class = "b"),
+            prior(student_t(3, 0, 2.5), class = "sd"))
+)
+# Jika PO dilanggar substansial: beralih ke family = acat("logit") dengan cs(condition)
+
+# 3. Inter-rater agreement & reliability (desain lengkap multi-observer, ID 77)
+# Paket weightagree (Vanbelle et al., 2024) atau irrCAC:
+# laporkan distribusi 1-5, p_o / MAD (95% Wald CI), linear weighted kappa Def. 2
+# (95% Fisher-Z CI), dan quadratic weighted kappa Def. 2 (95% Fisher-Z CI).
+
+# 4. Audit klaim berklaster (verdict_full & verdict_prompt terpisah)
+library(lme4)
+fit_claim_sup <- glmer(
+  is_supported ~ condition + (1 | prospect) + (1 | message),
+  data = df_claims_full,
+  family = binomial(link = "logit")
+)
+
+# 5. Kerangka simulasi Monte Carlo power pasca-pilot (sketsa konseptual)
+# for (sim in seq_len(nsim)) {
+#   sim_df <- simulate_nexleads_clmm(n_prospect, tau_pilot, beta_mmes,
+#                                    sd_prospect, sd_message, delta_eval)
+#   m_full <- clmm(rating ~ condition + evaluator + (1 | prospect) + (1 | message),
+#                  data = sim_df, link = "logit", threshold = "flexible")
+#   p_adj  <- extract_holm_6_contrasts(m_full, ref = "E1")
+#   reject_mat[sim, ] <- (p_adj < 0.05)
+# }
+# power_by_contrast <- colMeans(reject_mat, na.rm = TRUE)
+```
+
+## 11. Batas Klaim dan Opsi Minimum Effective Context (MEC)
+
+1. **Ketidak-signifikan bukan bukti kesetaraan**: Hasil tidak signifikan (`p >= alpha` atau 95% CI mencakup `OR = 1`) hanya menunjukkan data belum cukup untuk membuktikan adanya perbedaan pada taraf uji tersebut; hasil ini **tidak boleh** ditafsirkan bahwa dua konfigurasi konteks setara atau bahwa blok yang dihilangkan pasti tidak berguna.
+2. **Syarat ketat klaim *Minimum Effective Context* (MEC, opsional)**:
+   - Desain inti *Leave-One-Context-Out* (`E0-E6`) mengestimasi kontribusi marginal penghilangan **satu blok** dari `E1`, bukan seluruh `2^5 = 32` kombinasi subset konteks.
+   - Klaim MEC hanya sah apabila dilakukan (a) pengujian kombinasi blok tambahan di luar `E0-E6`, dan (b) pengujian formal dengan **margin ekivalensi / *non-inferiority* yang ditetapkan a priori**, baik melalui **Bayesian 95% HDI vs ROPE** (`ev-liddell-05`) maupun uji **equivalence / non-inferiority frequentist (TOST)** *(referensi TOST dicatat untuk Batch 5)*.
+3. **Kenetralan terhadap keunggulan `E1`**: Konfigurasi full context (`E1`) tidak harus terbukti unggul pada semua dimensi agar penelitian valid; temuan bahwa penghilangan blok tertentu tidak menurunkan kualitas, meningkatkan kewajaran bahasa (`General message quality`), atau mengurangi risiko klaim tak terdukung merupakan hasil empiris sah.
+4. **Batas validitas eksternal penilaian manusia**: Sebagaimana ditegaskan Taylor et al. (`ev-taylor-05`), pemodelan CLMM menghilangkan artefak penskalaan ordinal tetapi **tidak** mengubah persepsi subjektif praktisi menjadi ukuran objektif *reply rate*, rapat terjadwal, atau konversi penjualan lapangan aktual.
