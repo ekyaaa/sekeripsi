@@ -1,56 +1,61 @@
 ---
 name: citation-evidence-verifier
 description: >-
-  Use this skill whenever adding, editing, or auditing citations in latex/ documents,
+  Use this skill whenever adding, editing, or auditing citations in active latex/ documents,
   preparing citations-evidence.json, or verifying that every cited reference has a
-  downloaded local PDF in articles/pdf/ with matching page numbers and verbatim quotes.
+  downloaded local PDF in articles/proposal/ with matching physical 1-based page numbers and verbatim quotes.
 ---
 
 # Citation Evidence Verifier
 
-Use this workflow to enforce the strict **PDF-Only Citation Gate** and verify that every citation in every document under `latex/<doc-slug>/` maps to an actual downloaded PDF page and verbatim excerpt in `articles/pdf/`.
+Use this workflow to enforce the strict **PDF-Only Citation Gate** and verify that every citation in active documents under `latex/<doc-slug>/` maps to an actual downloaded PDF page and verbatim excerpt in `articles/proposal/`.
 
 ## Prerequisites & Conventions
 
-1. Every document under `latex/<doc-slug>/` must define the Harvard evidence macros in `config/commands.tex`:
+1. Every document under `latex/<doc-slug>/` must define the Author-Year evidence macros in `config/commands.tex`:
    ```latex
-   \newcommand{\citeev}[2]{\citep{#1}}
-   \newcommand{\citetev}[2]{\citet{#1}}
-   \newcommand{\citeclaim}[3]{#1~\citep{#2}}
+   \newcommand{\citeev}[2]{\parencite{#1}}
+   \newcommand{\citetev}[2]{\textcite{#1}}
+   \newcommand{\citeclaim}[3]{#1~\parencite{#2}}
    ```
-2. Every citation point in `.tex` files must use `\citeev{citekey}{evidence-id}` (parenthetical), `\citetev{citekey}{evidence-id}` (narrative), or `\citeclaim{claim text}{citekey}{evidence-id}` (highlighted claim + parenthetical).
+2. Every citation point in active `.tex` files must use `\citeev{citekey}{evidence-id}` (parenthetical), `\citetev{citekey}{evidence-id}` (narrative), or `\citeclaim{claim text}{citekey}{evidence-id}` (highlighted claim + parenthetical).
    - Multiple citations can be grouped with comma-separated keys and matching IDs: `\citeev{KeyA,KeyB}{ev-a-01,ev-b-01}`.
-   - Plain `\cite{...}`, `\citep{...}`, `\citet{...}`, and `\nocite{*}` are forbidden in active manuscripts.
+   - Plain `\cite{...}`, `\citep{...}`, `\citet{...}`, `\parencite{...}`, `\textcite{...}`, and `\nocite{*}` are forbidden in active manuscripts.
 3. Every `evidence-id` must be recorded in `latex/<doc-slug>/citations-evidence.json`.
+4. Inactive draft scaffolds marked `"active": false` or `"status": "inactive"` in `document.json` are skipped by default; when zero active documents exist, the validator reports that no active manuscript/citations exist to validate.
 
 ## Steps to Add a Verified Citation
 
-1. Confirm the target paper's physical PDF exists inside `articles/pdf/`. If it is missing, stop and obtain the PDF first; do not cite from abstracts.
-2. Read the target PDF (using the `pdf` skill or `pdftotext` / `pypdf`) to locate the exact 1-based page number and copy a verbatim excerpt (`quote`) supporting the claim.
+1. Confirm the target paper's physical PDF exists inside `articles/proposal/` and is marked available in `articles/proposal/article-list.md`. Do not cite papers that are missing, paywalled, or abstract-only.
+2. Read the target PDF directly (using `pypdf` or `pdftotext`) to locate the exact **physical 1-based PDF page number** (distinguished from journal printed page numbers) and copy a verbatim excerpt (`quote`) supporting the claim.
 3. Add or update the entry in `latex/<doc-slug>/citations-evidence.json`:
    ```json
    {
-     "ev-kaplan-01": {
-       "citekey": "Kaplan2025A",
-       "pdf": "13 - Kaplan et al. (2025) - AI-Based Business Lead Generation - Scrapus.pdf",
-       "page": 8,
-       "quote": "Exact verbatim excerpt copied directly from page 8 of the PDF",
-       "section": "Results"
+     "ev-min-01": {
+       "citekey": "Min2023FActScore",
+       "pdf": "43 - Min (2023) - FActScore Fine-grained Atomic Evaluation of Factual Precision in.pdf",
+       "page": 1,
+       "quote": "Exact verbatim excerpt copied directly from physical PDF page 1",
+       "section": "Introduction"
      }
    }
    ```
-4. Insert `\citeev{Kaplan2025A}{ev-kaplan-01}` or `\citeclaim{...}{Kaplan2025A}{ev-kaplan-01}` into the `.tex` file.
+4. Insert `\citeev{Min2023FActScore}{ev-min-01}`, `\citetev{...}{...}`, or `\citeclaim{...}{...}{...}` into the `.tex` file.
 5. Verify the entry is present in `latex/<doc-slug>/references.bib` (and that `references.bib` contains no uncited or non-PDF entries).
 
-## Validation Command
+## Validation Commands
 
 Run the bundled validator script from the repository root:
 
-- **Full strict check (all documents + PDF page & quote verification):**
+- **Full strict check (all active documents + PDF page & quote verification):**
   ```bash
   python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict
   ```
-- **Single document check:**
+- **Verify protected PDF corpus alignment against `articles/proposal/article-list.md`:**
+  ```bash
+  python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --check-corpus
+  ```
+- **Single document check (even if inactive):**
   ```bash
   python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --doc proposal --strict
   ```
@@ -63,6 +68,6 @@ Run the bundled validator script from the repository root:
 
 The script exits with code `0` and reports zero errors:
 - Zero `\nocite{*}` directives.
-- Zero plain unverified `\cite` commands.
-- 100% of cited keys exist in `references.bib` and resolve to a physical PDF in `articles/pdf/`.
-- 100% of `evidence-id` references exist in `citations-evidence.json`, point to a valid page range, and match the PDF text on that page.
+- Zero plain unverified `\cite*` commands.
+- 100% of cited keys exist in `references.bib` and resolve to a physical PDF in `articles/proposal/`.
+- 100% of `evidence-id` references exist in `citations-evidence.json`, point to a valid 1-based PDF page range, and match the PDF text on that page.

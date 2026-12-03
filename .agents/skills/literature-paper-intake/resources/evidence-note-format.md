@@ -1,17 +1,17 @@
 # Page-Level Evidence Note Format
 
-Add this section inside `research/papers/<NN>-<slug>/analysis.md` under `## Evidence Notes` so quotes can be copied cleanly into `latex/<doc-slug>/citations-evidence.json`:
+Record verified verbatim quotes inside `research/papers/<ID>-<slug>/analysis.md` under `## Verbatim Evidence Quotes` so they can be synchronized cleanly into `research/synthesis/evidence-matrix.md` and future `latex/<doc-slug>/citations-evidence.json`:
 
 ```markdown
-## Verbatim Evidence Quotes (for LaTeX & Web Preview)
+## Verbatim Evidence Quotes (for `evidence-matrix.md` & LaTeX)
 
-| Evidence ID | Page | Section | Verbatim Quote | Claim Supported |
-| :--- | :---: | :--- | :--- | :--- |
-| `ev-kaplan-01` | 8 | Results | "exact verbatim sentence copied from page 8 of the PDF" | Precision/recall performance of Scrapus |
-| `ev-kaplan-02` | 11 | Limitations | "exact verbatim limitation sentence from page 11" | Lack of automated outreach evaluation |
+| Evidence ID | Claim ID | PDF Page (1-based) | Section | Verbatim Quote | Type (`author statement` / `inference`) |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| `ev-min-01` | `CLM-FAC-03` | 1 | Introduction | "exact verbatim sentence copied from physical PDF page 1" | `author statement` |
 ```
 
 ## Guidelines
-- Keep each `Verbatim Quote` exact (do not paraphrase inside quotes) and between 1 and 3 sentences so PDF.js highlight matching and human inspection remain accurate.
-- Always record the **1-based PDF page number** (viewer page index, not just journal printed page number).
-- Use stable, descriptive Evidence IDs: `ev-<firstauthor>-<NN>` (e.g., `ev-lee-01`, `ev-salminen-02`).
+- Keep each `Verbatim Quote` exact (do not paraphrase inside quotes) and between 1 and 3 sentences so validator matching and PDF.js highlighting remain accurate.
+- Always record the **1-based physical PDF page number** (viewer page index, distinguished from journal printed page number).
+- Use stable, descriptive Evidence IDs: `ev-<firstauthor>-<NN>`.
+- Distinguish `author statement` from `inference` and `proposed design`.

@@ -1,6 +1,8 @@
 {
   "slug": "proposal",
-  "title": "Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Parameter Kualitas Lead, Personalisasi, dan Efisiensi",
+  "active": false,
+  "status": "inactive",
+  "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
   "shortTitle": "Proposal Skripsi",
   "type": "proposal",
   "layoutPreset": "polinema-proposal-1",
@@ -10,7 +12,7 @@
   "jurusan": "JURUSAN TEKNOLOGI INFORMASI",
   "institution": "Politeknik Negeri Malang",
   "year": 2026,
-  "order": 2,
+  "order": 1,
   "entry": "main.tex",
   "bibliography": "references.bib",
   "evidenceFile": "citations-evidence.json"

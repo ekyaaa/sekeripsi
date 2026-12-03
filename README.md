@@ -1,141 +1,56 @@
-# Academic Literature Review Research Workspace
+# NexLeads Thesis Research Workspace
 
-This repository is a structured academic literature review workspace for a thesis. It is designed to research, collect, verify, analyze, compare, and synthesize academic papers.
+Repositori riset skripsi, pengelolaan korpus literatur PDF terverifikasi, scaffold naskah LaTeX standar Politeknik Negeri Malang, serta pratinjau web interaktif untuk inspeksi bukti sitasi PDF.
 
-[![Article Repository](https://img.shields.io/badge/Repository%20Artikel%20PDF-Buka%20Folder%20PDF-2563EB?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](articles/pdf/)
-[![Catalog & DOI Matrix](https://img.shields.io/badge/Katalog%20%26%20DOI%20Matrix-Lihat%20Daftar%20Pustaka-059669?style=for-the-badge&logo=readme&logoColor=white)](articles/pdf/README.md)
+## Arah Penelitian Aktif
 
-> [!TIP]
-> ### 📚 Repositori Berkas PDF Artikel Skripsi
-> Dosen pembimbing / penguji dapat langsung mengakses kumpulan naskah lengkap artikel ilmiah yang digunakan dalam penelitian:
-> 
-> * 📂 **Akses Folder Berkas PDF**: [**Buka Folder `articles/pdf/`**](articles/pdf/) (Tersedia berkas dengan penomoran urut `[01]` s.d. `[31]`).
-> * 📋 **Katalog & Tautan DOI**: [**Buka Katalog & Matriks Status (`articles/pdf/README.md`)**](articles/pdf/README.md).
+**Judul kerja saat ini** (otoritas kanonis di [research/research-requirements.md](research/research-requirements.md)):
 
----
+> Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model
 
-## 1. Core Architectural Rule: Source of Truth
+- **Fokus**: studi eksperimen kuantitatif komparatif (*repeated-measures / within-prospect*) menggunakan *Context Ablation Study* (teknik *Leave-One-Context-Out*) untuk mengukur kontribusi marginal blok informasi kontekstual terhadap kualitas dan dukungan faktual pesan penawaran B2B yang dihasilkan LLM.
+- **Peran NexLeads**: sistem pendukung penyedia data prospek terverifikasi dan generasi pesan, bukan objek evaluasi sistem end-to-end (lihat [research/business-logic.md](research/business-logic.md)).
+- **Korpus literatur PDF**: [articles/proposal/](articles/proposal/) dengan indeks [articles/proposal/article-list.md](articles/proposal/article-list.md).
 
-The fundamental architectural principle governing this project is:
+## Urutan Baca Konteks
 
-```text
-research/*.md = SOURCE OF TRUTH
-latex/**/*.tex = PRESENTATION / FINAL DOCUMENT
-```
+Mulai dari [research/README.md](research/README.md) untuk peta otoritas dokumen dan urutan baca lengkap:
 
-- **Research First**: All research findings, metadata, extractions, analyses, synthesis themes, and gap evaluations MUST be recorded in Markdown under `research/` before being incorporated into LaTeX.
-- **LaTeX is Presentation Only**: Never treat the LaTeX document as the primary research database. When research information changes, update the relevant Markdown files first, then update affected LaTeX sections.
+1. [research/research-requirements.md](research/research-requirements.md) (judul, ruang lingkup, RQ, tujuan, hipotesis, batasan)
+2. [research/business-logic.md](research/business-logic.md) (alur operasional NexLeads dan sistem pendukung)
+3. [research/methodology.md](research/methodology.md) (taksonomi blok konteks, matriks kondisi E0-E6, dataset, kontrol, evaluasi manusia, audit faktualitas)
+4. [research/statistical-analysis.md](research/statistical-analysis.md) (rencana analisis CLMM, agreement, kontras terencana, power analysis)
+5. [research/synthesis/research-gap.md](research/synthesis/research-gap.md) dan [research/synthesis/evidence-matrix.md](research/synthesis/evidence-matrix.md)
+6. [research/research-status.md](research/research-status.md) (status korpus dan daftar keputusan terbuka)
 
----
-
-## 2. Mandatory Markdown Update Rule
-
-Whenever you:
-- Discover a new paper
-- Screen or reject a paper
-- Select or replace a paper
-- Verify metadata or discover corrections
-- Analyze a paper or update relevance scores
-- Identify a limitation or research gap
-- Discover a new synthesis theme
-- Change thesis positioning
-
-You **MUST** update the appropriate `.md` file immediately. Do not keep important research information only in conversation context.
-
----
-
-## 3. Workspace Structure
+## Struktur Direktori
 
 ```text
-literature-review/
-│
-├── articles/                    # Repository & catalog of full-text research papers
-│   └── pdf/                     # Sequential PDFs ([01]-[31]) & README.md catalog
-│
-├── research/
-│   ├── papers/                  # Directory for paper analysis (e.g. 01-paper-name/)
-│   │   ├── _template/           # Standard templates for new papers (metadata, source, analysis)
-│   │   └── .gitkeep
-│   │
-│   ├── synthesis/               # Cross-paper synthesis and analysis
-│   │   ├── comparison.md        # Article comparison matrix
-│   │   ├── themes.md            # Thematic synthesis across literature
-│   │   ├── research-gap.md      # Evidence-based research gaps
-│   │   └── thesis-positioning.md# Positioning the thesis relative to existing work
-│   │
-│   ├── search-log.md            # Log of search queries, sources, and screening reasoning
-│   └── research-status.md       # High-level tracking of literature review progress
-│
-├── latex/                       # LaTeX documents collection (multi-document root)
-│   ├── article-review/          # Article / Literature Review manuscript
-│   │   ├── main.tex             # Primary LaTeX entry point
-│   │   ├── references.bib       # Verified BibTeX citations
-│   │   ├── config/              # Document packages, formatting, and macros
-│   │   │   ├── packages.tex
-│   │   │   ├── formatting.tex
-│   │   │   └── commands.tex
-│   │   ├── sections/            # Literature review chapters/sections
-│   │   │   ├── 01-introduction.tex
-│   │   │   ├── 02-background.tex
-│   │   │   ├── 03-literature-review.tex
-│   │   │   ├── 04-comparison.tex
-│   │   │   ├── 05-research-gap.tex
-│   │   │   ├── 06-positioning.tex
-│   │   │   └── 07-conclusion.tex
-│   │   ├── tables/              # LaTeX table definitions
-│   │   │   └── article-comparison.tex
-│   │   ├── figures/             # Diagrams, figures, and plots
-│   │   └── assets/              # Institutional branding & document assets
-│   ├── proposal/                # Future: Thesis proposal manuscript
-│   └── skripsi/                 # Future: Final thesis report manuscript
-│
-├── output/                      # Compiled PDF artifacts (e.g. main.pdf)
-│
-├── README.md
-└── .gitignore
+sekeripsi/
+├── articles/proposal/             # Korpus PDF literatur lokal & katalog article-list.md
+├── docs/                          # Templat proposal Polinema (docs/templates/) & catatan (docs/notes/)
+├── research/                      # Single Source of Truth (Markdown) untuk riset dan analisis
+├── latex/
+│   └── proposal/                  # Scaffold Proposal Skripsi Polinema (saat ini berstatus inactive)
+├── web/                           # Pratinjau web interaktif (otomatis sinkron dari naskah aktif di latex/)
+├── output/                        # Direktori artefak kompilasi PDF lokal
+└── .agents/                       # Aturan domain, skill validator/sync, dan hook citation guard
 ```
 
----
+## Validasi Sitasi dan Pratinjau Web
 
-## 4. Evidence & Anti-Hallucination Discipline
-
-To maintain academic rigor:
-1. **Never Invent Information**: If metadata or paper details are unverified or unavailable, mark them as `Not verified` or `Not reported`. Do not fabricate DOIs, authors, numerical results, datasets, or citations.
-2. **Distinguish Sources of Claims**:
-   - **Author statement**: Information explicitly stated by the paper.
-   - **Inference**: A reasonable conclusion derived from the paper.
-   - **Analytical observation**: Researcher's interpretation regarding the thesis context.
-3. **Paper Directory Naming**: Each paper directory under `research/papers/` gets a stable numeric ID (e.g., `01-paper-title/`). Numeric IDs remain fixed even if papers are replaced or status changes.
-
----
-
-## 5. Compiling the LaTeX Document
-
-To compile `main.tex` into `output/main.pdf`:
+Validasi ketat sitasi berbasis bukti PDF lokal:
 
 ```bash
-cd latex
-pdflatex -interaction=nonstopmode -output-directory=../output main.tex
-bibtex ../output/main
-pdflatex -interaction=nonstopmode -output-directory=../output main.tex
-pdflatex -interaction=nonstopmode -output-directory=../output main.tex
+python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict
 ```
 
-Or using `latexmk`:
+Sinkronisasi naskah aktif `latex/` ke `web/` dan uji build:
 
 ```bash
-cd latex
-latexmk -pdf -outdir=../output main.tex
+cd web
+npm run sync
+npm run build
 ```
 
-The output PDF will be generated at `output/main.pdf`.
-
----
-
-## 6. Next Steps
-
-1. Define the specific thesis topic, research problem, and research objectives.
-2. Generate search queries and execute initial paper searches across OpenAlex, Crossref, Semantic Scholar, IEEE, ACM, etc.
-3. Record search sessions in `research/search-log.md`.
-4. Create paper directories under `research/papers/` and populate `metadata.md`, `source.md`, and `analysis.md` for candidates.
-5. Update `research/research-status.md` and synthesis files as candidate papers progress to selection.
+> Status saat ini: `latex/proposal/` masih berupa scaffold kosong berstatus `inactive` sehingga pratinjau web menampilkan keadaan kosong (*empty state*) hingga penulisan proposal resmi dimulai.

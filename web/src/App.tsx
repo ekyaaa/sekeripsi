@@ -62,6 +62,8 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (activeDoc) {
       document.title = `${activeDoc.meta.shortTitle} | Pratinjau Skripsi & Bukti Sitasi`;
+    } else {
+      document.title = "Pratinjau Dokumen Skripsi & Bukti Sitasi PDF";
     }
   }, [activeDoc]);
 
@@ -117,25 +119,27 @@ export const App: React.FC = () => {
       <header className="top-bar">
         <div className="top-bar-left">
           <span className="brand-mark">Arsip Skripsi</span>
-          <nav className="doc-switcher" aria-label="Pilih dokumen LaTeX">
-            {docIndex.documents.map((item) => {
-              const isCurrent = item.slug === activeSlug;
-              return (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className={`doc-tab${isCurrent ? " is-active" : ""}`}
-                  aria-current={isCurrent ? "page" : undefined}
-                  onClick={() => handleSelectDoc(item.slug)}
-                >
-                  <span>{item.shortTitle}</span>
-                  <span className="doc-tab-count" title="Jumlah referensi PDF terverifikasi">
-                    {item.citationCount} PDF
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+          {docIndex.documents.length > 0 && (
+            <nav className="doc-switcher" aria-label="Pilih dokumen LaTeX">
+              {docIndex.documents.map((item) => {
+                const isCurrent = item.slug === activeSlug;
+                return (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    className={`doc-tab${isCurrent ? " is-active" : ""}`}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={() => handleSelectDoc(item.slug)}
+                  >
+                    <span>{item.shortTitle}</span>
+                    <span className="doc-tab-count" title="Jumlah referensi PDF terverifikasi">
+                      {item.citationCount} PDF
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          )}
         </div>
 
         <div className="top-bar-right">
@@ -185,9 +189,9 @@ export const App: React.FC = () => {
         <div className="manuscript-pane">
           {!activeDoc ? (
             <div className="state-card" role="status">
-              <h1 className="state-title">Belum ada dokumen LaTeX yang disinkronkan</h1>
+              <h1 className="state-title">Naskah belum tersedia</h1>
               <p className="state-desc">
-                Tambahkan document.json pada folder di dalam latex/ lalu jalankan npm run sync untuk menghasilkan pratinjau dokumen otomatis.
+                Belum ada dokumen LaTeX aktif yang disinkronkan. Aktifkan manifest document.json pada folder di dalam latex/ (&quot;active&quot;: true) lalu jalankan npm run sync untuk menghasilkan pratinjau dokumen otomatis.
               </p>
             </div>
           ) : (

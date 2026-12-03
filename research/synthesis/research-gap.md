@@ -1,38 +1,38 @@
-# Analisis Gap Penelitian (*Research Gap*)
+# Research Gap dan Pemosisian Penelitian
 
-## Gambaran Umum
+Dokumen ini adalah otoritas kanonis untuk kandidat *research gap* dan pemosisian penelitian terhadap literatur terdekat. Judul kerja, rumusan masalah, dan tujuan ditetapkan di [../research-requirements.md](../research-requirements.md). Pemetaan klaim ke bukti PDF fisik dicatat di [evidence-matrix.md](evidence-matrix.md).
 
-Sintesis sistematis terhadap 20 artikel ilmiah yang ditinjau mengungkapkan satu *research gap* utama berbasis bukti yang sangat jelas: **Literatur saat ini meneliti penjelajahan prospek (*prospecting*), pemprofilan pelanggan (*profiling*), penambangan kebutuhan (*need mining*), dan generasi teks LLM sebagai tahapan yang terpisah dan terisolasi, namun masih kekurangan penelitian empiris yang mengevaluasi alur kerja akuisisi B2B terintegrasi secara *end-to-end* yang menghubungkan penemuan bisnis dari web terbuka secara langsung ke kualifikasi AI, analisis kebutuhan terinferensi, dan penyusunan pesan outreach terpersonalisasi berbasis LLM.**
+> Status keseluruhan klaim gap pada tahap pasca-migrasi ini adalah `PENDING`. Seluruh klaim komparatif terhadap penelitian terdahulu baru boleh dinaikkan ke status `VERIFIED` setelah berkas PDF fisik di `articles/proposal/` dibaca langsung dan dikutip dengan nomor halaman fisik 1-based.
 
----
+## 1. Kandidat Research Gap (`PROPOSED` / `PENDING` verifikasi full-text)
 
-## Gap Penelitian Berbasis Bukti Literatur
+Literatur yang teridentifikasi dalam korpus awal mencakup personalisasi LLM, *context engineering* dan *context selection*, evaluasi teks generatif (termasuk evaluasi manusia dan audit faktualitas), serta pemanfaatan LLM pada konteks penjualan dan pemasaran.
 
-### Gap 1: Integrasi Alur Kerja Terputus (*Primary Integration Gap*)
-- **Kategori**: Gap Integrasi & Orkestrasi Metodologis
-- **Bukti dari Literatur**:
-  - Studi *open-web prospecting* (Kaplan et al. 2025; Priebe et al. 2026; Stadlmann et al. 2021) berfokus pada penjelajahan bisnis, pemadanan entitas, dan hasil kualifikasi prospek, namun berhenti pada pelaporan daftar prospek tanpa menghasilkan pesan *outreach* terpersonalisasi.
-  - Studi *funnel* dan personalisasi (Abass et al. 2021; Paschen et al. 2020) memodelkan deteksi niat dan keterikatan terarah, namun bergantung pada riwayat CRM yang sudah ada ketimbang prospek baru dari web terbuka.
-  - Studi *Generative AI* (Lee et al. 2024; Babatunde et al. 2024) mengevaluasi *prompt engineering* LLM untuk naskah pesan, namun mengasumsikan wawasan prospek terstruktur sudah disediakan.
-- **Aspek Belum Terjawab**: Bagaimana data bisnis dari web terbuka dapat ditransformasikan secara mulus melalui kualifikasi AI dan inferensi *pain points* menjadi draf pesan *outreach* individual berbasis LLM dalam satu arsitektur teruji.
-- **Dampak & Signifikansi**: Menjawab gap ini menentukan apakah akuisisi *end-to-end* otomatis layak secara operasional dan dapat dipertanggungjawabkan secara akademis tanpa mengorbankan relevansi prospek atau kualitas pesan.
-- **Dijawab oleh Skripsi**: NexLeads mengimplementasikan dan mengevaluasi alur kerja 10 tahap ini secara empiris.
+Kandidat gap yang perlu diverifikasi secara sistematis terhadap korpus `articles/proposal/`:
+- Sejauh mana studi terdahulu secara terkontrol menguji **kontribusi marginal** blok informasi kontekstual spesifik B2B (`Campaign`, `Company profile`, `Contact role`, `ICP`, dan `Buying signals`) terhadap kualitas **pesan penawaran B2B utuh** dengan menggabungkan **practitioner human evaluation** (blinded, repeated-measures) dan **audit faktualitas serta faithfulness** per klaim.
 
-### Gap 2: Fragmentasi Rezim Data (*Data Regime Fragmentation*)
-- **Kategori**: Keterbatasan Metodologi / Dataset
-- **Bukti dari Literatur**:
-  - Literatur *prospecting* menggunakan data HTML web terbuka (Kaplan et al. 2025).
-  - Literatur *need mining* menggunakan unggahan media sosial konsumen (Salminen et al. 2022; Kilroy et al. 2022).
-  - Literatur *profiling* menggunakan log transaksi CRM internal (Kasem et al. 2023; Ernawati et al. 2021).
-- **Aspek Belum Terjawab**: Ketiadaan alur data terpadu yang mengkstrak kebutuhan bisnis B2B langsung dari rekam jejak web korporat publik untuk komunikasi B2B.
-- **Dampak & Signifikansi**: Menghambat evaluasi tolok ukur komparatif lintas tahapan alur kerja.
-- **Dijawab oleh Skripsi**: NexLeads menstandarkan ekstraksi pada rekam jejak web korporat publik untuk penargetan Jasa TI B2B.
+## 2. Pembeda yang Diusulkan (`PROPOSED`)
 
-### Gap 3: Kelangkaan Tolok Ukur Efisiensi Multi-Dimensi pada Lingkungan Tanpa Riwayat (*Zero-Baseline*)
-- **Kategori**: Gap Evaluasi Empiris & Efisiensi Operasional
-- **Bukti dari Literatur**:
-  - Priebe et al. (2026) mengevaluasi LeadFlow dalam lingkungan *zero-baseline* (12.720 bisnis), namun secara eksplisit menyatakan bahwa efektivitas *outreach* dan usaha validasi manusia tetap bersifat hipotetis.
-  - Stadlmann & Zehetner (2021) mengamati pengurangan usaha pada *AI prospecting* namun tidak mengukur efisiensi penyusunan pesan LLM.
-- **Aspek Belum Terjawab**: Kurangnya metrik empiris yang mengukur waktu per prospek, usaha peninjauan manusia, dan tingkat *false positive* ketika validasi manusia diintervensikan sebelum eksekusi *outreach*.
-- **Dampak & Signifikansi**: Tim penjualan tidak dapat menilai apakah otomasi AI benar-benar mengurangi beban kerja total atau sekadar memindahkan beban ke pengeditan *prompt* dan peninjauan draf.
-- **Dijawab oleh Skripsi**: NexLeads mengevaluasi 6 dimensi kinerja (Otomasi, Kualitas Data, Kualitas Prospek, Kualitas Pesan, Efisiensi Operasional, Efektivitas Outreach) membandingkan NexLeads terhadap baseline manual.
+1. **Granularitas blok konteks B2B**: memisahkan konteks menjadi enam blok kerja terstruktur (`P`, `Ca`, `Co`, `Ct`, `I`, `B`) dengan batas audit overlap dan dependency.
+2. **Objek pesan outreach utuh**: mengevaluasi pesan penawaran B2B lengkap, bukan sekadar klasifikasi pendek, rekomendasi profil, atau ringkasan terpisah.
+3. **Desain Leave-One-Context-Out terkontrol**: mengestimasi kontribusi marginal setiap blok dari konfigurasi penuh (`E1 vs E2..E6`) dan kontras terhadap baseline (`E1 vs E0`) dalam desain within-prospect.
+4. **Evaluasi ganda (kualitas + bukti)**: menggabungkan penilaian kualitas oleh praktisi (relevansi, personalisasi, *product-customer alignment*, kualitas umum) dengan audit dukungan faktual (*factual support*) dan kesetiaan konteks (*faithfulness*).
+
+## 3. Batas Klaim dan Disiplin Akademik
+
+- **Context ablation bukan metode baru**: metode ablation umum dipakai dalam eksperimen NLP dan ML; kontribusi yang diusulkan bersifat desain eksperimen dan temuan empiris domain B2B, bukan klaim penemuan metode ablation baru.
+- **Larangan klaim universal**: dilarang menyatakan "belum ada penelitian serupa sama sekali" atau "penelitian pertama secara universal". Gunakan perumusan berbasis bukti yang dibatasi pada korpus terverifikasi setelah telaah full-text selesai.
+- **Klaim gap sementara**: seluruh perbandingan di bawah masih berstatus `PENDING` sampai PDF fisik masing-masing artikel diperiksa langsung.
+
+## 4. Target Perbandingan Penelitian Terdekat (`PENDING` telaah full-text)
+
+Artikel berikut diprioritaskan untuk pemeriksaan full-text langsung dari `articles/proposal/` guna memvalidasi atau merevisi kandidat gap:
+
+| Kelompok Pembanding | ID Korpus | Kandidat Fokus Perbandingan | Catatan Verifikasi | Status |
+| :--- | :---: | :--- | :--- | :---: |
+| Benchmark personalisasi LLM | `04`, `11` | LongLaMP (`04`), LaMP (`11`): jenis tugas, profil pengguna, dan metrik personalisasi | Bandingkan objek pesan B2B dan struktur konteks | `PENDING` |
+| Survey konteks & personalisasi | `10`, `17` | Context Engineering Survey (`10`), Personalization Survey (`17`): taksonomi konteks dan celah evaluasi | Cek definisi konteks dan posisi ablation | `PENDING` |
+| Studi evaluasi personalisasi & sales terdekat | `55`, `78` | Kandidat SDR-Arena / SDR-Bench dan AuPEL (`78`, Wang 2023) | **Perhatian atribusi**: periksa langsung PDF ID `55` (Srivastava, 2026) dan ID `78` (Wang, 2023) untuk memastikan judul, nama benchmark, penulis, dan cakupan agar tidak terjadi kesalahan atribusi antar paper | `PENDING` |
+| Domain sales, marketing, & human eval | `21`, `22`, `29`, `30`, `32` | Personalized Marketing (`21`), Source Disclosure (`22`), Human Evaluation (`29`), Selling Skill / SalesLLM (`30`), AI-Salesman (`32`) | Bandingkan objek, kanal, protokol evaluasi praktisi, dan keberadaan ablation blok konteks | `PENDING` |
+| Audit faktualitas, faithfulness, & atribusi | `33`, `35`, `43`, `44`, `47`, `54` | Correctness/Faithfulness (`33`), FactBench (`35`), FActScore (`43`), VeriScore (`44`), Claim Decomposition (`47`), Attribution (`54`) | Cek syarat adaptasi protokol dekomposisi dan label klaim | `PENDING` |
+| Pemodelan ordinal, CLMM, power, & agreement | `62`, `64`, `66`, `68`, `76`, `77` | Tutorial ordinal (`62`, `64`), bahaya model metrik (`66`, `68`), CLMM (`76`), agreement multi-observer (`77`) | Verifikasi dasar pemilihan CLMM, simulasi power, dan metrik agreement | `PENDING` |

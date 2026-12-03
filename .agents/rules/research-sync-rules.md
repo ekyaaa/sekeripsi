@@ -1,57 +1,54 @@
 ---
 trigger: model_decision
-description: Digunakan saat ada perubahan logika bisnis, alur sistem, atau konten riset untuk menyinkronkan dokumen riset (requirements, gap, positioning), semua dokumen LaTeX di latex/, bukti sitasi PDF, preview website, dan change log.
+description: Digunakan saat ada perubahan logika bisnis, desain eksperimen, atau konten riset untuk menyinkronkan dokumen riset kanonis di research/, naskah aktif di latex/, bukti sitasi PDF di articles/proposal/, preview website, dan change log.
 ---
 
 # Research & Multi-Document Synchronization Rules
 
 ## 1. Core Dependency Chain
-All research documentation, LaTeX manuscripts, citation evidence maps, and web previews must stay consistent with the latest validated business logic:
+All research documentation, active LaTeX manuscripts, citation evidence maps, and web previews must stay consistent with the canonical Markdown context and physical PDF corpus:
 
 ```text
-research/business-logic.md
+articles/proposal/*.pdf (protected scientific evidence corpus)
+        +
+research/README.md (navigation)
+  ├── research/research-requirements.md (title, scope, RQ, objectives, hypotheses)
+  ├── research/business-logic.md (NexLeads supporting pipeline)
+  ├── research/methodology.md (taxonomy, E0-E6 ablation, dataset, evaluation)
+  ├── research/statistical-analysis.md (CLMM, estimands, power, fallback)
+  ├── research/papers/* (verified per-paper full-text notes)
+  └── research/synthesis/* (research-gap.md, evidence-matrix.md)
         ↓
-research/research-requirements.md
-        ↓
-research/papers/* & articles/pdf/*
-        ↓
-research/synthesis/* (comparison, themes, research-gap, thesis-positioning)
-        ↓
-latex/<doc-slug>/*.tex + references.bib + citations-evidence.json
+latex/<doc-slug>/*.tex + references.bib + citations-evidence.json (only when active)
         ↓
 web/ (auto-synced interactive preview via latex-to-web-sync)
 ```
 
-When an upstream component changes, evaluate every downstream component for impact. Never preserve stale research or stale website output after an upstream change.
+PDFs in `articles/proposal/` are the source of scientific evidence; Markdown files in `research/` are the source of research design decisions. Neither replaces the other.
 
 ## 2. Change Impact Classification
-Whenever business logic, methodology, or system architecture changes, classify the change before editing:
+Whenever business logic, experimental design, statistical plan, or research scope changes, classify the impact before editing:
 
-- **Minor**: UI wording, variable naming, minor formatting, or non-research implementation details.
-  - Action: Update only affected docs/LaTeX and re-sync web preview. No literature re-search needed.
-- **Moderate**: New AI/system component, changed data source, modified user workflow, or new evaluation metric.
-  - Action: Update `business-logic.md`, `research-requirements.md`, re-evaluate affected papers, check if new PDFs are needed in `articles/pdf/`, update affected `latex/<doc-slug>/` sections, verify citations, and re-sync `web/`.
-- **Major**: Changed core research problem, objective, primary AI method, or fundamental architecture.
-  - Action: Re-evaluate the full chain (research questions, search queries, paper selection, research gap, thesis positioning), update every impacted document under `latex/` (`article-review`, `proposal`, `skripsi`), run `citation-evidence-verifier`, and re-sync `web/`.
+- **Minor**: Wording, formatting, typo fix, or non-methodological clarification.
+  - Action: Update the canonical Markdown file (and active LaTeX/web sync only if active manuscripts exist).
+- **Moderate**: Adjusted taxonomy boundary, evaluation rubric detail, dataset control, or supporting pipeline component.
+  - Action: Update the corresponding canonical file in `research/` (`business-logic.md`, `methodology.md`, `statistical-analysis.md`, `research-status.md`), check affected entries in `research/synthesis/evidence-matrix.md`, update active `latex/<doc-slug>/` only if already active, and record in `research/change-log.md`.
+- **Major**: Changed research title, core problem, experimental design, primary outcome, or literature corpus.
+  - Action: Re-align the entire canonical `research/` chain, update `research/change-log.md`, and audit all active `latex/<doc-slug>/` documents and `web/` generated output. Do NOT auto-generate substantive LaTeX chapters during a context reset or when a manuscript is marked `inactive`.
 
-## 3. Required Synchronization Files
-Keep these central files synchronized:
-- `research/business-logic.md` (authoritative system/business logic)
-- `research/research-requirements.md` (research problem, objectives, RQs, evaluation criteria, business-to-research mapping)
-- `research/research-status.md` (current counts and document status)
-- `research/change-log.md` (dated record of Moderate/Major changes, reasons, affected artifacts, and status)
+## 3. Single Canonical Authority Rule
+- Do NOT duplicate full narratives across multiple `research/*.md` files. Edit the single canonical owner file and cross-link from other files.
+- Do NOT keep obsolete competing research contexts or `legacy/`/`archive/` copies inside the active working tree; rely on Git history for archival recovery.
 
-## 4. Multi-Document LaTeX & Web Sync Rules
-- `research/*.md` is the source of truth for research content; `latex/<doc-slug>/*.tex` is the source of truth for manuscript text; `web/` is a derived preview layer.
-- Do not modify prose directly in `web/` files. Always edit `latex/<doc-slug>/*.tex` (after updating `research/` if research logic changed) and run the `latex-to-web-sync` skill.
-- When a shared claim, definition, or architecture changes, check **all** active document folders inside `latex/` (`article-review`, `proposal`, etc.) so there are no contradictions across manuscripts.
-- Never silently delete obsolete analyses; either update them or mark them explicitly with `> Status: Obsolete (based on prior business logic dated YYYY-MM-DD)`.
+## 4. LaTeX & Web Sync Rules
+- `research/*.md` is the source of truth for research design; `latex/<doc-slug>/*.tex` is the source of truth for manuscript prose; `web/` is a derived layer.
+- Never manually edit manuscript prose inside `web/` components.
+- Only synchronize documents in `latex/` whose `document.json` is active (`"active": true` and `"status"` not `"inactive"`). When zero documents are active, `web/` must cleanly display its empty state without stale generated JSON or copied PDFs.
 
 ## 5. Pre-Completion Sync Checklist
-Before marking any research or manuscript change complete:
-- [ ] `research/business-logic.md` and `research/research-requirements.md` reflect the current system.
-- [ ] `research/synthesis/*` matches the latest logic with no contradiction.
-- [ ] All affected documents in `latex/<doc-slug>/` are updated consistently.
-- [ ] Every citation passes `citation-evidence-verifier` (local PDF + verified page and quote).
-- [ ] `latex-to-web-sync` has been executed so the website preview matches LaTeX 100%.
-- [ ] Moderate/Major changes are recorded in `research/change-log.md`.
+Before marking a research or manuscript change complete:
+- [ ] Canonical files in `research/` are internally consistent with zero competing definitions.
+- [ ] Unverified literature claims remain labeled `PENDING` (no fabricated quotes, pages, or results).
+- [ ] `research/research-status.md` reflects current corpus counts and open decisions.
+- [ ] If any `latex/<doc-slug>/` document is active, run `citation-evidence-verifier --strict` and `latex-to-web-sync`.
+- [ ] Moderate/Major changes are recorded concisely in `research/change-log.md`.

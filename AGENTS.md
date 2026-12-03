@@ -1,62 +1,84 @@
-# Project Rules: Academic Thesis Workspace (LaTeX + Interactive Preview)
+# Project Rules: NexLeads Thesis Workspace (Context Ablation Study)
 
-This repository manages academic thesis research, multi-document LaTeX manuscripts (`latex/*`), verified local PDF literature (`articles/pdf/`), and a synchronized interactive web preview (`web/`).
+Repositori ini mengelola konteks riset skripsi, korpus PDF literatur lokal terverifikasi (`articles/proposal/`), naskah LaTeX (`latex/`), dan pratinjau web interaktif (`web/`).
 
-## 1. Repository Map
+## 1. Arah Penelitian Aktif dan Urutan Baca Konteks
+
+Sebelum mengerjakan riset, sintesis literatur, penulisan naskah, atau perubahan tooling, baca dokumen kanonis mulai dari [research/README.md](research/README.md):
+
+- **Judul kerja & scope kanonis**: [research/research-requirements.md](research/research-requirements.md) (Context Ablation Study dengan teknik Leave-One-Context-Out untuk menganalisis kontribusi informasi kontekstual terhadap kualitas dan dukungan faktual pesan penawaran B2B berbasis LLM).
+- **Sistem pendukung NexLeads**: [research/business-logic.md](research/business-logic.md) (penyedia data prospek terverifikasi dan generasi pesan; bukan objek evaluasi end-to-end).
+- **Metodologi eksperimen**: [research/methodology.md](research/methodology.md).
+- **Rencana analisis statistik**: [research/statistical-analysis.md](research/statistical-analysis.md).
+- **Gap & bukti literatur**: [research/synthesis/research-gap.md](research/synthesis/research-gap.md) dan [research/synthesis/evidence-matrix.md](research/synthesis/evidence-matrix.md).
+- **Status & keputusan terbuka**: [research/research-status.md](research/research-status.md).
+- **Katalog korpus PDF yang dilindungi**: [articles/proposal/article-list.md](articles/proposal/article-list.md).
+
+## 2. Peta Repositori
 
 ```text
 sekeripsi/
-├── articles/pdf/                  # Verified local PDF papers (source of truth for citations)
-├── research/                      # Markdown research database (business logic, papers, synthesis)
-├── latex/                         # Multi-document LaTeX manuscripts
-│   ├── article-review/            # Literature review manuscript
-│   ├── proposal/                  # Thesis proposal manuscript
-│   └── <other-doc-slug>/          # Future manuscripts (e.g., skripsi)
-├── web/                           # Interactive multi-document preview website (derived from latex/)
+├── articles/proposal/             # Korpus PDF literatur lokal (protected source corpus + article-list.md)
+├── docs/                          # Templat kampus Polinema dan catatan pengguna
+├── research/                      # Single Source of Truth (Markdown) untuk keputusan & rancangan penelitian
+│   ├── README.md                  # Peta navigasi & urutan baca
+│   ├── research-requirements.md   # Judul kerja, scope, RQ, tujuan, hipotesis, batasan
+│   ├── business-logic.md          # Pipeline operasional NexLeads & sistem pendukung
+│   ├── methodology.md             # Taksonomi, kondisi E0-E6, dataset, kontrol, evaluasi
+│   ├── statistical-analysis.md    # Rencana CLMM, estimand, power, fallback
+│   ├── synthesis/                 # research-gap.md dan evidence-matrix.md
+│   ├── papers/                    # Catatan telaah full-text per artikel (_template/)
+│   ├── research-status.md         # Status progres & daftar keputusan PROPOSED/PENDING
+│   ├── search-log.md              # Log provenance & pencarian aktual
+│   └── change-log.md              # Catatan migrasi & perubahan substansial
+├── latex/
+│   └── proposal/                  # Scaffold Proposal Skripsi Polinema (status: inactive sampai penulisan resmi)
+├── web/                           # Pratinjau web interaktif (derived layer dari naskah aktif di latex/)
 └── .agents/
-    ├── rules/                     # Domain-specific modular rules (model_decision)
-    ├── skills/                    # Executable workflows, templates, and validators
+    ├── rules/                     # Aturan modular domain (model_decision)
+    ├── skills/                    # Workflow, templat, validator sitasi, dan sinkronisasi web
     └── hooks.json                 # Non-blocking citation guard hook
 ```
 
-## 2. Hard Invariants (Always Enforced)
+## 3. Hard Invariants (Selalu Ditegakkan)
 
-### 2.1 Single Source of Truth Chain
-Follow this strict one-way data flow:
+### 3.1 Single Source of Truth Chain
+Ikuti alur satu arah yang ketat:
 
 ```text
-research/*.md -> latex/<doc-slug>/*.tex -> web/ (generated preview data)
+articles/proposal/*.pdf (bukti ilmiah) + research/*.md (keputusan & rancangan) -> latex/<doc-slug>/*.tex -> web/
 ```
 
-- All research findings, metadata, gap analysis, and business-logic changes must be written in `research/` before updating `latex/`.
-- Website document content must be parsed/generated directly from `latex/<doc-slug>/`. Never copy or edit manuscript prose manually inside `web/` source files.
+- Seluruh perubahan rancangan riset, metadata, analisis paper, dan gap wajib dicatat di `research/` sebelum diterapkan ke `latex/`.
+- Konten dokumen di `web/` dihasilkan secara deterministik dari naskah aktif di `latex/<doc-slug>/`. Dilarang menyalin atau mengedit prosa naskah secara manual di dalam komponen `web/`.
+- Jangan memodifikasi, menimpa, menghapus, atau mengganti nama berkas PDF di `articles/proposal/` tanpa instruksi eksplisit pengguna.
 
-### 2.2 Strict PDF-Only Citation Gate (All Documents)
-- Every citation in every document under `latex/` MUST reference a paper whose physical PDF exists in `articles/pdf/`.
-- Do NOT cite papers that are paywalled, abstract-only, or not yet downloaded into `articles/pdf/`.
-- Do NOT use `\nocite{*}` in any `main.tex`. Every entry rendered in the bibliography must be actively cited and backed by a local PDF.
+### 3.2 Strict PDF-Only Citation Gate
+- Setiap sitasi pada naskah aktif di `latex/` **wajib** merujuk artikel yang berkas PDF fisiknya tersedia di `articles/proposal/` dan sudah dibaca langsung.
+- Dilarang menyitasi artikel ber-paywall, abstrak saja, catatan Consensus sebagai sumber primer, atau artikel pada `article-list.md` yang status PDF-nya belum tersedia di disk.
+- Dilarang menggunakan `\nocite{*}` pada `main.tex`. Setiap entri di `references.bib` harus aktif disitasi dan memiliki PDF lokal.
 
-### 2.3 Verifiable Harvard Citation Evidence (Author-Year)
-- All manuscripts in `latex/` MUST use **Harvard Style Citation (Author-Year)** via `natbib` (`[authoryear,round]`, semicolon separator, `\bibliographystyle{apalike}`) with alphabetical hanging-indent bibliography (no numeric `[1]` labels).
-- Every citation point in LaTeX must use the project evidence macros:
-  - `\citeev{citekey}{evidence-id}` -> parenthetical Harvard citation `(Author et al., 2025)` (supports comma-separated keys and matching IDs)
-  - `\citetev{citekey}{evidence-id}` -> narrative Harvard citation `Author et al. (2025)`
-  - `\citeclaim{claim text}{citekey}{evidence-id}` -> inline highlighted claim followed by parenthetical Harvard citation `claim text (Author et al., 2025)`
-- In `pdflatex`, all three macros render cleanly as standard Harvard citations (`\citep` / `\citet`) with zero visual artifacts.
-- Every `evidence-id` must exist in `latex/<doc-slug>/citations-evidence.json` with:
-  - `citekey`: BibTeX key in `references.bib`
-  - `pdf`: exact filename inside `articles/pdf/`
-  - `page`: 1-based page number in that PDF
-  - `quote`: verbatim excerpt from that page supporting the claim
+### 3.3 Verifiable Author-Year Citation Evidence (APA / Harvard)
+- Seluruh naskah aktif di `latex/` wajib menggunakan gaya sitasi **Author-Year (APA/Harvard)** dengan daftar pustaka alfabetis berindentasi gantung (tanpa label numerik `[1]`).
+- Setiap titik sitasi dalam berkas `.tex` wajib memakai makro bukti proyek:
+  - `\citeev{citekey}{evidence-id}` untuk sitasi dalam kurung `(Author et al., 2025)`
+  - `\citetev{citekey}{evidence-id}` untuk sitasi naratif `Author et al. (2025)`
+  - `\citeclaim{claim text}{citekey}{evidence-id}` untuk klaim tersorot sebaris diikuti sitasi dalam kurung
+- Setiap `evidence-id` harus tercatat di `latex/<doc-slug>/citations-evidence.json` dengan:
+  - `citekey`: kunci BibTeX pada `references.bib`
+  - `pdf`: nama file eksak di `articles/proposal/`
+  - `page`: nomor halaman fisik PDF 1-based (dibedakan dari halaman cetak jurnal)
+  - `quote`: kutipan verbatim dari halaman tersebut yang mendukung klaim
 
-### 2.4 Multi-Document Contract (`latex/<doc-slug>/`)
-Every document folder inside `latex/` that should appear on the preview website must contain:
-- `document.json`: document metadata (`slug`, `title`, `type`, `entry`, `bibliography`, `evidenceFile`, `order`)
-- `main.tex`: LaTeX entry point importing `config/commands.tex` (with `\citeev` and `\citeclaim`)
-- `references.bib`: BibTeX entries strictly matching downloaded PDFs
-- `citations-evidence.json`: verified mapping from `evidence-id` to PDF file, page, and verbatim quote
+### 3.4 Multi-Document Contract (`latex/<doc-slug>/`)
+Setiap folder naskah di `latex/` wajib memiliki:
+- `document.json`: metadata dokumen (`slug`, `active`, `status`, `title`, `type`, `entry`, `bibliography`, `evidenceFile`, `order`). Set `"active": false` / `"status": "inactive"` untuk scaffold draft yang belum ditulis agar tidak disajikan sebagai naskah aktif.
+- `main.tex`: entry point yang mengimpor `config/commands.tex`.
+- `references.bib`: entri BibTeX khusus PDF lokal yang aktif disitasi (kosong saat scaffold inactive).
+- `citations-evidence.json`: pemetaan `evidence-id` ke PDF, halaman 1-based, dan kutipan verbatim (`{}` saat scaffold inactive).
 
-## 3. Verification Before Completion
-Before finishing any edit to `latex/` or `web/`:
-1. Run `citation-evidence-verifier` (`.agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict`) and resolve all errors.
-2. Run `latex-to-web-sync` so the preview website stays 100% identical to the LaTeX source.
+## 4. Verifikasi Sebelum Selesai
+
+Sebelum mengakhiri perubahan pada naskah aktif `latex/` atau `web/`:
+1. Jalankan `python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict` dan pastikan nol error pada seluruh naskah aktif.
+2. Jalankan `python3 .agents/skills/latex-to-web-sync/scripts/sync_docs.py` (atau `npm run sync` di `web/`) agar pratinjau web 100% sinkron dengan sumber LaTeX.

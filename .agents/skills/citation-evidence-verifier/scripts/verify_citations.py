@@ -19,9 +19,10 @@ except ImportError:
 
 BIB_ENTRY_RE = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
 NOCITE_RE = re.compile(r"\\nocite\s*\{[^}]*\}")
-README_TABLE_RE = re.compile(
-    r"^\|\s*\d+\s*\|\s*\[\d+\]\s*\|\s*`([^`]+)`\s*\|[^|]+\|\s*([^|]+)\|\s*([^|]+)\|"
+ARTICLE_LIST_RE = re.compile(
+    r"^-\s*\[(?P<checked>[ xX])\]\s*\*\*(?P<id>\d{2})\.\s*(?P<title_line>.+?)\*\*\s*(?P<rest>.*)$"
 )
+PDF_TICK_RE = re.compile(r"`([^`]+\.pdf)`", flags=re.IGNORECASE)
 
 
 def strip_latex_comments(text: str) -> str:
@@ -98,11 +99,10 @@ def skip_optional_brackets(text: str, pos: int) -> int:
 
 
 def extract_citations_from_tex(tex_path: Path) -> Dict[str, List[dict]]:
-    r"""Extract \citeev, \citeclaim, plain \cite*, and \nocite occurrences."""
+    r"""Extract \citeev, \citetev, \citeclaim, plain \cite*, and \nocite occurrences."""
     raw = tex_path.read_text(encoding="utf-8", errors="replace")
     cleaned = strip_latex_comments(raw)
 
-    # Ignore macro definitions in config files like \newcommand{\citeev}...
     if tex_path.parent.name == "config":
         return {"evidence_cites": [], "plain_cites": [], "nocites": []}
 
@@ -162,7 +162,18 @@ def extract_citations_from_tex(tex_path: Path) -> Dict[str, List[dict]]:
                 pos = g3[1]
                 continue
 
-        elif cmd in {"cite", "citep", "citet", "parencite", "textcite", "autocite", "citeauthor", "citeyear", "citealp", "citealt"}:
+        elif cmd in {
+            "cite",
+            "citep",
+            "citet",
+            "parencite",
+            "textcite",
+            "autocite",
+            "citeauthor",
+            "citeyear",
+            "citealp",
+            "citealt",
+        }:
             cursor = skip_optional_brackets(cleaned, cursor)
             g1 = read_brace_group(cleaned, cursor)
             if g1:
@@ -187,22 +198,62 @@ def extract_citations_from_tex(tex_path: Path) -> Dict[str, List[dict]]:
     }
 
 
-def load_readme_pdf_catalog(articles_pdf_dir: Path) -> Dict[str, str]:
-    """Parse articles/pdf/README.md table as fallback mapping citekey -> pdf filename."""
-    readme = articles_pdf_dir / "README.md"
-    mapping: Dict[str, str] = {}
-    if not readme.exists():
-        return mapping
-    for line in readme.read_text(encoding="utf-8", errors="replace").splitlines():
-        m = README_TABLE_RE.match(line.strip())
+def load_article_list_catalog(corpus_dir: Path) -> Dict[str, dict]:
+    """Parse articles/proposal/article-list.md checklist entries keyed by 2-digit article ID."""
+    catalog_path = corpus_dir / "article-list.md"
+    entries: Dict[str, dict] = {}
+    if not catalog_path.is_file():
+        return entries
+
+    for line in catalog_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = ARTICLE_LIST_RE.match(line.strip())
         if not m:
             continue
-        citekey = m.group(1).strip()
-        filename_cell = m.group(3).strip()
-        tick = re.search(r"`([^`]+\.pdf)`", filename_cell, flags=re.IGNORECASE)
-        if tick:
-            mapping[citekey] = tick.group(1).strip()
-    return mapping
+        art_id = m.group("id")
+        checked = m.group("checked").lower() == "x"
+        rest = m.group("rest")
+        pdf_match = PDF_TICK_RE.search(rest)
+        pdf_name = pdf_match.group(1).strip() if pdf_match else None
+        priority = "Utama" if "Utama." in rest else ("Pendukung" if "Pendukung." in rest else "Unknown")
+        entries[art_id] = {
+            "id": art_id,
+            "checked": checked,
+            "priority": priority,
+            "title_line": m.group("title_line").strip(),
+            "pdf": pdf_name,
+        }
+    return entries
+
+
+def check_corpus_integrity(corpus_dir: Path) -> dict:
+    """Verify catalog alignment and physical PDF presence inside articles/proposal/."""
+    catalog = load_article_list_catalog(corpus_dir)
+    disk_pdfs = sorted(f.name for f in corpus_dir.glob("*.pdf") if f.is_file()) if corpus_dir.is_dir() else []
+    disk_set = set(disk_pdfs)
+
+    checked_entries = [e for e in catalog.values() if e["checked"]]
+    unchecked_entries = [e for e in catalog.values() if not e["checked"]]
+    catalog_pdfs = {e["pdf"] for e in checked_entries if e.get("pdf")}
+
+    missing_on_disk = sorted(p for p in catalog_pdfs if p not in disk_set)
+    unlisted_on_disk = sorted(p for p in disk_set if p not in catalog_pdfs) if catalog else []
+    empty_files = sorted(f.name for f in corpus_dir.glob("*.pdf") if f.is_file() and f.stat().st_size == 0) if corpus_dir.is_dir() else []
+    missing_utama = sorted(e["id"] for e in unchecked_entries if e["priority"] == "Utama")
+
+    ok = corpus_dir.is_dir() and not missing_on_disk and not unlisted_on_disk and not empty_files
+    return {
+        "ok": ok,
+        "corpus_dir": str(corpus_dir),
+        "catalog_present": (corpus_dir / "article-list.md").is_file(),
+        "catalog_total": len(catalog),
+        "catalog_checked": len(checked_entries),
+        "catalog_unchecked": len(unchecked_entries),
+        "disk_pdf_count": len(disk_pdfs),
+        "missing_on_disk": missing_on_disk,
+        "unlisted_on_disk": unlisted_on_disk,
+        "empty_files": empty_files,
+        "missing_utama_ids": missing_utama,
+    }
 
 
 def load_bib_keys(bib_path: Path) -> Set[str]:
@@ -227,7 +278,7 @@ def normalize_text(text: str) -> str:
 def verify_quote_in_pdf(
     pdf_path: Path, page_num: int, quote: str, cache: Dict[Path, List[str]]
 ) -> Tuple[bool, str]:
-    """Verify page bounds and check whether quote appears on the claimed 1-based page."""
+    """Verify page bounds and check whether quote appears on the claimed 1-based physical PDF page."""
     if PdfReader is None:
         return False, "pypdf is not installed; cannot verify PDF quote text"
 
@@ -250,13 +301,11 @@ def verify_quote_in_pdf(
     if norm_quote in norm_page:
         return True, "exact"
 
-    # Secondary check: alphanumeric token sequence (tolerates PDF punctuation/ligature quirks)
     alnum_quote = re.sub(r"[^a-z0-9]+", " ", norm_quote).strip()
     alnum_page = re.sub(r"[^a-z0-9]+", " ", norm_page).strip()
     if alnum_quote and alnum_quote in alnum_page:
         return True, "normalized"
 
-    # Tertiary check: compact alphanumeric match (tolerates PDF kerning/hyphenation splits on long quotes)
     compact_quote = re.sub(r"[^a-z0-9]+", "", norm_quote)
     compact_page = re.sub(r"[^a-z0-9]+", "", norm_page)
     if len(compact_quote) >= 24 and compact_quote in compact_page:
@@ -265,27 +314,50 @@ def verify_quote_in_pdf(
     return False, f"Quote not found on page {page_num} of {pdf_path.name}"
 
 
-def discover_documents(latex_root: Path, requested_doc: Optional[str]) -> List[Path]:
+def is_document_active(doc_dir: Path) -> bool:
+    doc_json = doc_dir / "document.json"
+    if not doc_json.is_file():
+        return True
+    try:
+        manifest = json.loads(doc_json.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return True
+    if manifest.get("active") is False:
+        return False
+    if str(manifest.get("status", "")).strip().lower() == "inactive":
+        return False
+    return True
+
+
+def discover_documents(
+    latex_root: Path, requested_doc: Optional[str], include_inactive: bool
+) -> Tuple[List[Path], List[str]]:
     if requested_doc:
         target = latex_root / requested_doc
-        return [target] if target.is_dir() else []
+        return ([target], []) if target.is_dir() else ([], [])
 
-    docs: List[Path] = []
+    active_docs: List[Path] = []
+    skipped_inactive: List[str] = []
     if not latex_root.is_dir():
-        return docs
+        return active_docs, skipped_inactive
+
     for child in sorted(latex_root.iterdir()):
         if not child.is_dir():
             continue
-        if (child / "main.tex").exists() or (child / "document.json").exists():
-            docs.append(child)
-    return docs
+        if not ((child / "main.tex").exists() or (child / "document.json").exists()):
+            continue
+        if not include_inactive and not is_document_active(child):
+            skipped_inactive.append(child.name)
+            continue
+        active_docs.append(child)
+    return active_docs, skipped_inactive
 
 
 def validate_document(
     doc_dir: Path,
     repo_root: Path,
-    articles_pdf_dir: Path,
-    readme_catalog: Dict[str, str],
+    corpus_dir: Path,
+    corpus_rel_label: str,
     fast: bool,
     pdf_cache: Dict[Path, List[str]],
 ) -> dict:
@@ -337,7 +409,7 @@ def validate_document(
             for key in pc["keys"]:
                 cited_keys.add(key)
             errors.append(
-                f"[{rel_tex}:{pc['line']}] Plain \\{pc['macro']}{{{','.join(pc['keys'])}}} has no PDF evidence ID; migrate to \\citeev or \\citeclaim."
+                f"[{rel_tex}:{pc['line']}] Plain \\{pc['macro']}{{{','.join(pc['keys'])}}} has no PDF evidence ID; migrate to \\citeev, \\citetev, or \\citeclaim."
             )
 
         for ec in extracted["evidence_cites"]:
@@ -365,7 +437,6 @@ def validate_document(
                         f"[{rel_tex}:{ec['line']}] Evidence ID '{ev_id}' cites '{entry_key}', expected '{expected_key}'."
                     )
 
-    # Check every cited key exists in references.bib and maps to a physical PDF
     ev_key_to_pdf: Dict[str, str] = {
         v.get("citekey"): v.get("pdf")
         for v in evidence_map.values()
@@ -375,25 +446,23 @@ def validate_document(
     for key in sorted(cited_keys):
         if key not in bib_keys:
             errors.append(f"[{rel_doc}] Cited key '{key}' is missing from references.bib.")
-        pdf_name = ev_key_to_pdf.get(key) or readme_catalog.get(key)
+        pdf_name = ev_key_to_pdf.get(key)
         if not pdf_name:
-            errors.append(f"[{rel_doc}] Cited key '{key}' has no downloaded PDF mapped in articles/pdf/.")
+            errors.append(f"[{rel_doc}] Cited key '{key}' has no downloaded PDF mapped in {corpus_rel_label}/.")
         else:
-            pdf_file = articles_pdf_dir / pdf_name
+            pdf_file = corpus_dir / pdf_name
             if not pdf_file.is_file() or pdf_file.stat().st_size == 0:
-                errors.append(f"[{rel_doc}] PDF file missing for '{key}': articles/pdf/{pdf_name}")
+                errors.append(f"[{rel_doc}] PDF file missing for '{key}': {corpus_rel_label}/{pdf_name}")
 
-    # Check references.bib does not carry non-PDF entries
     for bkey in sorted(bib_keys):
-        pdf_name = ev_key_to_pdf.get(bkey) or readme_catalog.get(bkey)
-        if not pdf_name or not (articles_pdf_dir / pdf_name).is_file():
+        pdf_name = ev_key_to_pdf.get(bkey)
+        if not pdf_name or not (corpus_dir / pdf_name).is_file():
             errors.append(
-                f"[{rel_doc}] BibTeX entry '{bkey}' in references.bib has no physical PDF in articles/pdf/."
+                f"[{rel_doc}] BibTeX entry '{bkey}' in references.bib has no physical PDF mapped in {corpus_rel_label}/."
             )
         elif bkey not in cited_keys:
             warnings.append(f"[{rel_doc}] BibTeX entry '{bkey}' is unused in .tex files.")
 
-    # Verify each evidence entry in citations-evidence.json
     for ev_id, entry in sorted(evidence_map.items()):
         if not isinstance(entry, dict):
             errors.append(f"[{rel_doc}] Evidence entry '{ev_id}' must be a JSON object.")
@@ -408,9 +477,9 @@ def validate_document(
         if not pdf_name:
             errors.append(f"[{rel_doc}] Evidence '{ev_id}' missing 'pdf'.")
             continue
-        pdf_file = articles_pdf_dir / pdf_name
+        pdf_file = corpus_dir / pdf_name
         if not pdf_file.is_file():
-            errors.append(f"[{rel_doc}] Evidence '{ev_id}' points to missing PDF: articles/pdf/{pdf_name}")
+            errors.append(f"[{rel_doc}] Evidence '{ev_id}' points to missing PDF: {corpus_rel_label}/{pdf_name}")
             continue
         if not isinstance(page_num, int) or page_num < 1:
             errors.append(f"[{rel_doc}] Evidence '{ev_id}' has invalid 'page': {page_num!r}")
@@ -429,6 +498,7 @@ def validate_document(
 
     return {
         "document": str(rel_doc),
+        "active": is_document_active(doc_dir),
         "cited_keys_count": len(cited_keys),
         "evidence_cites_count": evidence_cite_count,
         "plain_cites_count": plain_cite_count,
@@ -439,7 +509,10 @@ def validate_document(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate LaTeX citations against local PDFs and verbatim evidence.")
-    parser.add_argument("--doc", help="Specific folder slug inside latex/ (e.g., proposal, article-review).")
+    parser.add_argument("--doc", help="Specific folder slug inside latex/ (e.g., proposal).")
+    parser.add_argument("--include-inactive", action="store_true", help="Also scan manifests marked inactive.")
+    parser.add_argument("--check-corpus", action="store_true", help="Verify articles/proposal/ catalog & PDF alignment.")
+    parser.add_argument("--corpus-dir", default="articles/proposal", help="Relative path to protected PDF corpus.")
     parser.add_argument("--fast", action="store_true", help="Skip PDF quote text extraction (fast static check).")
     parser.add_argument("--strict", action="store_true", help="Run full verification including PDF page & quote checks.")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON output.")
@@ -448,23 +521,59 @@ def main() -> int:
 
     repo_root = Path(args.repo_root).resolve()
     latex_root = repo_root / "latex"
-    articles_pdf_dir = repo_root / "articles" / "pdf"
+    corpus_dir = (repo_root / args.corpus_dir).resolve()
+    corpus_rel_label = args.corpus_dir.strip("/")
+
+    if args.check_corpus:
+        report = check_corpus_integrity(corpus_dir)
+        if args.json:
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        else:
+            status = "PASS" if report["ok"] else "FAIL"
+            print(f"PDF Corpus Check ({corpus_rel_label}/) -> {status}")
+            print(
+                f"  Catalog entries: {report['catalog_total']} "
+                f"(checked: {report['catalog_checked']}, unchecked: {report['catalog_unchecked']})"
+            )
+            print(f"  Physical PDFs on disk: {report['disk_pdf_count']}")
+            print(f"  Missing on disk: {report['missing_on_disk']}")
+            print(f"  Unlisted on disk: {report['unlisted_on_disk']}")
+            print(f"  Empty PDFs: {report['empty_files']}")
+            print(f"  Missing Utama IDs: {report['missing_utama_ids']}")
+        return 0 if report["ok"] else 1
 
     fast_mode = args.fast and not args.strict
-    docs = discover_documents(latex_root, args.doc)
+    docs, skipped_inactive = discover_documents(latex_root, args.doc, args.include_inactive)
 
     if not docs:
-        msg = f"No LaTeX documents found under {latex_root}" + (f"/{args.doc}" if args.doc else "")
+        corpus_report = check_corpus_integrity(corpus_dir)
+        skipped_note = f" (scaffold nonaktif dilewati: {', '.join(skipped_inactive)})" if skipped_inactive else ""
+        msg = f"Tidak ada naskah/sitasi aktif untuk divalidasi{skipped_note}."
         if args.json:
-            print(json.dumps({"ok": True, "message": msg, "results": []}, indent=2))
+            print(
+                json.dumps(
+                    {
+                        "ok": True,
+                        "status": "no_active_documents",
+                        "message": msg,
+                        "skipped_inactive": skipped_inactive,
+                        "corpus_pdf_count": corpus_report["disk_pdf_count"],
+                        "total_errors": 0,
+                        "total_warnings": 0,
+                        "results": [],
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
         else:
             print(msg)
+            print(f"Korpus PDF terdeteksi di {corpus_rel_label}/: {corpus_report['disk_pdf_count']} berkas.")
         return 0
 
-    readme_catalog = load_readme_pdf_catalog(articles_pdf_dir)
     pdf_cache: Dict[Path, List[str]] = {}
     results = [
-        validate_document(doc, repo_root, articles_pdf_dir, readme_catalog, fast_mode, pdf_cache)
+        validate_document(doc, repo_root, corpus_dir, corpus_rel_label, fast_mode, pdf_cache)
         for doc in docs
     ]
 
@@ -477,16 +586,20 @@ def main() -> int:
                 {
                     "ok": total_errors == 0,
                     "mode": "fast" if fast_mode else "strict",
+                    "skipped_inactive": skipped_inactive,
                     "total_errors": total_errors,
                     "total_warnings": total_warnings,
                     "results": results,
                 },
                 indent=2,
+                ensure_ascii=False,
             )
         )
     else:
         mode_label = "FAST" if fast_mode else "STRICT"
-        print(f"Citation Evidence Verification ({mode_label} mode)")
+        print(f"Citation Evidence Verification ({mode_label} mode, corpus: {corpus_rel_label}/)")
+        if skipped_inactive:
+            print(f"Skipped inactive scaffold(s): {', '.join(skipped_inactive)}")
         for r in results:
             status = "PASS" if not r["errors"] else f"FAIL ({len(r['errors'])} errors)"
             print(

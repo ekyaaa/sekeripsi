@@ -598,7 +598,7 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
             <div className="state-card is-error" role="alert">
               <h3 className="state-title">Gagal memuat PDF sumber</h3>
               <p className="state-desc">
-                {errorMessage}. Pastikan berkas {evidence.pdf} tersedia di articles/pdf/ dan sudah disinkronkan lewat npm run sync.
+                {errorMessage}. Pastikan berkas {evidence.pdf} tersedia di articles/proposal/ dan sudah disinkronkan lewat npm run sync.
               </p>
               <button
                 type="button"

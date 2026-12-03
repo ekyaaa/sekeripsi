@@ -18,6 +18,11 @@
 output/*
 !output/.gitkeep
 
+# Python & Agent Runtime Caches/Logs
+__pycache__/
+*.pyc
+.agents/logs/
+
 # Operating System & Editor Files
 .DS_Store
 Thumbs.db

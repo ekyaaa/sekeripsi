@@ -888,9 +888,52 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
     return payload, referenced_pdfs
 
 
+def is_manifest_active(doc_dir: Path) -> bool:
+    doc_json = doc_dir / "document.json"
+    if not doc_json.is_file():
+        return False
+    manifest = json.loads(doc_json.read_text(encoding="utf-8"))
+    if manifest.get("active") is False:
+        return False
+    if str(manifest.get("status", "")).strip().lower() == "inactive":
+        return False
+    return True
+
+
+def clean_stale_outputs(
+    out_dir: Path, public_dir: Path, active_slugs: set, active_pdfs: set
+) -> None:
+    """Remove generated JSON, copied PDFs, compiled PDFs, and asset dirs not owned by active docs."""
+    if out_dir.is_dir():
+        for json_file in out_dir.glob("*.json"):
+            if json_file.name == "index.json":
+                continue
+            if json_file.stem not in active_slugs:
+                json_file.unlink()
+
+    pdf_dir = public_dir / "pdfs"
+    if pdf_dir.is_dir():
+        for pdf_file in pdf_dir.glob("*.pdf"):
+            if pdf_file.name not in active_pdfs:
+                pdf_file.unlink()
+
+    compiled_dir = public_dir / "compiled"
+    if compiled_dir.is_dir():
+        for pdf_file in compiled_dir.glob("*.pdf"):
+            if pdf_file.stem not in active_slugs:
+                pdf_file.unlink()
+
+    assets_dir = public_dir / "assets"
+    if assets_dir.is_dir():
+        for child in assets_dir.iterdir():
+            if child.is_dir() and child.name not in active_slugs:
+                shutil.rmtree(child)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync latex/<doc-slug>/ manuscripts to structured web preview JSON.")
+    parser = argparse.ArgumentParser(description="Sync active latex/<doc-slug>/ manuscripts to structured web preview JSON.")
     parser.add_argument("--repo-root", default=".", help="Path to repository root.")
+    parser.add_argument("--corpus-dir", default="articles/proposal", help="Relative path to protected PDF corpus.")
     parser.add_argument("--out-dir", default="web/src/generated", help="Output directory for generated JSON files.")
     parser.add_argument("--public-dir", default="web/public", help="Public directory for PDFs and document assets.")
     parser.add_argument("--no-pdf-copy", action="store_true", help="Skip copying PDFs into public-dir/pdfs.")
@@ -898,26 +941,28 @@ def main() -> int:
 
     repo_root = Path(args.repo_root).resolve()
     latex_root = repo_root / "latex"
-    articles_pdf_dir = repo_root / "articles" / "pdf"
+    articles_pdf_dir = (repo_root / args.corpus_dir).resolve()
     out_dir = (repo_root / args.out_dir).resolve()
     public_dir = (repo_root / args.public_dir).resolve()
     pdf_dir = public_dir / "pdfs"
 
-    doc_dirs = sorted(
-        d for d in latex_root.iterdir() if d.is_dir() and (d / "document.json").exists()
-    ) if latex_root.is_dir() else []
-
-    if not doc_dirs:
-        print("No configured documents (missing document.json) found under latex/.")
-        return 0
+    all_configured = (
+        sorted(d for d in latex_root.iterdir() if d.is_dir() and (d / "document.json").exists())
+        if latex_root.is_dir()
+        else []
+    )
+    doc_dirs = [d for d in all_configured if is_manifest_active(d)]
+    skipped = [d.name for d in all_configured if d not in doc_dirs]
 
     out_dir.mkdir(parents=True, exist_ok=True)
     index_items: List[dict] = []
     all_pdfs: set = set()
+    active_slugs: set = set()
 
     for doc_dir in doc_dirs:
         payload, pdfs = sync_document(doc_dir, public_dir)
         slug = payload["meta"]["slug"]
+        active_slugs.add(slug)
         (out_dir / f"{slug}.json").write_text(
             json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -941,6 +986,8 @@ def main() -> int:
         json.dumps({"documents": index_items}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
+    clean_stale_outputs(out_dir, public_dir, active_slugs, all_pdfs)
+
     copied = 0
     if not args.no_pdf_copy and all_pdfs:
         pdf_dir.mkdir(parents=True, exist_ok=True)
@@ -952,7 +999,8 @@ def main() -> int:
                     shutil.copy2(src, dst)
                     copied += 1
 
-    print(f"Synced {len(index_items)} document(s) to {out_dir} ({copied} PDF(s) updated).")
+    skipped_note = f" (skipped inactive: {', '.join(skipped)})" if skipped else ""
+    print(f"Synced {len(index_items)} active document(s) to {out_dir} ({copied} PDF(s) updated){skipped_note}.")
     return 0
 
 

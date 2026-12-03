@@ -1,20 +1,23 @@
-# Paper Source Content
+# Paper Source Notes
 
-> [!NOTE]
-> Record extracted source content or clean representation of the paper here. Preserve structure (Title, Abstract, Headings, Tables, Key Sections). If full text was unavailable, explicitly state abstract-only access.
+Catat struktur sumber langsung dari berkas PDF fisik di `articles/proposal/`. Bedakan selalu **nomor halaman fisik PDF (1-based)** dari nomor halaman cetak jurnal/prosiding.
 
-## Title
+## Access Status
 
-Not reported
+Full-text local PDF verified / Not available locally
 
-## Abstract
+## Total PDF Pages
 
-Not reported
+Not verified
 
-## Key Sections & Tables
+## Abstract (verified summary or excerpt)
 
-Not reported
+Not verified
 
-## Access & Access Limitations
+## Structure & Key Sections (with 1-based PDF pages)
 
-Full Text / Abstract-only analysis
+- Section 1 (PDF p. ...): ...
+
+## Tables & Figures Relevant to Thesis
+
+- Table / Figure ... (PDF p. ...): ...

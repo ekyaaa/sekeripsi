@@ -1,65 +1,49 @@
 # Bibliographic Metadata
 
-## Title
+## Article ID (from `articles/proposal/article-list.md`)
 
-Not reported
+Not assigned
 
-## Authors
+## Exact PDF Filename (in `articles/proposal/`)
 
-Not reported
+Not verified
+
+## Title (verified from PDF)
+
+Not verified
+
+## Authors (verified from PDF)
+
+Not verified
 
 ## Year
 
-Not reported
+Not verified
 
-## Journal / Conference
-
-Not reported
-
-## DOI
+## Venue (Journal / Conference / Preprint)
 
 Not verified
 
-## URL
+## DOI / arXiv ID
 
 Not verified
 
-## Publication Type
+## Publication & Peer-Review Status
 
-Journal / Conference / Preprint / Other
+Peer-reviewed / Preprint / Unknown (verify directly from PDF/publisher)
 
-## Source
+## Priority in Catalog
 
-OpenAlex / Crossref / IEEE / ACM / Publisher / etc.
+Utama / Pendukung
 
-## Peer Reviewed
+## Verification Status
 
-Yes / No / Unknown
+`PENDING`
 
-## Metadata Verification
+## Attribution Check Notes
 
-Not Verified
-
-## Verification Sources
-
-Not reported
-
-## Selection Status
-
-Candidate / Selected / Rejected / Replaced
-
-## Relevance Score
-
-0 / 5
-
-## Reason for Selection
-
-Not reported
-
-## Reason for Rejection
-
-Not reported
+Catat pengecekan kecocokan nama benchmark, penulis, dan judul pada PDF fisik (khususnya jika ada perbedaan dengan catatan katalog awal).
 
 ## Last Updated
 
-2026-08-17
+YYYY-MM-DD

@@ -1,65 +1,96 @@
-# Logika Penelitian — Otomasi Proses Lead Generation dan Outreach Berbasis AI
+# Business Logic: NexLeads Supporting System
 
-## Judul Penelitian
+Dokumen ini adalah otoritas kanonis untuk alur operasional produk NexLeads sebagai sistem pendukung penelitian. Peran NexLeads dalam skripsi dibatasi pada penyediaan data prospek terverifikasi, penyusunan konteks, dan generasi pesan untuk eksperimen, bukan evaluasi sistem produksi end-to-end (lihat [research-requirements.md](research-requirements.md)).
 
-Analisis Otomasi Proses Lead Generation dan Outreach Berbasis AI Menggunakan Parameter Kualitas Lead, Personalisasi, dan Efisiensi
-
-## Peneliti
-
-- **Nama**: Ekya Muhammad Hasfi Fadlilurrahman
-- **NIM**: 2341720111
-- **Program Studi**: Sarjana Terapan Teknik Informatika
-- **Jurusan**: Teknologi Informasi
-- **Institusi**: Politeknik Negeri Malang
-
-## Masalah Penelitian & Batasan Intervensi Manusia
-
-Proses akuisisi prospek B2B tradisional sangat bergantung pada aktivitas manual yang memakan waktu dan tidak efisien. Tim penjualan menghabiskan waktu signifikan untuk pencarian bisnis, ekstraksi data kontak, kualifikasi prospek, analisis kebutuhan, dan penyusunan pesan *outreach*.
-
-Pada arsitektur sistem penelitian ini, **intervensi manusia secara spesifik dibatasi hanya pada tahap awal (*Targeting & Offer Definition*)**, yaitu memasukkan tiga parameter input utama:
-1. **Jenis Bisnis Target** (misal: B2B Software, Digital Agency, IT Consulting)
-2. **Lokasi Target** (misal: Kota/Wilayah Spesifik)
-3. **Produk / Layanan yang Ditawarkan** (misal: Layanan Pengembangan Perangkat Lunak, Otomasi AI, Pemasaran Digital)
-
-Setelah tiga parameter input ini diberikan oleh pengguna, sistem mengeksekusi alur perayapan otomatis yang komprehensif:
-- **Perayapan Google Maps**: Mencari seluruh entitas bisnis di lokasi target sesuai jenis bisnis yang diinputkan.
-- **Ekstraksi Multi-Sumber Lengkap**: Mengambil seluruh informasi dari situs web resmi perusahaan, akun media sosial (LinkedIn, Instagram, Facebook, Twitter/X), deskripsi bisnis, hingga rincian kontak (email, nomor telepon).
-- **Generasi Pesan Berbasis Konteks Hasil Scraping**: LLM menghasilkan draf naskah *outreach* yang disesuaikan secara dinamis berlandaskan seluruh informasi bisnis dan *pain points* yang berhasil diekstrak dari perayapan multi-sumber tersebut.
-- **Pencatatan Jejak Penalaran & Eksekusi Otomatis**: Menyimpan *reasoning audit trail*, mengeksekusi pengiriman *outreach* otomatis, serta menyediakan antarmuka analisis efektivitas pasca-eksekusi (*post-hoc analytics*).
-
-## Alur Kerja Akuisisi 10 Tahap
+## 1. Alur Operasional Sales Pipeline (`DECIDED` sebagai konteks produk)
 
 ```text
-Definisi Target & Penawaran Produk [Input Manusia: Jenis Bisnis, Lokasi, Produk] (1)
-  ↓
-Penemuan Prospek Otomatis via Google Maps (2)
-  ↓
-Pengumpulan Data Multi-Sumber / Scraping [Web, Media Sosial, Kontak] (3)
-  ↓
-Kualifikasi Prospek Otomatis [Bantuan AI] (4)
-  ↓
-Analisis Prospek & Pain Points [Bantuan AI] (5)
-  ↓
-Generasi Pesan Terpersonalisasi Berbasis Hasil Scraping [Bantuan LLM] (6)
-  ↓
-Penyimpanan Jejak Penalaran & Log Audit / AI Reasoning Traceability (7)
-  ↓
-Eksekusi Outreach Otomatis (8)
-  ↓
-Pemrosesan Respons Otomatis [Bantuan AI] (9)
-  ↓
-Analisis & Evaluasi Efektivitas Post-Hoc (10)
+Product configuration
+  -> Campaign configuration (terkait produk)
+  -> Lead discovery
+  -> Multi-source data enrichment
+  -> Evidence verification / entity resolution / deduplication
+  -> Mandatory ICP filtering
+  -> ICP scoring & ranking
+  -> Context construction
+  -> Personalized outreach drafting (email / WhatsApp sebagai fitur produk)
+  -> Human review sebelum penggunaan pesan
 ```
 
-## Dimensi Evaluasi Utama
+Keterkaitan ke eksperimen penelitian: data hasil tahap persiapan dan kualifikasi prospek dibekukan menjadi *verified prospect dataset (frozen snapshot)* sebelum memasuki alur eksperimen di [methodology.md](methodology.md). Lead ranking dilakukan satu kali sebelum eksperimen dan tidak dihitung ulang pada setiap kondisi ablation.
 
-1. **Kapabilitas Otomasi Penuh Berbasis Parameter**: Eksekusi otonom alur kerja (Google Maps $\rightarrow$ Web/Medsos Scraping $\rightarrow$ LLM Outreach) setelah menerima 3 input parameter awal.
-2. **Kualitas Data Multi-Sumber**: Keberhasilan *scraping* Google Maps, situs web, media sosial, dan data kontak, serta akurasi dan kelengkapannya.
-3. **Kualitas Prospek (*Lead Quality*)**: Presisi kualifikasi AI dan keselarasan profil prospek terhadap jenis bisnis & lokasi target.
-4. **Personalisasi Pesan & Penalaran LLM (*Message Personalization & Reasoning*)**: Keterikatan draf LLM yang mengintegrasikan informasi spesifik hasil *scraping* (situs web & medsos) dengan penawaran produk pengguna.
-5. **Efisiensi Operasional Penuh**: Hemat waktu operasional (usaha manusia hanya terbatas pada input parameter awal di Tahap 1).
-6. **Efektivitas Outreach & Analisis Post-Hoc**: Tingkat pengiriman, tingkat respons, dan konversi positif yang terhubung dengan jejak riwayat penalaran AI.
+## 2. Definisi Konfigurasi Bisnis
 
-## Terakhir Diperbarui
+### 2.1 Product Configuration
+Memuat informasi produk atau layanan yang ditawarkan, mencakup:
+- Deskripsi produk/layanan
+- Manfaat utama (*benefits*)
+- Fitur (*features*)
+- Value proposition
+- Permasalahan bisnis yang dapat ditangani oleh produk
 
-2026-08-18
+### 2.2 Campaign Configuration
+Terkait dengan satu produk tertentu dan memuat:
+- Target wilayah (*location*)
+- Target industri (*industry*)
+- Prioritas kanal komunikasi
+- Target kontak / jabatan (*contact role*)
+- Kriteria wajib (*mandatory ICP criteria*)
+- Kriteria ICP berbobot (*weighted ICP criteria*)
+
+Contoh konfigurasi bobot ICP yang pernah dirancang untuk bisnis (`PROPOSED`, bukan bobot optimal hasil validasi penelitian):
+
+| Kriteria ICP | Contoh Bobot Bisnis | Status |
+| :--- | :---: | :--- |
+| Industry relevance | 30% | Konfigurasi bisnis (`PROPOSED`) |
+| Product fit | 30% | Konfigurasi bisnis (`PROPOSED`) |
+| Company size | 15% | Konfigurasi bisnis (`PROPOSED`) |
+| Location fit | 10% | Konfigurasi bisnis (`PROPOSED`) |
+| Buying signals | 15% | Konfigurasi bisnis (`PROPOSED`) |
+
+## 3. Metode Pendukung yang Diusulkan (`PROPOSED`)
+
+Seluruh metode berikut merupakan rancangan teknis sistem pendukung, bukan klaim metode yang sudah divalidasi secara empiris dalam skripsi ini:
+
+| Tahap Operasional | Metode Pendukung (`PROPOSED`) | Catatan |
+| :--- | :--- | :--- |
+| Lead discovery | Information retrieval & query expansion | Menggunakan sumber legal/diizinkan; tidak mewajibkan Google Maps sebagai satu-satunya sumber |
+| Multi-source data enrichment | Information extraction | Mengumpulkan profil perusahaan, kontak profesional yang diperlukan, dan bukti aktivitas bisnis |
+| Deduplication | Entity resolution | Menyatukan catatan duplikat dari berbagai sumber ke satu entitas prospek |
+| Evidence verification | Evidence-grounded verification | Memisahkan fakta terverifikasi dari inferensi kebutuhan atau *pain points* |
+| Mandatory ICP filtering | Rule-based filtering | Menyingkirkan prospek yang tidak memenuhi syarat wajib sebelum pemeringkatan |
+| ICP scoring & ranking | Weighted Sum Model (WSM) | Dihitung satu kali sebelum eksperimen, tidak dihitung ulang per kondisi ablation |
+
+### 3.1 Formulasi Weighted Sum Model (WSM) (`PROPOSED`)
+
+$$S_i = \sum_{j} w_j \cdot r_{ij}$$
+
+Ketentuan operasional WSM sebelum pemakaian:
+- Bobot $w_j$ dinormalisasi sehingga $\sum_j w_j = 1$.
+- Skala skor kriteria $r_{ij}$ harus konsisten antar seluruh kriteria.
+- Skala penilaian, ambang batas (*threshold*), aturan penanganan data hilang (*missing data*), serta sumber penilaian setiap kriteria wajib ditetapkan secara eksplisit sebelum sistem dipakai pada data penelitian (`PENDING`).
+
+## 4. Sumber Data, Legalitas, Privasi, dan Disiplin Fakta
+
+- **Sumber data**: gunakan hanya sumber publik/profesional yang legal dan diizinkan; tidak mengunci Google Maps sebagai sumber tunggal.
+- **Minimalisasi data pribadi**: kumpulkan hanya data profesional yang benar-benar diperlukan untuk penyusunan konteks B2B.
+- **Pemisahan fakta vs inferensi**: sistem harus memisahkan secara eksplisit antara fakta terverifikasi yang memiliki sumber bukti dengan hasil inferensi kebutuhan atau *pain points*. Dugaan atau inferensi tidak boleh disajikan sebagai fakta terverifikasi.
+
+## 5. Output Operasional dan Definisi Audit Trail
+
+Output operasional NexLeads meliputi:
+1. Daftar perusahaan kandidat prospek.
+2. Data profil perusahaan dan kontak profesional yang relevan.
+3. Sumber bukti (*evidence URL/dokumen* dan kutipan relevan).
+4. Status kualifikasi (*mandatory ICP pass/fail*).
+5. Skor dan peringkat ICP (WSM).
+6. Draf pesan penawaran untuk ditinjau manusia (*human review*).
+
+Definisi **Audit Trail** dalam NexLeads:
+- Mencatat fakta yang dipakai, referensi sumber bukti, konfigurasi produk/kampanye, alasan kualifikasi ringkas, prompt yang dikirim ke LLM, serta output pesan yang dihasilkan.
+- Audit trail **tidak** mengklaim akses terhadap penalaran internal privat (*private internal reasoning*) milik LLM.
+
+## 6. Batasan Fitur Produk vs Eksperimen
+
+- Fitur pengiriman email/WhatsApp, pemantauan balasan, *delivery rate*, *reply rate*, dan *conversion rate* berada pada ranah fitur produk di masa depan, bukan bagian evaluasi eksperimen skripsi.
+- Koneksi dari data terverifikasi ke protokol eksperimen ablation diatur sepenuhnya di [methodology.md](methodology.md).

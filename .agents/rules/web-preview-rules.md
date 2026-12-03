@@ -1,43 +1,43 @@
 ---
 trigger: model_decision
-description: Digunakan saat membangun, mengubah, atau mengaudit website preview multi-dokumen skripsi di web/ yang wajib 100% sinkron dengan sumber LaTeX serta mendukung split-view bukti sitasi PDF.
+description: Digunakan saat membangun, mengubah, atau mengaudit website preview multi-dokumen skripsi di web/ yang wajib 100% sinkron dengan sumber LaTeX aktif serta mendukung split-view bukti sitasi PDF.
 ---
 
 # Interactive LaTeX Document Preview Website Rules (`web/`)
 
 ## 1. Purpose & Strict Scope
-The website (`web/`) exists strictly as an **interactive academic document preview and citation-verification reader** for all LaTeX manuscripts under `latex/`.
-- Do not add unrelated SaaS marketing sections, fake analytics dashboards, or placeholder filler content.
+The website (`web/`) exists strictly as a **derived interactive academic document preview and citation-verification reader** for active LaTeX manuscripts under `latex/`.
+- Do not add unrelated marketing sections, fake analytics dashboards, or placeholder filler content.
+- Do not assume any specific document slug always exists; the UI MUST cleanly support the **zero-active-document empty state** (e.g., showing "Naskah belum tersedia" when `web/src/generated/index.json` contains zero active documents).
 
 ## 2. Multi-Document Parity Contract (Zero Drift)
-- Every document folder in `latex/<doc-slug>/` containing a valid `document.json` must automatically appear in the website's document navigation/switcher (e.g., `article-review`, `proposal`, `skripsi`).
-- All rendered headings, paragraphs, lists, math equations, tables, figures, citation labels, and bibliography entries MUST be generated deterministically from `latex/<doc-slug>/` via the `latex-to-web-sync` pipeline.
-- **Hard Prohibition**: Never hardcode or manually edit manuscript prose inside `web/` components. If a typo or content change is needed, edit `latex/<doc-slug>/*.tex` and re-run `latex-to-web-sync`.
+- Every active document folder in `latex/<doc-slug>/` containing a valid `document.json` (with `"active": true` / not `"inactive"`) automatically appears in the website's document navigation/switcher (e.g., `proposal`, `skripsi`).
+- Inactive draft scaffolds (`"active": false` or `"status": "inactive"`) are skipped by `latex-to-web-sync` so unfinished scaffolds are never presented as completed manuscripts.
+- All rendered headings, paragraphs, lists, math equations, tables, figures, citation labels, and bibliography entries MUST be generated deterministically from `latex/<doc-slug>/` via `latex-to-web-sync`.
+- **Hard Prohibition**: Never hardcode or manually edit manuscript prose inside `web/` components.
 
 ## 3. Core Reading & Split-View UX Contract
-1. **Default Centered Reading State (No Citation Active)**:
-   - When no citation is selected, the manuscript renders **centered** on the viewport inside a comfortable academic reading column (paper-like presentation with clean typography, numbered headings, tables, KaTeX math, and table of contents).
-2. **Inline Highlighted Harvard Citations (Identical Line Flow to LaTeX)**:
-   - Citations generated from `\citeev`, `\citetev`, and `\citeclaim` render in **Harvard Style (Author-Year)**: `(Author et al., 2025)` for parenthetical and `Author et al. (2025)` for narrative, with an alphabetical Harvard bibliography (no `[1]` numbering).
-   - Claim highlights (`\citeclaim`) MUST flow **strictly inline** inside paragraphs (`display: inline; box-decoration-break: clone;`) without forcing line breaks or block boxes before punctuation, so paragraph wrapping stays visually faithful to LaTeX.
-   - Each citation target must be keyboard-focusable (`button` or accessible `role="button"` + `tabIndex={0}` + `Enter`/`Space` support), have clear hover/active/focus-visible states, and meet WCAG AA contrast.
-3. **Split-View Evidence Inspector (Citation Clicked)**:
-   - Clicking a highlighted citation transitions the layout smoothly to a **split view**:
-     - **Left Pane**: The active thesis manuscript (keeping the clicked citation highlighted and scrolled comfortably in view).
-     - **Right Pane**: The local source PDF from `articles/pdf/` rendered via **PDF.js**, automatically navigated to the exact `page` from `citations-evidence.json`, with the matched `quote` visually highlighted on the PDF text layer (plus a concise evidence header showing title, authors, page number, verified quote snippet, and close button).
-   - If a citation spans multiple evidence entries, allow switching between each source PDF/quote inside the right pane without losing scroll position on the left.
-   - Clicking Close (or pressing `Escape`) smoothly closes the right pane and returns the manuscript to the **centered** default state.
-4. **Responsive & Accessible Behavior**:
-   - Desktop (`>= 1024px`): centered single column when idle; side-by-side split view (resizable or balanced 50/50 or 48/52) when inspecting a citation.
-   - Tablet/Mobile (`< 1024px`): slide-over drawer or split bottom sheet for the PDF evidence viewer with zero horizontal overflow and `>= 44x44px` touch targets.
-   - Respect `prefers-reduced-motion` on layout transitions.
+1. **Zero-Active-Document Empty State**:
+   - When `index.json` has `documents: []`, render a clean empty state indicating no active manuscript is available yet, without crashes, dead controls, or stale data.
+2. **Default Centered Reading State (Active Document, No Citation Selected)**:
+   - Render the active manuscript centered in A4 sheets matching the LaTeX layout preset, pure black document text in Light Mode, border-only tables, numbered headings, KaTeX math, and table of contents.
+3. **Inline Highlighted Author-Year Citations (Identical Line Flow to LaTeX)**:
+   - Citations from `\citeev`, `\citetev`, and `\citeclaim` render in Author-Year style with an alphabetical bibliography (no `[1]` numbering).
+   - Claim highlights (`\citeclaim`) MUST flow strictly inline (`display: inline; box-decoration-break: clone;`) without forcing line breaks.
+   - Each citation target must be keyboard-operable (`Enter`/`Space`), have visible focus-visible indicators, and meet WCAG AA contrast.
+4. **Split-View Evidence Inspector (Citation Clicked)**:
+   - Left pane: active manuscript with clicked citation highlighted.
+   - Right pane: local source PDF from `articles/proposal/` rendered via PDF.js on separated A4 page sheets, navigated to the exact 1-based `page` from `citations-evidence.json`, with matched `quote` highlighted on the text layer plus a verified verbatim quote banner and close button (`Escape` closes).
+5. **Responsive & Accessible Behavior**:
+   - Desktop (`>= 1024px`): centered when idle; side-by-side split view when inspecting a citation.
+   - Tablet/Mobile (`< 1024px`): drawer/bottom-sheet PDF evidence viewer, zero horizontal overflow, `>= 44x44px` touch targets, `prefers-reduced-motion` support.
 
 ## 4. PDF Serving & Integrity
-- Serve only verified local PDFs originating from `articles/pdf/` (synced or referenced deterministically during build).
-- If a PDF evidence quote cannot be matched cleanly on the PDF text layer due to PDF kerning/line-breaks, still scroll to the exact `page` and show the verified verbatim quote banner at the top of the right pane so the reader always has unambiguous context.
+- Serve only verified local PDFs originating from `articles/proposal/` copied deterministically into `web/public/pdfs/` during sync.
+- Clean stale generated JSON files, compiled PDFs, and copied PDFs whenever a document is removed or marked inactive.
 
 ## 5. Verification Before Completion
 Before finishing any `web/` work:
-- Confirm `latex-to-web-sync` ran cleanly for every document under `latex/`.
-- Verify both centered state and split-view PDF highlight state on at least one real citation from `articles/pdf/`.
-- Follow the active `antislop` UI, layoutmobile, and human accessibility checks.
+- Run `npm run sync` and `npm run build` inside `web/`.
+- Verify the active state (or zero-active-document empty state when no active manuscript exists).
+- Follow applicable `antislop` checks (contrast, keyboard, states, zero em dashes).

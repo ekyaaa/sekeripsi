@@ -1,80 +1,47 @@
 # Paper Analysis
 
-## Research Problem
-
-Not reported
-
-## Research Objective
-
-Not reported
-
-## Research Questions
-
-Not reported
-
-## Methodology
-
-Not reported
-
-## Dataset
-
-Not reported
-
-## Technology / Model
-
-Not reported
-
-## Experimental Setup
-
-Not reported
-
-## Evaluation Metrics
-
-Not reported
-
-## Results
-
-Not reported
-
-## Limitations
-
-Author statement:
-- Not reported
-
-Analytical observation:
-- Not reported
-
-## Key Findings
-
-Not reported
-
-## Relevance to Thesis
-
-Not reported
-
-## Potential Contribution
-
-Not reported
-
-## Research Gap Contribution
-
-Not reported
-
-## Evidence Notes
-
-Author statement:
-- 
-
-Inference:
-- 
-
-Analytical observation:
-- 
-
-## Confidence / Verification
+## Research Problem & Objective
 
 Not verified
 
+## Methodology & Experimental Setup
+
+Not verified
+
+## Dataset / Domain / Sample Size
+
+Not verified
+
+## Evaluation Metrics & Statistical Methods
+
+Not verified
+
+## Key Findings (Author Statement Only)
+
+- (PDF p. ...): Not verified
+
+## Explicit Limitations
+
+Author statement:
+- (PDF p. ...): Not verified
+
+Analytical observation:
+- Not reported
+
+## Relevance to Context Ablation Study
+
+Hubungkan secara spesifik ke salah satu atau lebih area: taksonomi konteks, desain ablation, evaluasi manusia/rubrik, audit faktualitas/faithfulness, pemodelan ordinal/CLMM, atau pembanding research gap.
+
+## Verbatim Evidence Quotes (for `evidence-matrix.md` & LaTeX)
+
+| Evidence ID | Claim ID | PDF Page (1-based) | Section | Verbatim Quote | Type (`author statement` / `inference`) |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| `ev-author-01` | `CLM-...` | | | | `author statement` |
+
+## Verification Status
+
+`PENDING`
+
 ## Last Updated
 
-2026-08-17
+YYYY-MM-DD
