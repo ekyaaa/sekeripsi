@@ -20,6 +20,47 @@
   },
   "sourceHash": "09e598fd5f5b10ba",
   "citationStyle": "harvard",
+  "frontmatter": {
+    "hasApprovalPage": true,
+    "hasTocPage": true,
+    "hasListOfFiguresPage": true,
+    "hasListOfTablesPage": true,
+    "approval": {
+      "examDate": "[Tanggal Ujian]",
+      "approvers": [
+        {
+          "number": "1",
+          "role": "Pembimbing Utama",
+          "name": "[Nama Pembimbing Utama]",
+          "nip": "[NIP Pembimbing Utama]"
+        },
+        {
+          "number": "2",
+          "role": "Pembahas I",
+          "name": "[Nama Pembahas I]",
+          "nip": "[NIP Pembahas I]"
+        },
+        {
+          "number": "3",
+          "role": "Pembahas II",
+          "name": "[Nama Pembahas II]",
+          "nip": "[NIP Pembahas II]"
+        }
+      ],
+      "kajur": {
+        "titleLine1": "Ketua Jurusan",
+        "titleLine2": "Teknologi Informasi",
+        "name": "Mungki Astiningrum, S.T., M.Kom.",
+        "nip": "197710302005012001"
+      },
+      "kaprodi": {
+        "titleLine1": "Ketua Program Studi",
+        "titleLine2": "Teknik Informatika",
+        "name": "Dr. Ely Setyo Astuti, ST., MT.",
+        "nip": "197605152009122001"
+      }
+    }
+  },
   "toc": [
     {
       "id": "sec-bab1-pendahuluan",
@@ -76,6 +117,24 @@
       "title": "Dasar Teori"
     },
     {
+      "id": "teori-utama-1",
+      "level": 3,
+      "number": "2.2.1",
+      "title": "[Teori Utama 1]"
+    },
+    {
+      "id": "teori-utama-2",
+      "level": 3,
+      "number": "2.2.2",
+      "title": "[Teori Utama 2]"
+    },
+    {
+      "id": "teori-utama-3",
+      "level": 3,
+      "number": "2.2.3",
+      "title": "[Teori Utama 3]"
+    },
+    {
       "id": "sec-bab3-metodologi",
       "level": 1,
       "number": "",
@@ -100,10 +159,40 @@
       "title": "Tahapan Pengumpulan Data"
     },
     {
+      "id": "sub-tahap-pengumpulan-data-1",
+      "level": 3,
+      "number": "3.3.1",
+      "title": "[Sub-Tahap Pengumpulan Data 1]"
+    },
+    {
+      "id": "sub-tahap-pengumpulan-data-2",
+      "level": 3,
+      "number": "3.3.2",
+      "title": "[Sub-Tahap Pengumpulan Data 2]"
+    },
+    {
+      "id": "pelabelan-dan-validasi-data",
+      "level": 3,
+      "number": "3.3.3",
+      "title": "[Pelabelan dan Validasi Data]"
+    },
+    {
       "id": "pengolahan-data",
       "level": 2,
       "number": "3.4",
       "title": "Pengolahan Data"
+    },
+    {
+      "id": "pra-pemprosesan-data",
+      "level": 3,
+      "number": "3.4.1",
+      "title": "[Pra-Pemprosesan Data]"
+    },
+    {
+      "id": "ekstraksi-fitur-atau-informasi",
+      "level": 3,
+      "number": "3.4.2",
+      "title": "[Ekstraksi Fitur atau Informasi]"
     },
     {
       "id": "pengembangan-atau-training-model",
@@ -134,6 +223,25 @@
       "level": 1,
       "number": "",
       "title": "BAB IV. JADWAL PENGEMBANGAN"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig:placeholder-arsitektur",
+      "number": "2.1",
+      "title": "[Placeholder Gambar Arsitektur atau Konsep Utama]"
+    }
+  ],
+  "tables": [
+    {
+      "id": "tab:studi-literatur",
+      "number": "2.1",
+      "title": "[Placeholder Tabel Ringkasan Studi Literatur]"
+    },
+    {
+      "id": "tab:jadwal-penelitian",
+      "number": "4.1",
+      "title": "Tabel Jadwal Pengembangan Tugas Akhir"
     }
   ],
   "citationNumbers": {

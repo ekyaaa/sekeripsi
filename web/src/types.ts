@@ -38,6 +38,41 @@ export interface TocEntry {
   title: string;
 }
 
+export interface CaptionListEntry {
+  id: string;
+  number: string;
+  title: string;
+}
+
+export interface ApprovalPerson {
+  number: string;
+  role: string;
+  name: string;
+  nip: string;
+}
+
+export interface OfficialSigner {
+  titleLine1: string;
+  titleLine2: string;
+  name: string;
+  nip: string;
+}
+
+export interface ApprovalPageData {
+  examDate: string;
+  approvers: ApprovalPerson[];
+  kajur: OfficialSigner;
+  kaprodi: OfficialSigner;
+}
+
+export interface DocumentFrontmatter {
+  hasApprovalPage: boolean;
+  hasTocPage: boolean;
+  hasListOfFiguresPage: boolean;
+  hasListOfTablesPage: boolean;
+  approval?: ApprovalPageData | null;
+}
+
 export type InlineNode =
   | { type: "text"; value: string }
   | { type: "italic"; children: InlineNode[] }
@@ -119,7 +154,10 @@ export interface SyncedDocument {
   meta: DocumentMeta;
   sourceHash: string;
   citationStyle?: string;
+  frontmatter?: DocumentFrontmatter;
   toc: TocEntry[];
+  figures?: CaptionListEntry[];
+  tables?: CaptionListEntry[];
   citationNumbers: Record<string, number>;
   citationLabels?: Record<string, CitationLabelEntry>;
   blocks: DocBlock[];

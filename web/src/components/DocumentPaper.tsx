@@ -82,6 +82,21 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
   const activeCiteKey = activeEvId ? doc.evidences[activeEvId]?.citekey : null;
   const isProposal1 = doc.meta.layoutPreset === "polinema-proposal-1";
   const maxBodyHeight = isProposal1 ? 878 : A4_MAX_BODY_HEIGHT;
+  const fm = doc.frontmatter;
+  const hasApprovalPage = Boolean(fm?.hasApprovalPage && fm.approval);
+  const hasTocPage = Boolean(fm?.hasTocPage && isProposal1);
+  const hasLofPage = Boolean(fm?.hasListOfFiguresPage);
+  const hasLotPage = Boolean(fm?.hasListOfTablesPage);
+
+  // Compute exact frontmatter page numbers matching contoh proposal 1.pdf (Cover=1, Pengesahan=2, TOC=3, LOF=4, LOT=5)
+  const frontPageNumbers = useMemo(() => {
+    let cursor = 1; // Cover is page 1
+    const approval = hasApprovalPage ? ++cursor : null;
+    const toc = hasTocPage ? ++cursor : null;
+    const lof = hasLofPage ? ++cursor : null;
+    const lot = hasLotPage ? ++cursor : null;
+    return { approval, toc, lof, lot, lastFrontPage: cursor };
+  }, [hasApprovalPage, hasTocPage, hasLofPage, hasLotPage]);
 
   const flowItems = useMemo<FlowItem[]>(() => {
     const items: FlowItem[] = [];
@@ -174,8 +189,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
     let currentHeight = 0;
     let currentMode: "roman" | "arabic" = "arabic";
     let romanCounter = 0;
-    // In contoh proposal 1.pdf, pages 1-5 are Cover, Pengesahan, Daftar Isi, Daftar Gambar, Daftar Tabel
-    let arabicCounter = isProposal1 ? 5 : 0;
+    let arabicCounter = isProposal1 ? frontPageNumbers.lastFrontPage : 0;
 
     const commitPage = () => {
       if (currentItems.length === 0) return;
@@ -221,7 +235,28 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
 
     commitPage();
     return result;
-  }, [flowItems, itemHeights, isProposal1, maxBodyHeight]);
+  }, [flowItems, itemHeights, isProposal1, maxBodyHeight, frontPageNumbers.lastFrontPage]);
+
+  // Live map from heading/figure/table/bibliography ID -> exact A4 page number label
+  const idToPageMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    sheets.forEach((sheet) => {
+      sheet.items.forEach((item) => {
+        if (item.kind === "bib_heading") {
+          map["daftar-pustaka-heading"] = sheet.pageNumberLabel;
+        } else if (item.kind === "block") {
+          if (
+            item.block.type === "heading" ||
+            item.block.type === "figure" ||
+            item.block.type === "table"
+          ) {
+            map[item.block.id] = sheet.pageNumberLabel;
+          }
+        }
+      });
+    });
+    return map;
+  }, [sheets]);
 
   const renderFlowItem = (item: FlowItem, isMeasurePass = false) => {
     if (item.kind === "bib_heading") {
@@ -584,6 +619,226 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
         </section>,
         " is-cover-sheet"
       )}
+
+      {/* Sheet 2: HALAMAN PENGESAHAN */}
+      {hasApprovalPage &&
+        fm?.approval &&
+        wrapA4Sheet(
+          "sheet-approval",
+          <section
+            id="halaman-pengesahan"
+            className="a4-approval-sheet"
+            aria-label="Halaman Pengesahan"
+          >
+            <div className="approval-header">
+              <h2 className="doc-h2 approval-heading">HALAMAN PENGESAHAN</h2>
+              <p className="approval-title">{doc.meta.title.toUpperCase()}</p>
+              <p className="approval-bold">Disusun oleh:</p>
+              <p className="approval-bold">
+                {doc.meta.author}
+                {doc.meta.nim ? `   NIM. ${doc.meta.nim}` : ""}
+              </p>
+              <p className="approval-bold approval-exam-date">
+                Proposal Skripsi ini telah diuji pada tanggal {fm.approval.examDate}
+              </p>
+              <p className="approval-bold">Disetujui oleh:</p>
+            </div>
+
+            <div className="approval-approvers">
+              {fm.approval.approvers.map((person) => (
+                <div key={person.number} className="approval-row">
+                  <span className="approval-num">{person.number}.</span>
+                  <span className="approval-role">{person.role}</span>
+                  <span className="approval-colon">:</span>
+                  <div className="approval-person-detail">
+                    <div className="approval-person-name">{person.name}</div>
+                    <div className="approval-person-nip-row">
+                      <span>NIP. {person.nip}</span>
+                      <span className="approval-sign-dots" aria-hidden="true">
+                        ...........................
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="approval-signoff">
+              <p className="approval-mengetahui">Mengetahui,</p>
+              <div className="approval-officials-grid">
+                <div className="approval-official">
+                  <p>{fm.approval.kajur.titleLine1}</p>
+                  <p>{fm.approval.kajur.titleLine2}</p>
+                  <div className="approval-sign-space" aria-hidden="true" />
+                  <p>{fm.approval.kajur.name}</p>
+                  <p>NIP. {fm.approval.kajur.nip}</p>
+                </div>
+                <div className="approval-official">
+                  <p>{fm.approval.kaprodi.titleLine1}</p>
+                  <p>{fm.approval.kaprodi.titleLine2}</p>
+                  <div className="approval-sign-space" aria-hidden="true" />
+                  <p>{fm.approval.kaprodi.name}</p>
+                  <p>NIP. {fm.approval.kaprodi.nip}</p>
+                </div>
+              </div>
+            </div>
+
+            {frontPageNumbers.approval && (
+              <span className="a4-page-number-bottom" aria-hidden="true">
+                {frontPageNumbers.approval}
+              </span>
+            )}
+          </section>,
+          " is-cover-sheet"
+        )}
+
+      {/* Sheet 3: DAFTAR ISI */}
+      {hasTocPage &&
+        wrapA4Sheet(
+          "sheet-toc",
+          <section id="daftar-isi" className="a4-frontlist-sheet" aria-label="Daftar Isi">
+            <h2 className="doc-h2">DAFTAR ISI</h2>
+            <ul className="frontlist-rows">
+              {frontPageNumbers.toc && (
+                <li className="frontlist-row is-level-1">
+                  <a href="#daftar-isi" className="frontlist-link">
+                    <span className="frontlist-label">DAFTAR ISI</span>
+                    <span className="frontlist-dots" aria-hidden="true" />
+                    <span className="frontlist-page">{frontPageNumbers.toc}</span>
+                  </a>
+                </li>
+              )}
+              {frontPageNumbers.lof && (
+                <li className="frontlist-row is-level-1">
+                  <a href="#daftar-gambar" className="frontlist-link">
+                    <span className="frontlist-label">DAFTAR GAMBAR</span>
+                    <span className="frontlist-dots" aria-hidden="true" />
+                    <span className="frontlist-page">{frontPageNumbers.lof}</span>
+                  </a>
+                </li>
+              )}
+              {frontPageNumbers.lot && (
+                <li className="frontlist-row is-level-1">
+                  <a href="#daftar-tabel" className="frontlist-link">
+                    <span className="frontlist-label">DAFTAR TABEL</span>
+                    <span className="frontlist-dots" aria-hidden="true" />
+                    <span className="frontlist-page">{frontPageNumbers.lot}</span>
+                  </a>
+                </li>
+              )}
+              {doc.toc.map((entry) => (
+                <li
+                  key={`page-toc-${entry.id}`}
+                  className={`frontlist-row is-level-${entry.level}`}
+                >
+                  <a href={`#${entry.id}`} className="frontlist-link">
+                    <span className="frontlist-label">
+                      {entry.number
+                        ? `${entry.number}${entry.level === 3 ? "." : ""} `
+                        : ""}
+                      {entry.title}
+                    </span>
+                    <span className="frontlist-dots" aria-hidden="true" />
+                    <span className="frontlist-page">
+                      {idToPageMap[entry.id] ?? ""}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="frontlist-row is-level-1">
+                <a href="#daftar-pustaka-heading" className="frontlist-link">
+                  <span className="frontlist-label">DAFTAR PUSTAKA</span>
+                  <span className="frontlist-dots" aria-hidden="true" />
+                  <span className="frontlist-page">
+                    {idToPageMap["daftar-pustaka-heading"] ?? ""}
+                  </span>
+                </a>
+              </li>
+            </ul>
+
+            {frontPageNumbers.toc && (
+              <span className="a4-page-number-bottom" aria-hidden="true">
+                {frontPageNumbers.toc}
+              </span>
+            )}
+          </section>
+        )}
+
+      {/* Sheet 4: DAFTAR GAMBAR */}
+      {hasLofPage &&
+        wrapA4Sheet(
+          "sheet-lof",
+          <section
+            id="daftar-gambar"
+            className="a4-frontlist-sheet"
+            aria-label="Daftar Gambar"
+          >
+            <h2 className="doc-h2">DAFTAR GAMBAR</h2>
+            {doc.figures && doc.figures.length > 0 ? (
+              <ul className="frontlist-rows">
+                {doc.figures.map((fig) => (
+                  <li key={`lof-${fig.id}`} className="frontlist-row is-caption-row">
+                    <a href={`#${fig.id}`} className="frontlist-link">
+                      <span className="frontlist-label">
+                        Gambar {fig.number} {fig.title}
+                      </span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">
+                        {idToPageMap[fig.id] ?? ""}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="frontlist-empty">Belum ada gambar pada dokumen ini.</p>
+            )}
+
+            {frontPageNumbers.lof && (
+              <span className="a4-page-number-bottom" aria-hidden="true">
+                {frontPageNumbers.lof}
+              </span>
+            )}
+          </section>
+        )}
+
+      {/* Sheet 5: DAFTAR TABEL */}
+      {hasLotPage &&
+        wrapA4Sheet(
+          "sheet-lot",
+          <section
+            id="daftar-tabel"
+            className="a4-frontlist-sheet"
+            aria-label="Daftar Tabel"
+          >
+            <h2 className="doc-h2">DAFTAR TABEL</h2>
+            {doc.tables && doc.tables.length > 0 ? (
+              <ul className="frontlist-rows">
+                {doc.tables.map((tbl) => (
+                  <li key={`lot-${tbl.id}`} className="frontlist-row is-caption-row">
+                    <a href={`#${tbl.id}`} className="frontlist-link">
+                      <span className="frontlist-label">
+                        Tabel {tbl.number} {tbl.title}
+                      </span>
+                      <span className="frontlist-dots" aria-hidden="true" />
+                      <span className="frontlist-page">
+                        {idToPageMap[tbl.id] ?? ""}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="frontlist-empty">Belum ada tabel pada dokumen ini.</p>
+            )}
+
+            {frontPageNumbers.lot && (
+              <span className="a4-page-number-bottom" aria-hidden="true">
+                {frontPageNumbers.lot}
+              </span>
+            )}
+          </section>
+        )}
 
       {/* Paginated A4 Content Sheets */}
       {sheets.map((sheet, sheetIdx) =>

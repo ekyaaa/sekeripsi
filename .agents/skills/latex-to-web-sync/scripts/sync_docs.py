@@ -591,7 +591,7 @@ def parse_blocks(body: str, cite_order: List[str], chapter_numbered: bool = Fals
                     "children": children,
                 }
             )
-            if level <= 2:
+            if level <= 3:
                 toc.append(
                     {
                         "id": heading_id,
@@ -687,12 +687,99 @@ def parse_blocks(body: str, cite_order: List[str], chapter_numbered: bool = Fals
     return blocks, toc
 
 
+def parse_frontmatter_from_tex(main_tex_raw: str) -> dict:
+    """Detect frontmatter pages (Approval, TOC, LOF, LOT) directly from main.tex."""
+    has_approval = "HALAMAN PENGESAHAN" in main_tex_raw
+    has_toc = r"\tableofcontents" in main_tex_raw
+    has_lof = r"\listoffigures" in main_tex_raw
+    has_lot = r"\listoftables" in main_tex_raw
+
+    approval_data = None
+    if has_approval:
+        date_m = re.search(r"Proposal Skripsi ini telah diuji pada tanggal\s+([^}\n\\]+)", main_tex_raw)
+        exam_date = date_m.group(1).strip() if date_m else "[Tanggal Ujian]"
+
+        def extract_approver(idx_num: str, default_role: str) -> dict:
+            name_m = re.search(
+                rf"{idx_num}\.\s*&[^&]+&\s*:\s*([^&\n\\]+)",
+                main_tex_raw,
+            )
+            nip_m = re.search(
+                rf"{idx_num}\.\s*&.*?\n[^&]*&[^&]*&\s*(?:\\phantom\{{[^}}]*\}})?NIP\.\s*([^&\n\\]+)",
+                main_tex_raw,
+            )
+            return {
+                "number": idx_num,
+                "role": default_role,
+                "name": name_m.group(1).strip() if name_m else f"[Nama {default_role}]",
+                "nip": nip_m.group(1).strip() if nip_m else f"[NIP {default_role}]",
+            }
+
+        kajur_name = "Mungki Astiningrum, S.T., M.Kom."
+        kajur_nip = "197710302005012001"
+        kaprodi_name = "Dr. Ely Setyo Astuti, ST., MT."
+        kaprodi_nip = "197605152009122001"
+
+        sign_m = re.search(
+            r"Teknologi Informasi\s*&\s*Teknik Informatika\s*\\\\\[[^\]]*\]\s*\n\s*([^&\n]+?)\s*&\s*([^\\\n]+?)\s*\\\\\s*\n\s*NIP\.\s*([^&\n]+?)\s*&\s*NIP\.\s*([^\n\\]+)",
+            main_tex_raw,
+        )
+        if sign_m:
+            kajur_name = sign_m.group(1).strip()
+            kaprodi_name = sign_m.group(2).strip()
+            kajur_nip = sign_m.group(3).strip()
+            kaprodi_nip = sign_m.group(4).strip()
+
+        approval_data = {
+            "examDate": exam_date,
+            "approvers": [
+                extract_approver("1", "Pembimbing Utama"),
+                extract_approver("2", "Pembahas I"),
+                extract_approver("3", "Pembahas II"),
+            ],
+            "kajur": {
+                "titleLine1": "Ketua Jurusan",
+                "titleLine2": "Teknologi Informasi",
+                "name": kajur_name,
+                "nip": kajur_nip,
+            },
+            "kaprodi": {
+                "titleLine1": "Ketua Program Studi",
+                "titleLine2": "Teknik Informatika",
+                "name": kaprodi_name,
+                "nip": kaprodi_nip,
+            },
+        }
+
+    return {
+        "hasApprovalPage": has_approval,
+        "hasTocPage": has_toc,
+        "hasListOfFiguresPage": has_lof,
+        "hasListOfTablesPage": has_lot,
+        "approval": approval_data,
+    }
+
+
+def inline_nodes_to_plain(nodes: List[dict]) -> str:
+    out: List[str] = []
+    for n in nodes:
+        t = n.get("type")
+        if t in {"text", "math_inline", "ref"}:
+            out.append(n.get("value", ""))
+        elif "children" in n:
+            out.append(inline_nodes_to_plain(n["children"]))
+    return "".join(out).strip()
+
+
 def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
     manifest = json.loads((doc_dir / "document.json").read_text(encoding="utf-8"))
     slug = manifest["slug"]
     entry_file = doc_dir / manifest.get("entry", "main.tex")
     bib_file = doc_dir / manifest.get("bibliography", "references.bib")
     ev_file = doc_dir / manifest.get("evidenceFile", "citations-evidence.json")
+
+    raw_entry_tex = entry_file.read_text(encoding="utf-8", errors="replace") if entry_file.exists() else ""
+    frontmatter = parse_frontmatter_from_tex(raw_entry_tex)
 
     expanded_tex = expand_inputs(entry_file, doc_dir)
     source_hash = hashlib.sha256(expanded_tex.encode("utf-8")).hexdigest()[:16]
@@ -701,6 +788,24 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
     cite_order: List[str] = []
     chapter_numbered = manifest.get("layoutPreset") == "polinema-proposal-1"
     blocks, toc = parse_blocks(body, cite_order, chapter_numbered=chapter_numbered)
+    figures = [
+        {
+            "id": b["id"],
+            "number": str(b["number"]),
+            "title": inline_nodes_to_plain(b.get("caption", [])),
+        }
+        for b in blocks
+        if b.get("type") == "figure"
+    ]
+    tables = [
+        {
+            "id": b["id"],
+            "number": str(b["number"]),
+            "title": inline_nodes_to_plain(b.get("caption", [])),
+        }
+        for b in blocks
+        if b.get("type") == "table"
+    ]
     bib_entries = parse_bibtex(bib_file)
 
     evidences: Dict[str, dict] = {}
@@ -770,7 +875,10 @@ def sync_document(doc_dir: Path, public_dir: Path) -> Tuple[dict, set]:
         },
         "sourceHash": source_hash,
         "citationStyle": "harvard",
+        "frontmatter": frontmatter,
         "toc": toc,
+        "figures": figures,
+        "tables": tables,
         "citationNumbers": key_to_number,
         "citationLabels": citation_labels,
         "blocks": blocks,

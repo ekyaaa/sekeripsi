@@ -1214,3 +1214,185 @@ select:disabled,
   color: var(--ink-primary);
   text-align: center;
 }
+
+/* Frontmatter A4 Sheets: HALAMAN PENGESAHAN, DAFTAR ISI, DAFTAR GAMBAR, DAFTAR TABEL */
+.a4-page-number-bottom {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--doc-ink);
+}
+
+.a4-sheet.is-mobile-fluid .a4-page-number-bottom {
+  position: static;
+  display: block;
+  transform: none;
+  text-align: center;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.a4-approval-sheet {
+  min-height: 890px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--doc-ink);
+}
+
+.a4-sheet.is-mobile-fluid .a4-approval-sheet {
+  min-height: auto;
+  gap: 20px;
+}
+
+.approval-header {
+  text-align: center;
+}
+
+.approval-heading {
+  margin-bottom: 10px;
+}
+
+.approval-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 22px;
+}
+
+.approval-bold {
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.approval-exam-date {
+  margin-top: 20px;
+}
+
+.approval-approvers {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.approval-row {
+  display: grid;
+  grid-template-columns: 22px 110px 12px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
+}
+
+.approval-person-nip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.approval-sign-dots {
+  letter-spacing: 0.08em;
+}
+
+.approval-signoff {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.approval-mengetahui {
+  margin: 0 0 14px;
+}
+
+.approval-officials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.approval-official p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.approval-sign-space {
+  height: 74px;
+}
+
+/* Daftar Isi, Daftar Gambar, Daftar Tabel with dot leaders */
+.a4-frontlist-sheet {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--doc-ink);
+}
+
+.frontlist-rows {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.frontlist-row.is-level-1 {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.frontlist-row.is-level-2 {
+  padding-left: 24px;
+}
+
+.frontlist-row.is-level-3 {
+  padding-left: 50px;
+}
+
+.frontlist-row.is-caption-row {
+  padding-left: 24px;
+  margin-bottom: 4px;
+}
+
+.frontlist-link {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--doc-ink);
+  text-decoration: none;
+}
+
+.frontlist-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.frontlist-label {
+  flex-shrink: 1;
+}
+
+.frontlist-dots {
+  flex: 1 1 auto;
+  min-width: 16px;
+  border-bottom: 1.5px dotted var(--doc-ink);
+  transform: translateY(-3px);
+}
+
+.frontlist-page {
+  flex-shrink: 0;
+  text-align: right;
+  min-width: 20px;
+}
+
+.frontlist-empty {
+  text-align: center;
+  font-style: italic;
+  margin-top: 24px;
+}

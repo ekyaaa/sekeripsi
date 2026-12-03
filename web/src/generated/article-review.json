@@ -17,6 +17,13 @@
   },
   "sourceHash": "5813cde0363d93af",
   "citationStyle": "harvard",
+  "frontmatter": {
+    "hasApprovalPage": false,
+    "hasTocPage": true,
+    "hasListOfFiguresPage": false,
+    "hasListOfTablesPage": false,
+    "approval": null
+  },
   "toc": [
     {
       "id": "abstrak",
@@ -173,6 +180,14 @@
       "level": 2,
       "number": "7.2",
       "title": "Rekomendasi Arah Penelitian"
+    }
+  ],
+  "figures": [],
+  "tables": [
+    {
+      "id": "tab:article-comparison",
+      "number": "1",
+      "title": "Matriks Perbandingan Artikel Penelitian Utama Terverifikasi PDF di Sepanjang Alur Akuisisi"
     }
   ],
   "citationNumbers": {
