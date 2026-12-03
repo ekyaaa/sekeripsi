@@ -12,28 +12,29 @@ PDF fisik di `articles/proposal/` merupakan sumber bukti ilmiah, sedangkan dokum
 
 ## Urutan Baca Wajib untuk AI Agent
 
-1. [research-requirements.md](research-requirements.md): otoritas judul kerja, identitas peneliti, ruang lingkup, rumusan masalah, tujuan, hipotesis ringkas, batasan, dan expected outputs.
-2. [business-logic.md](business-logic.md): otoritas alur operasional NexLeads sebagai sistem pendukung, metode pendukung, konfigurasi bisnis, output operasional, dan definisi audit trail.
-3. [methodology.md](methodology.md): otoritas alur eksperimen, taksonomi blok konteks, matriks kondisi ablation (E0 sampai E6), kontrol dataset, variabel, protokol human evaluation, dan audit faktualitas/faithfulness.
-4. [statistical-analysis.md](statistical-analysis.md): otoritas rencana pemodelan statistik (CLMM), estimand, inter-rater agreement, planned contrasts, power analysis, dan batas interpretasi.
-5. [synthesis/research-gap.md](synthesis/research-gap.md): otoritas kandidat research gap dan pemosisian terhadap penelitian terdekat.
-6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): otoritas pemetaan keputusan/klaim ke artikel PDF, halaman fisik 1-based, kutipan verbatim, dan status verifikasi.
-7. [research-status.md](research-status.md): status korpus literatur, status naskah, serta daftar keputusan `PROPOSED`/`PENDING` dan ketidakpastian metodologis.
-8. [../articles/proposal/article-list.md](../articles/proposal/article-list.md): katalog korpus literatur PDF yang dilindungi (ID `01` sampai `78`).
+1. [research-requirements.md](research-requirements.md): otoritas judul kerja, identitas peneliti, keputusan mengikat (`N = 5` eksploratori), ruang lingkup, 3 rumusan masalah, tujuan, ekspektasi kerja, batasan, dan expected outputs.
+2. [business-logic.md](business-logic.md): otoritas alur pipeline pendukung minimum 11 tahap NexLeads, aturan ICP/WSM pra-freeze, artefak penelitian, dan non-goals aplikasi.
+3. [methodology.md](methodology.md): otoritas alur eksperimen, taksonomi 6 blok konteks (`I` criteria-only), matriks kondisi ablation (`E0-E6`), kontrol anti-leakage, sampling 5 prospek & 10 skema data, protokol evaluasi praktisi 15-30 menit, *dry-run* internal, dan audit klaim dua kerangka.
+4. [statistical-analysis.md](statistical-analysis.md): otoritas rencana analisis statistik deskriptif ordinal berpasangan (`N = 5`), kesepakatan antar-penilai kondisional, ringkasan audit klaim, opsi inferensial kondisional, dan batas interpretasi.
+5. [synthesis/research-gap.md](synthesis/research-gap.md): otoritas sintesis tematik 44 full-text, pembanding terdekat, kontra-bukti, dan posisi *research gap* eksploratori.
+6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): otoritas pemetaan keputusan/klaim ke artikel PDF, halaman fisik 1-based, kutipan verbatim, status verifikasi, dan status pemakaian aktif vs kondisional.
+7. [research-status.md](research-status.md): status korpus literatur, status naskah, daftar keputusan `DECIDED`/`PROPOSED`/`PENDING`, kesiapan bertingkat, dan daftar tindakan terbuka.
+8. [../articles/proposal/article-list.md](../articles/proposal/article-list.md): katalog korpus literatur PDF yang dilindungi (ID `01` sampai `91`).
 
 ## Peta Otoritas File
 
 | File | Otoritas Kanonis | Catatan |
 | :--- | :--- | :--- |
-| [research-requirements.md](research-requirements.md) | Judul, scope, RQ, tujuan, hipotesis, batasan | Satu-satunya definisi kanonis judul dan scope |
-| [business-logic.md](business-logic.md) | Pipeline operasional NexLeads & sistem pendukung | Bukan objek evaluasi end-to-end |
-| [methodology.md](methodology.md) | Taksonomi, kondisi E0-E6, dataset, kontrol, evaluasi | Menautkan analisis ke `statistical-analysis.md` |
-| [statistical-analysis.md](statistical-analysis.md) | Model CLMM, estimand, power, fallback, guardrails | Menautkan desain ke `methodology.md` |
-| [synthesis/research-gap.md](synthesis/research-gap.md) | Kandidat gap & pembanding penelitian terdekat | Status klaim gap menunggu verifikasi full-text |
-| [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md) | Pemetaan klaim ke PDF fisik, halaman, dan kutipan | Hanya bukti yang diperiksa langsung diberi `VERIFIED` |
-| [papers/](papers/) | Catatan telaah full-text per artikel korpus baru | Gunakan templat di [papers/_template/](papers/_template/) |
-| [research-status.md](research-status.md) | Status progres & daftar ketidakpastian terbuka | Sumber daftar item `PROPOSED`/`PENDING` |
-| [search-log.md](search-log.md) | Catatan provenance korpus & pencarian aktual | Tidak mencatat pencarian yang belum dilakukan |
+| [research-requirements.md](research-requirements.md) | Judul, scope, 3 RQ, tujuan, ekspektasi, batasan | Satu-satunya definisi kanonis judul dan scope |
+| [business-logic.md](business-logic.md) | Pipeline pendukung minimum 11 tahap & non-goals | Bukan objek evaluasi SaaS end-to-end |
+| [methodology.md](methodology.md) | Taksonomi, E0-E6, dataset N=5, evaluasi 15-30 mnt, audit klaim | Menautkan analisis ke `statistical-analysis.md` |
+| [statistical-analysis.md](statistical-analysis.md) | Deskriptif ordinal berpasangan N=5, agreement, opsi kondisional | Menautkan desain ke `methodology.md` |
+| [synthesis/research-gap.md](synthesis/research-gap.md) | Sintesis 44 full-text, gap sempit, & pembanding terdekat | Berbasis 44 PDF lokal terverifikasi |
+| [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md) | Pemetaan klaim ke PDF fisik, halaman, dan kutipan | 202 baris `VERIFIED`, 0 `PENDING` |
+| [papers/](papers/) | Catatan telaah full-text per artikel korpus | 44 folder terverifikasi; templat di [papers/_template/](papers/_template/) |
+| [templates/](templates/) | Templat kosong *Datasheet*, form CSV rating, & lembar audit klaim | Kosong (tanpa data eksperimen fiktif) |
+| [research-status.md](research-status.md) | Status progres, kesiapan bertingkat, & item terbuka | Sumber daftar item `DECIDED`/`PROPOSED`/`PENDING` |
+| [search-log.md](search-log.md) | Catatan provenance korpus, screening, & audit aktual | Tidak mencatat pencarian yang belum dilakukan |
 | [change-log.md](change-log.md) | Riwayat migrasi dan perubahan substansial | Ringkas, tanpa duplikasi konteks lama |
 
 ## Konvensi Label Status

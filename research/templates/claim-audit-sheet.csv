@@ -1,0 +1,1 @@
+claim_unit_id,message_id,prospect_id,source_span,decontextualized_claim,claim_type,verdict_full,verdict_prompt,evidence_ref_id,evidence_quote,rationale,annotator_id,adjudicated_verdict_full,adjudicated_verdict_prompt

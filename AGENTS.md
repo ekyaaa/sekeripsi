@@ -24,10 +24,11 @@ sekeripsi/
 │   ├── README.md                  # Peta navigasi & urutan baca
 │   ├── research-requirements.md   # Judul kerja, scope, RQ, tujuan, hipotesis, batasan
 │   ├── business-logic.md          # Pipeline operasional NexLeads & sistem pendukung
-│   ├── methodology.md             # Taksonomi, kondisi E0-E6, dataset, kontrol, evaluasi
-│   ├── statistical-analysis.md    # Rencana CLMM, estimand, power, fallback
+│   ├── methodology.md             # Taksonomi, kondisi E0-E6, dataset N=5, evaluasi 15-30 mnt, audit klaim
+│   ├── statistical-analysis.md    # Deskriptif ordinal berpasangan N=5, agreement, audit klaim, opsi kondisional
 │   ├── synthesis/                 # research-gap.md dan evidence-matrix.md
 │   ├── papers/                    # Catatan telaah full-text per artikel (_template/)
+│   ├── templates/                 # Templat kosong datasheet, CSV rating, dan audit klaim
 │   ├── research-status.md         # Status progres & daftar keputusan PROPOSED/PENDING
 │   ├── search-log.md              # Log provenance & pencarian aktual
 │   └── change-log.md              # Catatan migrasi & perubahan substansial

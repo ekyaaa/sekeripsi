@@ -1,0 +1,1 @@
+rating_id,message_id,prospect_id,evaluator_id,evaluator_role,presentation_order,score_relevance,score_personalization,score_alignment,score_general_quality,fact_flag_optional,notes_optional,duration_sec_optional,timestamp_utc

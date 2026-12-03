@@ -1,8 +1,8 @@
 # Research Requirements
 
-Dokumen ini adalah satu-satunya otoritas kanonis untuk judul kerja, identitas peneliti, ruang lingkup, rumusan masalah, tujuan, hipotesis tingkat tinggi, dan expected outputs penelitian.
+Dokumen ini adalah satu-satunya otoritas kanonis untuk judul kerja, identitas peneliti, keputusan pengguna yang mengikat, ruang lingkup, rumusan masalah, tujuan, variabel, unit pengamatan, keluaran yang diharapkan, dan batas klaim penelitian. Seluruh dokumen lain di `research/` wajib merujuk otoritas ini tanpa membuat definisi tandingan.
 
-## 1. Judul Penelitian (`DECIDED` sebagai arah kerja saat ini)
+## 1. Judul Penelitian (`DECIDED` oleh pengguna; persetujuan pembimbing `PENDING`)
 
 **Judul Bahasa Indonesia (kanonis saat ini):**
 
@@ -12,7 +12,7 @@ Dokumen ini adalah satu-satunya otoritas kanonis untuk judul kerja, identitas pe
 
 > Analyzing the Contribution of Contextual Information to B2B Sales Outreach Message Quality through Context Ablation in Large Language Models
 
-> Catatan status: Judul ini merupakan pilihan arah penelitian aktif saat ini (`DECIDED`), bukan klaim bahwa judul telah memperoleh persetujuan administratif final dari dosen pembimbing atau penguji (`PENDING`).
+> Catatan status: Judul ini dipertahankan sebagai arah kerja aktif (`DECIDED` oleh pengguna), bukan klaim bahwa judul, ukuran sampel, atau rancangan telah memperoleh persetujuan administratif final dari dosen pembimbing atau penguji (`PENDING`).
 
 ## 2. Identitas Peneliti dan Institusi
 
@@ -23,85 +23,90 @@ Dokumen ini adalah satu-satunya otoritas kanonis untuk judul kerja, identitas pe
 - Institusi: Politeknik Negeri Malang
 - Tahun Rencana: 2026
 
-Data dosen pembimbing, penguji, tanggal ujian, dan mitra industri belum ditetapkan (`PENDING`) dan tidak boleh diasumsikan.
+Data dosen pembimbing, penguji, tanggal seminar proposal, dan persetujuan formal mitra belum ditetapkan (`PENDING`) dan tidak boleh diasumsikan.
 
-## 3. Jenis, Objek, Metode, dan Peran Sistem (`DECIDED`)
+## 3. Keputusan Pengguna yang Mengikat Rancangan Kerja (`2026-12-03`)
 
-- **Jenis penelitian**: analisis eksperimen kuantitatif komparatif dengan desain repeated-measures / within-prospect.
-- **Objek penelitian**: pesan penawaran (*sales outreach message*) B2B utuh yang dihasilkan oleh Large Language Model (LLM).
-- **Metode eksperimen utama**: Context Ablation Study dengan teknik Leave-One-Context-Out.
-- **Fokus utama**: mengestimasi kontribusi marginal masing-masing blok informasi kontekstual terhadap kualitas pesan dan dukungan faktual (*factual support* serta *faithfulness*).
-- **Peran NexLeads**: sistem pendukung untuk penyiapan data prospek, konstruksi konteks terstruktur, dan generasi pesan; NexLeads bukan objek evaluasi sistem end-to-end. Rincian operasional ada di [business-logic.md](business-logic.md).
-- **Peran mitra**: validator konteks bisnis dan evaluator kualitas pesan; mitra tidak diwajibkan mengadopsi aplikasi produksi ataupun menjalankan kampanye pengiriman aktual.
+Tabel berikut merangkum ketetapan terbaru pengguna untuk menjaga penelitian tetap **berskala kecil, proporsional, dan *feasible* bagi skripsi D4** (menggantikan rancangan awal 20-30 perusahaan dan eksperimen konfirmatori skala besar):
 
-## 4. Batasan Ruang Lingkup (`DECIDED`)
+| Aspek | Ketetapan Kerja | Status |
+| :--- | :--- | :---: |
+| **Jenis & orientasi studi** | Eksperimen terkontrol *within-prospect* berorientasi **eksploratori** dengan manipulasi blok konteks `E0-E6` | `DECIDED` (pengguna); persetujuan pembimbing `PENDING` |
+| **Jumlah prospek utama** | **Tepat 5 perusahaan prospek independen** (calon pelanggan, bukan 5 mitra dan bukan 35 perusahaan independen) | `DECIDED` (pengguna); persetujuan pembimbing `PENDING` |
+| **Skala korpus email** | 7 kondisi (`E0-E6`), 1 generasi valid per kondisi per prospek = **35 email utama** (`5 x 7`) | `DECIDED` (pengguna) |
+| **Kanal komunikasi** | **Email saja**; tidak menguji WhatsApp | `DECIDED` (pengguna) |
+| **Produk kasus tetap** | **1 produk software** sebagai kasus tetap (`P`); spesifikasi, pemilik produk, *value proposition*, target pasar, klaim diizinkan/dilarang, dan sumber fakta masih kosong | `DECIDED` (1 produk); spesifikasi produk `PENDING` |
+| **Mitra / verifikator** | **Venturo** (software house Malang) dan satu calon software house yang sedang menyiapkan pendirian PT dengan placeholder `[SOFTWARE_HOUSE_MITRA_2 (nama badan usaha belum ditetapkan)]`; dua organisasi evaluator tidak berarti dua produk, dua kampanye, atau dua perlakuan | `DECIDED` (kandidat mitra); persetujuan formal `PENDING` |
+| **Kandidat evaluator** | Target **2-3 orang**: 1-2 orang Venturo (Sales dan kemungkinan HR) + CEO calon software house kedua; peran final HR, partisipasi, pengalaman, dan kompetensi per dimensi belum dikonfirmasi | `PROPOSED` / `PENDING` |
+| **Batas beban waktu mitra** | **Maksimal 15-30 menit per verifikator** (termasuk orientasi, membaca profil, latihan singkat, dan penilaian) tanpa kewajiban sesi tambahan | `DECIDED` (pengguna) |
+| **Model LLM utama** | **Tepat 1 LLM** untuk eksperimen utama; kandidat **DeepSeek** atau **Gemini** (belum dipilih; versi aktual, API/akses legal, biaya, kebijakan data, output schema, dan parameter belum diverifikasi) | `DECIDED` (1 LLM); pemilihan & verifikasi `PENDING` |
+| **Peran implementasi NexLeads** | Pipeline fungsional minimum untuk menyusun dataset terbekukan dan menghasilkan 35 email terkontrol; **bukan** produk SaaS siap produksi dan **bukan** objek evaluasi aplikasi *end-to-end* | `DECIDED` (pengguna) |
+| **Pretest / kalibrasi** | **Tanpa pilot eksternal besar** yang membebani mitra; menggunakan *dry-run* internal (1-2 kasus sintetis/non-utama) dan latihan ringkas dalam batas waktu 15-30 menit | `DECIDED` (pengguna); syarat pembimbing `PENDING` |
+| **Pengiriman & metrik bisnis** | **Tidak mengirim pesan sungguhan**; tidak mengukur *open rate*, *reply rate*, *conversion rate*, atau pendapatan | `DECIDED` (pengguna) |
 
-Hal-hal berikut berada di luar outcome utama skripsi ini dan tidak boleh dijadikan klaim tujuan penelitian:
+> Pemisahan peran wajib: (1) **Perusahaan prospek (`N = 5`)** adalah objek calon pelanggan yang berbeda dari kedua organisasi penyedia evaluator; (2) **Mitra pemilik produk `P`** dipisahkan secara konseptual dari peran **evaluator/verifikator**; (3) Evaluator lintas organisasi menerima brief produk `P` yang identik dan hanya menilai dimensi sesuai kompetensinya; (4) Konfirmasi *conflict of interest* (COI), izin akses data, dan kerahasiaan wajib diselesaikan sebelum pengumpulan data (`PENDING`).
 
-- Kualitas prospek (*lead quality*), *reply rate*, *delivery rate*, *conversion rate*, dan efisiensi akuisisi pelanggan aktual bukan outcome utama penelitian. Fitur terkait dapat diposisikan sebagai konteks pengembangan produk NexLeads di masa depan, bukan klaim hasil skripsi.
-- Eksperimen tidak mengevaluasi efektivitas penjualan lapangan aktual dan tidak menyamakan kualitas pesan yang dipersepsikan evaluator dengan keberhasilan penjualan aktual.
-- Kanal WhatsApp dipertahankan sebagai fitur produk pendukung, bukan variabel eksperimen kecuali arah riset direvisi secara eksplisit.
-- Minimum Effective Context (MEC) bersifat kontribusi opsional, bukan janji utama; klaim MEC memerlukan pengujian kombinasi konteks tambahan serta desain equivalence atau non-inferiority dengan margin yang ditetapkan sebelumnya.
+## 4. Rumusan Masalah (`PROPOSED`, untuk ditinjau pembimbing)
 
-## 5. Rumusan Masalah (`PROPOSED`)
+Tiga rumusan masalah (RQ) selaras langsung dengan judul dan cakupan eksploratori `N = 5`:
 
-1. **RQ1**: Bagaimana pengaruh konfigurasi informasi kontekstual terhadap kualitas pesan penawaran B2B yang dihasilkan LLM?
-2. **RQ2**: Bagaimana kontribusi marginal masing-masing blok informasi kontekstual terhadap kualitas pesan penawaran B2B?
-3. **RQ3**: Bagaimana penghilangan blok informasi kontekstual memengaruhi dukungan faktual (*factual support*) dan kesetiaan terhadap konteks (*faithfulness*) pada pesan penawaran B2B?
+1. **RQ1**: Bagaimana pola perbedaan kualitas email penawaran B2B pada tujuh konfigurasi informasi kontekstual untuk lima prospek yang diteliti?
+2. **RQ2**: Bagaimana perubahan kualitas email ketika masing-masing blok konteks dihilangkan dari konfigurasi penuh pada kasus prospek yang sama?
+3. **RQ3**: Bagaimana pola *factual support* dan *context faithfulness* klaim pada email yang dihasilkan di setiap kondisi?
 
-## 6. Tujuan Penelitian (`PROPOSED`)
+> Rekomendasi pemanfaatan informasi kontekstual merupakan **sintesis empiris dari hasil RQ1-RQ3**, bukan rumusan masalah keempat (`RQ4` dihapus dari tabel analisis aktif).
 
-Setiap tujuan berpasangan langsung dengan rumusan masalah:
+## 5. Tujuan Penelitian (`PROPOSED`, berpasangan 1-ke-1 dengan RQ)
 
-1. **T1 (menjawab RQ1)**: Menguji perbedaan kualitas pesan penawaran B2B lintas konfigurasi informasi kontekstual (E0 sampai E6) secara terkontrol.
-2. **T2 (menjawab RQ2)**: Mengestimasi kontribusi marginal setiap blok konteks (Campaign, Company, Contact, ICP, dan Buying Signals) beserta ukuran ketidakpastiannya (confidence interval).
-3. **T3 (menjawab RQ3)**: Menganalisis pengaruh penghilangan blok konteks terhadap dukungan faktual dan faithfulness klaim pada pesan untuk menyusun rekomendasi pemanfaatan konteks berbasis bukti.
+1. **T1 (menjawab RQ1)**: Menganalisis pola perbedaan kualitas email penawaran B2B lintas tujuh konfigurasi informasi kontekstual (`E0` sampai `E6`) pada lima kasus prospek secara terkontrol.
+2. **T2 (menjawab RQ2)**: Menganalisis perubahan kualitas email ketika masing-masing dari lima blok konteks (`Campaign`, `Company`, `Contact`, `ICP`, dan `Buying signals`) dihilangkan satu per satu dari konfigurasi penuh (`E1`) pada prospek yang sama.
+3. **T3 (menjawab RQ3)**: Menganalisis pola dukungan faktual (*factual support* terhadap referensi penuh) dan kesetiaan terhadap konteks prompt (*context faithfulness*) pada klaim email yang dihasilkan di setiap kondisi, untuk merumuskan rekomendasi pemanfaatan konteks berbasis bukti secara proporsional.
 
-> Catatan: Rekomendasi pemanfaatan konteks merupakan hasil sintesis empiris dari temuan, bukan keharusan membuktikan bahwa konfigurasi tertentu (seperti full context) selalu unggul.
+## 6. Ekspektasi Eksploratori / Hipotesis Kerja (`PROPOSED`; syarat format kampus `PENDING` pembimbing)
 
-## 7. Hipotesis dan Hierarki Pengujian (`PROPOSED`)
+Karena penelitian ini berorientasi **eksploratori dengan `N = 5` kasus independen**, penelitian ini **tidak** menjanjikan pengujian hipotesis konfirmatori berskala populasi maupun kesimpulan signifikansi statistik. Apabila format proposal kampus mewajibkan pencantuman hipotesis kerja (`PENDING` konfirmasi pembimbing), rumusan yang digunakan adalah **ekspektasi eksploratori dua arah** yang tidak mengasumsikan konfigurasi penuh (`E1`) selalu unggul:
 
-Spesifikasi formal model statistik, aturan gatekeeping, family koreksi ganda, dan fallback ditetapkan pada [statistical-analysis.md](statistical-analysis.md). Seluruh struktur pengujian di bawah berstatus `PROPOSED` dan aturan rincinya wajib dikunci sebelum eksperimen utama dimulai, bukan berdasarkan p-value hasil eksperimen.
+- **Ekspektasi 1 (terkait RQ1)**: Konfigurasi informasi kontekstual (`E0-E6`) berpotensi menghasilkan pola distribusi rating kualitas email yang berbeda lintas kondisi, namun penambahan konteks tidak diasumsikan otomatis meningkatkan seluruh dimensi kualitas (mengacu kontra-bukti distraksi/kekakuan bahasa di [synthesis/research-gap.md](synthesis/research-gap.md)).
+- **Ekspektasi 2 (terkait RQ2)**: Penghilangan masing-masing blok konteks (`Ca`, `Co`, `Ct`, `I`, `B`) dari konfigurasi penuh (`E1`) dapat menimbulkan perubahan arah kualitas (*win/tie/loss* berpasangan *within-prospect*) yang berbeda antar blok maupun antar prospek, baik berupa penurunan, tidak berubah, maupun peningkatan pada dimensi tertentu.
+- **Ekspektasi 3 (terkait RQ3)**: Penghilangan blok konteks tertentu dapat mengubah pola *factual support* terhadap referensi penuh, *context faithfulness* terhadap prompt aktual, *zero-claim rate*, serta kemunculan *extrinsic factual match* dari pengetahuan parametrik LLM.
 
-1. **Primary omnibus test (outcome utama `Relevance`)**:
-   - Menguji pengaruh konfigurasi informasi kontekstual (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` melalui Cumulative Link Mixed Model (CLMM) dan Likelihood Ratio Test (LRT), apabila model memenuhi persyaratan pemodelan.
-   - `H0`: Tidak terdapat pengaruh konfigurasi informasi kontekstual (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` dalam model.
-   - `H1`: Setidaknya satu konfigurasi informasi kontekstual menghasilkan distribusi rating ordinal `Relevance` yang berbeda secara sistematis.
-2. **Primary planned contrasts (outcome utama `Relevance`)**:
-   - Keenam kontras terencana pada outcome utama `Relevance` dengan koreksi Holm pada family pengujian yang ditetapkan sebelumnya:
-     - `E1 vs E0`: full context vs baseline
-     - `E1 vs E2`: kontribusi marginal Campaign Context
-     - `E1 vs E3`: kontribusi marginal Company Context
-     - `E1 vs E4`: kontribusi marginal Contact Context
-     - `E1 vs E5`: kontribusi marginal ICP Context
-     - `E1 vs E6`: kontribusi marginal Buying Signal Context
-3. **Secondary analyses**:
-   - Pengujian dan estimasi efek untuk outcome sekunder: `Personalization`, `Product-customer alignment`, `General message quality`, `Factual support`, dan `Faithfulness`.
+## 7. Variabel, Unit Pengamatan, dan Kontrol Eksperimen (`PROPOSED`)
 
-> Catatan keputusan terbuka (`PENDING`): aturan gatekeeping antara uji omnibus dan planned contrasts, rincian family pengujian sekunder, serta kriteria pemicu metode fallback belum dikunci dan wajib ditetapkan sebelum pengumpulan data utama (lihat [statistical-analysis.md](statistical-analysis.md) dan [research-status.md](research-status.md)).
+- **Variabel bebas**: `context_configuration`, satu faktor kategorikal dengan tujuh tingkat (`E0` sampai `E6`) yang mengablasi lima blok konteks (`Ca, Co, Ct, I, B`) satu per satu dari konfigurasi penuh (`E1`) dengan `P` tetap; **bukan** desain *full factorial* (`2^5 = 32`).
+- **Outcome utama**: `Relevance` pada skala ordinal 1-5 (`PROPOSED`, dinilai evaluator praktisi yang kompeten).
+- **Outcome sekunder kualitas pesan (ringan/opsional sesuai kompetensi dan hasil *dry-run* dalam batas 15-30 menit)**: `Personalization`, `Product-customer alignment`, dan `General message quality` (skala ordinal 1-5). Tidak ada dimensi yang dihapus tanpa pencatatan perubahan konstruk; penentuan dimensi sekunder yang benar-benar ditanyakan dikunci sebelum rating utama berdasarkan *dry-run* (lihat [methodology.md](methodology.md) Bagian 7).
+- **Outcome sekunder audit klaim (dijalankan terpisah oleh peneliti, tidak dibebankan ke mitra)**: `Factual support` (`verdict_full`) dan `Context faithfulness` (`verdict_prompt`) per klaim atomik beserta `ZeroClaimRate` dan *extrinsic factual match* (lihat [methodology.md](methodology.md) Bagian 8).
+- **Hierarki unit pengamatan (anti-pseudoreplikasi)**:
+  1. **Unit kasus independen**: perusahaan prospek (`N = 5`).
+  2. **Unit output**: email penawaran utuh (`35` email utama).
+  3. **Unit observasi**: rating ordinal evaluator atau unit klaim atomik verifiabel.
+  - Pengukuran berulang *within-prospect* (`7` kondisi), penilaian beberapa evaluator atas email yang sama, maupun banyak klaim dalam satu email **tidak** menambah jumlah sampel perusahaan independen (`N` tetap `5`).
+- **Kontrol eksperimen utama**: satu produk `P`, satu kampanye `Ca`, satu kanal (email), satu versi LLM terpin, satu templat prompt berurutan blok tetap, bahasa/struktur/batas panjang/parameter decoding konsisten, tepat satu kontak profesional per perusahaan, dataset prospek dibekukan (*frozen snapshot*), serta setiap panggilan generasi dijalankan independen (*stateless*) tanpa riwayat percakapan maupun *live web retrieval*.
 
-## 8. Expected Outputs dan Batas Klaim (`PROPOSED`)
+## 8. Batasan Ruang Lingkup & Batas Klaim (`DECIDED` / `PROPOSED`)
 
-Keluaran yang ditargetkan dari penelitian ini:
+Hal-hal berikut berada **di luar ruang lingkup** dan **dilarang** diklaim sebagai hasil penelitian:
 
-1. Dataset snapshot konteks prospek B2B terverifikasi beserta sumber bukti (*evidence*).
-2. Korpus pesan penawaran hasil generasi LLM untuk seluruh kondisi E0 sampai E6 beserta log generasi.
-3. Dataset penilaian evaluator praktisi (blinded, randomized) beserta estimasi reliabilitas/agreement.
-4. Dataset hasil audit klaim faktual (*factual support* dan *faithfulness*).
-5. Estimasi efek antar kondisi, kontribusi marginal per blok konteks, dan confidence interval.
-6. Rekomendasi pemanfaatan informasi kontekstual berdasarkan bukti eksperimen.
+1. **Bukan uji konversi lapangan**: Tidak mengirim email sungguhan dan tidak mengukur *open rate*, *reply rate*, jadwal rapat, *conversion rate*, *lead quality* pasar, atau pendapatan. Kualitas yang diukur adalah kualitas yang dipersepsikan evaluator praktisi pada skenario *offline*.
+2. **Bukan evaluasi SaaS atau studi komparasi multi-LLM**: NexLeads hanya sistem pendukung pembuatan dataset dan email terkontrol; penelitian tidak menguji kelayakan aplikasi komersial *end-to-end*, akurasi *lead discovery* pada pasar luas, maupun superioritas satu penyedia LLM dibanding LLM lain.
+3. **Tidak menguji WhatsApp, banyak produk, atau *full factorial***: Kanal WhatsApp, multi-produk, efek produk `P` secara terpisah, serta interaksi kombinasi penuh (`2^5`) berada di luar desain.
+4. **Batas generalisasi spesifik kasus**: Seluruh temuan berlaku spesifik untuk **5 kasus prospek terpilih, 1 produk software dan 1 kampanye, 1 versi LLM, 1 templat prompt, serta panel evaluator yang berpartisipasi**. Penelitian tidak mengklaim generalisasi populasi B2B, efek kausal pada perilaku pembeli nyata, atau novelty universal.
+5. **Disiplin penafsiran selisih kecil**: Perbedaan yang kecil, seri (*tie*), atau tidak signifikan **tidak** boleh ditafsirkan sebagai bukti bahwa suatu blok konteks tidak berguna atau bahwa dua konfigurasi setara (*no effect / equivalence / Minimum Effective Context* berada di luar klaim desain ini).
 
-Batasan integritas keluaran:
+## 9. Keluaran Penelitian yang Ditargetkan (`PROPOSED`)
 
-- Tidak ada angka hasil, statistik, atau temuan yang boleh direkayasa sebelum eksperimen dijalankan.
-- Konfigurasi full context (E1) tidak diasumsikan wajib menang.
-- Hasil yang tidak signifikan secara statistik tidak boleh ditafsirkan sebagai bukti kesetaraan antar kondisi.
-- Tidak boleh menjanjikan penghematan biaya tanpa pengukuran biaya yang sesuai dan terverifikasi.
+1. Konfigurasi produk/kampanye/ICP terversi (`product_config`, `campaign_config`) dan daftar kandidat prospek beserta log seleksi.
+2. *Frozen prospect snapshot* (`5` prospek terverifikasi dengan bukti sumber) beserta dokumen *Dataset Datasheet* 7 dimensi (adaptasi ID `86`).
+3. Korpus `35` prompt, `35` email mentah hasil generasi LLM (`E0-E6`), dan log generasi lengkap (`generation_runs`).
+4. Dataset rating *condition-blinded* dari praktisi (`human_ratings`) beserta ringkasan kesepakatan deskriptif pada subset tumpang tindih.
+5. Dataset audit klaim atomik dua kerangka (`claim_annotations`) beserta ringkasan *factual support*, *context faithfulness*, `ZeroClaimRate`, dan *extrinsic factual match*.
+6. Tabel, heatmap `5 x 7`, matriks arah berpasangan, dan rekomendasi pemanfaatan informasi kontekstual berbasis bukti eksploratori yang dapat direproduksi dari data CSV.
 
-## 9. Tautan Kanonis Terkait
+## 10. Tautan Kanonis Terkait
 
-- Alur sistem pendukung NexLeads: [business-logic.md](business-logic.md)
-- Desain eksperimen, taksonomi, dan protokol evaluasi: [methodology.md](methodology.md)
-- Rencana analisis statistik dan power analysis: [statistical-analysis.md](statistical-analysis.md)
-- Kandidat research gap dan perbandingan studi terdekat: [synthesis/research-gap.md](synthesis/research-gap.md)
-- Daftar ketidakpastian dan item terbuka: [research-status.md](research-status.md)
+- Pipeline pendukung minimum NexLeads: [business-logic.md](business-logic.md)
+- Taksonomi, desain `E0-E6`, sampling, protokol evaluasi 15-30 menit, dan audit klaim: [methodology.md](methodology.md)
+- Rencana analisis statistik deskriptif berpasangan `N = 5` & opsi kondisional: [statistical-analysis.md](statistical-analysis.md)
+- Sintesis 44 artikel & *research gap*: [synthesis/research-gap.md](synthesis/research-gap.md)
+- Matriks bukti verbatim 202 kutipan: [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md)
+- Status progres, item `DECIDED`/`PROPOSED`/`PENDING`, dan kesiapan: [research-status.md](research-status.md)
