@@ -28,25 +28,28 @@ Seluruh rencana analisis pada dokumen ini berstatus `PROPOSED` sampai studi pilo
 - **Finalisasi pasca-pilot**: struktur akhir random effects ditentukan setelah analisis data pilot untuk mencegah pseudoreplikasi sekaligus menjaga stabilitas estimasi.
 - **Diagnostik model wajib**: pemeriksaan asumsi *proportional odds*, konvergensi optimasi, *identifiability*, dan kecocokan model (*goodness-of-fit*).
 
-## 4. Pengujian Hipotesis dan Planned Contrasts
+## 4. Hierarki Pengujian Hipotesis dan Planned Contrasts (`PROPOSED`)
 
-### 4.1 Hipotesis Utama (`Relevance`)
-- `H0`: Tidak terdapat pengaruh `context_configuration` (E0 sampai E6) terhadap distribusi rating *relevance* dalam model.
-- `H1`: Setidaknya satu konfigurasi konteks menghasilkan distribusi rating *relevance* yang berbeda.
+### 4.1 Primary Omnibus Test (`Relevance`)
+- Menguji pengaruh konfigurasi konteks (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` menggunakan CLMM dan **Likelihood Ratio Test (LRT)** yang membandingkan model dengan `context_configuration` terhadap model nested tanpa `context_configuration` (dengan struktur random effect yang identik), apabila model memenuhi persyaratan diagnostik dan konvergensi.
+- `H0`: Tidak terdapat pengaruh `context_configuration` (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` dalam model.
+- `H1`: Setidaknya satu konfigurasi konteks menghasilkan distribusi rating ordinal `Relevance` yang berbeda secara sistematis.
 
-### 4.2 Uji Omnibus
-- Dilakukan menggunakan **Likelihood Ratio Test (LRT)** yang membandingkan model dengan `context_configuration` terhadap model nested tanpa `context_configuration` (dengan struktur random effect yang identik).
+### 4.2 Primary Planned Contrasts (`Relevance`)
+Enam perbandingan terencana pada outcome utama `Relevance` (bukan hipotesis sekunder):
+1. `E1 vs E0`: full context vs baseline
+2. `E1 vs E2`: kontribusi marginal Campaign Context
+3. `E1 vs E3`: kontribusi marginal Company Context
+4. `E1 vs E4`: kontribusi marginal Contact Context
+5. `E1 vs E5`: kontribusi marginal ICP Context
+6. `E1 vs E6`: kontribusi marginal Buying Signal Context
 
-### 4.3 Planned Contrasts dan Koreksi Multiplisitas
-- Enam perbandingan terencana yang ditetapkan sebelumnya:
-  1. `E1 vs E0` (efek gabungan seluruh konteks personalisasi terhadap baseline)
-  2. `E1 vs E2` (kontribusi marginal blok Campaign)
-  3. `E1 vs E3` (kontribusi marginal blok Company)
-  4. `E1 vs E4` (kontribusi marginal blok Contact)
-  5. `E1 vs E5` (kontribusi marginal blok ICP)
-  6. `E1 vs E6` (kontribusi marginal blok Buying Signals)
-- **Koreksi ganda**: terapkan prosedur **Holm** pada family hipotesis yang didefinisikan sebelumnya sebelum pengumpulan data utama.
-- Family pengujian untuk primary outcome (`Relevance`) dipisahkan secara eksplisit dari family outcome sekunder (*personalization*, *product-customer alignment*, *general message quality*, dan audit faktualitas/faithfulness).
+- **Koreksi multiplisitas primer**: terapkan prosedur **Holm** pada family enam primary planned contrasts ini sebagaimana ditetapkan sebelum pengumpulan data utama.
+- **Aturan gatekeeping (`PENDING`)**: apakah interpretasi konfirmatori primary planned contrasts mensyaratkan hasil omnibus LRT signifikan (*hierarchical/gatekeeping rule*) atau dilaporkan bersama dengan koreksi Holm wajib diputuskan secara eksplisit sebelum eksperimen utama, bukan berdasarkan p-value hasil eksperimen.
+
+### 4.3 Secondary Analyses dan Family Pengujian Sekunder (`PROPOSED` / `PENDING`)
+- Mencakup analisis untuk `Personalization`, `Product-customer alignment`, `General message quality`, `Factual support`, dan `Faithfulness`.
+- Family pengujian dan strategi koreksi multiplisitas untuk outcome sekunder dipisahkan dari family primer `Relevance` dan wajib dikunci sebelum pengumpulan data utama (`PENDING`).
 
 ## 5. Estimand dan Effect Size
 
@@ -69,7 +72,7 @@ Laporkan ukuran efek yang mudah ditafsirkan bersama confidence interval:
 
 ## 8. Rencana Fallback dan Integritas Analisis
 
-- Apabila CLMM tidak konvergen atau tidak feasible pada data aktual (misalnya karena separasi sempurna atau ukuran kelompok acak yang terlalu kecil), terapkan alternatif metode berpasangan/hierarkis yang sesuai skala ordinal dan struktur ketergantungan data, yang didokumentasikan secara transparan sebelum pengujian akhir.
+- Apabila CLMM tidak konvergen atau tidak feasible pada data aktual (misalnya karena separasi sempurna atau ukuran kelompok acak yang terlalu kecil), terapkan alternatif metode berpasangan/hierarkis yang sesuai skala ordinal dan struktur ketergantungan data, yang kriterianya ditetapkan sebelum eksperimen utama dimulai (`PENDING`).
 - **Larangan p-hacking**: dilarang mengganti metode analisis atau family koreksi hanya karena p-value tidak sesuai harapan.
 
 ## 9. Batas Interpretasi Hasil

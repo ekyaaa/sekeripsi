@@ -2,6 +2,15 @@
 
 Mencatat migrasi dan perubahan substansial pada konteks penelitian, tooling, dan struktur repositori.
 
+## 2026-12-03: Targeted Post-Migration Audit Fixes
+
+- **Klasifikasi perubahan**: Minor (perbaikan terarah pasca-audit commit `347520f`).
+- **Ringkasan perbaikan**:
+  - Melengkapi ID `35` (Bayat et al., FactBench) pada daftar baca 23 artikel `Utama` di [research-status.md](research-status.md).
+  - Menyelaraskan hierarki pengujian (primary omnibus test pada `Relevance`, 6 primary planned contrasts pada `Relevance`, dan secondary analyses serta keputusan terbuka gatekeeping/fallback) pada [research-requirements.md](research-requirements.md), [statistical-analysis.md](statistical-analysis.md), [methodology.md](methodology.md), dan [research-status.md](research-status.md).
+  - Memperketat [verify_citations.py](../.agents/skills/citation-evidence-verifier/scripts/verify_citations.py) agar fail-closed pada validasi korpus (termasuk cek keterbacaan PDF, duplikat ID/PDF, entri rusak/kosong, dan `Utama` yang hilang), tidak menyembunyikan kegagalan korpus pada zero-active-document state, menolak unused BibTeX pada mode `--strict`, serta menambahkan suite uji regresi sintetis [test_verify_citations.py](../.agents/skills/citation-evidence-verifier/scripts/test_verify_citations.py).
+  - Menghapus artefak cache Python ter-track (`.agents/skills/citation-evidence-verifier/scripts/__pycache__/verify_citations.cpython-314.pyc`) dan menyesuaikan placeholder [jadwal-penelitian.tex](../latex/proposal/tables/jadwal-penelitian.tex) agar netral bagi penelitian eksperimen.
+
 ## 2026-12-03: Major Research Context Migration (Context Ablation Study)
 
 - **Klasifikasi perubahan**: Major (reset penuh konteks penelitian).

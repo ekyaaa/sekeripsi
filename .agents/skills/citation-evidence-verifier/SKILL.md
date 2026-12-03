@@ -22,7 +22,7 @@ Use this workflow to enforce the strict **PDF-Only Citation Gate** and verify th
    - Multiple citations can be grouped with comma-separated keys and matching IDs: `\citeev{KeyA,KeyB}{ev-a-01,ev-b-01}`.
    - Plain `\cite{...}`, `\citep{...}`, `\citet{...}`, `\parencite{...}`, `\textcite{...}`, and `\nocite{*}` are forbidden in active manuscripts.
 3. Every `evidence-id` must be recorded in `latex/<doc-slug>/citations-evidence.json`.
-4. Inactive draft scaffolds marked `"active": false` or `"status": "inactive"` in `document.json` are skipped by default; when zero active documents exist, the validator reports that no active manuscript/citations exist to validate.
+4. Inactive draft scaffolds marked `"active": false` or `"status": "inactive"` in `document.json` are skipped by default; when zero active documents exist, the validator reports `"status": "no_active_documents"` alongside fail-closed corpus integrity results (corpus failure still exits nonzero).
 
 ## Steps to Add a Verified Citation
 
@@ -47,11 +47,11 @@ Use this workflow to enforce the strict **PDF-Only Citation Gate** and verify th
 
 Run the bundled validator script from the repository root:
 
-- **Full strict check (all active documents + PDF page & quote verification):**
+- **Full strict check (fail-closed corpus check + active documents + PDF page/quote check + error on unused BibTeX):**
   ```bash
   python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict
   ```
-- **Verify protected PDF corpus alignment against `articles/proposal/article-list.md`:**
+- **Verify protected PDF corpus alignment and PDF readability against `articles/proposal/article-list.md`:**
   ```bash
   python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --check-corpus
   ```
@@ -59,15 +59,20 @@ Run the bundled validator script from the repository root:
   ```bash
   python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --doc proposal --strict
   ```
-- **Fast static check (skips PDF text extraction, used by hooks):**
+- **Fast static check (skips PDF text extraction and PDF readability parse; treats unused BibTeX as warning; used by hooks):**
   ```bash
   python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --doc proposal --fast
+  ```
+- **Run regression test suite (synthetic fixtures only, does not touch `articles/proposal/`):**
+  ```bash
+  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s .agents/skills/citation-evidence-verifier/scripts -p "test_*.py" -v
   ```
 
 ## Success Criteria
 
 The script exits with code `0` and reports zero errors:
-- Zero `\nocite{*}` directives.
-- Zero plain unverified `\cite*` commands.
+- Fail-closed corpus integrity passes: `articles/proposal/` and `article-list.md` exist with parseable entries, no duplicate IDs or duplicate PDF mappings, every `[x]` entry maps to a readable non-empty PDF on disk, no unlisted PDFs exist on disk, and zero `Utama` articles are unavailable (unavailable `[ ]` `Pendukung` entries remain allowed when consistently listed).
+- Zero `\nocite{*}` directives and zero plain unverified `\cite*` commands.
+- In `--strict` mode, zero uncited BibTeX entries in `references.bib` (warning only in `--fast`/non-strict mode).
 - 100% of cited keys exist in `references.bib` and resolve to a physical PDF in `articles/proposal/`.
 - 100% of `evidence-id` references exist in `citations-evidence.json`, point to a valid 1-based PDF page range, and match the PDF text on that page.

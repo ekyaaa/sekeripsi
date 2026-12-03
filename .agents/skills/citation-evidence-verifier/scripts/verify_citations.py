@@ -19,10 +19,13 @@ except ImportError:
 
 BIB_ENTRY_RE = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
 NOCITE_RE = re.compile(r"\\nocite\s*\{[^}]*\}")
+CHECKLIST_LINE_RE = re.compile(r"^-\s*\[[^\]]*\]")
 ARTICLE_LIST_RE = re.compile(
-    r"^-\s*\[(?P<checked>[ xX])\]\s*\*\*(?P<id>\d{2})\.\s*(?P<title_line>.+?)\*\*\s*(?P<rest>.*)$"
+    r"^-\s*\[(?P<checked>[ xX])\]\s*\*\*(?P<id>\d+)\.\s*(?P<title_line>.+?)\*\*\s*(?P<rest>.*)$"
 )
 PDF_TICK_RE = re.compile(r"`([^`]+\.pdf)`", flags=re.IGNORECASE)
+PRIORITY_UTAMA_RE = re.compile(r"(?:—|-|\|)\s*Utama\b", flags=re.IGNORECASE)
+PRIORITY_PENDUKUNG_RE = re.compile(r"(?:—|-|\|)\s*Pendukung\b", flags=re.IGNORECASE)
 
 
 def strip_latex_comments(text: str) -> str:
@@ -198,61 +201,227 @@ def extract_citations_from_tex(tex_path: Path) -> Dict[str, List[dict]]:
     }
 
 
-def load_article_list_catalog(corpus_dir: Path) -> Dict[str, dict]:
-    """Parse articles/proposal/article-list.md checklist entries keyed by 2-digit article ID."""
+def load_article_list_catalog(corpus_dir: Path) -> dict:
+    """Parse articles/proposal/article-list.md checklist entries with strict error tracking."""
     catalog_path = corpus_dir / "article-list.md"
     entries: Dict[str, dict] = {}
-    if not catalog_path.is_file():
-        return entries
+    duplicate_ids: List[str] = []
+    duplicate_pdf_mappings: List[str] = []
+    checked_without_pdf: List[str] = []
+    unchecked_with_pdf: List[str] = []
+    parse_errors: List[str] = []
+    pdf_owner: Dict[str, str] = {}
 
-    for line in catalog_path.read_text(encoding="utf-8", errors="replace").splitlines():
-        m = ARTICLE_LIST_RE.match(line.strip())
-        if not m:
+    if not catalog_path.is_file():
+        return {
+            "exists": False,
+            "entries": entries,
+            "duplicate_ids": duplicate_ids,
+            "duplicate_pdf_mappings": duplicate_pdf_mappings,
+            "checked_without_pdf": checked_without_pdf,
+            "unchecked_with_pdf": unchecked_with_pdf,
+            "parse_errors": parse_errors,
+        }
+
+    for line_no, raw_line in enumerate(
+        catalog_path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1
+    ):
+        stripped = raw_line.strip()
+        if not CHECKLIST_LINE_RE.match(stripped):
             continue
+
+        m = ARTICLE_LIST_RE.match(stripped)
+        if not m:
+            parse_errors.append(f"Line {line_no}: malformed checklist entry cannot be parsed.")
+            continue
+
         art_id = m.group("id")
         checked = m.group("checked").lower() == "x"
         rest = m.group("rest")
-        pdf_match = PDF_TICK_RE.search(rest)
-        pdf_name = pdf_match.group(1).strip() if pdf_match else None
-        priority = "Utama" if "Utama." in rest else ("Pendukung" if "Pendukung." in rest else "Unknown")
+        pdf_matches = [pm.group(1).strip() for pm in PDF_TICK_RE.finditer(rest)]
+
+        if PRIORITY_UTAMA_RE.search(rest):
+            priority = "Utama"
+        elif PRIORITY_PENDUKUNG_RE.search(rest):
+            priority = "Pendukung"
+        else:
+            priority = "Unknown"
+            parse_errors.append(f"Line {line_no} (ID {art_id}): unrecognized priority (expected Utama or Pendukung).")
+
+        pdf_name: Optional[str] = None
+        if len(pdf_matches) > 1:
+            duplicate_pdf_mappings.append(f"ID {art_id}: multiple PDF filenames listed ({', '.join(pdf_matches)})")
+            pdf_name = pdf_matches[0]
+        elif len(pdf_matches) == 1:
+            candidate = pdf_matches[0]
+            if not candidate or Path(candidate).name != candidate:
+                parse_errors.append(f"Line {line_no} (ID {art_id}): invalid PDF filename '{candidate}'.")
+            else:
+                pdf_name = candidate
+
+        if art_id in entries:
+            duplicate_ids.append(art_id)
+
+        if checked:
+            if not pdf_name:
+                checked_without_pdf.append(art_id)
+            else:
+                if pdf_name in pdf_owner:
+                    duplicate_pdf_mappings.append(
+                        f"PDF '{pdf_name}' mapped to both ID {pdf_owner[pdf_name]} and ID {art_id}"
+                    )
+                else:
+                    pdf_owner[pdf_name] = art_id
+        else:
+            if pdf_name:
+                unchecked_with_pdf.append(art_id)
+
         entries[art_id] = {
             "id": art_id,
+            "line": line_no,
             "checked": checked,
             "priority": priority,
             "title_line": m.group("title_line").strip(),
             "pdf": pdf_name,
         }
-    return entries
+
+    return {
+        "exists": True,
+        "entries": entries,
+        "duplicate_ids": sorted(set(duplicate_ids)),
+        "duplicate_pdf_mappings": sorted(set(duplicate_pdf_mappings)),
+        "checked_without_pdf": sorted(set(checked_without_pdf)),
+        "unchecked_with_pdf": sorted(set(unchecked_with_pdf)),
+        "parse_errors": parse_errors,
+    }
 
 
-def check_corpus_integrity(corpus_dir: Path) -> dict:
-    """Verify catalog alignment and physical PDF presence inside articles/proposal/."""
-    catalog = load_article_list_catalog(corpus_dir)
-    disk_pdfs = sorted(f.name for f in corpus_dir.glob("*.pdf") if f.is_file()) if corpus_dir.is_dir() else []
+def check_pdf_format(pdf_path: Path, full_parse: bool) -> Tuple[bool, str]:
+    """Validate PDF header and (when pypdf is available and full_parse is True) page readability."""
+    try:
+        with pdf_path.open("rb") as fh:
+            header = fh.read(5)
+    except OSError as exc:
+        return False, f"unreadable file ({exc})"
+
+    if header != b"%PDF-":
+        return False, "missing %PDF- header"
+
+    if full_parse and PdfReader is not None:
+        try:
+            reader = PdfReader(str(pdf_path))
+            if len(reader.pages) < 1:
+                return False, "PDF contains 0 pages"
+        except Exception as exc:
+            return False, f"pypdf parse error ({exc})"
+
+    return True, "ok"
+
+
+def check_corpus_integrity(corpus_dir: Path, verify_pdf_format: bool = True) -> dict:
+    """Fail-closed verification of catalog alignment and physical PDF validity inside corpus_dir."""
+    errors: List[str] = []
+    dir_exists = corpus_dir.is_dir()
+    if not dir_exists:
+        errors.append(f"Corpus directory does not exist: {corpus_dir}")
+
+    parsed = load_article_list_catalog(corpus_dir) if dir_exists else {
+        "exists": False,
+        "entries": {},
+        "duplicate_ids": [],
+        "duplicate_pdf_mappings": [],
+        "checked_without_pdf": [],
+        "unchecked_with_pdf": [],
+        "parse_errors": [],
+    }
+    catalog: Dict[str, dict] = parsed["entries"]
+
+    if dir_exists and not parsed["exists"]:
+        errors.append(f"Catalog file missing: {corpus_dir / 'article-list.md'}")
+    elif parsed["exists"] and len(catalog) == 0:
+        errors.append("Catalog article-list.md contains 0 valid article entries.")
+
+    for err in parsed["parse_errors"]:
+        errors.append(f"Catalog parse error: {err}")
+    if parsed["duplicate_ids"]:
+        errors.append(f"Duplicate article ID(s) in catalog: {', '.join(parsed['duplicate_ids'])}")
+    if parsed["duplicate_pdf_mappings"]:
+        errors.append(f"Duplicate PDF mapping(s) in catalog: {'; '.join(parsed['duplicate_pdf_mappings'])}")
+    if parsed["checked_without_pdf"]:
+        errors.append(f"Checked [x] catalog entries missing PDF filename: {', '.join(parsed['checked_without_pdf'])}")
+    if parsed["unchecked_with_pdf"]:
+        errors.append(f"Unchecked [ ] catalog entries unexpectedly list local PDF filename: {', '.join(parsed['unchecked_with_pdf'])}")
+
+    disk_pdf_paths = sorted(f for f in corpus_dir.glob("*.pdf") if f.is_file()) if dir_exists else []
+    disk_pdfs = [f.name for f in disk_pdf_paths]
     disk_set = set(disk_pdfs)
 
     checked_entries = [e for e in catalog.values() if e["checked"]]
     unchecked_entries = [e for e in catalog.values() if not e["checked"]]
+    utama_entries = [e for e in catalog.values() if e["priority"] == "Utama"]
+    pendukung_entries = [e for e in catalog.values() if e["priority"] == "Pendukung"]
+
     catalog_pdfs = {e["pdf"] for e in checked_entries if e.get("pdf")}
-
     missing_on_disk = sorted(p for p in catalog_pdfs if p not in disk_set)
-    unlisted_on_disk = sorted(p for p in disk_set if p not in catalog_pdfs) if catalog else []
-    empty_files = sorted(f.name for f in corpus_dir.glob("*.pdf") if f.is_file() and f.stat().st_size == 0) if corpus_dir.is_dir() else []
-    missing_utama = sorted(e["id"] for e in unchecked_entries if e["priority"] == "Utama")
+    unlisted_on_disk = sorted(p for p in disk_set if p not in catalog_pdfs)
+    empty_files = sorted(f.name for f in disk_pdf_paths if f.stat().st_size == 0)
 
-    ok = corpus_dir.is_dir() and not missing_on_disk and not unlisted_on_disk and not empty_files
+    corrupt_pdfs: List[dict] = []
+    if not verify_pdf_format:
+        pdf_format_check = "skipped_fast_mode"
+    elif PdfReader is not None:
+        pdf_format_check = "pypdf_readable"
+    else:
+        pdf_format_check = "header_only"
+
+    if verify_pdf_format:
+        for pdf_path in disk_pdf_paths:
+            if pdf_path.stat().st_size == 0:
+                continue
+            ok_fmt, reason = check_pdf_format(pdf_path, full_parse=(PdfReader is not None))
+            if not ok_fmt:
+                corrupt_pdfs.append({"file": pdf_path.name, "reason": reason})
+
+    missing_utama_ids = sorted(e["id"] for e in unchecked_entries if e["priority"] == "Utama")
+    missing_pendukung_ids = sorted(e["id"] for e in unchecked_entries if e["priority"] == "Pendukung")
+
+    if missing_on_disk:
+        errors.append(f"Catalog [x] PDF(s) missing on disk ({len(missing_on_disk)}): {', '.join(missing_on_disk[:5])}")
+    if unlisted_on_disk:
+        errors.append(f"Unlisted PDF(s) on disk not marked [x] in catalog ({len(unlisted_on_disk)}): {', '.join(unlisted_on_disk[:5])}")
+    if empty_files:
+        errors.append(f"Zero-byte empty PDF(s) on disk: {', '.join(empty_files)}")
+    if corrupt_pdfs:
+        sample = ", ".join(f"{c['file']} ({c['reason']})" for c in corrupt_pdfs[:5])
+        errors.append(f"Unreadable/corrupt PDF(s) on disk ({len(corrupt_pdfs)}): {sample}")
+    if missing_utama_ids:
+        errors.append(f"Utama priority article(s) unavailable in catalog: {', '.join(missing_utama_ids)}")
+
     return {
-        "ok": ok,
+        "ok": len(errors) == 0,
         "corpus_dir": str(corpus_dir),
-        "catalog_present": (corpus_dir / "article-list.md").is_file(),
+        "catalog_present": parsed["exists"],
         "catalog_total": len(catalog),
         "catalog_checked": len(checked_entries),
         "catalog_unchecked": len(unchecked_entries),
+        "utama_total": len(utama_entries),
+        "utama_available": sum(1 for e in utama_entries if e["checked"]),
+        "pendukung_total": len(pendukung_entries),
+        "pendukung_available": sum(1 for e in pendukung_entries if e["checked"]),
         "disk_pdf_count": len(disk_pdfs),
+        "pdf_format_check": pdf_format_check,
         "missing_on_disk": missing_on_disk,
         "unlisted_on_disk": unlisted_on_disk,
         "empty_files": empty_files,
-        "missing_utama_ids": missing_utama,
+        "corrupt_pdfs": corrupt_pdfs,
+        "missing_utama_ids": missing_utama_ids,
+        "missing_pendukung_ids": missing_pendukung_ids,
+        "duplicate_ids": parsed["duplicate_ids"],
+        "duplicate_pdf_mappings": parsed["duplicate_pdf_mappings"],
+        "checked_without_pdf": parsed["checked_without_pdf"],
+        "unchecked_with_pdf": parsed["unchecked_with_pdf"],
+        "parse_errors": parsed["parse_errors"],
+        "errors": errors,
     }
 
 
@@ -358,6 +527,7 @@ def validate_document(
     repo_root: Path,
     corpus_dir: Path,
     corpus_rel_label: str,
+    strict: bool,
     fast: bool,
     pdf_cache: Dict[Path, List[str]],
 ) -> dict:
@@ -461,7 +631,11 @@ def validate_document(
                 f"[{rel_doc}] BibTeX entry '{bkey}' in references.bib has no physical PDF mapped in {corpus_rel_label}/."
             )
         elif bkey not in cited_keys:
-            warnings.append(f"[{rel_doc}] BibTeX entry '{bkey}' is unused in .tex files.")
+            msg = f"[{rel_doc}] BibTeX entry '{bkey}' in references.bib is unused in .tex files."
+            if strict:
+                errors.append(f"{msg} Strict mode forbids uncited BibTeX entries.")
+            else:
+                warnings.append(msg)
 
     for ev_id, entry in sorted(evidence_map.items()):
         if not isinstance(entry, dict):
@@ -513,8 +687,8 @@ def main() -> int:
     parser.add_argument("--include-inactive", action="store_true", help="Also scan manifests marked inactive.")
     parser.add_argument("--check-corpus", action="store_true", help="Verify articles/proposal/ catalog & PDF alignment.")
     parser.add_argument("--corpus-dir", default="articles/proposal", help="Relative path to protected PDF corpus.")
-    parser.add_argument("--fast", action="store_true", help="Skip PDF quote text extraction (fast static check).")
-    parser.add_argument("--strict", action="store_true", help="Run full verification including PDF page & quote checks.")
+    parser.add_argument("--fast", action="store_true", help="Skip PDF text extraction and treat unused BibTeX as warning.")
+    parser.add_argument("--strict", action="store_true", help="Run full verification including PDF page/quote checks and error on unused BibTeX.")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON output.")
     parser.add_argument("--repo-root", default=".", help="Path to repository root.")
     args = parser.parse_args()
@@ -524,8 +698,12 @@ def main() -> int:
     corpus_dir = (repo_root / args.corpus_dir).resolve()
     corpus_rel_label = args.corpus_dir.strip("/")
 
+    strict_mode = bool(args.strict)
+    fast_mode = bool(args.fast) and not strict_mode
+    mode_name = "strict" if strict_mode else ("fast" if fast_mode else "standard")
+
     if args.check_corpus:
-        report = check_corpus_integrity(corpus_dir)
+        report = check_corpus_integrity(corpus_dir, verify_pdf_format=not fast_mode)
         if args.json:
             print(json.dumps(report, indent=2, ensure_ascii=False))
         else:
@@ -535,30 +713,67 @@ def main() -> int:
                 f"  Catalog entries: {report['catalog_total']} "
                 f"(checked: {report['catalog_checked']}, unchecked: {report['catalog_unchecked']})"
             )
-            print(f"  Physical PDFs on disk: {report['disk_pdf_count']}")
+            print(
+                f"  Priority breakdown: Utama {report['utama_available']}/{report['utama_total']}, "
+                f"Pendukung {report['pendukung_available']}/{report['pendukung_total']}"
+            )
+            print(f"  Physical PDFs on disk: {report['disk_pdf_count']} (format check: {report['pdf_format_check']})")
             print(f"  Missing on disk: {report['missing_on_disk']}")
             print(f"  Unlisted on disk: {report['unlisted_on_disk']}")
             print(f"  Empty PDFs: {report['empty_files']}")
+            print(f"  Corrupt PDFs: {report['corrupt_pdfs']}")
             print(f"  Missing Utama IDs: {report['missing_utama_ids']}")
+            print(f"  Missing Pendukung IDs (allowed): {report['missing_pendukung_ids']}")
+            for err in report["errors"]:
+                print(f"  ERROR: {err}")
         return 0 if report["ok"] else 1
 
-    fast_mode = args.fast and not args.strict
     docs, skipped_inactive = discover_documents(latex_root, args.doc, args.include_inactive)
+    corpus_report = check_corpus_integrity(corpus_dir, verify_pdf_format=not fast_mode)
+    corpus_errors = corpus_report["errors"]
 
     if not docs:
-        corpus_report = check_corpus_integrity(corpus_dir)
+        if args.doc:
+            not_found_err = f"Requested LaTeX document not found: latex/{args.doc}"
+            payload = {
+                "ok": False,
+                "mode": mode_name,
+                "status": "document_not_found",
+                "message": not_found_err,
+                "skipped_inactive": skipped_inactive,
+                "corpus_pdf_count": corpus_report["disk_pdf_count"],
+                "corpus": corpus_report,
+                "document_errors": 1,
+                "corpus_errors": len(corpus_errors),
+                "total_errors": 1 + len(corpus_errors),
+                "total_warnings": 0,
+                "results": [],
+            }
+            if args.json:
+                print(json.dumps(payload, indent=2, ensure_ascii=False))
+            else:
+                print(f"ERROR: {not_found_err}")
+                for err in corpus_errors:
+                    print(f"  CORPUS ERROR: {err}")
+            return 1
+
         skipped_note = f" (scaffold nonaktif dilewati: {', '.join(skipped_inactive)})" if skipped_inactive else ""
         msg = f"Tidak ada naskah/sitasi aktif untuk divalidasi{skipped_note}."
+        overall_ok = corpus_report["ok"]
         if args.json:
             print(
                 json.dumps(
                     {
-                        "ok": True,
+                        "ok": overall_ok,
+                        "mode": mode_name,
                         "status": "no_active_documents",
                         "message": msg,
                         "skipped_inactive": skipped_inactive,
                         "corpus_pdf_count": corpus_report["disk_pdf_count"],
-                        "total_errors": 0,
+                        "corpus": corpus_report,
+                        "document_errors": 0,
+                        "corpus_errors": len(corpus_errors),
+                        "total_errors": len(corpus_errors),
                         "total_warnings": 0,
                         "results": [],
                     },
@@ -568,25 +783,38 @@ def main() -> int:
             )
         else:
             print(msg)
-            print(f"Korpus PDF terdeteksi di {corpus_rel_label}/: {corpus_report['disk_pdf_count']} berkas.")
-        return 0
+            corpus_status = "PASS" if corpus_report["ok"] else f"FAIL ({len(corpus_errors)} error)"
+            print(
+                f"Pemeriksaan korpus {corpus_rel_label}/: {corpus_status} "
+                f"({corpus_report['disk_pdf_count']} PDF fisik, format check: {corpus_report['pdf_format_check']})."
+            )
+            for err in corpus_errors:
+                print(f"  CORPUS ERROR: {err}")
+        return 0 if overall_ok else 1
 
     pdf_cache: Dict[Path, List[str]] = {}
     results = [
-        validate_document(doc, repo_root, corpus_dir, corpus_rel_label, fast_mode, pdf_cache)
+        validate_document(doc, repo_root, corpus_dir, corpus_rel_label, strict_mode, fast_mode, pdf_cache)
         for doc in docs
     ]
 
-    total_errors = sum(len(r["errors"]) for r in results)
+    doc_errors = sum(len(r["errors"]) for r in results)
     total_warnings = sum(len(r["warnings"]) for r in results)
+    total_errors = doc_errors + len(corpus_errors)
+    overall_ok = (doc_errors == 0) and corpus_report["ok"]
 
     if args.json:
         print(
             json.dumps(
                 {
-                    "ok": total_errors == 0,
-                    "mode": "fast" if fast_mode else "strict",
+                    "ok": overall_ok,
+                    "mode": mode_name,
+                    "status": "validated",
                     "skipped_inactive": skipped_inactive,
+                    "corpus_pdf_count": corpus_report["disk_pdf_count"],
+                    "corpus": corpus_report,
+                    "document_errors": doc_errors,
+                    "corpus_errors": len(corpus_errors),
                     "total_errors": total_errors,
                     "total_warnings": total_warnings,
                     "results": results,
@@ -596,8 +824,14 @@ def main() -> int:
             )
         )
     else:
-        mode_label = "FAST" if fast_mode else "STRICT"
-        print(f"Citation Evidence Verification ({mode_label} mode, corpus: {corpus_rel_label}/)")
+        print(f"Citation Evidence Verification ({mode_name.upper()} mode, corpus: {corpus_rel_label}/)")
+        corpus_status = "PASS" if corpus_report["ok"] else f"FAIL ({len(corpus_errors)} errors)"
+        print(
+            f"Corpus check: {corpus_status} "
+            f"[PDFs: {corpus_report['disk_pdf_count']}, format check: {corpus_report['pdf_format_check']}]"
+        )
+        for err in corpus_errors:
+            print(f"  CORPUS ERROR: {err}")
         if skipped_inactive:
             print(f"Skipped inactive scaffold(s): {', '.join(skipped_inactive)}")
         for r in results:
@@ -610,9 +844,9 @@ def main() -> int:
                 print(f"  ERROR: {err}")
             for warn in r["warnings"]:
                 print(f"  WARN:  {warn}")
-        print(f"\nSummary: {total_errors} error(s), {total_warnings} warning(s).")
+        print(f"\nSummary: {total_errors} error(s) ({doc_errors} document, {len(corpus_errors)} corpus), {total_warnings} warning(s).")
 
-    return 0 if total_errors == 0 else 1
+    return 0 if overall_ok else 1
 
 
 if __name__ == "__main__":

@@ -59,14 +59,26 @@ Setiap tujuan berpasangan langsung dengan rumusan masalah:
 
 > Catatan: Rekomendasi pemanfaatan konteks merupakan hasil sintesis empiris dari temuan, bukan keharusan membuktikan bahwa konfigurasi tertentu (seperti full context) selalu unggul.
 
-## 7. Hipotesis Tingkat Tinggi (`PROPOSED`)
+## 7. Hipotesis dan Hierarki Pengujian (`PROPOSED`)
 
-Spesifikasi formal model, family pengujian, dan koreksi ganda ditetapkan pada [statistical-analysis.md](statistical-analysis.md).
+Spesifikasi formal model statistik, aturan gatekeeping, family koreksi ganda, dan fallback ditetapkan pada [statistical-analysis.md](statistical-analysis.md). Seluruh struktur pengujian di bawah berstatus `PROPOSED` dan aturan rincinya wajib dikunci sebelum eksperimen utama dimulai, bukan berdasarkan p-value hasil eksperimen.
 
-- **Hipotesis utama (Primary, pada outcome `Relevance`)**:
-  - `H0`: Tidak terdapat pengaruh konfigurasi informasi kontekstual (E0 sampai E6) terhadap distribusi rating *relevance* pesan penawaran B2B dalam model statistik.
-  - `H1`: Setidaknya satu konfigurasi informasi kontekstual menghasilkan distribusi rating *relevance* yang berbeda secara sistematis.
-- **Hipotesis sekunder**: Perbandingan terencana (*planned contrasts*: E1 vs E0 dan E1 vs E2 sampai E6) pada dimensi kualitas sekunder (*personalization*, *product-customer alignment*, *general message quality*) serta outcome audit faktualitas/faithfulness dirinci sebelum pengumpulan data utama.
+1. **Primary omnibus test (outcome utama `Relevance`)**:
+   - Menguji pengaruh konfigurasi informasi kontekstual (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` melalui Cumulative Link Mixed Model (CLMM) dan Likelihood Ratio Test (LRT), apabila model memenuhi persyaratan pemodelan.
+   - `H0`: Tidak terdapat pengaruh konfigurasi informasi kontekstual (`E0` sampai `E6`) terhadap distribusi rating ordinal `Relevance` dalam model.
+   - `H1`: Setidaknya satu konfigurasi informasi kontekstual menghasilkan distribusi rating ordinal `Relevance` yang berbeda secara sistematis.
+2. **Primary planned contrasts (outcome utama `Relevance`)**:
+   - Keenam kontras terencana pada outcome utama `Relevance` dengan koreksi Holm pada family pengujian yang ditetapkan sebelumnya:
+     - `E1 vs E0`: full context vs baseline
+     - `E1 vs E2`: kontribusi marginal Campaign Context
+     - `E1 vs E3`: kontribusi marginal Company Context
+     - `E1 vs E4`: kontribusi marginal Contact Context
+     - `E1 vs E5`: kontribusi marginal ICP Context
+     - `E1 vs E6`: kontribusi marginal Buying Signal Context
+3. **Secondary analyses**:
+   - Pengujian dan estimasi efek untuk outcome sekunder: `Personalization`, `Product-customer alignment`, `General message quality`, `Factual support`, dan `Faithfulness`.
+
+> Catatan keputusan terbuka (`PENDING`): aturan gatekeeping antara uji omnibus dan planned contrasts, rincian family pengujian sekunder, serta kriteria pemicu metode fallback belum dikunci dan wajib ditetapkan sebelum pengumpulan data utama (lihat [statistical-analysis.md](statistical-analysis.md) dan [research-status.md](research-status.md)).
 
 ## 8. Expected Outputs dan Batas Klaim (`PROPOSED`)
 

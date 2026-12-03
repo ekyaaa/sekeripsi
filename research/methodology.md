@@ -46,7 +46,7 @@ Desain penelitian menggunakan repeated-measures / within-prospect design: setiap
 | `E6` | No buying signals | 1 | 1 | 1 | 1 | 1 | 0 |
 
 ### 3.1 Perbandingan Terencana dan Batas Inferensi Desain
-- **Enam perbandingan terencana (*planned contrasts*)**: `E1 vs E0`, `E1 vs E2`, `E1 vs E3`, `E1 vs E4`, `E1 vs E5`, dan `E1 vs E6`.
+- **Enam perbandingan terencana (*planned contrasts*)**: `E1 vs E0`, `E1 vs E2`, `E1 vs E3`, `E1 vs E4`, `E1 vs E5`, dan `E1 vs E6` (sebagai primary planned contrasts pada outcome `Relevance`, serta digunakan pada secondary analyses sesuai hierarki pengujian di [statistical-analysis.md](statistical-analysis.md)).
 - **Efek produk tidak diestimasi**: karena `P` tetap aktif di seluruh kondisi, penelitian ini tidak mengestimasi efek informasi produk.
 - **Bukan full factorial**: desain ini tidak mengestimasi seluruh interaksi antar kombinasi blok.
 - **Interpretasi efek**: efek yang diukur adalah **kontribusi marginal** sebuah blok ketika dihilangkan dari konfigurasi penuh (`E1`), bukan kepentingan intrinsik tiap fakta secara terisolasi.
