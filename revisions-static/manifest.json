@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-04T07:45:51Z",
+  "readOnly": true,
+  "snapshots": [
+    {
+      "id": "20261204-063803-3a9df7b0",
+      "docSlug": "proposal",
+      "sourceHash": "3a9df7b0d8224faf",
+      "label": "Bimbingan 2026-12-04",
+      "reviewer": "",
+      "sessionDate": "2026-12-04",
+      "gitCommit": "03eb3df",
+      "totalPages": 0,
+      "pdfUrl": "revisions-static/snapshots/proposal/20261204-063803-3a9df7b0/document.pdf",
+      "docUrl": "revisions-static/snapshots/proposal/20261204-063803-3a9df7b0/document.json",
+      "pinned": true,
+      "createdAt": "2026-12-04T06:38:03Z",
+      "counts": {
+        "open": 0,
+        "in_progress": 0,
+        "resolved": 0,
+        "wont_fix": 0
+      }
+    }
+  ],
+  "highlights": []
+}
