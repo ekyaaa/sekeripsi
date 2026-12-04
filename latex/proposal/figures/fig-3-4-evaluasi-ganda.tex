@@ -1,0 +1,82 @@
+% Gambar 3.4: Alur Evaluasi Ganda (Penilaian Praktisi & Audit Klaim) (lebar <= 13.8 cm)
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    box/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=white, align=center, inner sep=5.5pt},
+    shadebox/.style={box, fill=black!8},
+    lanehdr/.style={fill=black!12, draw=black!80, line width=0.6pt, rounded corners=2pt, align=center, text width=5.6cm, inner sep=4pt, font=\footnotesize\bfseries},
+    lane/.style={draw=black!65, dashed, line width=0.65pt, rounded corners=3pt, inner sep=8pt},
+    arrow/.style={->, line width=0.8pt, draw=black}
+]
+
+% Top shared input
+\node[shadebox, text width=9.0cm] (corpus) {%
+    \textbf{Korpus 35 Email Penawaran B2B Utama (5 Prospek $\times$ 7 Kondisi)}\\
+    {\footnotesize Teks mentah LLM tanpa suntingan + kunci \textit{blinding} disimpan terpisah}
+};
+
+% Lane headers inside each lane (so arrows land cleanly on top edge with zero text overlap)
+\node[lanehdr, anchor=north] (hA) at ($(corpus.south)+(-3.55cm,-1.05cm)$) {Jalur A: Evaluasi Kualitas Praktisi (Venturo)};
+\node[lanehdr, anchor=north] (hB) at ($(corpus.south)+(3.55cm,-1.05cm)$) {Jalur B: Audit Klaim Faktual Peneliti};
+
+% Left lane boxes (matched heights with right lane)
+\node[box, text width=5.6cm, minimum height=2.05cm, below=0.38cm of hA] (p1) {%
+    \textbf{Paket Rating \textit{Condition-Blinded}}\\
+    {\footnotesize Brief produk $P$ + kartu profil prospek + \texttt{message\_id} acak; urutan $E0$--$E6$ diacak per prospek}
+};
+\node[box, text width=5.6cm, minimum height=3.10cm, below=0.50cm of p1] (p2) {%
+    \textbf{Penilaian Praktisi Venturo (15--30 Menit)}\\
+    {\footnotesize 1--2 evaluator mandiri; skala ordinal 1--5;\\utama: \textit{Relevance}; sekunder opsional (3 dimensi);\\diutamakan \textit{full overlap} / cadangan \textit{partial overlap}}
+};
+\node[box, fill=black!4, text width=5.6cm, minimum height=2.25cm, below=0.50cm of p2] (p3) {%
+    \textbf{Data \texttt{human\_ratings.csv}}\\
+    {\footnotesize Distribusi 1--5, median/IQR, \textit{heatmap} $5 \times 7$,\\matriks \textit{win/tie/loss}, \& \textit{agreement} kondisional}
+};
+
+% Right lane boxes (matched heights with left lane)
+\node[box, text width=5.6cm, minimum height=2.05cm, below=0.38cm of hB] (a1) {%
+    \textbf{Dekomposisi Klaim Atomik}\\
+    {\footnotesize 1 protokol terkunci lintas 35 email; cek koherensi;\\memisahkan non-klaim (salam, opini, CTA murni)}
+};
+\node[box, text width=5.6cm, minimum height=3.10cm, below=0.50cm of a1] (a2) {%
+    \textbf{Verifikasi Manual Dua Kerangka}\\
+    {\footnotesize \texttt{verdict\_full} (vs \textit{frozen snapshot} + $P$)\\\& \texttt{verdict\_prompt} (vs \textit{prompt} kondisi aktual);\\tanpa pencarian web baru}
+};
+\node[box, fill=black!4, text width=5.6cm, minimum height=2.25cm, below=0.50cm of a2] (a3) {%
+    \textbf{Data \texttt{claim\_annotations.csv}}\\
+    {\footnotesize Ringkasan \textit{macro/micro}, \texttt{ZeroClaimRate}, \texttt{NA} bila $N_m = 0$, \& deteksi \textit{extrinsic factual match}}
+};
+
+\begin{scope}[on background layer]
+    \node[lane, fit=(hA)(p1)(p2)(p3)] (lA) {};
+    \node[lane, fit=(hB)(a1)(a2)(a3)] (lB) {};
+\end{scope}
+
+% Bottom convergence
+\coordinate (midBot) at ($(lA.south)!0.5!(lB.south)$);
+\node[shadebox, text width=12.8cm, anchor=north] (joint) at ($(midBot)+(0,-0.80cm)$) {%
+    \textbf{Pembacaan Terpadu \& Sintesis Rekomendasi Pemanfaatan Konteks ($RQ1$--$RQ3$)}\\
+    {\footnotesize Skor \textit{Relevance} dibaca berdampingan dengan \textit{factual support}, \textit{context faithfulness}, dan \texttt{ZeroClaimRate}\\agar email generik minim klaim ($E0$) tidak keliru ditafsirkan unggul}
+};
+
+% Clean symmetric arrows
+\draw[arrow] (corpus.south) -- ++(0,-0.38) -| (lA.north);
+\draw[arrow] (corpus.south) -- ++(0,-0.38) -| (lB.north);
+\draw[arrow] (p1.south) -- (p2.north);
+\draw[arrow] (p2.south) -- (p3.north);
+\draw[arrow] (a1.south) -- (a2.north);
+\draw[arrow] (a2.south) -- (a3.north);
+\draw[arrow] (lA.south) -- ($(joint.north)+(-3.55cm,0)$);
+\draw[arrow] (lB.south) -- ($(joint.north)+(3.55cm,0)$);
+
+\end{tikzpicture}%
+}
+\endgroup
+\caption{Alur Evaluasi Ganda: Penilaian Praktisi \textit{Condition-Blinded} dan Audit Klaim Atomik}
+\label{fig:evaluasi-ganda}
+\end{figure}

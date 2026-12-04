@@ -6,6 +6,7 @@ import type {
   SyncedDocument,
 } from "../types";
 import { InlineRenderer } from "./InlineRenderer";
+import { withBaseUrl } from "../utils/assetUrl";
 
 interface DocumentPaperProps {
   doc: SyncedDocument;
@@ -693,7 +694,7 @@ export const DocumentPaper: React.FC<DocumentPaperProps> = ({
 
           {doc.meta.logoUrl && (
             <img
-              src={doc.meta.logoUrl}
+              src={withBaseUrl(doc.meta.logoUrl)}
               alt={`Logo ${doc.meta.institution || "Institusi"}`}
               width={151}
               height={151}

@@ -78,8 +78,10 @@ Setiap folder naskah di `latex/` wajib memiliki:
 - `references.bib`: entri BibTeX khusus PDF lokal yang aktif disitasi (kosong saat scaffold inactive).
 - `citations-evidence.json`: pemetaan `evidence-id` ke PDF, halaman 1-based, dan kutipan verbatim (`{}` saat scaffold inactive).
 
-## 4. Verifikasi Sebelum Selesai
+## 4. Verifikasi & Wajib Build Sebelum Selesai
 
-Sebelum mengakhiri perubahan pada naskah aktif `latex/` atau `web/`:
-1. Jalankan `python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict` dan pastikan nol error pada seluruh naskah aktif.
-2. Jalankan `python3 .agents/skills/latex-to-web-sync/scripts/sync_docs.py` (atau `npm run sync` di `web/`) agar pratinjau web 100% sinkron dengan sumber LaTeX.
+Setiap kali ada perubahan pada naskah aktif `latex/<doc-slug>/` atau kode `web/`, **wajib** menjalankan seluruh rantai build berikut secara berurutan sebelum mengakhiri tugas agar PDF dan pratinjau website selalu terbarui:
+1. **Kompilasi PDF LaTeX** (jika ada perubahan di `latex/<doc-slug>/`): jalankan `cd latex/<doc-slug> && latexmk -xelatex -outdir=../../output/<doc-slug> main.tex` hingga selesai dengan nol error dan nol `Overfull \hbox`.
+2. **Verifikasi Sitasi Ketat**: jalankan `PYTHONDONTWRITEBYTECODE=1 python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict` dan pastikan nol error pada seluruh naskah aktif.
+3. **Sinkronisasi & Build Website**: jalankan `cd web && npm run build` (otomatis menjalankan `sync_docs.py`, menyalin PDF terbaru dari `output/<doc-slug>/main.pdf` ke `web/public/compiled/<doc-slug>.pdf`, memperbarui peta sitasi `pdfOverlay`, memeriksa TypeScript `tsc --noEmit`, dan membangun bundle Vite).
+4. **Cek Kesamaan PDF**: pastikan `output/<doc-slug>/main.pdf` dan `web/public/compiled/<doc-slug>.pdf` identik (jumlah halaman dan SHA-256 sama).

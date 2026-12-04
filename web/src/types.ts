@@ -86,6 +86,43 @@ export interface CompiledPagination {
   idToPage: Record<string, string>;
 }
 
+export interface PdfCitationHotspot {
+  instanceId: string;
+  page: number;
+  citekey: string;
+  evidenceIds: string[];
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface PdfInternalLink {
+  page: number;
+  targetPage: number;
+  targetTopRatio?: number | null;
+  dest: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface PdfBibEntryAnchor {
+  citekey: string;
+  page: number;
+  topRatio: number;
+  evidenceIds: string[];
+}
+
+export interface PdfOverlayData {
+  totalPages: number;
+  citations: PdfCitationHotspot[];
+  internalLinks: PdfInternalLink[];
+  bibAnchors: PdfBibEntryAnchor[];
+  idToPhysicalPage: Record<string, number>;
+}
+
 export type InlineNode =
   | { type: "text"; value: string }
   | { type: "italic"; children: InlineNode[] }
@@ -249,6 +286,7 @@ export interface SyncedDocument {
   layoutSpec?: LayoutSpec | null;
   frontmatter?: DocumentFrontmatter;
   compiledPagination?: CompiledPagination | null;
+  pdfOverlay?: PdfOverlayData | null;
   toc: TocEntry[];
   figures?: CaptionListEntry[];
   tables?: CaptionListEntry[];
@@ -263,4 +301,100 @@ export interface ActiveCitationSelection {
   instanceId: string;
   evidenceIds: string[];
   activeIndex: number;
+}
+
+export interface HighlightRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export type HighlightMode = "text" | "area";
+export type HighlightColor = "red" | "amber" | "blue";
+export type HighlightCategory = "concept" | "clarity" | "typo" | "citation" | "layout";
+export type RevisionStatus = "open" | "in_progress" | "resolved" | "wont_fix";
+export type RevisionBackendMode = "readwrite" | "readonly" | "offline";
+
+export interface StaticRevisionsManifest {
+  generatedAt: string;
+  readOnly: boolean;
+  snapshots: SnapshotRecord[];
+  highlights: RevisionHighlightRecord[];
+}
+
+export interface SnapshotCounts {
+  open: number;
+  in_progress: number;
+  resolved: number;
+  wont_fix: number;
+}
+
+export interface SnapshotRecord {
+  id: string;
+  docSlug: string;
+  sourceHash: string;
+  label: string;
+  reviewer: string;
+  sessionDate: string;
+  gitCommit?: string | null;
+  totalPages: number;
+  pdfUrl: string;
+  docUrl: string;
+  pinned: boolean;
+  createdAt: string;
+  counts: SnapshotCounts;
+}
+
+export interface RevisionEventRecord {
+  id: number;
+  highlightId: string;
+  eventType: "created" | "status_changed" | "edited" | "resolved";
+  fromStatus?: RevisionStatus | null;
+  toStatus?: RevisionStatus | null;
+  note: string;
+  sourceHash?: string | null;
+  createdAt: string;
+}
+
+export interface RevisionHighlightSnapshotSummary {
+  id: string;
+  sourceHash: string;
+  label: string;
+  sessionDate: string;
+  gitCommit?: string | null;
+}
+
+export interface RevisionHighlightRecord {
+  id: string;
+  snapshotId: string;
+  docSlug: string;
+  page: number;
+  mode: HighlightMode;
+  rects: HighlightRect[];
+  quotedText: string;
+  sectionId?: string | null;
+  sectionLabel?: string | null;
+  color: HighlightColor;
+  category: HighlightCategory;
+  reviewer: string;
+  comment: string;
+  status: RevisionStatus;
+  resolutionNote: string;
+  resolvedSourceHash?: string | null;
+  createdAt: string;
+  updatedAt: string;
+  snapshot?: RevisionHighlightSnapshotSummary | null;
+  events: RevisionEventRecord[];
+}
+
+export interface PendingHighlightDraft {
+  page: number;
+  mode: HighlightMode;
+  rects: HighlightRect[];
+  quotedText: string;
+  sectionId?: string | null;
+  sectionLabel?: string | null;
+  anchorClientX?: number;
+  anchorClientY?: number;
 }

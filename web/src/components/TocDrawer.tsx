@@ -5,6 +5,7 @@ interface TocDrawerProps {
   open: boolean;
   entries: TocEntry[];
   frontmatter?: DocumentFrontmatter;
+  onNavigate: (targetId: string) => void;
   onClose: () => void;
 }
 
@@ -12,6 +13,7 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({
   open,
   entries,
   frontmatter,
+  onNavigate,
   onClose,
 }) => {
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -23,6 +25,11 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({
   }, [open]);
 
   if (!open) return null;
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    onNavigate(id);
+  };
 
   return (
     <>
@@ -48,28 +55,44 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({
         <ul className="toc-list">
           {frontmatter?.hasApprovalPage && (
             <li>
-              <a href="#halaman-pengesahan" className="toc-link level-1" onClick={onClose}>
+              <a
+                href="#halaman-pengesahan"
+                className="toc-link level-1"
+                onClick={(e) => handleClick(e, "halaman-pengesahan")}
+              >
                 <span>HALAMAN PENGESAHAN</span>
               </a>
             </li>
           )}
           {frontmatter?.hasTocPage && (
             <li>
-              <a href="#daftar-isi" className="toc-link level-1" onClick={onClose}>
+              <a
+                href="#daftar-isi"
+                className="toc-link level-1"
+                onClick={(e) => handleClick(e, "daftar-isi")}
+              >
                 <span>DAFTAR ISI</span>
               </a>
             </li>
           )}
           {frontmatter?.hasListOfFiguresPage && (
             <li>
-              <a href="#daftar-gambar" className="toc-link level-1" onClick={onClose}>
+              <a
+                href="#daftar-gambar"
+                className="toc-link level-1"
+                onClick={(e) => handleClick(e, "daftar-gambar")}
+              >
                 <span>DAFTAR GAMBAR</span>
               </a>
             </li>
           )}
           {frontmatter?.hasListOfTablesPage && (
             <li>
-              <a href="#daftar-tabel" className="toc-link level-1" onClick={onClose}>
+              <a
+                href="#daftar-tabel"
+                className="toc-link level-1"
+                onClick={(e) => handleClick(e, "daftar-tabel")}
+              >
                 <span>DAFTAR TABEL</span>
               </a>
             </li>
@@ -79,7 +102,7 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({
               <a
                 href={`#${entry.id}`}
                 className={`toc-link level-${entry.level}`}
-                onClick={onClose}
+                onClick={(e) => handleClick(e, entry.id)}
               >
                 {entry.number && <span className="heading-num">{entry.number}</span>}
                 <span>{entry.title}</span>
@@ -87,7 +110,11 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({
             </li>
           ))}
           <li>
-            <a href="#daftar-pustaka-heading" className="toc-link level-1" onClick={onClose}>
+            <a
+              href="#daftar-pustaka-heading"
+              className="toc-link level-1"
+              onClick={(e) => handleClick(e, "daftar-pustaka-heading")}
+            >
               <span>DAFTAR PUSTAKA</span>
             </a>
           </li>

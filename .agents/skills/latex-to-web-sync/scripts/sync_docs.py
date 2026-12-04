@@ -90,7 +90,15 @@ def clean_bibtex_value(val: str) -> str:
         (r"{\'a}", "á"),
         (r"{\'e}", "é"),
         (r"{\~a}", "ã"),
+        (r"{\"a}", "ä"),
+        (r"{\"A}", "Ä"),
         (r"{\"o}", "ö"),
+        (r"{\"O}", "Ö"),
+        (r"{\"u}", "ü"),
+        (r"{\"U}", "Ü"),
+        (r'\"a', "ä"),
+        (r'\"o', "ö"),
+        (r'\"u', "ü"),
         (r"\&", "&"),
         ("--", "-"),
     ]
@@ -761,6 +769,257 @@ def validate_manifest_consistency(manifest: dict, raw_entry_tex: str, slug: str)
     return errors
 
 
+def collect_citation_queues_from_blocks(blocks: List[dict]) -> Dict[str, List[str]]:
+    """Collect ordered evidence ID queues per citekey from parsed manuscript blocks."""
+    queues: Dict[str, List[str]] = {}
+
+    def walk_nodes(nodes: List[dict]) -> None:
+        for node in nodes:
+            ntype = node.get("type")
+            if ntype in {"citation", "narrative_citation", "claim_citation"}:
+                keys = node.get("keys") or []
+                ev_ids = node.get("evidenceIds") or []
+                for idx, key in enumerate(keys):
+                    ev_id = ev_ids[idx] if idx < len(ev_ids) else ""
+                    if key and ev_id:
+                        queues.setdefault(key, []).append(ev_id)
+                if ntype == "claim_citation":
+                    walk_nodes(node.get("children") or [])
+            elif "children" in node:
+                walk_nodes(node.get("children") or [])
+
+    for blk in blocks:
+        btype = blk.get("type")
+        if btype in {"heading", "paragraph", "blockquote"}:
+            walk_nodes(blk.get("children") or [])
+        elif btype == "list":
+            for item in blk.get("items") or []:
+                walk_nodes(item)
+        elif btype == "figure":
+            walk_nodes(blk.get("caption") or [])
+        elif btype == "table":
+            walk_nodes(blk.get("caption") or [])
+            for cell in blk.get("headers") or []:
+                walk_nodes(cell)
+            for row in blk.get("rows") or []:
+                for cell in row:
+                    walk_nodes(cell)
+    return queues
+
+
+def extract_pdf_overlay(
+    compiled_dir: Path,
+    compiled_pdf: Path,
+    blocks: List[dict],
+    toc: List[dict],
+    evidences: Dict[str, dict],
+) -> Optional[dict]:
+    """Extract exact citation hotspots, internal links, bib anchors, and TOC physical pages from compiled LaTeX PDF."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return None
+
+    try:
+        reader = PdfReader(str(compiled_pdf))
+    except Exception:
+        return None
+
+    total_pages = len(reader.pages)
+    if total_pages == 0:
+        return None
+
+    named_dests = reader.named_destinations or {}
+
+    def resolve_dest(dest_name: str) -> Optional[Tuple[int, Optional[float]]]:
+        dest = named_dests.get(dest_name)
+        if dest is None:
+            return None
+        try:
+            page_idx = reader.get_destination_page_number(dest)
+            if page_idx is None or page_idx < 0 or page_idx >= total_pages:
+                return None
+            page_h = float(reader.pages[page_idx].mediabox.height) or 841.89
+            top_val = getattr(dest, "top", None)
+            top_ratio: Optional[float] = None
+            if top_val is not None:
+                top_ratio = max(0.0, min(1.0, (page_h - float(top_val)) / page_h))
+            return (page_idx + 1, round(top_ratio, 4) if top_ratio is not None else None)
+        except Exception:
+            return None
+
+    # Per-citekey evidence queues preserve exact citation-to-evidence mapping even when biblatex-apa sorts multi-citations alphabetically
+    ev_queues = collect_citation_queues_from_blocks(blocks)
+    fallback_ev_by_key: Dict[str, List[str]] = {}
+    for ev_id, ev in evidences.items():
+        if isinstance(ev, dict) and ev.get("citekey"):
+            fallback_ev_by_key.setdefault(ev["citekey"], []).append(ev_id)
+
+    citations: List[dict] = []
+    internal_links: List[dict] = []
+
+    for page_idx, page in enumerate(reader.pages):
+        page_num = page_idx + 1
+        page_w = float(page.mediabox.width) or 595.28
+        page_h = float(page.mediabox.height) or 841.89
+        raw_annots = page.get("/Annots")
+        if not raw_annots:
+            continue
+        try:
+            annots = raw_annots.get_object()
+        except Exception:
+            continue
+
+        for raw_a in annots:
+            try:
+                obj = raw_a.get_object()
+                if obj.get("/Subtype") != "/Link":
+                    continue
+                act = obj.get("/A")
+                if not act:
+                    continue
+                act_obj = act.get_object()
+                if act_obj.get("/S") != "/GoTo":
+                    continue
+                dest_name = act_obj.get("/D")
+                if not isinstance(dest_name, str):
+                    continue
+                rect = obj.get("/Rect")
+                if not rect or len(rect) != 4:
+                    continue
+                x0, y0, x1, y1 = [float(v) for v in rect]
+                left = max(0.0, min(1.0, x0 / page_w))
+                top = max(0.0, min(1.0, (page_h - y1) / page_h))
+                width = max(0.0, min(1.0 - left, (x1 - x0) / page_w))
+                height = max(0.0, min(1.0 - top, (y1 - y0) / page_h))
+            except Exception:
+                continue
+
+            if dest_name.startswith("cite.0@"):
+                citekey = dest_name.split("cite.0@", 1)[1]
+                q = ev_queues.get(citekey)
+                if q:
+                    ev_ids = [q.pop(0)]
+                else:
+                    ev_ids = fallback_ev_by_key.get(citekey, [])[:1]
+                if ev_ids:
+                    citations.append(
+                        {
+                            "instanceId": f"pdf-cite-{len(citations)}",
+                            "page": page_num,
+                            "citekey": citekey,
+                            "evidenceIds": ev_ids,
+                            "left": round(left, 5),
+                            "top": round(top, 5),
+                            "width": round(width, 5),
+                            "height": round(height, 5),
+                        }
+                    )
+            else:
+                resolved = resolve_dest(dest_name)
+                if resolved:
+                    target_page, target_top = resolved
+                    internal_links.append(
+                        {
+                            "page": page_num,
+                            "targetPage": target_page,
+                            "targetTopRatio": target_top,
+                            "dest": dest_name,
+                            "left": round(left, 5),
+                            "top": round(top, 5),
+                            "width": round(width, 5),
+                            "height": round(height, 5),
+                        }
+                    )
+
+    # Bibliography entry anchors in DAFTAR PUSTAKA (cite.0@<citekey> destinations)
+    bib_anchors: List[dict] = []
+    for dest_name in sorted(named_dests.keys()):
+        if not dest_name.startswith("cite.0@"):
+            continue
+        citekey = dest_name.split("cite.0@", 1)[1]
+        ev_ids = fallback_ev_by_key.get(citekey, [])
+        if not ev_ids:
+            continue
+        resolved = resolve_dest(dest_name)
+        if not resolved:
+            continue
+        pg, top_ratio = resolved
+        bib_anchors.append(
+            {
+                "citekey": citekey,
+                "page": pg,
+                "topRatio": top_ratio if top_ratio is not None else 0.1,
+                "evidenceIds": ev_ids,
+            }
+        )
+    bib_anchors.sort(key=lambda item: (item["page"], item["topRatio"]))
+
+    # Map TOC / frontmatter / label IDs to physical 1-based PDF pages
+    id_to_physical_page: Dict[str, int] = {}
+    aux_path = compiled_dir / "main.aux"
+    toc_path = compiled_dir / "main.toc"
+
+    if aux_path.is_file():
+        aux_text = aux_path.read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(
+            r"\\newlabel\{([^}]+)\}\{\{[^}]*\}\{[^}]*\}\{[^}]*\}\{([^}]+)\}", aux_text
+        ):
+            lbl = m.group(1).strip()
+            dest_name = m.group(2).strip()
+            resolved = resolve_dest(dest_name)
+            if resolved:
+                id_to_physical_page[lbl] = resolved[0]
+                id_to_physical_page[slugify(lbl)] = resolved[0]
+
+    num_to_page: Dict[str, int] = {}
+    if toc_path.is_file():
+        toc_text = toc_path.read_text(encoding="utf-8", errors="replace")
+        for line in toc_text.splitlines():
+            m = re.search(
+                r"\\contentsline\s*\{(?:section|subsection|subsubsection)\}\{(.+?)\}\{[^}]+\}\{([^}]+)\}",
+                line,
+            )
+            if not m:
+                continue
+            raw_title = m.group(1)
+            dest_name = m.group(2).strip()
+            resolved = resolve_dest(dest_name)
+            if not resolved:
+                continue
+            phys_page = resolved[0]
+            num_m = re.search(r"\\numberline\s*\{([^}]+)\}", raw_title)
+            if num_m:
+                num_to_page[num_m.group(1).strip()] = phys_page
+            plain = strip_latex_inline_wrappers(
+                re.sub(r"\\numberline\s*\{[^}]*\}", "", raw_title)
+            ).upper()
+            if plain == "HALAMAN PENGESAHAN":
+                id_to_physical_page["halaman-pengesahan"] = phys_page
+            elif plain == "DAFTAR ISI":
+                id_to_physical_page["daftar-isi"] = phys_page
+            elif plain == "DAFTAR GAMBAR":
+                id_to_physical_page["daftar-gambar"] = phys_page
+            elif plain == "DAFTAR TABEL":
+                id_to_physical_page["daftar-tabel"] = phys_page
+            elif plain == "DAFTAR PUSTAKA":
+                id_to_physical_page["daftar-pustaka-heading"] = phys_page
+
+    for entry in toc:
+        eid = entry.get("id", "")
+        enum = entry.get("number", "")
+        if eid and eid not in id_to_physical_page and enum and enum in num_to_page:
+            id_to_physical_page[eid] = num_to_page[enum]
+
+    return {
+        "totalPages": total_pages,
+        "citations": citations,
+        "internalLinks": internal_links,
+        "bibAnchors": bib_anchors,
+        "idToPhysicalPage": id_to_physical_page,
+    }
+
+
 def parse_compiled_pagination(compiled_dir: Path, compiled_pdf: Path) -> Optional[dict]:
     """Read exact compiled page numbers from LaTeX .aux and .toc files alongside main.pdf."""
     aux_path = compiled_dir / "main.aux"
@@ -1001,6 +1260,7 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
     # Copy compiled LaTeX PDF if present (prefer output/<slug>/main.pdf, fallback to doc_dir/main.pdf)
     compiled_pdf_rel = None
     compiled_pagination = None
+    pdf_overlay = None
     out_compiled = repo_root / "output" / slug / "main.pdf"
     local_compiled = doc_dir / "main.pdf"
     compiled_src = out_compiled if out_compiled.is_file() else (local_compiled if local_compiled.is_file() else None)
@@ -1010,6 +1270,7 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
         shutil.copy2(compiled_src, dst)
         compiled_pdf_rel = f"/compiled/{slug}.pdf"
         compiled_pagination = parse_compiled_pagination(compiled_src.parent, compiled_src)
+        pdf_overlay = extract_pdf_overlay(compiled_src.parent, compiled_src, blocks, toc, evidences)
 
     # Sort bibliography alphabetically by author surname (matching APA/Harvard)
     def bib_sort_key(k: str) -> str:
@@ -1053,6 +1314,7 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
         "layoutSpec": layout_spec,
         "frontmatter": frontmatter,
         "compiledPagination": compiled_pagination,
+        "pdfOverlay": pdf_overlay,
         "toc": toc,
         "figures": figures,
         "tables": tables,

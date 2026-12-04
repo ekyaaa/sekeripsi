@@ -34,3 +34,4 @@ Thumbs.db
 # Web Preview Dependencies & Build Output
 web/node_modules/
 web/dist/
+web/public/revisions-static/

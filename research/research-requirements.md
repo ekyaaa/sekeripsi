@@ -22,8 +22,11 @@ Dokumen ini adalah satu-satunya otoritas kanonis untuk judul kerja, identitas pe
 - Jurusan: Teknologi Informasi
 - Institusi: Politeknik Negeri Malang
 - Tahun Rencana: 2026
+- Pembimbing Utama: Candra Bella Vista, S.Kom., MT. (NIP. 199412172019032020)
+- Ketua Jurusan Teknologi Informasi: Mungki Astiningrum, S.T., M.Kom. (NIP. 197710302005012001)
+- Ketua Program Studi Teknik Informatika: Dr. Ely Setyo Astuti, ST., MT. (NIP. 197605152009122001)
 
-Data dosen pembimbing, penguji, tanggal seminar proposal, dan persetujuan formal mitra belum ditetapkan (`PENDING`) dan tidak boleh diasumsikan.
+Data Pembahas I, Pembahas II, tanggal seminar proposal, dan persetujuan formal mitra belum ditetapkan (`PENDING`) dan tidak boleh diasumsikan.
 
 ## 3. Keputusan Pengguna yang Mengikat Rancangan Kerja (`2026-12-03`)
 
@@ -34,10 +37,11 @@ Tabel berikut merangkum ketetapan terbaru pengguna untuk menjaga penelitian teta
 | **Jenis & orientasi studi** | Eksperimen terkontrol *within-prospect* berorientasi **eksploratori** dengan manipulasi blok konteks `E0-E6` | `DECIDED` (pengguna); persetujuan pembimbing `PENDING` |
 | **Jumlah prospek utama** | **Tepat 5 perusahaan prospek independen** (calon pelanggan, bukan 5 mitra dan bukan 35 perusahaan independen) | `DECIDED` (pengguna); persetujuan pembimbing `PENDING` |
 | **Skala korpus email** | 7 kondisi (`E0-E6`), 1 generasi valid per kondisi per prospek = **35 email utama** (`5 x 7`) | `DECIDED` (pengguna) |
-| **Kanal komunikasi** | **Email saja**; tidak menguji WhatsApp | `DECIDED` (pengguna) |
+| **Kanal & bahasa komunikasi** | **Email berbahasa Indonesia**; tidak menguji WhatsApp | `DECIDED` (pengguna) |
 | **Produk kasus tetap** | **1 produk software** sebagai kasus tetap (`P`); spesifikasi, pemilik produk, *value proposition*, target pasar, klaim diizinkan/dilarang, dan sumber fakta masih kosong | `DECIDED` (1 produk); spesifikasi produk `PENDING` |
-| **Mitra / verifikator** | **Venturo** (software house Malang) dan satu calon software house yang sedang menyiapkan pendirian PT dengan placeholder `[SOFTWARE_HOUSE_MITRA_2 (nama badan usaha belum ditetapkan)]`; dua organisasi evaluator tidak berarti dua produk, dua kampanye, atau dua perlakuan | `DECIDED` (kandidat mitra); persetujuan formal `PENDING` |
-| **Kandidat evaluator** | Target **2-3 orang**: 1-2 orang Venturo (Sales dan kemungkinan HR) + CEO calon software house kedua; peran final HR, partisipasi, pengalaman, dan kompetensi per dimensi belum dikonfirmasi | `PROPOSED` / `PENDING` |
+| **Waktu & tempat rencana** | **Januari hingga April 2026** (4 bulan), di **Jurusan Teknologi Informasi Politeknik Negeri Malang** dan **Venturo (Malang)**, dilaksanakan secara daring dan luring | `DECIDED` (rencana kerja); persetujuan pembimbing `PENDING` |
+| **Mitra / verifikator** | **Venturo** (software house Malang); calon software house kedua tidak jadi disertakan dan tidak disebutkan pada proposal saat ini | `DECIDED` (pengguna); persetujuan formal `PENDING` |
+| **Kandidat evaluator** | Target **1-2 orang** praktisi dari Venturo (Sales dan kemungkinan HR); peran final HR, partisipasi, pengalaman, dan kompetensi per dimensi belum dikonfirmasi (bila hanya 1 evaluator kompeten pada `Relevance`, dilaporkan jujur sebagai penilaian satu praktisi) | `PROPOSED` / `PENDING` |
 | **Batas beban waktu mitra** | **Maksimal 15-30 menit per verifikator** (termasuk orientasi, membaca profil, latihan singkat, dan penilaian) tanpa kewajiban sesi tambahan | `DECIDED` (pengguna) |
 | **Model LLM utama** | **Tepat 1 LLM** untuk eksperimen utama; kandidat **DeepSeek** atau **Gemini** (belum dipilih; versi aktual, API/akses legal, biaya, kebijakan data, output schema, dan parameter belum diverifikasi) | `DECIDED` (1 LLM); pemilihan & verifikasi `PENDING` |
 | **Peran implementasi NexLeads** | Pipeline fungsional minimum untuk menyusun dataset terbekukan dan menghasilkan 35 email terkontrol; **bukan** produk SaaS siap produksi dan **bukan** objek evaluasi aplikasi *end-to-end* | `DECIDED` (pengguna) |

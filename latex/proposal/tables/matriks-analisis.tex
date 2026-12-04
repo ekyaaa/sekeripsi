@@ -1,0 +1,26 @@
+% Tabel 3.3 Pemetaan Rumusan Masalah, Luaran, Unit, dan Rencana Analisis Data (border penuh tanpa warna latar)
+\begingroup
+\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.7cm}|}
+\caption{Pemetaan Rumusan Masalah, Luaran, Unit Pengamatan, dan Rencana Analisis Data} \label{tab:matriks-analisis} \\
+\hline
+\textbf{RQ} & \textbf{Luaran} & \textbf{Unit Pengamatan} & \textbf{Analisis Utama ($N = 5$)} & \textbf{Batas Interpretasi} \\
+\hline
+\endfirsthead
+\multicolumn{5}{c}{\textit{Lanjutan Tabel \thetable}} \\
+\hline
+\textbf{RQ} & \textbf{Luaran} & \textbf{Unit Pengamatan} & \textbf{Analisis Utama ($N = 5$)} & \textbf{Batas Interpretasi} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+RQ1 & Utama: \textit{Relevance} (1--5); Sekunder opsional: \textit{Personalization}, \textit{Alignment}, \textit{General quality} & Kasus: 5 prospek; Luaran: 35 email; Observasi: rating ordinal praktisi kompeten & Deskriptif ordinal per kondisi ($E0$--$E6$): distribusi 1--5, proporsi $\ge 4$, median/IQR, \textit{heatmap} $5 \times 7$, profil 5 kasus, serta \textit{agreement} kondisional & Berlaku spesifik pada 5 kasus, 1 produk, 1 LLM, dan panel penilai; tidak mengukur konversi penjualan \\
+\hline
+RQ2 & Perubahan \textit{Relevance} pada enam kontras ($E1$ vs $E0, E2$--$E6$) dan dimensi sekunder aktif & Pasangan $(E1, E_k)$ oleh evaluator kompeten sama pada satu prospek (maks. 5 kasus/kontras) & Matriks arah berpasangan (\textit{win}, \textit{tie}, \textit{loss}) per pasangan dan ringkasan bobot setara per prospek (\textit{positive}, \textit{negative}, \textit{all-tie}, \textit{mixed}) & Mengukur efek penghilangan blok; bukan interaksi faktorial $2^5$, bukan peringkat absolut blok, dan selisih kecil bukan bukti ekivalensi \\
+\hline
+RQ3 & \textit{Factual support}, \textit{Context faithfulness}, rasio tanpa klaim, dan \textit{extrinsic match} & Kasus: 5 prospek; Luaran: 35 email; Observasi: unit klaim atomik verifiabel ($N_m$) & Ringkasan per email (\textit{NA} bila $N_m = 0$), agregasi \textit{macro} dan \textit{micro} per kondisi beserta penyebut aktual, serta tabulasi silang dengan \textit{Relevance} & Relatif terhadap \textit{frozen snapshot} dan \textit{prompt} (bukan kebenaran absolut dunia nyata); jumlah klaim tidak menambah $N = 5$ \\
+\end{longtable}
+\endgroup

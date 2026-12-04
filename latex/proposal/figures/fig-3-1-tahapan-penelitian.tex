@@ -1,0 +1,67 @@
+% Gambar 3.1: Diagram Alur Tahapan Penelitian (lebar <= 13.8 cm)
+\begin{figure}[H]
+\centering
+\begingroup
+\singlespacing
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    stepbox/.style={draw=black, line width=0.75pt, rounded corners=2pt, fill=white, align=center, inner sep=6pt, text width=11.6cm},
+    shadebox/.style={stepbox, fill=black!7},
+    splitbox/.style={draw=black, line width=0.75pt, rounded corners=2pt, fill=white, align=center, inner sep=6pt, text width=5.55cm},
+    arrow/.style={->, line width=0.8pt, draw=black}
+]
+
+\node[stepbox] (t1) {%
+    \textbf{Tahap 1: Konfigurasi Kasus \& Penguncian Parameter Eksperimen}\\
+    {\footnotesize Penetapan 1 produk perangkat lunak ($P$), 1 kampanye ($Ca$), kriteria ICP ($I$), 1 model LLM (DeepSeek atau Gemini), \& templat \textit{prompt} bahasa Indonesia}
+};
+
+\node[stepbox, below=0.55cm of t1] (t2) {%
+    \textbf{Tahap 2: Persiapan Data Pendukung NexLeads \& Pembekuan \textit{Frozen Snapshot}}\\
+    {\footnotesize Seleksi \textit{purposive} 5 perusahaan prospek nyata ($N = 5$), verifikasi manual bukti $Co, Ct, B$, \textit{staged ER}, \textit{mandatory ICP}, WSM pra-\textit{freeze}, \& penyusunan \textit{Datasheet} 7 dimensi}
+};
+
+\node[stepbox, below=0.55cm of t2] (t3) {%
+    \textbf{Tahap 3: \textit{Dry-Run} Internal \& Verifikasi Kontrak \textit{Anti-Leakage}}\\
+    {\footnotesize Uji coba 1--2 kasus sintetis/non-utama untuk cek hash blok aktif, \textit{zero-value leak check}, kepatuhan format LLM, \& estimasi waktu pengisian 15--30 menit}
+};
+
+\node[shadebox, below=0.55cm of t3] (t4) {%
+    \textbf{Tahap 4: Perakitan 35 \textit{Prompt} \& Generasi Email \textit{Stateless} ($E0$ sampai $E6$)}\\
+    {\footnotesize 5 prospek $\times$ 7 kondisi \textit{Leave-One-Context-Out} = 35 email utama bahasa Indonesia (1 generasi valid/sel, tanpa \textit{cherry-picking}, tanpa pengiriman email sungguhan)}
+};
+
+% Parallel Evaluation (Tahap 5A & 5B with anchor=north and equal height)
+\node[splitbox, minimum height=2.35cm, anchor=north] (t5a) at ($(t4.south)+(-3.1cm,-0.85cm)$) {%
+    \textbf{Tahap 5A: Evaluasi Praktisi (Venturo)}\\
+    {\footnotesize \textit{Condition-blinded}, acak dalam blok prospek, skala ordinal 1--5 (\textit{Relevance} utama), batas 15--30 menit/orang}
+};
+
+\node[splitbox, minimum height=2.35cm, anchor=north] (t5b) at ($(t4.south)+(3.1cm,-0.85cm)$) {%
+    \textbf{Tahap 5B: Audit Klaim Peneliti}\\
+    {\footnotesize Dekomposisi atomik \& cek koherensi 35 email pada 2 kerangka (\texttt{verdict\_full} vs \texttt{verdict\_prompt})}
+};
+
+\coordinate (midT5) at ($(t5a.south)!0.5!(t5b.south)$);
+\node[shadebox, anchor=north] (t6) at ($(midT5)+(0,-0.85cm)$) {%
+    \textbf{Tahap 6: Analisis Deskriptif Ordinal Berpasangan \& Sintesis Rekomendasi}\\
+    {\footnotesize Distribusi 1--5, median/IQR, \textit{heatmap} $5 \times 7$, matriks arah berpasangan (\textit{win/tie/loss}), kesepakatan kondisional, \textit{macro/micro} audit klaim, \& rekomendasi proporsional}
+};
+
+% Arrows
+\draw[arrow] (t1.south) -- (t2.north);
+\draw[arrow] (t2.south) -- (t3.north);
+\draw[arrow] (t3.south) -- (t4.north);
+\draw[arrow] (t4.south) -- ++(0,-0.4) -| (t5a.north);
+\draw[arrow] (t4.south) -- ++(0,-0.4) -| (t5b.north);
+\draw[arrow] (t5a.south) -- ++(0,-0.4) -| ($(t6.north)+(-3.1cm,0)$);
+\draw[arrow] (t5b.south) -- ++(0,-0.4) -| ($(t6.north)+(3.1cm,0)$);
+
+\end{tikzpicture}%
+}
+\endgroup
+\caption{Diagram Alur Tahapan Penelitian Eksploratori \textit{Context Ablation}}
+\label{fig:tahapan-penelitian}
+\end{figure}

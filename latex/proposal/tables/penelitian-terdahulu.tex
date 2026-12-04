@@ -1,5 +1,4 @@
-% Templat Tabel 2.1 (BAB II - Border penuh tanpa background, longtable untuk tabel lintas halaman)
-% Status: DRAFT KOSONG (isi hanya setelah penulisan substansi berbasis PDF terverifikasi di articles/proposal/)
+% Tabel 2.1 Ringkasan Studi Literatur (border penuh tanpa warna latar, longtable lintas halaman)
 \begingroup
 \singlespacing\small
 \renewcommand{\arraystretch}{1.25}
@@ -18,6 +17,24 @@
 \endfoot
 \hline
 \endlastfoot
-[Belum diisi] & [Belum diisi] & [Belum diisi] & [Belum diisi] \\
+\citetev{Srivastava2026SDRArena}{ev-srivastava-01} (preprint) & \textit{Benchmark} personalisasi dua pihak B2B (\textit{SDR-Arena}) dan ablasi \textit{add-one-in} laporan penjual, produk, serta pelanggan & Hambatan utama ada pada temu balik informasi; bukti penjual dan produk mendorong kenaikan skor, sedangkan laporan pelanggan saja datar hingga negatif \citeev{Srivastava2026SDRArena}{ev-srivastava-06} & Luaran berupa tiga \textit{pitch points} atomik, bukan email utuh; evaluasi otomatis tanpa audit \textit{faithfulness} \citeev{Srivastava2026SDRArena}{ev-srivastava-07} \\
+\hline
+\citetev{Wang2023AuPEL}{ev-wang-01} (preprint) & Evaluasi otomatis \textit{AuPEL} (personalisasi, kualitas, relevansi) dengan \textit{swap-context} pada ulasan dan email internal & Metrik referensi (BLEU/ROUGE) kurang akurat dan gagal memisahkan kualitas, relevansi, serta personalisasi \citeev{Wang2023AuPEL}{ev-wang-03} & Personalisasi satu pihak berbasis \textit{author attribution}; penilai manusia bukan target asli dan tanpa cek halusinasi \citeev{Wang2023AuPEL}{ev-wang-06} \\
+\hline
+\citetev{Salemi2024LaMP}{ev-salemi-01} & \textit{Benchmark} \textit{LaMP} pada tujuh tugas klasifikasi dan generasi teks pendek terpersonalisasi berbasis RAG & Pemilihan informasi profil yang paling relevan atau mutakhir menentukan peningkatan performa dibandingkan penyisipan acak \citeev{Salemi2024LaMP}{ev-salemi-02} & Fokus satu pihak pada teks pendek (7--17 kata); risiko kontaminasi data web dan tanpa evaluasi manusia \citeev{Salemi2024LaMP}{ev-salemi-03} \\
+\hline
+\citetev{Kumar2024LongLaMP}{ev-kumar-01} (preprint) & \textit{Benchmark} \textit{LongLaMP} pada empat tugas generasi teks panjang satu pihak dengan variasi jumlah profil ($k$) & Pada \textit{LongLaMP-4}, skor ROUGE meningkat dari $k=0$ ke $k=1$, lalu menurun ketika profil ditambah lebih banyak \citeev{Kumar2024LongLaMP}{ev-kumar-02} & Personalisasi satu pihak; metrik ROUGE/METEOR terbatas menangkap kualitas teks panjang tanpa evaluasi manusia \citeev{Kumar2024LongLaMP}{ev-kumar-03} \\
+\hline
+\citetev{Su2026SalesLLM}{ev-su-01} & \textit{Benchmark} dialog penjualan B2C multi-giliran (\textit{SalesLLM}) dengan 1.805 skenario dan validasi praktisi terbuta & Simulator pelanggan kurang stabil lintas model ($r=0{,}57$ ZH; $r=0{,}24$ EN); audit \textit{faithfulness} klaim dinilai wajib \citeev{Su2026SalesLLM}{ev-su-05} & Domain B2C ritel dan keuangan; belum memodelkan penjualan B2B lintas organisasi dan tanpa ablasi blok konteks \citeev{Su2026SalesLLM}{ev-su-06} \\
+\hline
+\citetev{Zhang2025AISalesman}{ev-zhangq-01} (preprint) & Kerangka \textit{AI-Salesman} dengan injeksi templat \textit{prompt} dinamis (DOGA) dan uji A/B terbuta 30 praktisi telemarketing & Injeksi templat menaikkan presisi strategis, namun menimbulkan \textit{trade-off} berupa gaya bahasa yang kaku atau formulaik \citeev{Zhang2025AISalesman}{ev-zhangq-03} & Kanal telemarketing multi-giliran; uji A/B praktisi tanpa rubrik ordinal berjangkar maupun metrik kesepakatan \citeev{Zhang2025AISalesman}{ev-zhangq-04} \\
+\hline
+\citetev{Lee2024PMI}{ev-lee-01} & Eksperimen survei pemasaran SMS B2C berbasis AI generatif dengan variasi elemen \textit{prompt} pada konsumen & Penyertaan elemen tanggal/acara signifikan secara statistik tetapi daya jelasnya sangat kecil ($\Delta R^2 = 0{,}015$) \citeev{Lee2024PMI}{ev-lee-02} & Domain SMS B2C dengan data riwayat hipotetis, bukan data pelanggan aktual maupun evaluasi praktisi B2B \citeev{Lee2024PMI}{ev-lee-03} \\
+\hline
+\citetev{Kaplan2025Scrapus}{ev-kaplan-01} & Sistem \textit{lead generation} B2B (\textit{Scrapus}) mencakup \textit{crawling}, ekstraksi NLP/KG, pencocokan ICP, dan ringkasan LLM & Klasifikasi prospek mencapai presisi rata-rata 89,7\% dan F1 88,0\% \citeev{Kaplan2025Scrapus}{ev-kaplan-03}; cek manual relasi sekitar 80\% \citeev{Kaplan2025Scrapus}{ev-kaplan-02} & Luaran LLM berupa ringkasan internal 50--100 kata, bukan email penawaran; evaluasi memakai metrik proksi \citeev{Kaplan2025Scrapus}{ev-kaplan-04} \\
+\hline
+\citetev{Zhang2026RecenteringHumans}{ev-zhangl-01} (preprint) & Evaluasi tiga tahap personalisasi LLM (ekstraksi, seleksi atribut, generasi) pada data interaksi manusia nyata & Lebih dari 60\% atribut LLM ditolak manusia \citeev{Zhang2026RecenteringHumans}{ev-zhangl-02}; 54,6\% respons tidak lebih baik dari generik \citeev{Zhang2026RecenteringHumans}{ev-zhangl-03} & Bukan domain email penawaran B2B dan tidak menguji ablasi blok konteks dua pihak secara terkontrol \\
+\hline
+\citetev{Sun2026PersonalizationHallucinations}{ev-sun-01} (preprint) & Analisis mekanisme halusinasi pada LLM terpersonalisasi ketika menghadapi pertanyaan faktual lintas panjang riwayat & Penyuntikan konteks personalisasi memicu halusinasi faktual; penambahan panjang riwayat menurunkan \textit{F-score} \citeev{Sun2026PersonalizationHallucinations}{ev-sun-02} & Pengujian berfokus pada kueri faktual satu pihak, bukan penulisan email penawaran B2B dengan evaluasi praktisi \\
 \end{longtable}
 \endgroup

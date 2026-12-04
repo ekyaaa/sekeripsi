@@ -50,5 +50,5 @@ Before marking a research or manuscript change complete:
 - [ ] Canonical files in `research/` are internally consistent with zero competing definitions.
 - [ ] Unverified literature claims remain labeled `PENDING` (no fabricated quotes, pages, or results).
 - [ ] `research/research-status.md` reflects current corpus counts and open decisions.
-- [ ] If any `latex/<doc-slug>/` document is active, run `citation-evidence-verifier --strict` and `latex-to-web-sync`.
+- [ ] If any `latex/<doc-slug>/` document is active and modified, recompile PDF via `latexmk -xelatex -outdir=../../output/<doc-slug> main.tex`, run `citation-evidence-verifier --strict`, and run `cd web && npm run build` so both `output/` and `web/` are fully updated.
 - [ ] Moderate/Major changes are recorded concisely in `research/change-log.md`.

@@ -1,0 +1,72 @@
+% Gambar 3.2: Arsitektur Pipeline Pendukung Minimum NexLeads dan Freeze Boundary (lebar <= 13.8 cm)
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    pbox/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=white, align=center, inner sep=4.5pt, text width=2.85cm, minimum height=1.25cm, font=\footnotesize},
+    corebox/.style={pbox, fill=black!9, line width=0.85pt, text width=3.95cm, minimum height=1.35cm},
+    zone/.style={draw=black!70, dashed, line width=0.65pt, rounded corners=3pt, inner sep=8pt},
+    arrow/.style={->, line width=0.75pt, draw=black}
+]
+
+% Row 1: Stages 1..4
+\node[pbox] (s1) {\textbf{1. Konfigurasi}\\{\scriptsize $P$, $Ca$, aturan ICP}};
+\node[pbox, right=0.55cm of s1] (s2) {\textbf{2. Discovery}\\{\scriptsize Kueri transparan \& sumber publik}};
+\node[pbox, right=0.55cm of s2] (s3) {\textbf{3. Enrichment / IE}\\{\scriptsize Ekstraksi skema JSON $Co, Ct, B$}};
+\node[pbox, right=0.55cm of s3] (s4) {\textbf{4. Entity Resolution}\\{\scriptsize \textit{Staged ER} \& tinjauan manual}};
+
+% Row 2: Stages 5..8 (right-to-left snake or left-to-right clean flow)
+\node[pbox, below=0.85cm of s1] (s5) {\textbf{5. Evidence Verification}\\{\scriptsize Cek kutipan, Tier 1--3, tanggal}};
+\node[pbox, right=0.55cm of s5] (s6) {\textbf{6. Mandatory ICP}\\{\scriptsize Filter 3 nilai: \textit{pass/fail/unknown}}};
+\node[pbox, right=0.55cm of s6] (s7) {\textbf{7. WSM (1$\times$ Pra-Freeze)}\\{\scriptsize Prioritas kandidat \textit{pass} (bukan blok $I$)}};
+\node[pbox, fill=black!5, right=0.55cm of s7] (s8) {\textbf{8. Context \& Freeze}\\{\scriptsize 5 prospek $\rightarrow$ \textit{Snapshot} + \textit{Datasheet}}};
+
+\begin{scope}[on background layer]
+    \node[zone, fit=(s1)(s4)(s5)(s8), label={[font=\footnotesize\bfseries]above:Sistem Pendukung Minimum NexLeads (Tahap 1--8: Penyiapan Data Terverifikasi)}] (z1) {};
+\end{scope}
+
+% Freeze boundary line
+\coordinate (fbY) at ($(z1.south)+(0,-0.82cm)$);
+\draw[black, line width=1.1pt, densely dashed] ($(z1.west |- fbY)$) -- ($(z1.east |- fbY)$);
+\node[fill=white, draw=black, line width=0.7pt, inner sep=4pt, font=\footnotesize\bfseries] (fbLabel) at ($(z1.south)+(0,-0.82cm)$) {FREEZE BOUNDARY (Snapshot Ber-Hash SHA-256; Tidak Diubah Saat Eksperimen)};
+
+% Row 3: Stages 9..11 (Core Experiment)
+\node[corebox, below=1.85cm of s5, xshift=0.55cm] (s9) {\textbf{9. Ablation \& Generation}\\{\scriptsize Matriks $E0$--$E6$, cek hash, 35 email \textit{stateless} (tanpa kirim)}};
+\node[corebox, right=0.6cm of s9] (s10) {\textbf{10. Evaluation Export}\\{\scriptsize Paket rating terbuta (\texttt{message\_id} acak) \& CSV}};
+\node[corebox, right=0.6cm of s10] (s11) {\textbf{11. Audit \& Analysis}\\{\scriptsize Rating praktisi, audit klaim 2 kerangka, \& visualisasi}};
+
+\begin{scope}[on background layer]
+    \node[zone, draw=black, solid, line width=0.8pt, fit=(s9)(s10)(s11), label={[font=\footnotesize\bfseries]below:Inti Eksperimen Penelitian (Tahap 9--11: Evaluasi Pengaruh Blok Konteks)}] (z2) {};
+\end{scope}
+
+% Arrows within Row 1
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+
+% Transition Row 1 -> Row 2 (s4 down-left to s5)
+\draw[arrow] (s4.south) -- ++(0,-0.32) -| (s5.north);
+
+% Arrows within Row 2
+\draw[arrow] (s5) -- (s6);
+\draw[arrow] (s6) -- (s7);
+\draw[arrow] (s7) -- (s8);
+
+% Transition across Freeze Boundary (s8 -> center of Freeze Boundary -> s9)
+\draw[arrow] (s8.south) -- ++(0,-0.34) -| (fbLabel.north);
+\draw[arrow] (fbLabel.south) -- ++(0,-0.25) -| (s9.north);
+
+% Arrows within Row 3
+\draw[arrow] (s9) -- (s10);
+\draw[arrow] (s10) -- (s11);
+
+\end{tikzpicture}%
+}
+\endgroup
+\caption{Arsitektur Pipeline Pendukung Minimum NexLeads dan Batas Pembekuan (\textit{Freeze Boundary})}
+\label{fig:pipeline-freeze}
+\end{figure}

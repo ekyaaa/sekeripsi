@@ -121,13 +121,10 @@ Sebelum 35 email utama dihasilkan, seluruh paket prompt wajib lulus kontrak anti
 
 ### 6.1 Mitra, Kandidat Evaluator, Kompetensi, dan Pemisahan Peran (`PENDING` konfirmasi formal)
 
-- **Organisasi penyedia verifikator**:
-  1. **Venturo** (software house Malang): kandidat 1-2 orang (Sales dan kemungkinan HR).
-  2. **`[SOFTWARE_HOUSE_MITRA_2 (nama badan usaha belum ditetapkan)]`** (calon software house yang sedang mempersiapkan pendirian PT): kandidat CEO.
-- **Total target panel**: **2-3 orang evaluator** (persetujuan formal kedua organisasi, peran final HR, pengalaman, dan kompetensi per dimensi masih `PENDING`; tidak boleh mengarang partisipasi atau kesepakatan).
+- **Organisasi penyedia verifikator**: **Venturo** (perusahaan pengembang perangkat lunak di Malang), dengan pelaksanaan daring maupun luring pada rentang rencana Januari hingga April 2026. Calon mitra kedua tidak disertakan pada rancangan proposal saat ini.
+- **Total target panel**: **1-2 orang evaluator** praktisi dari Venturo (kandidat Sales dan kemungkinan HR; persetujuan formal, peran final HR, pengalaman, dan kompetensi per dimensi masih `PENDING`; tidak boleh mengarang partisipasi atau kesepakatan).
 - **Pemetaan kompetensi & kelayakan per dimensi (*eligibility*)**:
-  - **Sales Venturo**: `Relevance` (utama), serta sekunder `Personalization`, `Product-customer alignment`, dan `General message quality` (bila memahami produk `P`).
-  - **CEO `[SOFTWARE_HOUSE_MITRA_2 (nama badan usaha belum ditetapkan)]`**: `Relevance` (utama), `Product-customer alignment`, `Personalization`, dan `General message quality` (bila memahami produk `P` dan konteks B2B terkait).
+  - **Sales / praktisi bisnis Venturo**: `Relevance` (utama), serta sekunder `Personalization`, `Product-customer alignment`, dan `General message quality` (bila memahami produk `P`).
   - **HR Venturo (bila berpartisipasi)**: secara default dinilai pada **`General message quality`** (kualitas komunikasi profesional, kejelasan, keterbacaan); hanya menilai `Relevance` atau `Product-customer alignment` apabila kompetensi penjualan/produk B2B terkonfirmasi eksplisit. **Dilarang** menggabungkan skor HR yang tidak kompeten pada penjualan ke dalam outcome utama `Relevance` untuk menggelembungkan jumlah evaluator.
 - **Pencatatan profil & skenario 1 evaluator kompeten**: Catat `evaluator_id`, organisasi (anonim pada laporan bila diminta), peran, lama pengalaman, konfirmasi COI/izin/kerahasiaan, dan matriks `eligibility` per dimensi sebelum rating dimulai. Seluruh evaluator yang dibandingkan pada konstruk yang sama wajib menerima brief produk `P`, kartu profil prospek, dan rubrik yang **identik**. Jika pada akhirnya hanya **1 evaluator** yang kompeten untuk `Relevance`, laporkan hasil secara jujur sebagai **penilaian satu praktisi** (kesepakatan antar-penilai `Relevance` tidak dihitung dan generalisasi dinyatakan lebih sempit).
 

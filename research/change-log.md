@@ -2,6 +2,14 @@
 
 Mencatat migrasi dan perubahan substansial pada konteks penelitian, tooling, dan struktur repositori.
 
+## 2026-12-04: Penyusunan Draf Lengkap Proposal Skripsi BAB I-IV, 6 Diagram TikZ, dan Pratinjau PDF Interaktif
+
+- **Klasifikasi perubahan**: Major (penulisan substansi lengkap Proposal Skripsi BAB I sampai BAB IV pada `latex/proposal/`, penambahan 6 diagram vektor TikZ, penyelarasan keputusan mitra/jadwal/bahasa email ke `research/`, serta peningkatan viewer PDF LaTeX interaktif pada `web/`).
+- **Ringkasan perubahan**:
+  - **Sinkronisasi keputusan pengguna di `research/`**: Memperbarui `research-requirements.md`, `methodology.md`, dan `research-status.md` untuk mengunci rencana waktu pelaksanaan Januari hingga April 2026 (daring dan luring di Polinema dan Venturo Malang), bahasa email penawaran Bahasa Indonesia, dua kandidat model LLM (`DeepSeek` atau `Gemini`), serta fokus mitra hanya pada Venturo (target 1-2 praktisi tanpa menyebut calon mitra kedua).
+  - **Naskah Proposal (`latex/proposal/`)**: Melengkapi Halaman Pengesahan (Pembimbing Utama, Ketua Jurusan TI, Ketua Prodi TI), BAB I (`01-pendahuluan.tex`), BAB II (`02-landasan-teori.tex` + `Tabel 2.1`), BAB III (`03-metodologi.tex` + `Tabel 3.1-3.3`), dan BAB IV (`04-jadwal.tex` + `Tabel 4.1` matriks dua mingguan `J1`-`A2`), 6 diagram vektor TikZ (`Gambar 2.1-2.2`, `Gambar 3.1-3.4`), `references.bib` (43 PDF lokal aktif), dan `citations-evidence.json` (150 kutipan verbatim terverifikasi).
+  - **Tooling & Web Preview (`web/` + aturan build wajib)**: Menambahkan mode pratinjau `PDF Asli` terkompilasi XeLaTeX lengkap dengan overlay klik sitasi ke panel bukti PDF lokal (`CompiledPdfViewer.tsx` + `sync_docs.py` `pdfOverlay`), cache-busting `?v=` dan `Cache-Control: no-store`, serta menetapkan aturan wajib build berantai (`latexmk -xelatex` -> `verify_citations.py --strict` -> `npm run build` -> cek SHA-256 PDF) pada `AGENTS.md`, `.agents/rules/web-preview-rules.md`, dan `.agents/rules/research-sync-rules.md`.
+
 ## 2026-12-04: Prompt 7A Proposal Template & Interactive Citation Preview (Template Penelitian Kosong)
 
 - **Klasifikasi perubahan**: Minor/Tooling (menyiapkan template kosong **Proposal Skripsi Penelitian** di `latex/proposal/` dan mengintegrasikan pratinjau web + inspektor sitasi PDF tanpa menulis substansi BAB I-IV dan tanpa mengubah metodologi Prompt 6C maupun korpus PDF `articles/proposal/`).

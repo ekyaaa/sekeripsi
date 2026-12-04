@@ -1,0 +1,91 @@
+% Gambar 2.1: Konseptualisasi Perakitan Konteks Modular LLM dan Titik Risiko (lebar <= 13.8 cm)
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    box/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=white, align=center, inner sep=5pt},
+    fixedbox/.style={box, fill=black!10, line width=0.9pt},
+    groupbox/.style={draw=black!70, dashed, line width=0.6pt, rounded corners=3pt, inner sep=6pt},
+    riskbox/.style={draw=black!80, densely dotted, line width=0.7pt, rounded corners=2pt, fill=black!4, align=center, inner sep=4pt, font=\footnotesize},
+    arrow/.style={->, line width=0.8pt, draw=black},
+    riskarrow/.style={->, dashed, line width=0.65pt, draw=black!75}
+]
+
+% Left column: Two-party context inputs
+\node[fixedbox, text width=3.3cm] (p) {\textbf{Produk ($P$)}\\{\footnotesize Tetap di seluruh kondisi}};
+\node[box, text width=3.3cm, below=0.22cm of p] (ca) {Kampanye ($Ca$)};
+\node[box, text width=3.3cm, below=0.22cm of ca] (icp) {Kriteria ICP ($I$)};
+
+\node[box, text width=3.3cm, below=1.05cm of icp] (co) {Perusahaan ($Co$)};
+\node[box, text width=3.3cm, below=0.22cm of co] (ct) {Kontak ($Ct$)};
+\node[box, text width=3.3cm, below=0.22cm of ct] (bs) {Sinyal Aktivitas ($B$)};
+
+\begin{scope}[on background layer]
+    \node[groupbox, fit=(p)(ca)(icp), label={[font=\footnotesize\bfseries]above:Konteks Pihak Penjual}] (g1) {};
+    \node[groupbox, fit=(co)(ct)(bs), label={[font=\footnotesize\bfseries]above:Konteks Pihak Prospek}] (g2) {};
+\end{scope}
+
+% Middle: Context Engineering Orchestration
+\coordinate (midLeft) at ($(g1.east)!0.5!(g2.east)$);
+\node[box, fill=black!6, text width=3.1cm, minimum height=2.2cm, right=1.15cm of midLeft] (orch) {%
+    \textbf{Fungsi Orkestrasi}\\[2pt]
+    $C = A(c_1,\ldots,c_n)$\\[4pt]
+    {\footnotesize Seleksi, format, \&\\urutan blok tetap}
+};
+
+% LLM Processing
+\node[box, fill=black!10, text width=2.4cm, minimum height=2.2cm, right=0.95cm of orch] (llm) {%
+    \textbf{Large Language Model}\\[4pt]
+    {\footnotesize Generasi \textit{stateless}}
+};
+
+% Output
+\node[box, text width=2.7cm, minimum height=2.2cm, right=0.95cm of llm] (out) {%
+    \textbf{Email Penawaran B2B Utuh}\\[4pt]
+    {\footnotesize Kualitas pesan \&\\klaim faktual}
+};
+
+% Main arrows
+\draw[arrow] (g1.east) -- ++(0.45,0) |- ($(orch.west)+(0,0.45)$);
+\draw[arrow] (g2.east) -- ++(0.45,0) |- ($(orch.west)+(0,-0.45)$);
+\draw[arrow] (orch.east) -- (llm.west);
+\draw[arrow] (llm.east) -- (out.west);
+
+% Bottom risk row
+\node[riskbox, text width=3.1cm, below=1.45cm of g2.south, anchor=north] (r1) {%
+    \textbf{Risiko 1}\\
+    \textit{Cross-Block Leakage}\\
+    {\scriptsize Fakta blok terablasi bocor}
+};
+\node[riskbox, text width=3.0cm, right=0.45cm of r1] (r2) {%
+    \textbf{Risiko 2}\\
+    \textit{Lost-in-the-Middle}\\
+    {\scriptsize Bias posisi \& panjang}
+};
+\node[riskbox, text width=3.0cm, right=0.45cm of r2] (r3) {%
+    \textbf{Risiko 3}\\
+    Distraksi \& Formulaik\\
+    {\scriptsize Atribut tak relevan}
+};
+\node[riskbox, text width=3.0cm, right=0.45cm of r3] (r4) {%
+    \textbf{Risiko 4}\\
+    Halusinasi Personalisasi\\
+    {\scriptsize Ketidaksetiaan konteks}
+};
+
+% Dashed pointers from risk boxes to stages
+\draw[riskarrow] (r1.north) -- (g2.south);
+\draw[riskarrow] (r2.north) |- ($(orch.south)+(0,-0.55)$) -- (orch.south);
+\draw[riskarrow] (r3.north) |- ($(llm.south)+(0,-0.55)$) -- (llm.south);
+\draw[riskarrow] (r4.north) |- ($(out.south)+(0,-0.55)$) -- (out.south);
+
+\end{tikzpicture}%
+}
+\endgroup
+\caption{Konseptualisasi Perakitan Konteks Modular LLM dan Titik Risiko}
+\label{fig:context-modular}
+\end{figure}

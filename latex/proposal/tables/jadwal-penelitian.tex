@@ -1,24 +1,36 @@
 % Tabel 4.1 Jadwal Penelitian Tugas Akhir (BAB IV - Border penuh tanpa background)
-% Status: DRAFT KOSONG / PLACEHOLDER (tanpa tanggal atau centang kegiatan rekaan)
 \begin{table}[htbp]
 \centering
-\singlespacing\small
-\renewcommand{\arraystretch}{1.25}
+\singlespacing\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
 \caption{Jadwal Penelitian Tugas Akhir}
 \label{tab:jadwal-penelitian}
-\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|c|c|}
 \hline
-\textbf{No} & \textbf{Kegiatan} & \textbf{[B1]} & \textbf{[B2]} & \textbf{[B3]} & \textbf{[B4]} & \textbf{[B5]} & \textbf{[B6]} \\
+\textbf{No} & \textbf{Tahap dan Rincian Kegiatan} & \textbf{J1} & \textbf{J2} & \textbf{F1} & \textbf{F2} & \textbf{M1} & \textbf{M2} & \textbf{A1} & \textbf{A2} \\
 \hline
-1 & [Tahap 1: Studi Literatur dan Penyusunan Proposal] & & & & & & \\
+1 & Studi literatur, penyusunan, dan seminar proposal skripsi & $\checkmark$ & $\checkmark$ & & & & & & \\
 \hline
-2 & [Tahap 2: Konfirmasi Mitra, Produk, dan Model LLM] & & & & & & \\
+2 & Tahap 1: Konfigurasi kasus ($P$, $Ca$, $I$, WSM), konfirmasi mitra Venturo, dan penguncian 1 model LLM & & $\checkmark$ & $\checkmark$ & & & & & \\
 \hline
-3 & [Tahap 3: Konstruksi \textit{Frozen Snapshot} dan \textit{Dry-Run} Internal] & & & & & & \\
+3 & Tahap 2: Persiapan data pendukung NexLeads ($N = 5$), verifikasi bukti, \textit{frozen snapshot}, dan \textit{Datasheet} & & & $\checkmark$ & $\checkmark$ & & & & \\
 \hline
-4 & [Tahap 4: Generasi Email \textit{E0} sampai \textit{E6}, Evaluasi Praktisi, dan Audit Klaim] & & & & & & \\
+4 & Tahap 3: \textit{Dry-run} internal, verifikasi kontrak \textit{anti-leakage}, dan kalibrasi waktu rubrik (15--30 menit) & & & & $\checkmark$ & $\checkmark$ & & & \\
 \hline
-5 & [Tahap 5: Analisis Data dan Penulisan Laporan Skripsi] & & & & & & \\
+5 & Tahap 4: Perakitan 35 \textit{prompt} ($E0$--$E6$), generasi 35 email \textit{stateless}, dan pengacakan kode evaluasi & & & & & $\checkmark$ & & & \\
+\hline
+6 & Tahap 5A: Evaluasi kualitas 35 email secara \textit{condition-blinded} oleh praktisi Venturo & & & & & & $\checkmark$ & & \\
+\hline
+7 & Tahap 5B: Dekomposisi dan audit klaim atomik dua kerangka (\textit{verdict full} dan \textit{prompt}) oleh peneliti & & & & & & $\checkmark$ & $\checkmark$ & \\
+\hline
+8 & Tahap 6: Analisis deskriptif ordinal berpasangan, ringkasan audit klaim, dan sintesis rekomendasi & & & & & & & $\checkmark$ & \\
+\hline
+9 & Penyusunan laporan akhir skripsi, bimbingan revisi, dan persiapan sidang tugas akhir & & & & & & & $\checkmark$ & $\checkmark$ \\
 \hline
 \end{tabularx}
+
+\vspace{4pt}
+\raggedright
+\scriptsize\textit{Keterangan}: J1 = Januari pekan 1--2; J2 = Januari pekan 3--4; F1 = Februari pekan 1--2; F2 = Februari pekan 3--4; M1 = Maret pekan 1--2; M2 = Maret pekan 3--4; A1 = April pekan 1--2; A2 = April pekan 3--4 (tahun 2026). Tanda $\checkmark$ menunjukkan periode pelaksanaan kegiatan.
 \end{table}

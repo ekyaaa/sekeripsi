@@ -241,6 +241,8 @@ class SyncDocsRegressionTests(unittest.TestCase):
             self.assertEqual(len(table_blocks[0]["headers"]), 2)
             self.assertEqual(len(table_blocks[0]["rows"]), 1)
             self.assertTrue((root / "web/public/compiled/proposal.pdf").is_file())
+            self.assertIsNotNone(payload.get("pdfOverlay"))
+            self.assertEqual(payload["pdfOverlay"]["totalPages"], 1)
 
     def test_inactive_document_produces_clean_empty_state_and_cleans_stale_assets(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

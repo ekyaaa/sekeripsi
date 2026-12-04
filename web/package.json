@@ -5,8 +5,14 @@
   "type": "module",
   "scripts": {
     "sync": "python3 ../.agents/skills/latex-to-web-sync/scripts/sync_docs.py --repo-root .. --out-dir web/src/generated --public-dir web/public",
-    "dev": "npm run sync && vite",
-    "build": "npm run sync && tsc --noEmit && vite build",
+    "export:revisions": "PYTHONDONTWRITEBYTECODE=1 python3 server/revision_server.py --export-static public/revisions-static",
+    "dev": "node scripts/dev.mjs",
+    "revisions:server": "PYTHONDONTWRITEBYTECODE=1 python3 server/revision_server.py",
+    "build": "npm run sync && npm run export:revisions && tsc --noEmit && vite build",
+    "build:readonly": "VITE_READONLY=1 npm run build",
+    "build:pages": "VITE_READONLY=1 VITE_BASE=/sekeripsi/ npm run build",
+    "build:ci": "VITE_READONLY=1 npm run export:revisions && tsc --noEmit && vite build",
+    "deploy:pages": "node scripts/deploy_pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,6 +1,7 @@
 import * as pdfjsLib from "pdfjs-dist";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { ActiveCitationSelection, BibEntry, EvidenceRecord } from "../types";
+import { withBaseUrl } from "../utils/assetUrl";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
@@ -330,7 +331,7 @@ export const PdfEvidenceInspector: React.FC<PdfEvidenceInspectorProps> = ({
     closeBtnRef.current?.focus();
   }, [selection.instanceId]);
 
-  const pdfUrl = evidence ? `/pdfs/${encodeURIComponent(evidence.pdf)}` : "";
+  const pdfUrl = evidence ? withBaseUrl(`pdfs/${encodeURIComponent(evidence.pdf)}`) : "";
 
   useEffect(() => {
     if (!evidence || !pdfUrl) return;
