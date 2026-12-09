@@ -92,11 +92,11 @@ class VerifyCitationsRegressionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             corpus = self._setup_base_repo(root)
-            pdf_name = "01 - Alpha (2025) - Context Ablation Study.pdf"
-            (corpus / pdf_name).write_bytes(build_minimal_pdf("Context ablation evaluates marginal contribution."))
+            pdf_name = "01 - Alpha (2025) - Audio Segment Selection Study.pdf"
+            (corpus / pdf_name).write_bytes(build_minimal_pdf("Segment selection evaluates candidate audio chunks."))
             (corpus / "article-list.md").write_text(
                 "# Catalog\n"
-                f"- [x] **01. Alpha (2025) - Context Ablation Study** - Utama. | **Status:** Tersedia (`{pdf_name}`, 1 hal.)\n"
+                f"- [x] **01. Alpha (2025) - Audio Segment Selection Study** - Utama. | **Status:** Tersedia (`{pdf_name}`, 1 hal.)\n"
                 "- [ ] **02. Beta (2025) - Paywalled Supporting Paper** - Pendukung. | **Status:** Belum tersedia (paywall)\n",
                 encoding="utf-8",
             )
@@ -246,7 +246,7 @@ class VerifyCitationsRegressionTests(unittest.TestCase):
             corpus = self._setup_base_repo(root)
             pdf1 = "01 - Cited.pdf"
             pdf2 = "02 - Uncited.pdf"
-            quote_text = "Context ablation measures marginal contribution of context blocks."
+            quote_text = "Multiple instance learning scores candidate audio chunks before backbone inference."
             (corpus / pdf1).write_bytes(build_minimal_pdf(quote_text))
             (corpus / pdf2).write_bytes(build_minimal_pdf("Secondary paper text for uncited entry."))
             (corpus / "article-list.md").write_text(
@@ -314,7 +314,7 @@ class VerifyCitationsRegressionTests(unittest.TestCase):
             root = Path(tmp)
             corpus = self._setup_base_repo(root)
             pdf1 = "01 - QuoteCheck.pdf"
-            quote_text = "Leave-one-context-out removes one block from full context."
+            quote_text = "Hard top-k selection runs the frozen backbone only on selected chunks."
             (corpus / pdf1).write_bytes(build_minimal_pdf(quote_text))
             (corpus / "article-list.md").write_text(
                 f"- [x] **01. QuoteCheck (2025) - Exact** - Utama. | **Status:** Tersedia (`{pdf1}`, 1 hal.)\n",

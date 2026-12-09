@@ -1,140 +1,17 @@
-# Literature Search Log
+# Search & Provenance Log (SER Segment Selection)
 
-Log ini hanya mencatat pencarian dan penyaringan korpus literatur yang benar-benar dilakukan pada konteks penelitian aktif. Penyaringan korpus lokal dibedakan secara tegas dari pencarian eksternal baru. Kandidat hasil pencarian eksternal berstatus `PENDING` (belum memiliki berkas PDF lokal di `articles/proposal/`) dan **dilarang** disitasi pada naskah aktif `latex/` sebelum berkas PDF resmi diperoleh dan diverifikasi penuh.
+Dokumen ini mencatat provenance aktual sumber literatur dan sesi pencarian literatur untuk penelitian *Speech Emotion Recognition* (SER) berbasis seleksi segmen audio. Jangan mencatat pencarian yang tidak benar-benar dijalankan.
 
-## 1. Provenance Korpus Aktif (`2026-12-03`)
+## 1. Catatan Provenance Seed Awal (2026-12-09)
 
-- **Sumber indeks awal**: [../articles/proposal/article-list.md](../articles/proposal/article-list.md) (78 target artikel unik: 77 unik dari 5 laporan katalog awal ditambah ID `78` sebagai koreksi sitasi AuPEL).
-- **Status unduhan terverifikasi di working tree**: 70 dari 78 berkas PDF valid tersedia secara fisik di `articles/proposal/` (seluruh 23/23 artikel `Utama` tersedia dan 100% telah ditelaah *full-text* pada Batch 1-4; 47/55 artikel `Pendukung` tersedia secara fisik; 8 artikel `Pendukung` yaitu ID `27, 31, 60, 61, 69, 70, 71, 73` belum tersedia lokal karena paywall/pembatasan akses dan tidak boleh disitasi).
-- **Catatan integritas**: Metadata tahun dan judul pada katalog awal sebagian mengikuti catatan sumber sekunder (Consensus); seluruh artikel yang masuk daftar telaah penuh wajib diverifikasi langsung pada berkas PDF fisik.
+| Tanggal | Jenis Sumber | Deskripsi | Ketersediaan Berkas Asli di Workspace | Status Bukti |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-09 | User-provided synthesis leads (bukan pencarian agent) | Dua ringkasan sintesis Consensus yang diberikan pengguna pada prompt pivot: (1) *Research Gap Segmentasi Audio pada Emotion2Vec untuk SER Efisien CPU*, dan (2) *Seleksi Segmen Berbasis ML untuk Emotion2Vec di CPU Terbatas*. Menghasilkan 10 candidate leads di [literature-leads.md](literature-leads.md). | Tidak tersedia di workspace (hanya ringkasan seed dari prompt pengguna) | `PENDING_FULLTEXT` (bukan bukti primer; tidak boleh disitasi sebelum intake PDF lokal) |
 
-## 2. Penyaringan Korpus PDF Lokal Batch 5 (`2026-12-03`: Local Corpus Screening, Bukan Pencarian Eksternal)
+## 2. Log Pencarian Literatur Sistematis (Dilaksanakan Agent / Peneliti)
 
-Pada Batch 5 dilakukan penyaringan judul dan abstrak terhadap **seluruh 47 artikel `Pendukung` yang tersedia secara fisik di `articles/proposal/`** untuk memilih subset bernilai tinggi bagi audit pipeline pendukung NexLeads, desain dataset/sampling, provenance, verifikasi sumber, serta penutupan celah statistik desain tidak lengkap.
+Belum ada sesi pencarian literatur baru maupun pengunduhan PDF yang dijalankan setelah reset konteks (2026-12-09). Setiap sesi pencarian mendatang wajib dicatat pada tabel di bawah ini dengan tanggal, basis data/sumber, string kueri eksak, filter tahun/venue, jumlah hasil disaring, dan berkas PDF yang masuk ke `articles/proposal/`.
 
-- **Ringkasan hasil penyaringan 47 PDF `Pendukung` lokal**:
-  - **`Include (Full-Text)`**: **8 artikel** (ID `28, 36, 45, 46, 49, 52, 56, 65`) -> telah dibaca penuh, dibuatkan folder catatan di `research/papers/`, dan diverifikasi kutipannya di [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md).
-  - **`Exclude (Screened Only)`**: **39 artikel** -> disaring pada tingkat judul/abstrak saja, **tidak** dihitung sebagai telah ditelaah *full-text*, tidak dibuatkan folder catatan `research/papers/`, dan **tidak** disitasi sebagai sumber bukti.
-
-| ID | Referensi Katalog | Keputusan Batch 5 | Status Pembacaan | Alasan Ringkas Inklusi / Eksklusi |
-| :---: | :--- | :---: | :---: | :--- |
-| `01` | Afzoon (2026): PersoBench | `Exclude` | Screened only | Benchmark respons personalisasi berbasis persona percakapan umum; di luar pipeline B2B/dataset NexLeads dan tumpang tindih dengan Batch 1 (`04, 11, 17`). |
-| `02` | Chen (2026): From Profiles to Steering Vectors | `Exclude` | Screened only | Metode *inference-time steering vector* pada aktivasi internal model; tidak relevan untuk pipeline pendukung API atau desain dataset NexLeads. |
-| `03` | He (2025): Context Steering | `Exclude` | Screened only | Teknik *decoding/steering* probabilitas token *inference-time*; di luar fokus audit pipeline data dan sampling. |
-| `05` | Li (2025): Personalized Conversational Benchmark | `Exclude` | Screened only | Simulasi percakapan personal umum multi-putaran berbasis LLM; bukan domain B2B dan sudah terwakili oleh Batch 1-2 (`29, 30`). |
-| `06` | Li (2024): Learning to Rewrite Prompts | `Exclude` | Screened only | Optimasi *prompt rewriting* berbasis RL untuk LaMP; tidak menambah bukti untuk pipeline pendukung atau sampling B2B. |
-| `07` | Li (2023): Teach LLMs to Personalize (Writing Education) | `Exclude` | Screened only | Personalisasi gaya menulis satu pihak (*author writing style*); berbeda dari personalisasi berpusat pada prospek B2B. |
-| `08` | Liang (2024): Controllable Text Generation Survey | `Exclude` | Screened only | Survei umum CTG (atribut gaya/topik/sentimen); cakupan konteks sudah terwakili lebih tajam oleh survei Batch 1 (`10, 17`). |
-| `09` | Liu (2026): Less Is Personal (Minimal Sufficient Profiles) | `Exclude` | Screened only | Pemadatan profil berbasis pelatihan model untuk QA/penulisan umum; dicatat sebagai bacaan lanjutan potensial jika opsi MEC diperluas, namun di luar cakupan inti Batch 5. |
-| `12` | Salemi (2025): Reasoning-Enhanced Self-Training | `Exclude` | Screened only | Metode *self-training* bobot LLM untuk *long-form personalization*; di luar studi *context ablation* berbasis prompt beku. |
-| `13` | Song (2026): CARD Reward-guided Decoding | `Exclude` | Screened only | Adaptasi klaster + *reward-guided decoding*; tidak relevan untuk pipeline pendukung, dataset, atau sampling. |
-| `14` | Xu (2025): Personalized Generation Survey | `Exclude` | Screened only | Survei umum generasi terpersonalisasi yang bertumpang tindih luas dengan survei Utama Batch 1 (`10, 17`). |
-| `15` | Yan (2026): Locating and Controlling Implicit Personalization | `Exclude` | Screened only | Mekanistik representasi internal (*implicit personalization*); tidak diperlukan untuk audit pipeline atau desain sampling. |
-| `16` | Yazan (2025): Improving RAG with Author Features | `Exclude` | Screened only | Personalisasi gaya penulis (*author-side RAG*) pada LaMP; bukan pengayaan prospek B2B. |
-| `18` | Francia (2026): AI vs Human Spear Phishing SMS | `Exclude` | Screened only | Domain keamanan siber (*spear phishing* SMS); tidak sesuai untuk praktik legal *B2B sales outreach* NexLeads. |
-| `19` | Fu (2024): GPTScore | `Exclude` | Screened only | Evaluasi otomatis berbasis probabilitas LLM; studi kita menolak *LLM-as-judge* sebagai evaluasi utama (sudah diperkuat oleh ID `56` dan Batch 2). |
-| `20` | Imran (2026): Cold Email Channel via Fuzzy Decision-Making | `Exclude` | Screened only | Menggunakan *fuzzy Cq-RoFS MAIRCA* untuk memilih kanal pemasaran secara umum; bukan metode WSM/ICP per prospek maupun audit pipeline pengayaan data. |
-| `23` | Matz (2024): Generative AI for Personalized Persuasion | `Exclude` | Screened only | Persuasi psikologis B2C berbasis kepribadian Big-Five (bukan data bisnis B2B terverifikasi). |
-| `24` | Mohiuddin (2025): GenAI Content Marketing E-Commerce | `Exclude` | Screened only | Konten pemasaran B2C *e-commerce*; tidak relevan bagi pipeline prospek B2B dan ICP/WSM. |
-| `25` | Pavithran (2025): AI-Powered Cold Email Generator | `Exclude` | Screened only | Makalah proyek mahasiswa 4 halaman berketatatan metodologis sangat rendah tanpa evaluasi empiris atau validasi pipeline yang kuat. |
-| `26` | Rai (2025): LLM-Generated Executive Briefings (10-K) | `Exclude` | Screened only | Catatan praktisi singkat 5 halaman berfokus ringkasan laporan 10-K perusahaan publik AS di AWS tanpa desain eksperimen atau evaluasi data prospek umum. |
-| `28` | **Shi (2026): PeopleSearchBench** | **`Include (Full-Text)`** | **Full-text verified** | Benchmark *peer-reviewed* EMNLP 2026 yang secara langsung mencakup *B2B sales prospecting*, *multi-source discovery*, *criteria-grounded verification*, uji sensitivitas bobot/ambang, bias visibilitas daring, dan etika data profesional publik. |
-| `34` | Alansari (2026): LLMs Hallucination Survey | `Exclude` | Screened only | Survei halusinasi umum; fondasi faktualitas/faithfulness sudah terwakili oleh 6 artikel Utama Batch 3 (`33, 35, 43, 44, 47, 54`) + ID `36, 45, 46`. |
-| `36` | **Guo (2022): A Survey on Automated Fact-Checking** | **`Include (Full-Text)`** | **Full-text verified** | Survei *peer-reviewed* TACL yang mendasari tahap *Evidence Verification* multi-sumber, semantik label `supported/refuted`, konflik kredibilitas sumber, dan keusangan fakta seiring waktu. |
-| `37` | Kalai (2024): Calibrated LMs Must Hallucinate | `Exclude` | Screened only | Pembuktian teoretis kalibrasi statistik batas bawah halusinasi *pretraining*; tidak langsung memandu desain pipeline data/sampling. |
-| `38` | Lage (2025): OpenFActScore | `Exclude` | Screened only | Reimplementasi *open-source* FActScore; metodologi inti FActScore sudah diverifikasi langsung dari artikel primer Batch 3 (`43`). |
-| `39` | Lee (2022): Factuality Enhanced Language Models | `Exclude` | Screened only | Modifikasi pelatihan dan *nucleus decoding* untuk generasi terbuka; di luar desain eksperimen prompt beku NexLeads. |
-| `40` | Liang (2026): Retrieve-Then-Verify Medical Info | `Exclude` | Screened only | Studi verifikasi klinis medis; kerangka *retrieve-then-verify* telah dicakup oleh Batch 3 (`35, 43, 44, 54`) dan ID `36, 46`. |
-| `41` | Malin (2025): Review of Faithfulness Metrics | `Exclude` | Screened only | Tinjauan sekunder metrik *faithfulness*; sumber primer lebih kuat telah ditelaah di Batch 3 (`33, 43, 44, 47, 54`) dan ID `46`. |
-| `42` | Maynez (2020): Faithfulness & Factuality Summarization | `Exclude` | Screened only | Studi klasik *abstractive summarization* berita (XSum); distingsi *correctness* vs *faithfulness* dalam konteks RAG sudah terwakili lebih mutakhir oleh ID `33` dan `46`. |
-| `45` | **Sun (2026): When Personalization Misleads** | **`Include (Full-Text)`** | **Full-text verified** | Menyediakan kontra-bukti empiris penting (*personalization-induced hallucinations* dan penurunan *F-Score* saat panjang konteks bertambah) yang menjustifikasi kurasi konteks dan evaluasi bersama relevansi + faktualitas. |
-| `46` | **Wallat (2025 / arXiv 2024): Correctness is not Faithfulness** | **`Include (Full-Text)`** | **Full-text verified** | Memisahkan *citation correctness* dari *citation faithfulness* (*post-rationalization* hingga 57%), membatasi klaim *Audit Trail* NexLeads secara jujur, dan mendorong desain kontrafaktual (*ablation*). |
-| `48` | Zhang (2025): Siren's Song Hallucination Survey | `Exclude` | Screened only | Survei halusinasi LLM umum; kebutuhan bukti faktualitas sudah terpenuhi oleh Batch 3 dan ID `36, 45, 46`. |
-| `49` | **Batzner (2025): Whose Personae?** | **`Include (Full-Text)`** | **Full-text verified** | Audit 63 studi persona LLM dan *Persona Transparency Checklist* 6 dimensi; landasan langsung untuk spesifikasi populasi target, kerangka sampling, data prospek nyata vs persona sintetik, serta pembedaan representativitas dan *ecological validity*. |
-| `50` | Chen (2024): Personalized Dialogue Generation Review | `Exclude` | Screened only | Tinjauan dataset dan metode *open-domain chit-chat dialogue* (PersonaChat, dll.); berbeda dari dataset prospek B2B terstruktur. |
-| `51` | Jandaghi (2023): Faithful Persona Conversational Dataset | `Exclude` | Screened only | Konstruksi dataset percakapan berbasis persona fiktif; penelitian ini justru menghindari persona sintetik dan memakai data prospek B2B nyata (`49, 56`). |
-| `52` | **Kshirsagar (2026): B2B Lead Generation Case Study (SAP)** | **`Include (Full-Text)`** | **Full-text verified (dengan penilaian kritis ketat)** | Satu-satunya artikel korpus yang memetakan alur kerja *B2B lead generation & prospecting* (ICP, *lead scoring*, `"not yet verified"`, fakta vs hipotesis); ditelaah penuh dan dinilai kritis sebagai studi kasus OJT kualitatif *low-rigor* tanpa data numerik agar tidak disalahgunakan sebagai bukti empiris. |
-| `53` | Qian (2023): WebBrain | `Exclude` | Screened only | Generasi artikel gaya Wikipedia dari korpus web besar; tidak membahas sampling prospek B2B, ICP/WSM, atau kontrol dataset eksperimen. |
-| `56` | **Zhang, Liu, & August (2026): Re-Centering Humans** | **`Include (Full-Text)`** | **Full-text verified** | Evaluasi 3 tahap (ekstraksi atribut -> seleksi relevansi -> generasi) pada data manusia nyata (18.969 penilaian); bukti tajam atas galat ekstraksi LLM (53,9% *overgeneralization*), penyeleksian berlebih (>60%), kegagalan personalisasi (54,6% `<= 3.0`), dan bias *LLM-as-judge*. |
-| `57` | Zhang (2024): PersonalSum | `Exclude` | Screened only | Dataset peringkasan berita subjektif pengguna; di luar domain prospek B2B maupun audit pipeline pendukung. |
-| `58` | Zollo (2025): PersonalLLM | `Exclude` | Screened only | Benchmark preferensi individu berbasis *reward models* pada prompt umum; bukan data perusahaan/kontak B2B. |
-| `59` | Al-Jaishi (2026): Likert Ordinal Scales Clinical Trialists | `Exclude` | Screened only | Panduan statistik ordinal uji klinis; prinsip inti ordinal sudah terverifikasi kuat pada 6 artikel Utama Batch 4 (`62, 64, 66, 68, 76, 77`). |
-| `63` | Christensen (2013): Sensory Ratings with CLMs | `Exclude` | Screened only | Tutorial CLM untuk data sensoris; spesifikasi CLMM dan *flexible thresholds* sudah dicakup lebih mutakhir oleh Batch 4 (`62, 64, 76`). |
-| `65` | **ten Hove, Jorgensen, & van der Ark (2024): Updated ICC Guidelines** | **`Include (Full-Text)`** | **Full-text verified** | Tutorial *peer-reviewed Psychological Methods* yang secara langsung menutup celah Batch 4 untuk reliabilitas penilai pada **desain observasional tidak lengkap (*partial overlap*)** via `ICC(Q, k_hat)` / `ICC(A, k_hat)`, melarang ICC pada skor konsensus, dan mewajibkan CI + komponen varians. |
-| `67` | Inerle (2026): Simulation Study Proportional Odds Model | `Exclude` | Screened only | Simulasi *proportional odds* pada uji klinis dua lengan independen; struktur hierarkis berulang NexLeads sudah dicakup oleh `62, 64, 76`. |
-| `72` | Scandola (2024): LMMs in Fully Crossed Designs | `Exclude` | Screened only | Fokus *linear mixed models* kontinu (LMM), bukan CLMM ordinal yang dipilih pada Batch 4 (`62, 64, 68, 76`). |
-| `74` | Selman (2024): Ordinal Outcomes in RCTs Scoping Review | `Exclude` | Screened only | *Scoping review* praktik RCT medis; dasar penolakan model metrik untuk ordinal telah dibuktikan langsung di `66` dan `68`. |
-| `75` | Syiem (2026): Ordinal Regression in HCI | `Exclude` | Screened only | Advokasi regresi ordinal di HCI yang konsisten namun redundan dengan bukti primer Batch 4 (`62, 64, 66, 68, 76`). |
-
-## 3. Sesi Pencarian Literatur Eksternal Terarah Batch 5 (`2026-12-03`: Kandidat `PENDING`, Belum Ada PDF Lokal)
-
-Pencarian eksternal dijalankan melalui alat pencarian web (`search_web`) pada `2026-12-03` khusus untuk celah metode pipeline pendukung dan prosedur statistik yang **tidak** dicakup oleh 70 PDF lokal. Seluruh kandidat berikut berstatus **`PENDING`**, **tidak** diunduh otomatis ke `articles/proposal/`, **tidak** ditambahkan ke `article-list.md`, dan **dilarang** disitasi pada naskah aktif `latex/` sebelum PDF resmi diperoleh dan diverifikasi.
-
-### 3.1 Metode Pipeline Pendukung: WSM/SAW, Entity Resolution, Query Expansion, Dataset Documentation, & B2B Lead Scoring
-
-- **Query 1**: `Weighted Sum Model Fishburn 1967 Triantaphyllou 2000 Multi-Criteria Decision Making DOI`
-- **Query 2**: `Elmagarmid Ipeirotis Verykios 2007 Duplicate Record Detection survey IEEE TKDE DOI Christophides 2020 Entity Resolution ACM`
-- **Query 3**: `Carpineto Romano 2012 Survey of Automatic Query Expansion in Information Retrieval ACM Computing Surveys DOI`
-- **Query 4**: `Gebru 2021 Datasheets for Datasets Communications of the ACM DOI`
-- **Query 5**: `B2B lead scoring machine learning systematic review OR comparative study DOI 2023 2024 2025`
-
-| Area Celah | Kandidat Referensi Eksternal (`PENDING`) | Venue & Tahun | DOI / URL Terverifikasi | Status Akses (Catatan) | Alasan Kebutuhan Bukti |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| WSM / SAW (MCDA) | Fishburn, P. C. (1967). *Additive Utilities with Incomplete Product Sets: Application to Priorities and Assignments* | *Operations Research* / *Naval Research Logistics Quarterly* (1967; catatan `10.1002/NAV.3800140102` merujuk *NRLQ* Vol. 14(1):1-13; perlu cek makalah asli) | `https://doi.org/10.1002/NAV.3800140102` | Paywall penerbit (Wiley) | Dasar formal fungsi aditif bobot *Weighted Sum Model* pada tahap ranking ICP/WSM. |
-| WSM / SAW (MCDA) | Triantaphyllou, E. (2000). *Multi-Criteria Decision Making Methods: A Comparative Study* | Springer / Kluwer, Applied Optimization Vol. 44 (2000) | `https://doi.org/10.1007/978-1-4757-3157-6` | Paywall penerbit (Springer) | Rujukan standar perbandingan WSM vs WPM/TOPSIS/AHP, normalisasi kriteria benefit/cost, dan sensitivitas bobot. |
-| Entity Resolution / Deduplication | Elmagarmid, A. K., Ipeirotis, P. G., & Verykios, V. S. (2007). *Duplicate Record Detection: A Survey* | *IEEE Transactions on Knowledge and Data Engineering*, 19(1), 1-16 (2007) | `https://doi.org/10.1109/TKDE.2007.250581` | Paywall IEEE (salinan OA institusional perlu dicek) | Fondasi metode deduplikasi entitas perusahaan/kontak lintas sumber pada tahap *Discovery* & *Entity Resolution*. |
-| Entity Resolution / Deduplication | Christophides, V., Efthymiou, V., Palpanas, T., Papadakis, G., & Stefanidis, K. (2020). *An Overview of End-to-End Entity Resolution for Big Data: Challenges, Advances, and Solutions* | *ACM Computing Surveys*, 53(6), Article 127 (2020) | `https://doi.org/10.1145/3418896` | Paywall ACM (versi arXiv/OA perlu dicek) | Pembaruan mutakhir *blocking*, *matching*, dan *clustering* untuk resolusi entitas multi-sumber. |
-| Query Expansion (IR) | Carpineto, C., & Romano, G. (2012). *A Survey of Automatic Query Expansion in Information Retrieval* | *ACM Computing Surveys*, 44(1), Article 1 (2012) | `https://doi.org/10.1145/2071389.2071390` | Paywall ACM | Rujukan formal *query expansion* dan *query formulation* saat memperluas pencarian prospek dari konfigurasi `P` dan `Ca`. |
-| Dataset Documentation & Provenance | Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., & Crawford, K. (2021). *Datasheets for Datasets* | *Communications of the ACM*, 64(12), 86-92 (2021) | `https://doi.org/10.1145/3458723` | Open Access (ACM / arXiv `1803.09010`) | Standar dokumentasi *frozen dataset*, *provenance*, komposisi, bias pengumpulan, retensi, dan tata kelola etika (juga dirujuk oleh ID `49`). |
-| Pembanding B2B Lead Scoring (ML vs WSM) | González-Flores, V., Rubiano-Moreno, J., & Sosa-Gómez, G. (2025). *Predictive lead scoring in B2B sales: comparing machine learning models* (cek judul lengkap pada PDF saat diunduh) | *Frontiers in Artificial Intelligence* (2025) | `https://doi.org/10.3389/frai.2025.1554325` | Open Access (Frontiers) | Pembanding ilmiah metode *ML lead scoring* vs WSM deterministik saat data historis konversi mitra belum tersedia (*cold-start*). |
-
-### 3.2 Prosedur Statistik Pelengkap di Luar Korpus Batch 4 & ID `65`
-
-- **Query 6**: `Holm 1979 simple sequentially rejective multiple test procedure DOI Friedman 1937 Wilcoxon 1945 DOI`
-- **Query 7**: `Krippendorff 2011 Computing Krippendorff Alpha Reliability Lakens 2018 Equivalence Testing TOST AMPPS DOI`
-
-| Area Celah | Kandidat Referensi Eksternal (`PENDING`) | Venue & Tahun | DOI / URL Terverifikasi | Status Akses (Catatan) | Alasan Kebutuhan Bukti |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Koreksi Multiplisitas | Holm, S. (1979). *A Simple Sequentially Rejective Multiple Test Procedure* | *Scandinavian Journal of Statistics*, 6(2), 65-70 (1979) | `https://doi.org/10.2307/4615733` | Paywall / JSTOR | Rujukan primer wajib bagi koreksi *step-down* Holm pada family 6 kontras terencana `E1 vs E0, E2..E6`. |
-| Reliabilitas Data Ordinal/Nominal Hilang | Krippendorff, K. (2011). *Computing Krippendorff's Alpha-Reliability* (serta edisi buku 4th ed. SAGE 2018) | UPenn ScholarlyCommons (2011) / SAGE (2018) | `https://repository.upenn.edu/handle/20.500.14332/2089` / `https://doi.org/10.4135/9781071878781` | Open Access (UPenn ScholarlyCommons) | Pelengkap ID `77` (desain lengkap) dan ID `65` (ICC laten desain tak lengkap) khusus untuk koefisien ordinal/nominal dengan *missing raters*. |
-| Uji Ekivalensi Frequentist (Opsi MEC) | Lakens, D., Scheel, A. M., & Isager, P. M. (2018). *Equivalence Testing for Psychological Research: A Tutorial* | *Advances in Methods and Practices in Psychological Science (AMPPS)*, 1(2), 259-269 (2018) | `https://doi.org/10.1177/2515245918770963` | Open Access (SAGE / PsyArXiv) | Diperlukan hanya bila opsi *Minimum Effective Context* (MEC) dievaluasi via TOST frequentist (alternatif Bayesian ROPE+HDI sudah ada di `ev-liddell-05`). |
-| Fallback Nonparametrik Ekstrem | Friedman, M. (1937). *The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance* | *Journal of the American Statistical Association*, 32(200), 675-701 (1937) | `https://doi.org/10.1080/01621459.1937.10503522` | Paywall / JSTOR | Rujukan primer bila fallback ekstrem nonparametrik blok berulang (Friedman) terpaksa diaktifkan. |
-| Fallback Nonparametrik Ekstrem | Wilcoxon, F. (1945). *Individual Comparisons by Ranking Methods* | *Biometrics Bulletin*, 1(6), 80-83 (1945) | `https://doi.org/10.2307/3001968` | Paywall / JSTOR | Rujukan primer pasangan *signed-rank* untuk kontras fallback bila seluruh model ordinal berhirarki gagal konvergen. |
-
-> **Catatan tambahan celah terbuka (kondisi akhir Batch 5, historis)**: Rujukan primer *generalized linear mixed models* (GLMM) binomial/Poisson/negative binomial untuk data audit klaim atomik berklaster (mis. Bolker et al., 2009 atau Brooks et al., 2017 `glmmTMB`) saat akhir Batch 5 belum diperoleh dan kemudian ditindaklanjuti pada penambahan korpus Prompt 6A/6B di Bagian 4.
-
-## 4. Penambahan Korpus & Verifikasi Full-Text Prompt 6A -> 6B (`2026-12-03`: ID `79-91`)
-
-Untuk menutup celah metode pendukung, dokumentasi dataset, dan statistik yang tercatat pada Bagian 3, pengguna menambahkan 13 berkas PDF resmi ke `articles/proposal/` (12 kandidat Prompt 6A yaitu ID `79-90` ditambah berkas primer `Holm 1979` oleh pengguna sebagai ID `91`). Seluruh berkas diverifikasi langsung pada PDF fisik (termasuk pemeriksaan visual halaman PDF pindaian pada ID `87` dan `91`) dan dipisahkan tegas dari ringkasan sekunder Consensus maupun daftar kandidat awal.
-
-- **Status korpus terverifikasi pasca-Prompt 6B**: **91 target artikel** di `article-list.md` (`01-91`), **83 PDF valid** tersedia di disk (`33/33 Utama`, `50/58 Pendukung`), **8 artikel `Pendukung` belum tersedia** (`27, 31, 60, 61, 69, 70, 71, 73`), dan **44 dari 83 PDF lokal** telah selesai ditelaah *full-text* (`33/33 Utama` + `11 Pendukung`).
-- **Catatan provenance khusus substitusi dan pemulihan Holm (1979)**:
-  - Pada Prompt 6A, karena `Holm (1979)` awalnya ber-paywall JSTOR, pengguna memasukkan artikel Open Access `Aickin & Gensler (1996)` (*AJPH* 86(5):726-728) sebagai **ID `87`**.
-  - Pada tahap Prompt 6B, pengguna berhasil menyediakan langsung berkas PDF primer `Holm (1979)` (*Scand. J. Stat.* 6(2):65-70 via JSTOR). Berkas tersebut didaftarkan sebagai **ID `91`** (`Utama`) tanpa mengubah ID `01-90`, sementara **ID `87`** dipertahankan sebagai pelengkap resmi untuk formulasi *Holm-adjusted P values* (`q_i`) dan diskusi omnibus ANOVA vs direct Holm.
-
-| ID | Referensi Terverifikasi dari PDF Lokal | Prioritas | Jenis/Versi Berkas Lokal | Status Telaah Prompt 6B | Celah Bagian 3 yang Ditutup / Catatan Batas |
-| :---: | :--- | :---: | :--- | :---: | :--- |
-| `79` | Kaplan, Seker, & Yoruk (2025): *Scrapus* | `Utama` | *Frontiers in AI* OA (21 hal.; COI OptiWisdom) | `VERIFIED` full-text | Pipeline AI *lead generation* B2B (crawling/IE/qualification/KG); bukan *cold outreach email* |
-| `80` | D'Haen et al. (2016): *Web Crawling & Expert Knowledge* | `Utama` | UGent *Working Paper* lokal (24 hal.; beda paginasi dari *DSS* 2016) | `VERIFIED` full-text | Perbandingan data web vs komersial, bias *HTML crawlability*, batas ML terawasi |
-| `81` | Carpineto & Romano (2012): *AQE Survey* | `Utama` | *ACM Computing Surveys* (50 hal., ditambah manual pengguna) | `VERIFIED` full-text | Menutup celah `Query Expansion (IR)` di Bagian 3.1 |
-| `82` | Xu et al. (2024): *Generative IE Survey* | `Utama` | *Frontiers of Computer Science* Springer OA (24 hal.) | `VERIFIED` full-text | Landasan *generative IE*, *constrained decoding*, & kesenjangan prompt-based vs SFT |
-| `83` | Gschwind et al. (2019): *Fast Record Linkage for Company Entities* | `Utama` | Preprint arXiv v3 lokal (15 hal.; beda dari IEEE BigData 2019) | `VERIFIED` full-text | ER khusus perusahaan & anti-*false merge* badan hukum (bukan Elmagarmid/Christophides) |
-| `84` | Kaufman & Klevs (2022): *Adaptive Fuzzy String Matching* | `Pendukung` | *Political Analysis* Cambridge OA (7 hal.) | `VERIFIED` full-text | Multi-metrik *fuzzy matching* & HITL manual review kasus ambigu |
-| `85` | Tofallis (2014): *Add or Multiply?* | `Utama` | UHRA *Working Paper* lokal (28 hal.; beda dari *INFORMS Trans. Educ.*) | `VERIFIED` full-text | Kritik formal normalisasi, *rank reversal*, & *linearity trap* SAW/WSM (bukan Fishburn/Triantaphyllou) |
-| `86` | Gebru et al. (2021): *Datasheets for Datasets* | `Utama` | Preprint arXiv v8 lokal (18 hal.; beda paginasi dari *CACM* 2021) | `VERIFIED` full-text | Menutup celah `Dataset Documentation & Provenance` di Bagian 3.1 |
-| `87` | Aickin & Gensler (1996): *Bonferroni vs Holm Methods* | `Utama` | *AJPH* 86(5):726-728 OA (3 hal., pindaian/OCR diverifikasi visual) | `VERIFIED` full-text | Pelengkap `Holm-adjusted P values` (`q_i`) & diskusi omnibus vs direct Holm |
-| `88` | Krippendorff (2011): *Computing Krippendorff's Alpha-Reliability* | `Utama` | Dokumen metodologis institusional Penn ScholarlyCommons `2011.1.25` (10 hal., bukan jurnal) | `VERIFIED` full-text | Menutup celah `Krippendorff's alpha` ordinal/nominal di Bagian 3.2 |
-| `89` | Bolker et al. (2009): *GLMM Practical Guide* | `Pendukung` | *Trends in Ecology & Evolution* 24(3):127-135 (9 hal.) | `VERIFIED` full-text | Menutup celah panduan primer GLMM untuk audit klaim sekunder |
-| `90` | Brooks et al. (2017): *glmmTMB* | `Pendukung` | *The R Journal* 9(2):378-400 OA (23 hal.) | `VERIFIED` full-text | Rujukan opsional paket R `glmmTMB` & peringatan atas *zero-inflation* otomatis |
-| `91` | Holm (1979): *A Simple Sequentially Rejective Multiple Test Procedure* | `Utama` | *Scand. J. Stat.* 6(2):65-70 via JSTOR (7 hal.; p. 1 sampul JSTOR, p. 2-7 teks; pindaian/OCR diverifikasi visual; ditambah manual pengguna) | `VERIFIED` full-text | Menutup secara penuh celah rujukan primer `Holm (1979)` di Bagian 3.2 |
-
-> **Kandidat Bagian 3 yang tetap `PENDING` (opsional/kondisional, belum ada PDF lokal, dilarang disitasi)**: `Fishburn (1967)`, `Triantaphyllou (2000)`, `Elmagarmid et al. (2007)`, `Christophides et al. (2020)`, `González-Flores et al. (2025)`, `Lakens et al. (2018)` (TOST kondisional MEC), serta `Friedman (1937)` & `Wilcoxon (1945)` (fallback ekstrem kondisional).
-
-## 5. Pengecekan & Audit Verifikasi Prompt 6C (`2026-12-03`: Tanpa Pencarian Literatur Baru)
-
-Sesuai mandat Prompt 6C, **tidak dilakukan** pencarian literatur eksternal baru, pengunduhan/pembelian artikel, perubahan prioritas/ID korpus, maupun modifikasi terhadap berkas PDF di `articles/proposal/`. Seluruh 83 PDF lokal diverifikasi byte-identik (SHA-256 sebelum vs sesudah identik), dengan hitungan tetap: **91 target katalog**, **83 PDF valid** (`33/33 Utama`, `50/58 Pendukung`), **44 full-text `VERIFIED`**, **39 `Pendukung` *screened only***, dan **8 `Pendukung` belum tersedia fisik** (`27, 31, 60, 61, 69, 70, 71, 73`).
-
-Pengecekan aktual yang dijalankan pada Prompt 6C:
-1. **Audit struktural & verifikasi `pypdf` seluruh 202 baris** di [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): `202/202` lulus (0 duplikat ID, 0 PDF hilang, 0 halaman di luar rentang PDF aktual, 0 kutipan kosong, 0 gagal pencocokan teks halaman, 100% sinkron terhadap 44 `research/papers/<ID>-<slug>/analysis.md`).
-2. **Audit konteks paragraf & *entailment* langsung pada berkas PDF lokal**: pemeriksaan ulang independen terhadap **72 kutipan inti aktif** lintas 41 artikel (mencakup tema ablasi/personalisasi, evaluasi manusia/sales, faktualitas/faithfulness, pipeline pendukung, datasheets, dan statistik ordinal/agreement/Holm/GLMM), ditambah verifikasi visual halaman PNG untuk berkas pindaian/OCR ID `87` (p. 2) dan ID `91` (pp. 2, 4, 5). Sisa 130 baris tidak diaudit ulang satu per satu pada tingkat paragraf selama Prompt 6C dan tetap bertumpu pada intake Batch 1-6B serta audit struktural/`pypdf` penuh.
-3. **Status kecukupan korpus**: Korpus lokal saat ini dinilai **memadai** untuk penyusunan sintesis literatur dan draft proposal desain eksploratori `N = 5`; kandidat eksternal Bagian 3 yang masih `PENDING` tidak diperlukan kecuali pembimbing mensyaratkan perluasan metode inferensial/MCDA tertentu.
+| Sesi | Tanggal | Basis Data / Sumber | Kueri Eksak | Kriteria / Filter | Hasil Disaring | PDF Masuk Korpus | Catatan |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| *(belum ada sesi pencarian baru)* | | | | | | | |

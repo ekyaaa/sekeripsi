@@ -14,7 +14,7 @@ Use this procedure when the user explicitly initiates proposal writing so `latex
 
 ## Prerequisites
 
-1. Read `research/README.md` and confirm `research/research-requirements.md`, `research/business-logic.md`, `research/methodology.md`, `research/statistical-analysis.md`, and `research/synthesis/*` are up to date.
+1. Read `research/README.md` and confirm `research/research-requirements.md`, `research/system-pipeline.md`, `research/methodology.md`, `research/statistical-analysis.md`, and `research/synthesis/*` are up to date.
 2. Read `docs/layout-presets/polinema-penelitian-proposal.json` and `docs/proposal-template-audit.md` to preserve the audited Polinema research proposal formatting baseline.
 3. Confirm every paper to be cited has a physical PDF in `articles/proposal/` and `VERIFIED` 1-based page-level verbatim quotes in `research/synthesis/evidence-matrix.md` and `research/papers/<ID>-.../analysis.md`.
 

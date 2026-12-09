@@ -31,16 +31,16 @@ Use this workflow to enforce the strict **PDF-Only Citation Gate** and verify th
 3. Add or update the entry in `latex/<doc-slug>/citations-evidence.json`:
    ```json
    {
-     "ev-min-01": {
-       "citekey": "Min2023FActScore",
-       "pdf": "43 - Min (2023) - FActScore Fine-grained Atomic Evaluation of Factual Precision in.pdf",
+     "ev-author-01": {
+       "citekey": "Author2025Example",
+       "pdf": "01 - Author (2025) - Example Speech Emotion Paper.pdf",
        "page": 1,
        "quote": "Exact verbatim excerpt copied directly from physical PDF page 1",
        "section": "Introduction"
      }
    }
    ```
-4. Insert `\citeev{Min2023FActScore}{ev-min-01}`, `\citetev{...}{...}`, or `\citeclaim{...}{...}{...}` into the `.tex` file.
+4. Insert `\citeev{Author2025Example}{ev-author-01}`, `\citetev{...}{...}`, or `\citeclaim{...}{...}{...}` into the `.tex` file.
 5. Verify the entry is present in `latex/<doc-slug>/references.bib` (and that `references.bib` contains no uncited or non-PDF entries).
 
 ## Validation Commands

@@ -28,9 +28,9 @@ Author statement:
 Analytical observation:
 - Not reported
 
-## Relevance to Context Ablation Study
+## Relevance to SER Segment Selection Study
 
-Hubungkan secara spesifik ke salah satu atau lebih area: taksonomi konteks, desain ablation, evaluasi manusia/rubrik, audit faktualitas/faithfulness, pemodelan ordinal/CLMM, atau pembanding research gap.
+Hubungkan secara spesifik ke salah satu atau lebih area: backbone SSL/Emotion2Vec, segmentasi atau *chunking* audio, *Multiple Instance Learning* (MIL) / *weak supervision*, seleksi atau *pruning* segmen adaptif sebelum backbone besar, pembanding *ablation-guided*, dataset SER, evaluasi efisiensi CPU, atau analisis statistik.
 
 ## Verbatim Evidence Quotes (for `evidence-matrix.md` & LaTeX)
 

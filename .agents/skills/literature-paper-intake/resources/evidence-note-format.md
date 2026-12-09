@@ -7,7 +7,7 @@ Record verified verbatim quotes inside `research/papers/<ID>-<slug>/analysis.md`
 
 | Evidence ID | Claim ID | PDF Page (1-based) | Section | Verbatim Quote | Type (`author statement` / `inference`) |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| `ev-min-01` | `CLM-FAC-03` | 1 | Introduction | "exact verbatim sentence copied from physical PDF page 1" | `author statement` |
+| `ev-author-01` | `CLM-SER-01` | 1 | Introduction | "exact verbatim sentence copied from physical PDF page 1" | `author statement` |
 ```
 
 ## Guidelines

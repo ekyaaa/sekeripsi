@@ -9,7 +9,7 @@ description: Digunakan saat menyusun, merevisi, atau memformat naskah Proposal S
 - Target manuscript location: `latex/proposal/`.
 - Shared layout specification single source of truth: `docs/layout-presets/polinema-penelitian-proposal.json`.
 - Audit and conflict resolution record: `docs/proposal-template-audit.md`.
-- Do NOT write or auto-generate substantive proposal chapters unless explicitly requested by the user. While `latex/proposal/document.json` has `"academicStatus": "draft-template"`, preserve empty chapter placeholders and unsigned approval placeholders.
+- Do NOT write or auto-generate substantive proposal chapters unless explicitly requested by the user. While `latex/proposal/document.json` has `"academicStatus": "draft-template"` or `"active": false`, preserve empty chapter placeholders and unsigned approval placeholders.
 - Follow the verified formatting baseline derived from `docs/templates/REV 3.1 TEMPLATE LAPORAN SKRIPSI/Template Skripsi Penelitian 2020-2021 Rev3.1.docx` (technical baseline) and `docs/templates/contoh proposal 2.pdf` (proposal-specific layout):
   - **Engine & Font**: Compile with **XeLaTeX** (`latexmk -xelatex`, configured in `latex/proposal/latexmkrc`) using `fontspec` so genuine `Times New Roman` is selected automatically when installed, with explicit `Liberation Serif` fallback on Linux hosts without Microsoft core fonts (and `mathptmx` fallback only if compiled with `pdfLaTeX`).
   - **Paper Size**: A4 (`210 mm x 297 mm`, `a4paper`).
@@ -28,7 +28,7 @@ description: Digunakan saat menyusun, merevisi, atau memformat naskah Proposal S
 3. **DAFTAR ISI (`iii`)**, **DAFTAR GAMBAR (`iv`)**, **DAFTAR TABEL (`v`)**.
 4. **BAB I. PENDAHULUAN** (dimulai dari halaman Arab `1`): `1.1 Latar Belakang`, `1.2 Rumusan Masalah`, `1.3 Batasan Masalah`, `1.4 Tujuan`, `1.5 Manfaat`.
 5. **BAB II. LANDASAN TEORI**: `2.1 Studi Literatur`, `2.2 Dasar Teori`.
-6. **BAB III. METODOLOGI PENELITIAN**: waktu & tempat, tahapan penelitian, pengumpulan & penyusunan data (termasuk peran sistem pendukung NexLeads dan frozen snapshot), desain eksperimen Context Ablation (taksonomi, kondisi E0-E6, kontrol), protokol human evaluation & audit faktualitas/faithfulness, serta rencana analisis data.
+6. **BAB III. METODOLOGI PENELITIAN**: waktu & tempat, tahapan penelitian, dataset & prapemrosesan (termasuk protokol split anti-leakage dan pembentukan *candidate chunks*), rancangan eksperimen & pemodelan (selector MIL ringan, baseline `B0-B6`, variasi budget, kontrol backbone `Emotion2Vec+ Large` frozen), serta protokol evaluasi kualitas SER, benchmark CPU terbatas, dan analisis statistik.
 7. **BAB IV. JADWAL PENELITIAN**: `Tabel 4.1 Jadwal Penelitian Tugas Akhir` (border-only).
 8. **DAFTAR PUSTAKA**: Author-Year APA dengan hanging indent `1.00 cm`, spasi `1.5`, hanya entri yang aktif disitasi dan memiliki PDF lokal di `articles/proposal/`.
 
@@ -41,9 +41,9 @@ Before finalizing any proposal chapter:
 
 ## 4. Academic Indonesian Prose (PUEBI / EYD)
 - Write in formal, objective, third-person Indonesian academic prose. Avoid informal contractions, hype words, and first-person pronouns ("saya", "aku", "kami").
-- Italicize foreign technical terms consistently using `\textit{...}` (e.g., `\textit{context ablation}`, `\textit{large language model}`, `\textit{faithfulness}`).
+- Italicize foreign technical terms consistently using `\textit{...}` (e.g., `\textit{speech emotion recognition}`, `\textit{multiple instance learning}`, `\textit{real-time factor}`).
 - Avoid em dashes (`U+2014`) in prose; use commas, colons, parentheses, or separate sentences cleanly.
-- Maintain consistent terminology with `research/research-requirements.md`, `research/methodology.md`, and `research/statistical-analysis.md`.
+- Maintain consistent terminology with `research/research-requirements.md`, `research/system-pipeline.md`, `research/methodology.md`, and `research/statistical-analysis.md`.
 
 ## 5. Strict PDF-Only Citations & Web Compatibility
 - Every factual claim, prior finding, metric, or theoretical definition cited in active `latex/proposal/` chapters MUST use `\citeev{citekey}{evidence-id}`, `\citetev{citekey}{evidence-id}`, or `\citeclaim{claim text}{citekey}{evidence-id}`.

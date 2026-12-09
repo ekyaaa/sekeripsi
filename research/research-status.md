@@ -1,51 +1,41 @@
-# Research Status, Audit Konsistensi, & Kesiapan Bertingkat
+# Research Status & Validation Backlog
 
-Terakhir diperbarui: `2026-12-04` (pasca-penyelesaian draf konsultasi lengkap **BAB I-IV** Proposal Skripsi, 6 diagram TikZ, dan pratinjau PDF interaktif di atas desain eksploratori `N = 5`).
+Pembaruan terakhir: **2026-12-09** (pasca *major research context reset* ke topik *Speech Emotion Recognition* / SER).
 
-## 1. Status Umum Repositori & Hitungan Korpus Aktual
+## 1. Ringkasan Metrik Repositori Aktual
 
-| Komponen | Status | Keterangan Aktual (`2026-12-04`) |
-| :--- | :---: | :--- |
-| Arah & desain riset Markdown (`research/`) | `DECIDED` / `PROPOSED` | Finalisasi desain **eksploratori `N = 5` perusahaan prospek** (`35` email berbahasa Indonesia `E0-E6`, 1 produk software, kanal email, 1 LLM DeepSeek/Gemini, mitra Venturo 1-2 praktisi, batas beban mitra 15-30 menit/orang, jadwal Januari-April 2026, deskriptif ordinal berpasangan utama, audit klaim 2 kerangka peneliti). Persetujuan pembimbing & penguncian parameter mitra masih `PENDING`. |
-| Korpus PDF literatur (`articles/proposal/`) | `VERIFIED` | **91 target artikel** (`ID 01-91`): **83 PDF valid** di disk (**33/33 `Utama`**, **50/58 `Pendukung`**), **8 artikel `Pendukung` belum tersedia** (`27, 31, 60, 61, 69, 70, 71, 73`; dilarang disitasi). Seluruh 83 PDF utuh byte-identik SHA-256 sebelum/sesudah Prompt 6C. |
-| Telaah full-text (`research/papers/`) | `VERIFIED` (**44/83 PDF lokal**) | **33/33 `Utama`** + **11 `Pendukung` terpilih** = **44 set lengkap** (`metadata.md`, `source.md`, `analysis.md`). **39 `Pendukung`** lainnya berstatus *screened only* ([search-log.md](search-log.md)) dan tidak disitasi. |
-| Evidence matrix (`research/synthesis/evidence-matrix.md`) | `VERIFIED` (**202 baris `VERIFIED`, 0 `PENDING`**) | 202/202 lolos cek struktural & `pypdf` exact match; **72 kutipan inti aktif** lintas 41 artikel diaudit ulang pada tingkat paragraf PDF selama Prompt 6C (plus verifikasi visual PNG untuk pindaian/OCR ID `87` p. 2 & ID `91` pp. 2, 4, 5). Pemetaan bukti aktif 6C vs histori/opsi kondisional telah ditambahkan. |
-| Sintesis & research gap (`research/synthesis/research-gap.md`) | `VERIFIED` (sintesis) / `PROPOSED` (posisi) | Sintesis tematik 44 full-text, matriks `klaim -> evidence_id -> implikasi desain -> batas transfer`, pembanding terdekat, kontra-bukti, & gap eksploratori sempit selesai diselaraskan. |
-| Templat artefak kosong (`research/templates/`) | `READY` (kosong) | 3 templat kosong siap pakai tanpa data fiktif: `datasheet-template.md`, `evaluator-rating-form.csv`, `claim-audit-sheet.csv`. |
-| Naskah proposal (`latex/proposal/`) | `DRAFT` (BAB I-IV lengkap) | Draf konsultasi lengkap **BAB I-IV** (`01-pendahuluan.tex` sampai `04-jadwal.tex`), 6 diagram vektor TikZ (`Gambar 2.1-2.2`, `Gambar 3.1-3.4`), 5 tabel (`Tabel 2.1`, `3.1-3.3`, `4.1`), **43 referensi PDF lokal aktif** (`references.bib`), dan **150 kutipan verbatim terverifikasi** (`citations-evidence.json`, `263` titik sitasi bukti, `0` error pada `verify_citations.py --strict`). Pembimbing Utama, Ketua Jurusan, dan Ketua Prodi telah diisi; Pembahas I/II dan tanggal ujian masih placeholder. |
-| Web preview (`web/`) | `READY` (sinkron PDF Asli + HTML) | Tersinkronisasi dengan `latex/proposal/` (`academicStatusLabel: Draf Konsultasi BAB I-IV (Belum Disahkan)`), menampilkan `PDF Asli` terkompilasi XeLaTeX secara default lengkap dengan overlay klik sitasi ke panel bukti PDF lokal (`articles/proposal/`), serta identik byte-per-byte SHA-256 dengan `output/proposal/main.pdf`. |
+| Indikator | Nilai Saat Ini | Status |
+| :--- | :---: | :---: |
+| PDF terverifikasi di `articles/proposal/` | `0` | Kosong pasca reset |
+| Entri katalog di `articles/proposal/article-list.md` | `0` | Kosong pasca reset |
+| Folder telaah paper di `research/papers/` (di luar `_template/`) | `0` | Kosong pasca reset |
+| Baris bukti `VERIFIED` di `research/synthesis/evidence-matrix.md` | `0` | Kosong pasca reset |
+| Candidate leads `PENDING_FULLTEXT` di `research/literature-leads.md` | `10` | Belum diverifikasi full-text |
+| Naskah aktif di `latex/` (`proposal`) | `0` aktif (`proposal` = `inactive`) | Scaffold kosong |
+| Snapshot & highlight revisi aktif (`revisions/revisions.db`) | `0` snapshot, `0` highlight | Bersih pasca reset |
 
-## 2. Daftar Keputusan `DECIDED`, Pilihan Teknis `PROPOSED`, dan Item `PENDING`
+## 2. Daftar Keputusan (`DECIDED` / `PROPOSED` / `PENDING`)
 
-| No | Area | Status | Ringkasan Ketetapan / Pilihan / Tindakan Terbuka | Pemilik Keputusan |
-| :---: | :--- | :---: | :--- | :--- |
-| 1 | Judul kerja & metode inti *Context Ablation* (`E0-E6`) | `DECIDED` (pengguna) / `PENDING` (pembimbing) | Judul tetap dipertahankan; orientasi eksploratori *within-prospect* dengan 5 prospek independen, 35 email utama, 1 produk software, kanal email, 1 LLM, tanpa pengiriman pesan sungguhan | Pengguna (`DECIDED`); Pembimbing (`PENDING`) |
-| 2 | Ukuran sampel `N = 5` & tanpa pilot eksternal besar | `DECIDED` (pengguna) / `PENDING` (pembimbing) | 5 perusahaan prospek nyata (*purposive criterion-based sampling*); pretest dilakukan lewat *dry-run* internal (1-2 kasus sintetis/non-utama) + latihan ringkas di sesi orientasi 15-30 menit | Pengguna (`DECIDED`); Pembimbing (`PENDING` bila menuntut pilot formal/uji konfirmatori) |
-| 3 | Mitra / verifikator & batas beban waktu | `DECIDED` (batas waktu & fokus mitra) / `PENDING` (izin formal) | Fokus mitra **Venturo (Malang)** (calon mitra kedua tidak disertakan); target 1-2 evaluator praktisi (Sales dan kemungkinan HR), bahasa email **Indonesia**, jadwal rencana **Januari-April 2026** (daring & luring di Polinema/Venturo); **maksimal 15-30 menit per verifikator**; persetujuan formal, peran HR, pengalaman, COI, & kerahasiaan masih terbuka | Mitra & Pengguna (`PENDING`) |
-| 4 | Spesifikasi 1 produk software `P` & kampanye `Ca` | `PENDING` | Penetapan nama/pemilik produk, fitur, manfaat yang dapat didukung, *value proposition*, *problem scope*, `prohibited_claims`, target pasar, & sumber fakta resmi | Pengguna & Mitra pemilik produk (`PENDING`) |
-| 5 | Pemilihan 1 LLM & verifikasi teknis | `PENDING` | Memilih tepat satu model dari kandidat **DeepSeek** atau **Gemini** setelah verifikasi akses API legal, `model_id_version` eksak, biaya, kebijakan data, kepatuhan skema, dan parameter decoding sebelum eksperimen utama | Peneliti (`PENDING`) |
-| 6 | Rumusan masalah (`RQ1-RQ3`), tujuan, & format hipotesis | `PROPOSED` / `PENDING` | 3 RQ selaras tujuan 1-ke-1 (tanpa RQ4 aktif); rekomendasi = sintesis RQ1-RQ3; ekspektasi eksploratori dua arah disiapkan bila format kampus mewajibkan hipotesis | Pembimbing (`PENDING` konfirmasi format kampus) |
-| 7 | Taksonomi 6 blok (`P, Ca, Co, Ct, I, B`) & `I` criteria-only | `PROPOSED` / `PENDING` | Blok `I` dikunci sebagai kriteria target ICP saja (tanpa skor WSM/ranking/rationale/fakta `Co`/`Ct`/`B`); sapaan generik minimal `Yth. Tim [nama perusahaan]`; `Ct` hilang total di `E0/E4`; uji hash anti-leakage | Peneliti (`PROPOSED`); Pembimbing (`PENDING`) |
-| 8 | Kriteria ICP wajib, bobot/ambang WSM, & syarat lengkap `B` | `PROPOSED` / `PENDING` | WSM rubrik berjangkar tetap `[0, 1]` sekali pra-freeze; bobot aktual & ambang `tau` menggantikan contoh `30/30/15/10/15`; wajib 5 kasus lengkap memiliki `Co/Ct/B` terverifikasi (blocker jika tidak ditemukan) | Pengguna & Mitra (`PENDING` bobot/kriteria) |
-| 9 | Rubrik 1-5, dimensi sekunder, & skema *full* vs *partial overlap* | `PROPOSED` / `PENDING` | `Relevance` (1-5) outcome utama; dimensi sekunder (`Personalization`, `Alignment`, `General quality`) opsional sesuai kompetensi & *dry-run*; *full overlap* 35 email diutamakan bila muat 15-30 menit, bila tidak pakai *partial overlap* per blok prospek utuh (mis. 21 atau 14 email/orang) | Peneliti (`PROPOSED`); Konfirmasi via *dry-run* & Mitra (`PENDING`) |
-| 10 | Rencana analisis statistik deskriptif berpasangan `N = 5` | `PROPOSED` / `PENDING` | Distribusi 1-5, median/IQR, heatmap `5 x 7`, matriks *paired direction* `win/tie/loss` bobot setara per prospek (`positive/negative/all-tie/mixed`), *agreement* deskriptif (`p_o`, `p_within1`, opsional alpha), audit klaim 2 kerangka peneliti (*macro/micro* & `ZeroClaimRate`). CLMM/GLMM/Holm bersifat opsional kondisional | Peneliti (`PROPOSED`); Pembimbing (`PENDING` persetujuan orientasi eksploratori) |
-| 11 | Privasi, *informed consent*, NDA, retensi, & verifikasi ToS | `PENDING` | Tinjauan izin/ToS aktual sumber data dan penyedia LLM, persetujuan tertulis mitra & evaluator, kebijakan retensi/penghapusan, pseudonimisasi; tanpa klaim kepatuhan hukum otomatis | Peneliti, Mitra, & Pembimbing (`PENDING`) |
-| 12 | Format administratif kampus & versi PDF lokal | `PENDING` | Pembimbing Utama, Ketua Jurusan, dan Ketua Program Studi telah diisi; nama/NIP Pembahas I & II, tanggal ujian, penyesuaian struktur Polinema bila diminta, serta pencatatan jujur 15 PDF preprint/working paper + 1 dokumen institusional (`88`) saat penyusunan Bab II & Daftar Pustaka masih terbuka | Peneliti & Kampus (`PENDING`) |
+| Kategori | Item | Status | Keterangan |
+| :--- | :--- | :---: | :--- |
+| Arah riset | Pivot ke SER: seleksi segmen audio berbasis ML untuk efisiensi inferensi `Emotion2Vec+ Large` pada CPU terbatas | `DECIDED` (pengguna) | Mengikuti arahan dosen bahwa seleksi harus berbasis ML, bukan manual/heuristik saja. Pengesahan resmi proposal tetap `PENDING`. |
+| Judul kerja | Seleksi Segmen Audio Berbasis Multiple Instance Learning untuk Optimasi Inferensi Emotion2Vec+ Large pada Lingkungan CPU Terbatas | `PROPOSED` | Sementara; belum disahkan pembimbing. |
+| Metode usulan | Lightweight attention-based MIL selector dari fitur akustik ringan + hard top-K -> `Emotion2Vec+ Large` frozen | `PROPOSED` | Belum diuji; perlu validasi transfer ranking dan overhead CPU. |
+| Pembanding | `B0` full utterance, `B1` all chunks, `B2` random top-K, `B3` energy top-K, `B4` clustering (opsional), `B6` ablation-guided regressor (opsional) | `PROPOSED` | Semua baseline `B2-B6` wajib *budget-matched*. |
+| Chunking & Budget | Durasi awal 3 detik; variasi stride/overlap/padding; budget K absolut dan/atau rasio 25%/50%/75%/100% | `PROPOSED` | Bukan asumsi optimal; diuji pada RQ3. |
+| Dataset | IEMOCAP (kandidat utama); Emo-DB & CREMA-D (eksternal/alternatif); IndoWaveSentiment / E-SERAVD (opsional) | `PENDING` | Akses, lisensi, label, speaker ID, dan distribusi durasi belum diverifikasi. |
+| Audit checkpoint | Dokumentasi resmi `Emotion2Vec+ Large` (versi, lisensi, parameter, sample rate, output embedding vs logits, dukungan CPU) | `PENDING` | Wajib selesai sebelum mengunci preprocessing dan classifier/aggregation. |
+| Lingkungan benchmark | Target deployment `2 vCPU / 4 GB RAM`; training terpisah pada GPU/Colab bila tersedia | `PROPOSED` | Konfigurasi CPU, thread, dtype, warm-up, dan pengulangan belum dikunci. |
+| Statistik & non-inferiority | Macro F1, UAR, p50/p95 latency, RTF, peak RAM, segment reduction rate; uji berpasangan menghormati klaster | `PROPOSED` / `PENDING` | Metode inferensi final dan margin non-inferiority (jika dipakai) ditetapkan sebelum melihat *test set*. |
+| Administrasi proposal | Pembahas I, Pembahas II, tanggal seminar, jadwal penelitian resmi, persetujuan pembimbing | `PENDING` | Belum ditetapkan; tetap berupa placeholder di `latex/proposal/`. |
 
-## 3. Penilaian Kesiapan Bertingkat (Jujur & Terpisah)
+## 3. Backlog Validasi Sebelum Penulisan Proposal Aktif
 
-| Tingkat Kesiapan | Putusan | Alasan & Prasyarat Minimum |
-| :--- | :---: | :--- |
-| **(a) Diskusi dengan pembimbing / penulisan draft Latar Belakang** | **SIAP** | Arah riset, 3 RQ, sintesis 44 PDF lokal terverifikasi (202 kutipan, 0 celah korpus kritis), pembanding terdekat (SDR-Arena, AuPEL, SalesLLM, AI-Salesman), kontra-bukti, dan batasan studi sudah sinkron sepenuhnya. Tidak perlu batch literatur tambahan. |
-| **(b) Penulisan draft Proposal lengkap (dengan placeholder eksplisit)** | **SELESAI (Draf Konsultasi BAB I-IV)** | Seluruh BAB I sampai BAB IV, 6 diagram TikZ, 5 tabel, 43 referensi PDF lokal aktif, kompilasi XeLaTeX `output/proposal/main.pdf`, dan pratinjau web interaktif sudah selesai dengan placeholder jujur untuk produk `P`, model LLM (`DeepSeek` atau `Gemini`), bobot WSM, Pembahas I/II, serta tanggal ujian. |
-| **(c) Proposal resmi untuk diseminarkan/disahkan** | **BELUM SIAP** | Memerlukan: (1) persetujuan dosen pembimbing atas desain eksploratori `N = 5`, 3 RQ, tidak adanya pilot eksternal besar, dan pendekatan analisis deskriptif berpasangan; (2) konfirmasi tertulis mitra Venturo mengenai kesediaan, kompetensi evaluator, COI, dan produk `P`; serta (3) kelengkapan administratif Polinema (nama Pembahas I/II, tanggal ujian, syarat hipotesis kampus). |
-| **(d) Eksekusi eksperimen utama (generasi 35 email & rating)** | **BELUM SIAP** | Memerlukan seluruh syarat (c) plus: (1) spesifikasi produk `P` + `prohibited_claims` & konfigurasi kampanye/ICP/WSM dikunci; (2) 1 model LLM (`DeepSeek` atau `Gemini`) + versi/API/kebijakan data terverifikasi dan terkunci; (3) izin/ToS sumber & *informed consent*/NDA selesai; (4) *dry-run* internal pada 1-2 kasus sintetis/non-utama selesai untuk mengunci rubrik, dimensi sekunder, dan *full* vs *partial overlap* dalam 15-30 menit; serta (5) 5 perusahaan prospek nyata dengan `Co/Ct/B` terverifikasi berhasil dibekukan (*frozen snapshot* + *Datasheet*). |
+Urutan pekerjaan berikutnya (belum dikerjakan pada tahap reset ini):
 
-## 4. Blocker Potensial & Daftar Tindakan Pengguna/Pembimbing
-
-Tidak ada **blocker literatur** yang menghalangi konsultasi pembimbing maupun penyusunan draft proposal (tidak perlu menambah batch literatur baru). Empat potensi **blocker operasional/akademik** yang wajib diklarifikasi seawal mungkin:
-
-1. **Persetujuan pembimbing atas `N = 5` eksploratori & analisis deskriptif utama** (*Keputusan: Dosen Pembimbing + Pengguna*): Bila pembimbing mewajibkan uji signifikansi konfirmatori atau pilot eksternal formal, diperlukan negosiasi ulang antara syarat statistik vs batas waktu mitra 15-30 menit sebelum masuk implementasi.
-2. **Penetapan 1 produk software `P` & pemilik produk** (*Keputusan: Pengguna + Mitra pemilik produk*): Tanpa spesifikasi fitur, manfaat terdukung, dan `prohibited_claims`, konfigurasi `P`, `Ca`, `I`, serta audit klaim `verdict_full` tidak dapat dieksekusi.
-3. **Konfirmasi kesediaan, kompetensi, dan waktu riil evaluator** (*Keputusan: Venturo + Pengguna*): Menentukan apakah ada `>= 2` evaluator kompeten pada `Relevance` dan apakah batas waktu aktual adalah 15 menit atau 30 menit (penentu *full* vs *partial overlap*).
-4. **Ketersediaan 5 prospek nyata lengkap dengan `Co/Ct/B` terverifikasi & pemilihan 1 LLM legal** (*Keputusan: Peneliti pasca-persetujuan produk*): Bila 5 prospek ber-`B` terverifikasi tidak ditemukan secara sah dari sumber legal, peneliti wajib melapor sebagai blocker tanpa mengarang sinyal atau melonggarkan verifikasi.
+1. **Verifikasi literatur pembanding terdekat (`PENDING`)**: Cek metadata, DOI, dan unduh PDF legal untuk 10 kandidat di [literature-leads.md](literature-leads.md) (prioritas utama: Zhao et al. 2026 adaptive pre-selection, Li et al. 2025 MSMF-MIL, emotion2vec 2024, Mao et al. 2019/2020, Lin & Busso 2021, Mustaqeem et al. 2020) serta lakukan pencarian tambahan di luar Consensus (*adaptive pre-selection* sebelum SSL, *budget-aware MIL*, *learned audio pruning*).
+2. **Intake korpus PDF & matriks bukti (`PENDING`)**: Lakukan telaah full-text ke `research/papers/<ID>-<slug>/`, daftarkan di `articles/proposal/article-list.md`, dan isi `research/synthesis/evidence-matrix.md` dengan halaman 1-based dan kutipan verbatim.
+3. **Audit dataset & distribusi durasi (`PENDING`)**: Verifikasi akses dan lisensi IEMOCAP, Emo-DB, CREMA-D (serta kandidat Indonesia bila relevan); hitung distribusi durasi utterance, jumlah candidate chunks per utterance, proporsi bag satu instance, dan kelayakan budget.
+4. **Audit resmi checkpoint `Emotion2Vec+ Large` (`PENDING`)**: Verifikasi checkpoint, lisensi, sample rate, output embedding/logits, kebutuhan memori CPU, dan protokol classifier/aggregation.
+5. **Pilot terkontrol pada subset train/validation (`PENDING`)**: Uji kelayakan baseline (`B0-B3`) dan selector MIL ringan (`B5`) serta ukur *overhead* fitur dan selector pada CPU terbatas sebelum mengunci desain eksperimen dan margin non-inferiority.
+6. **Finalisasi topik dengan dosen pembimbing (`PENDING`)**: Konfirmasi judul, RQ, dataset, baseline, dan jadwal sebelum mengaktifkan `latex/proposal/` untuk penulisan BAB I sampai IV.

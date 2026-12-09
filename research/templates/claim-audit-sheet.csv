@@ -1,1 +1,1 @@
-claim_unit_id,message_id,prospect_id,source_span,decontextualized_claim,claim_type,verdict_full,verdict_prompt,evidence_ref_id,evidence_quote,rationale,annotator_id,adjudicated_verdict_full,adjudicated_verdict_prompt
+claim_unit_id,doc_section,source_span,claim_text,claim_type,evidence_id,pdf_filename,pdf_page,evidence_quote,verification_status,rationale,reviewer_id

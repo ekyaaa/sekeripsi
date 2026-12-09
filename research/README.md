@@ -1,47 +1,53 @@
-# NexLeads Research Workspace (Single Source of Truth)
+# Peta Otoritas & Navigasi Konteks Penelitian (`research/`)
 
-Direktori `research/` adalah sumber kebenaran kanonis untuk keputusan arah penelitian, arsitektur sistem pendukung, desain eksperimen, rencana analisis statistik, sintesis gap, dan pemetaan bukti literatur.
+Direktori ini adalah *Single Source of Truth* (SSOT) berbentuk Markdown untuk seluruh keputusan arah penelitian, rancangan eksperimen, rencana evaluasi dan statistik, pelacakan literatur, dan status validasi skripsi D4 Teknik Informatika Politeknik Negeri Malang.
 
-Prinsip alur data repositori:
+## 1. Rantai Otoritas Satu Arah
 
 ```text
-articles/proposal/*.pdf (bukti ilmiah) + research/*.md (keputusan & rancangan) -> latex/<doc-slug>/*.tex -> web/
+articles/proposal/*.pdf (bukti ilmiah terverifikasi)
+        +
+research/*.md (keputusan & rancangan penelitian)
+        ->
+latex/<doc-slug>/*.tex + references.bib + citations-evidence.json (hanya saat aktif)
+        ->
+web/ (pratinjau web interaktif hasil sinkronisasi deterministik)
 ```
 
-PDF fisik di `articles/proposal/` merupakan sumber bukti ilmiah, sedangkan dokumen Markdown di `research/` merupakan sumber keputusan dan rancangan penelitian. Keduanya tidak saling menggantikan.
+- **PDF lokal (`articles/proposal/`)** adalah satu-satunya sumber bukti ilmiah yang sah untuk sitasi naskah.
+- **Markdown (`research/`)** adalah sumber tunggal untuk keputusan arah riset, arsitektur pipeline, protokol eksperimen, dan status validasi.
+- **LaTeX (`latex/proposal/`)** saat ini berstatus `inactive` (scaffold kosong) dan belum berisi naskah BAB I sampai IV substantif.
+- **Website (`web/`)** adalah lapisan turunan otomatis dan menampilkan *empty state* selama nol dokumen LaTeX aktif.
 
-## Urutan Baca Wajib untuk AI Agent
+## 2. Urutan Baca Kanonis
 
-1. [research-requirements.md](research-requirements.md): otoritas judul kerja, identitas peneliti, keputusan mengikat (`N = 5` eksploratori), ruang lingkup, 3 rumusan masalah, tujuan, ekspektasi kerja, batasan, dan expected outputs.
-2. [business-logic.md](business-logic.md): otoritas alur pipeline pendukung minimum 11 tahap NexLeads, aturan ICP/WSM pra-freeze, artefak penelitian, dan non-goals aplikasi.
-3. [methodology.md](methodology.md): otoritas alur eksperimen, taksonomi 6 blok konteks (`I` criteria-only), matriks kondisi ablation (`E0-E6`), kontrol anti-leakage, sampling 5 prospek & 10 skema data, protokol evaluasi praktisi 15-30 menit, *dry-run* internal, dan audit klaim dua kerangka.
-4. [statistical-analysis.md](statistical-analysis.md): otoritas rencana analisis statistik deskriptif ordinal berpasangan (`N = 5`), kesepakatan antar-penilai kondisional, ringkasan audit klaim, opsi inferensial kondisional, dan batas interpretasi.
-5. [synthesis/research-gap.md](synthesis/research-gap.md): otoritas sintesis tematik 44 full-text, pembanding terdekat, kontra-bukti, dan posisi *research gap* eksploratori.
-6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): otoritas pemetaan keputusan/klaim ke artikel PDF, halaman fisik 1-based, kutipan verbatim, status verifikasi, dan status pemakaian aktif vs kondisional.
-7. [research-status.md](research-status.md): status korpus literatur, status naskah, daftar keputusan `DECIDED`/`PROPOSED`/`PENDING`, kesiapan bertingkat, dan daftar tindakan terbuka.
-8. [../articles/proposal/article-list.md](../articles/proposal/article-list.md): katalog korpus literatur PDF yang dilindungi (ID `01` sampai `91`).
+Baca dokumen dalam urutan berikut agar tidak terjadi tafsir ganda:
 
-## Peta Otoritas File
+1. [research-requirements.md](research-requirements.md): arah pivot, identitas akademik, judul kerja sementara, masalah, rumusan masalah, tujuan, hipotesis kerja, non-goals, dan definisi status.
+2. [system-pipeline.md](system-pipeline.md): alur teknis pipeline SER yang diusulkan, pemisahan training vs inference, kontrol backbone beku, serta peran aplikasi Luna/EVA sebagai motivasi deployment semata.
+3. [methodology.md](methodology.md): kandidat dataset, protokol chunking, formulasi MIL dan pembanding selector, baseline `B0-B6`, variasi budget, kontrol benchmark CPU, protokol split anti-leakage, serta matriks risiko.
+4. [statistical-analysis.md](statistical-analysis.md): metrik kualitas dan efisiensi, unit analisis anti-pseudoreplikasi, perbandingan berpasangan, interval kepercayaan, non-inferiority yang harus ditetapkan di awal, dan pelaporan hasil negatif.
+5. [synthesis/research-gap.md](synthesis/research-gap.md): hipotesis gap sementara, kandidat pembanding terdekat, kontra-bukti yang harus dicari, dan batas klaim.
+6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): matriks bukti verbatim per halaman PDF fisik 1-based (saat ini kosong setelah reset).
+7. [literature-leads.md](literature-leads.md): daftar awal kandidat literatur dari sintesis pengguna (status `PENDING_FULLTEXT`, bukan sumber terverifikasi).
+8. [research-status.md](research-status.md): ringkasan status korpus, keputusan `DECIDED`/`PROPOSED`/`PENDING`, dan backlog validasi sebelum penulisan proposal.
+9. [search-log.md](search-log.md) dan [change-log.md](change-log.md): catatan provenance pencarian dan log perubahan substansial.
 
-| File | Otoritas Kanonis | Catatan |
-| :--- | :--- | :--- |
-| [research-requirements.md](research-requirements.md) | Judul, scope, 3 RQ, tujuan, ekspektasi, batasan | Satu-satunya definisi kanonis judul dan scope |
-| [business-logic.md](business-logic.md) | Pipeline pendukung minimum 11 tahap & non-goals | Bukan objek evaluasi SaaS end-to-end |
-| [methodology.md](methodology.md) | Taksonomi, E0-E6, dataset N=5, evaluasi 15-30 mnt, audit klaim | Menautkan analisis ke `statistical-analysis.md` |
-| [statistical-analysis.md](statistical-analysis.md) | Deskriptif ordinal berpasangan N=5, agreement, opsi kondisional | Menautkan desain ke `methodology.md` |
-| [synthesis/research-gap.md](synthesis/research-gap.md) | Sintesis 44 full-text, gap sempit, & pembanding terdekat | Berbasis 44 PDF lokal terverifikasi |
-| [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md) | Pemetaan klaim ke PDF fisik, halaman, dan kutipan | 202 baris `VERIFIED`, 0 `PENDING` |
-| [papers/](papers/) | Catatan telaah full-text per artikel korpus | 44 folder terverifikasi; templat di [papers/_template/](papers/_template/) |
-| [templates/](templates/) | Templat kosong *Datasheet*, form CSV rating, & lembar audit klaim | Kosong (tanpa data eksperimen fiktif) |
-| [research-status.md](research-status.md) | Status progres, kesiapan bertingkat, & item terbuka | Sumber daftar item `DECIDED`/`PROPOSED`/`PENDING` |
-| [search-log.md](search-log.md) | Catatan provenance korpus, screening, & audit aktual | Tidak mencatat pencarian yang belum dilakukan |
-| [change-log.md](change-log.md) | Riwayat migrasi dan perubahan substansial | Ringkas, tanpa duplikasi konteks lama |
+## 3. Definisi Label Status
 
-## Konvensi Label Status
+Pisahkan secara tegas antara status keputusan rancangan dan status bukti ilmiah:
 
-Status keputusan desain harus dibedakan secara tegas dari status bukti ilmiah:
+| Label | Makna |
+| :--- | :--- |
+| `DECIDED` | Keputusan kerja yang ditetapkan pengguna (misalnya arah pivot ke SER), **bukan** bukti pengesahan dosen pembimbing, penguji, atau institusi. |
+| `PROPOSED` | Usulan rancangan awal (judul kerja, arsitektur selector, dataset, baseline, metrik, budget, RQ, hipotesis) yang belum diuji dan belum disahkan pembimbing. |
+| `PENDING` | Item yang belum tersedia, belum diaudit, atau belum dikonfirmasi (akses dataset, audit checkpoint, pembahas, jadwal resmi, verifikasi full-text paper). |
+| `VERIFIED` | Khusus bukti ilmiah yang dibaca langsung dari PDF fisik di `articles/proposal/` dengan nomor halaman fisik 1-based dan kutipan verbatim yang tervalidasi. |
 
-- `DECIDED`: arah atau pilihan utama yang sudah ditetapkan pengguna saat ini (bukan klaim persetujuan administratif dosen).
-- `PROPOSED`: rancangan kerja metodologis/teknis yang masih perlu ditinjau, diuji lewat pilot, atau disetujui.
-- `VERIFIED`: bukti artikel yang telah diperiksa langsung pada berkas PDF fisik lokal di `articles/proposal/` beserta halaman fisik 1-based dan kutipan verbatim.
-- `PENDING`: aspek yang belum ditentukan, belum disepakati dengan mitra/pembimbing, atau belum ditelaah full-text.
+## 4. Aturan Kerja Riset
+
+- Dilarang menyitasi atau mengklaim temuan dari artikel yang belum memiliki PDF fisik di `articles/proposal/`.
+- Dilarang memperlakukan ringkasan Consensus atau daftar [literature-leads.md](literature-leads.md) sebagai bukti primer.
+- Dilarang mengklaim kebaruan (*novelty*) sudah terbukti sebelum penelusuran full-text dan perbandingan dengan studi terdekat selesai.
+- Dilarang mengarang angka performa, parameter checkpoint, distribusi durasi dataset, atau hasil eksperimen.
+- Setiap templat kosong eksperimen disimpan di [templates/](templates/), dan templat catatan telaah paper disimpan di [papers/_template/](papers/_template/).

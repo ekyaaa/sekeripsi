@@ -11,7 +11,7 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
   "status": "active",
   "academicStatus": "draft-template",
   "academicStatusLabel": "Draf Template Kosong (Belum Disahkan)",
-  "title": "Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model",
+  "title": "Seleksi Segmen Audio Berbasis Multiple Instance Learning untuk Optimasi Inferensi Emotion2Vec+ Large pada Lingkungan CPU Terbatas",
   "shortTitle": "Proposal Skripsi",
   "type": "proposal",
   "layoutPreset": "polinema-penelitian-proposal",
@@ -40,9 +40,9 @@ Every manuscript folder inside `latex/<doc-slug>/` that participates in the webs
 
 ```json
 {
-  "ev-min-01": {
-    "citekey": "Min2023FActScore",
-    "pdf": "43 - Min (2023) - FActScore Fine-grained Atomic Evaluation of Factual Precision in.pdf",
+  "ev-author-01": {
+    "citekey": "Author2025Example",
+    "pdf": "01 - Author (2025) - Example Speech Emotion Paper.pdf",
     "page": 1,
     "quote": "Exact verbatim excerpt from physical PDF page 1 supporting the claim.",
     "section": "Introduction"

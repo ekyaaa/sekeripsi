@@ -1,116 +1,96 @@
 # Research Requirements
 
-Dokumen ini adalah satu-satunya otoritas kanonis untuk judul kerja, identitas peneliti, keputusan pengguna yang mengikat, ruang lingkup, rumusan masalah, tujuan, variabel, unit pengamatan, keluaran yang diharapkan, dan batas klaim penelitian. Seluruh dokumen lain di `research/` wajib merujuk otoritas ini tanpa membuat definisi tandingan.
+Dokumen ini adalah otoritas kanonis tunggal untuk arah penelitian, identitas peneliti, judul kerja sementara, rumusan masalah, tujuan, hipotesis kerja, ruang lingkup, non-goals, dan batas klaim. Seluruh dokumen lain di `research/` merujuk dokumen ini tanpa membuat definisi tandingan.
 
-## 1. Judul Penelitian (`DECIDED` oleh pengguna; persetujuan pembimbing `PENDING`)
+## 1. Arah Penelitian dan Judul Kerja
 
-**Judul Bahasa Indonesia (kanonis saat ini):**
+- **Arah pivot penelitian (`DECIDED` oleh pengguna, 2026-12-09)**: Penelitian beralih ke bidang *Speech Emotion Recognition* (SER) dengan fokus utama seleksi segmen audio berbasis *machine learning* (bukan hanya pemilihan manual atau aturan heuristik, sesuai arahan dosen) untuk mengurangi beban inferensi backbone besar `Emotion2Vec+ Large` pada lingkungan CPU terbatas. Kesulitan memperoleh data penelitian pada topik sebelumnya menjadi alasan pivot.
+- **Status judul dan seluruh spesifikasi teknis**: `PROPOSED` / `PENDING` persetujuan dosen pembimbing dan validasi empiris awal. Tidak ada klaim bahwa kebaruan (*novelty*) telah terbukti.
 
-> Analisis Kontribusi Informasi Kontekstual terhadap Kualitas Pesan Penawaran B2B Menggunakan Context Ablation pada Large Language Model
+**Judul Kerja Bahasa Indonesia (`PROPOSED`):**
 
-**Judul Bahasa Inggris (padanan kerja):**
+> Seleksi Segmen Audio Berbasis Multiple Instance Learning untuk Optimasi Inferensi Emotion2Vec+ Large pada Lingkungan CPU Terbatas
 
-> Analyzing the Contribution of Contextual Information to B2B Sales Outreach Message Quality through Context Ablation in Large Language Models
+**Judul Kerja Bahasa Inggris (`PROPOSED`):**
 
-> Catatan status: Judul ini dipertahankan sebagai arah kerja aktif (`DECIDED` oleh pengguna), bukan klaim bahwa judul, ukuran sampel, atau rancangan telah memperoleh persetujuan administratif final dari dosen pembimbing atau penguji (`PENDING`).
+> Multiple Instance Learning-Based Audio Segment Selection for Efficient Emotion2Vec+ Large Inference in CPU-Constrained Environments
 
 ## 2. Identitas Peneliti dan Institusi
 
+Identitas akademik berikut dipertahankan dari profil mahasiswa:
+
 - Nama: Ekya Muhammad Hasfi Fadlilurrahman
 - NIM: 2341720111
-- Program Studi: Sarjana Terapan Teknik Informatika
-- Jurusan: Teknologi Informasi
+- Program Studi: Sarjana Terapan Teknik Informatika (`PROGRAM STUDI TEKNIK INFORMATIKA`)
+- Jurusan: Teknologi Informasi (`JURUSAN TEKNOLOGI INFORMASI`)
 - Institusi: Politeknik Negeri Malang
 - Tahun Rencana: 2026
 - Pembimbing Utama: Candra Bella Vista, S.Kom., MT. (NIP. 199412172019032020)
 - Ketua Jurusan Teknologi Informasi: Mungki Astiningrum, S.T., M.Kom. (NIP. 197710302005012001)
 - Ketua Program Studi Teknik Informatika: Dr. Ely Setyo Astuti, ST., MT. (NIP. 197605152009122001)
 
-Data Pembahas I, Pembahas II, tanggal seminar proposal, dan persetujuan formal mitra belum ditetapkan (`PENDING`) dan tidak boleh diasumsikan.
+Nama Pembahas I, Pembahas II, tanggal seminar proposal, dan jadwal penelitian resmi berstatus `PENDING` dan dibiarkan sebagai placeholder hingga ditetapkan.
 
-## 3. Keputusan Pengguna yang Mengikat Rancangan Kerja (`2026-12-03`)
+## 3. Latar Masalah dan Kontribusi Kandidat (`PROPOSED`)
 
-Tabel berikut merangkum ketetapan terbaru pengguna untuk menjaga penelitian tetap **berskala kecil, proporsional, dan *feasible* bagi skripsi D4** (menggantikan rancangan awal 20-30 perusahaan dan eksperimen konfirmatori skala besar):
+### 3.1 Masalah yang Diteliti
+Rekaman audio *utterance* yang lebih panjang dapat mengandung distribusi informasi emosi yang tidak merata sepanjang durasi. Memproses seluruh segmen audio menggunakan backbone *self-supervised learning* (SSL) berukuran besar seperti `Emotion2Vec+ Large` berpotensi membebani sumber daya komputasi, terutama pada lingkungan CPU terbatas.
 
-| Aspek | Ketetapan Kerja | Status |
+Penelitian ini menguji secara empiris apakah mekanisme seleksi segmen yang dipelajari dari data (*learned segment selection*) menggunakan fitur akustik ringan sebelum pemanggilan backbone dapat mempertahankan kualitas klasifikasi emosi sekaligus mengurangi biaya komputasi inferensi aktual. Rancangan ini **tidak** mengasumsikan sejak awal bahwa seleksi pasti meningkatkan akurasi, bahwa sebagian besar segmen tidak penting, atau bahwa durasi chunk 3 detik merupakan konfigurasi optimal.
+
+### 3.2 Kandidat Kontribusi (`PROPOSED`, belum terverifikasi sebagai gap final)
+Integrasi selector ringan berbasis *weak supervision* (*attention-based Multiple Instance Learning*) sebelum backbone `Emotion2Vec+ Large` yang dibekukan, disertai evaluasi terkontrol atas *trade-off* kualitas SER, biaya komputasi selector, dan pengurangan panggilan serta volume input backbone pada kondisi CPU terkontrol. Status kandidat kontribusi ini masih hipotesis awal yang wajib diuji melalui telaah full-text terhadap pembanding terdekat (lihat [synthesis/research-gap.md](synthesis/research-gap.md) dan [literature-leads.md](literature-leads.md)).
+
+## 4. Draft Rumusan Masalah (`PROPOSED`)
+
+1. **RQ1**: Bagaimana kinerja kualitas SER dari selector *Multiple Instance Learning* (MIL) ringan dibanding pemrosesan seluruh audio atau seluruh chunk serta seleksi non-learned pada budget yang sebanding?
+2. **RQ2**: Sejauh mana selector memengaruhi *latency*, *Real-Time Factor* (RTF), *peak RAM*, dan jumlah chunk yang diproses `Emotion2Vec+ Large` pada CPU terbatas setelah *overhead* selector diperhitungkan?
+3. **RQ3**: Bagaimana variasi budget dan karakteristik *candidate chunk* memengaruhi *trade-off* kualitas SER dan efisiensi komputasi?
+
+## 5. Draft Tujuan Penelitian (`PROPOSED`, berpasangan 1-ke-1 dengan RQ)
+
+1. **T1 (menjawab RQ1)**: Mengevaluasi kinerja kualitas klasifikasi emosi (`Macro F1`, `UAR`, dan metrik pelengkap per kelas) dari selector MIL ringan dibandingkan pemrosesan utuh atau seluruh chunk (`B0`/`B1`) serta baseline seleksi non-learned dan pembanding learned lain pada budget setara.
+2. **T2 (menjawab RQ2)**: Mengukur dampak seleksi segmen terhadap *end-to-end latency* (`p50`/`p95`), RTF, *peak RSS/RAM*, utilisasi CPU, *throughput*, dan pengurangan beban pemrosesan `Emotion2Vec+ Large` pada lingkungan CPU terkontrol dengan menghitung *overhead* setiap tahap secara terpisah.
+3. **T3 (menjawab RQ3)**: Menganalisis sensitivitas *trade-off* kualitas SER dan efisiensi komputasi terhadap variasi budget seleksi dan parameter pembentukan *candidate chunk* (seperti durasi, *stride*, dan *overlap*).
+
+## 6. Hipotesis Kerja Awal (`PROPOSED`, belum diuji)
+
+Ketiga hipotesis berikut bersifat tentatif dan belum diuji pada data eksperimen:
+
+- **H1**: Selector segmen berbasis *machine learning* (MIL ringan) dapat mengurangi volume pemrosesan backbone `Emotion2Vec+ Large` dengan degradasi kualitas klasifikasi emosi yang masih berada dalam batas yang dapat diterima.
+- **H2**: Pada budget seleksi yang identik, seleksi segmen yang dipelajari dari data dapat mengungguli seleksi acak (`B2`) dan seleksi berbasis aturan energi (`B3`).
+- **H3**: Variasi budget seleksi dan karakteristik *candidate chunk* menghasilkan kurva *trade-off* antara kualitas SER dan efisiensi komputasi yang bergantung pada budget dan karakteristik durasi utterance.
+
+> Catatan disiplin metodologis: Apabila pendekatan *non-inferiority* digunakan untuk mendefinisikan batas degradasi yang dapat diterima pada H1, margin degradasi wajib ditetapkan dan dijustifikasi secara ilmiah sebelum melihat *test set*. Tidak boleh menetapkan angka margin secara arbitrer tanpa dasar.
+
+## 7. Ruang Lingkup dan Non-Goals
+
+### 7.1 Ruang Lingkup Awal (`PROPOSED`)
+- Evaluasi SER *offline* pada tingkat *utterance* (*utterance-level*) menggunakan label emosi akustik sesuai korpus benchmark yang dipilih dan diverifikasi.
+- Pemodelan selector ringan menggunakan fitur akustik ringan sebelum pemanggilan backbone `Emotion2Vec+ Large` yang dibekukan (*frozen*).
+- Pengujian efisiensi inferensi pada lingkungan CPU terbatas terkontrol (target benchmark awal yang diusulkan: `2 vCPU / 4 GB RAM`, `PROPOSED`), dengan pemisahan ketat antara biaya training (dapat menggunakan GPU/Colab bila tersedia) dan biaya deployment CPU.
+
+### 7.2 Non-Goals dan Batas Klaim
+Hal-hal berikut berada di luar ruang lingkup utama dan dilarang diklaim sebagai hasil penelitian:
+
+1. **Bukan diagnosis psikologis atau medis**: Sistem hanya melakukan klasifikasi label emosi akustik sesuai definisi korpus dataset yang digunakan.
+2. **Bukan studi *real-time causal streaming* pada tahap awal**: Pipeline seleksi top-K atas seluruh utterance bersifat *offline/utterance-level*. Perluasan *causal streaming* bersifat opsional dan memerlukan protokol keputusan tanpa melihat masa depan (*lookahead* dan *latency* end-to-end tersendiri).
+3. **Aplikasi Luna/EVA hanya motivasi deployment**: Luna/EVA bukan objek evaluasi utama penelitian dan penelitian tidak memerlukan data percakapan pengguna. Riwayat benchmark Luna/EVA sebelumnya tidak boleh dimasukkan sebagai hasil skripsi sebelum log dan prosedurnya diverifikasi secara independen.
+4. **Fixed-length chunking bukan kontribusi utama ML**: Pembentukan *candidate chunks* berdurasi tetap hanya mekanisme pembangkit kandidat; model belajar memilih subset kandidat, bukan belajar batas segmentasi temporal kontinu secara otomatis.
+5. **Tidak mewajibkan korpus bahasa Indonesia sejak awal**: Korpus Indonesia (seperti IndoWaveSentiment atau E-SERAVD) hanya kandidat tambahan jika akses, lisensi, jenis label (emosi vs sentimen), variasi durasi, ID penutur, dan kecukupan data telah diverifikasi.
+6. **Tidak mengasumsikan bobot attention sebagai bukti kausal**: Skor attention pada MIL adalah mekanisme perankingan untuk seleksi, bukan *ground truth* relevansi emosional maupun bukti kausal.
+
+## 8. Ringkasan Status Keputusan Utama
+
+| Item | Nilai / Arah | Status |
 | :--- | :--- | :---: |
-| **Jenis & orientasi studi** | Eksperimen terkontrol *within-prospect* berorientasi **eksploratori** dengan manipulasi blok konteks `E0-E6` | `DECIDED` (pengguna); persetujuan pembimbing `PENDING` |
-| **Jumlah prospek utama** | **Tepat 5 perusahaan prospek independen** (calon pelanggan, bukan 5 mitra dan bukan 35 perusahaan independen) | `DECIDED` (pengguna); persetujuan pembimbing `PENDING` |
-| **Skala korpus email** | 7 kondisi (`E0-E6`), 1 generasi valid per kondisi per prospek = **35 email utama** (`5 x 7`) | `DECIDED` (pengguna) |
-| **Kanal & bahasa komunikasi** | **Email berbahasa Indonesia**; tidak menguji WhatsApp | `DECIDED` (pengguna) |
-| **Produk kasus tetap** | **1 produk software** sebagai kasus tetap (`P`); spesifikasi, pemilik produk, *value proposition*, target pasar, klaim diizinkan/dilarang, dan sumber fakta masih kosong | `DECIDED` (1 produk); spesifikasi produk `PENDING` |
-| **Waktu & tempat rencana** | **Januari hingga April 2026** (4 bulan), di **Jurusan Teknologi Informasi Politeknik Negeri Malang** dan **Venturo (Malang)**, dilaksanakan secara daring dan luring | `DECIDED` (rencana kerja); persetujuan pembimbing `PENDING` |
-| **Mitra / verifikator** | **Venturo** (software house Malang); calon software house kedua tidak jadi disertakan dan tidak disebutkan pada proposal saat ini | `DECIDED` (pengguna); persetujuan formal `PENDING` |
-| **Kandidat evaluator** | Target **1-2 orang** praktisi dari Venturo (Sales dan kemungkinan HR); peran final HR, partisipasi, pengalaman, dan kompetensi per dimensi belum dikonfirmasi (bila hanya 1 evaluator kompeten pada `Relevance`, dilaporkan jujur sebagai penilaian satu praktisi) | `PROPOSED` / `PENDING` |
-| **Batas beban waktu mitra** | **Maksimal 15-30 menit per verifikator** (termasuk orientasi, membaca profil, latihan singkat, dan penilaian) tanpa kewajiban sesi tambahan | `DECIDED` (pengguna) |
-| **Model LLM utama** | **Tepat 1 LLM** untuk eksperimen utama; kandidat **DeepSeek** atau **Gemini** (belum dipilih; versi aktual, API/akses legal, biaya, kebijakan data, output schema, dan parameter belum diverifikasi) | `DECIDED` (1 LLM); pemilihan & verifikasi `PENDING` |
-| **Peran implementasi NexLeads** | Pipeline fungsional minimum untuk menyusun dataset terbekukan dan menghasilkan 35 email terkontrol; **bukan** produk SaaS siap produksi dan **bukan** objek evaluasi aplikasi *end-to-end* | `DECIDED` (pengguna) |
-| **Pretest / kalibrasi** | **Tanpa pilot eksternal besar** yang membebani mitra; menggunakan *dry-run* internal (1-2 kasus sintetis/non-utama) dan latihan ringkas dalam batas waktu 15-30 menit | `DECIDED` (pengguna); syarat pembimbing `PENDING` |
-| **Pengiriman & metrik bisnis** | **Tidak mengirim pesan sungguhan**; tidak mengukur *open rate*, *reply rate*, *conversion rate*, atau pendapatan | `DECIDED` (pengguna) |
-
-> Pemisahan peran wajib: (1) **Perusahaan prospek (`N = 5`)** adalah objek calon pelanggan yang berbeda dari kedua organisasi penyedia evaluator; (2) **Mitra pemilik produk `P`** dipisahkan secara konseptual dari peran **evaluator/verifikator**; (3) Evaluator lintas organisasi menerima brief produk `P` yang identik dan hanya menilai dimensi sesuai kompetensinya; (4) Konfirmasi *conflict of interest* (COI), izin akses data, dan kerahasiaan wajib diselesaikan sebelum pengumpulan data (`PENDING`).
-
-## 4. Rumusan Masalah (`PROPOSED`, untuk ditinjau pembimbing)
-
-Tiga rumusan masalah (RQ) selaras langsung dengan judul dan cakupan eksploratori `N = 5`:
-
-1. **RQ1**: Bagaimana pola perbedaan kualitas email penawaran B2B pada tujuh konfigurasi informasi kontekstual untuk lima prospek yang diteliti?
-2. **RQ2**: Bagaimana perubahan kualitas email ketika masing-masing blok konteks dihilangkan dari konfigurasi penuh pada kasus prospek yang sama?
-3. **RQ3**: Bagaimana pola *factual support* dan *context faithfulness* klaim pada email yang dihasilkan di setiap kondisi?
-
-> Rekomendasi pemanfaatan informasi kontekstual merupakan **sintesis empiris dari hasil RQ1-RQ3**, bukan rumusan masalah keempat (`RQ4` dihapus dari tabel analisis aktif).
-
-## 5. Tujuan Penelitian (`PROPOSED`, berpasangan 1-ke-1 dengan RQ)
-
-1. **T1 (menjawab RQ1)**: Menganalisis pola perbedaan kualitas email penawaran B2B lintas tujuh konfigurasi informasi kontekstual (`E0` sampai `E6`) pada lima kasus prospek secara terkontrol.
-2. **T2 (menjawab RQ2)**: Menganalisis perubahan kualitas email ketika masing-masing dari lima blok konteks (`Campaign`, `Company`, `Contact`, `ICP`, dan `Buying signals`) dihilangkan satu per satu dari konfigurasi penuh (`E1`) pada prospek yang sama.
-3. **T3 (menjawab RQ3)**: Menganalisis pola dukungan faktual (*factual support* terhadap referensi penuh) dan kesetiaan terhadap konteks prompt (*context faithfulness*) pada klaim email yang dihasilkan di setiap kondisi, untuk merumuskan rekomendasi pemanfaatan konteks berbasis bukti secara proporsional.
-
-## 6. Ekspektasi Eksploratori / Hipotesis Kerja (`PROPOSED`; syarat format kampus `PENDING` pembimbing)
-
-Karena penelitian ini berorientasi **eksploratori dengan `N = 5` kasus independen**, penelitian ini **tidak** menjanjikan pengujian hipotesis konfirmatori berskala populasi maupun kesimpulan signifikansi statistik. Apabila format proposal kampus mewajibkan pencantuman hipotesis kerja (`PENDING` konfirmasi pembimbing), rumusan yang digunakan adalah **ekspektasi eksploratori dua arah** yang tidak mengasumsikan konfigurasi penuh (`E1`) selalu unggul:
-
-- **Ekspektasi 1 (terkait RQ1)**: Konfigurasi informasi kontekstual (`E0-E6`) berpotensi menghasilkan pola distribusi rating kualitas email yang berbeda lintas kondisi, namun penambahan konteks tidak diasumsikan otomatis meningkatkan seluruh dimensi kualitas (mengacu kontra-bukti distraksi/kekakuan bahasa di [synthesis/research-gap.md](synthesis/research-gap.md)).
-- **Ekspektasi 2 (terkait RQ2)**: Penghilangan masing-masing blok konteks (`Ca`, `Co`, `Ct`, `I`, `B`) dari konfigurasi penuh (`E1`) dapat menimbulkan perubahan arah kualitas (*win/tie/loss* berpasangan *within-prospect*) yang berbeda antar blok maupun antar prospek, baik berupa penurunan, tidak berubah, maupun peningkatan pada dimensi tertentu.
-- **Ekspektasi 3 (terkait RQ3)**: Penghilangan blok konteks tertentu dapat mengubah pola *factual support* terhadap referensi penuh, *context faithfulness* terhadap prompt aktual, *zero-claim rate*, serta kemunculan *extrinsic factual match* dari pengetahuan parametrik LLM.
-
-## 7. Variabel, Unit Pengamatan, dan Kontrol Eksperimen (`PROPOSED`)
-
-- **Variabel bebas**: `context_configuration`, satu faktor kategorikal dengan tujuh tingkat (`E0` sampai `E6`) yang mengablasi lima blok konteks (`Ca, Co, Ct, I, B`) satu per satu dari konfigurasi penuh (`E1`) dengan `P` tetap; **bukan** desain *full factorial* (`2^5 = 32`).
-- **Outcome utama**: `Relevance` pada skala ordinal 1-5 (`PROPOSED`, dinilai evaluator praktisi yang kompeten).
-- **Outcome sekunder kualitas pesan (ringan/opsional sesuai kompetensi dan hasil *dry-run* dalam batas 15-30 menit)**: `Personalization`, `Product-customer alignment`, dan `General message quality` (skala ordinal 1-5). Tidak ada dimensi yang dihapus tanpa pencatatan perubahan konstruk; penentuan dimensi sekunder yang benar-benar ditanyakan dikunci sebelum rating utama berdasarkan *dry-run* (lihat [methodology.md](methodology.md) Bagian 7).
-- **Outcome sekunder audit klaim (dijalankan terpisah oleh peneliti, tidak dibebankan ke mitra)**: `Factual support` (`verdict_full`) dan `Context faithfulness` (`verdict_prompt`) per klaim atomik beserta `ZeroClaimRate` dan *extrinsic factual match* (lihat [methodology.md](methodology.md) Bagian 8).
-- **Hierarki unit pengamatan (anti-pseudoreplikasi)**:
-  1. **Unit kasus independen**: perusahaan prospek (`N = 5`).
-  2. **Unit output**: email penawaran utuh (`35` email utama).
-  3. **Unit observasi**: rating ordinal evaluator atau unit klaim atomik verifiabel.
-  - Pengukuran berulang *within-prospect* (`7` kondisi), penilaian beberapa evaluator atas email yang sama, maupun banyak klaim dalam satu email **tidak** menambah jumlah sampel perusahaan independen (`N` tetap `5`).
-- **Kontrol eksperimen utama**: satu produk `P`, satu kampanye `Ca`, satu kanal (email), satu versi LLM terpin, satu templat prompt berurutan blok tetap, bahasa/struktur/batas panjang/parameter decoding konsisten, tepat satu kontak profesional per perusahaan, dataset prospek dibekukan (*frozen snapshot*), serta setiap panggilan generasi dijalankan independen (*stateless*) tanpa riwayat percakapan maupun *live web retrieval*.
-
-## 8. Batasan Ruang Lingkup & Batas Klaim (`DECIDED` / `PROPOSED`)
-
-Hal-hal berikut berada **di luar ruang lingkup** dan **dilarang** diklaim sebagai hasil penelitian:
-
-1. **Bukan uji konversi lapangan**: Tidak mengirim email sungguhan dan tidak mengukur *open rate*, *reply rate*, jadwal rapat, *conversion rate*, *lead quality* pasar, atau pendapatan. Kualitas yang diukur adalah kualitas yang dipersepsikan evaluator praktisi pada skenario *offline*.
-2. **Bukan evaluasi SaaS atau studi komparasi multi-LLM**: NexLeads hanya sistem pendukung pembuatan dataset dan email terkontrol; penelitian tidak menguji kelayakan aplikasi komersial *end-to-end*, akurasi *lead discovery* pada pasar luas, maupun superioritas satu penyedia LLM dibanding LLM lain.
-3. **Tidak menguji WhatsApp, banyak produk, atau *full factorial***: Kanal WhatsApp, multi-produk, efek produk `P` secara terpisah, serta interaksi kombinasi penuh (`2^5`) berada di luar desain.
-4. **Batas generalisasi spesifik kasus**: Seluruh temuan berlaku spesifik untuk **5 kasus prospek terpilih, 1 produk software dan 1 kampanye, 1 versi LLM, 1 templat prompt, serta panel evaluator yang berpartisipasi**. Penelitian tidak mengklaim generalisasi populasi B2B, efek kausal pada perilaku pembeli nyata, atau novelty universal.
-5. **Disiplin penafsiran selisih kecil**: Perbedaan yang kecil, seri (*tie*), atau tidak signifikan **tidak** boleh ditafsirkan sebagai bukti bahwa suatu blok konteks tidak berguna atau bahwa dua konfigurasi setara (*no effect / equivalence / Minimum Effective Context* berada di luar klaim desain ini).
-
-## 9. Keluaran Penelitian yang Ditargetkan (`PROPOSED`)
-
-1. Konfigurasi produk/kampanye/ICP terversi (`product_config`, `campaign_config`) dan daftar kandidat prospek beserta log seleksi.
-2. *Frozen prospect snapshot* (`5` prospek terverifikasi dengan bukti sumber) beserta dokumen *Dataset Datasheet* 7 dimensi (adaptasi ID `86`).
-3. Korpus `35` prompt, `35` email mentah hasil generasi LLM (`E0-E6`), dan log generasi lengkap (`generation_runs`).
-4. Dataset rating *condition-blinded* dari praktisi (`human_ratings`) beserta ringkasan kesepakatan deskriptif pada subset tumpang tindih.
-5. Dataset audit klaim atomik dua kerangka (`claim_annotations`) beserta ringkasan *factual support*, *context faithfulness*, `ZeroClaimRate`, dan *extrinsic factual match*.
-6. Tabel, heatmap `5 x 7`, matriks arah berpasangan, dan rekomendasi pemanfaatan informasi kontekstual berbasis bukti eksploratori yang dapat direproduksi dari data CSV.
-
-## 10. Tautan Kanonis Terkait
-
-- Pipeline pendukung minimum NexLeads: [business-logic.md](business-logic.md)
-- Taksonomi, desain `E0-E6`, sampling, protokol evaluasi 15-30 menit, dan audit klaim: [methodology.md](methodology.md)
-- Rencana analisis statistik deskriptif berpasangan `N = 5` & opsi kondisional: [statistical-analysis.md](statistical-analysis.md)
-- Sintesis 44 artikel & *research gap*: [synthesis/research-gap.md](synthesis/research-gap.md)
-- Matriks bukti verbatim 202 kutipan: [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md)
-- Status progres, item `DECIDED`/`PROPOSED`/`PENDING`, dan kesiapan: [research-status.md](research-status.md)
+| Arah pivot ke SER & seleksi segmen berbasis ML | Ya (arahan dosen: seleksi berbasis ML, bukan manual/heuristik semata) | `DECIDED` (pengguna) |
+| Judul kerja ID & EN | Seleksi Segmen Audio Berbasis MIL untuk Optimasi Inferensi Emotion2Vec+ Large pada CPU Terbatas | `PROPOSED` |
+| Backbone target | `Emotion2Vec+ Large` (frozen; detail checkpoint, lisensi, dimensi, CPU support perlu audit resmi) | `PROPOSED` / `PENDING` audit |
+| Model selector utama | Lightweight attention-based MIL selector dari fitur akustik ringan | `PROPOSED` |
+| Pembanding learned selector | Ablation-guided regressor (RF/XGBoost/MLP, target LOO dari teacher frozen pada train split) | `PROPOSED` (opsional jika feasible) |
+| Durasi chunk awal | 3 detik sebagai *starting point* untuk diuji bersama parameter *stride/overlap/padding* | `PROPOSED` |
+| Dataset utama & alternatif | IEMOCAP (kandidat utama); Emo-DB, CREMA-D (alternatif/eksternal); korpus Indonesia (opsional) | `PENDING` verifikasi akses & distribusi |
+| Target benchmark CPU | 2 vCPU / 4 GB RAM terkontrol | `PROPOSED` |
+| RQ1-RQ3, tujuan T1-T3, hipotesis H1-H3 | Draf awal pada dokumen ini | `PROPOSED` |
+| Persetujuan pembimbing, penguji, & jadwal resmi | Belum disahkan | `PENDING` |
