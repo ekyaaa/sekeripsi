@@ -2,6 +2,16 @@
 
 Dokumen ini mencatat perubahan substansial tingkat `Moderate` dan `Major` pada arah riset, metodologi, korpus literatur, dan artefak penelitian.
 
+## 2026-12-09 - `[MODERATE]` Phase 2: Akuisisi PDF Legal, Deduplikasi Leads, & Audit Checkpoint Awal
+
+- **Klasifikasi**: `Moderate` (pengisian korpus PDF fisik yang lolos hak redistribusi, deduplikasi master lead catalog, pencatatan log pencarian sistematis, serta audit awal dokumentasi resmi `Emotion2Vec+ Large` dan lisensi dataset; tidak mengubah judul, metode, maupun status nonaktif `latex/proposal/`).
+- **Ringkasan perubahan**:
+  - Menggabungkan dan mendeduplikasi 91 input kandidat (10 seed repo, 18 tabel prioritas, 30 bibliografi Consensus High, 12 P2 token pruning, dan 21 kandidat terarah G1–G8/*citation chasing*) menjadi **76 kandidat unik (`L01`–`L76`)** di [literature-leads.md](literature-leads.md), terverifikasi metadata lewat Crossref, OpenAlex, arXiv, dan halaman penerbit.
+  - Mengunduh legal, memvalidasi (`%PDF-`, `pymupdf`, jumlah halaman, *text layer*, SHA-256), dan merapikan total **43 PDF fisik** (`24` Utama, `19` Pendukung; `34` `PUBLIC_CC` + `9` `LOCAL_ONLY` unduhan manual pengguna, termasuk `11/14` P0) ke `articles/proposal/` (`01`–`43`) serta memperbarui [articles/proposal/article-list.md](../articles/proposal/article-list.md); mengkarantina 1 berkas unduhan manual yang salah judul (`Emofilt`, bukan `Emo-DB`) ke luar korpus.
+  - Memisahkan secara ketat `10` kandidat `PENDING_RIGHTS`, `10` kandidat `PENDING_FULLTEXT` (termasuk 3 P0 paywalled tersisa: `L07, L28, L43`), dan `13` kandidat `EXCLUDED` (12 preprint Audio-LLM/Omni-LLM + `L20` SLAM-LLM).
+  - Menambahkan [pdf-acquisition-report.md](pdf-acquisition-report.md) (hash SHA-256, versi, lisensi, status P0, cakupan `G1`–`G8`, serta audit teknis awal `emotion2vec/emotion2vec_plus_large` termasuk risiko kontaminasi *upstream* EmoBox dan audit lisensi dataset) serta menautkannya di [README.md](README.md).
+  - Memperbarui [search-log.md](search-log.md) dan [research-status.md](research-status.md); `references.bib`, `citations-evidence.json`, `evidence-matrix.md`, dan `latex/proposal/` (`inactive`) tetap tidak diisi sebelum Phase 3.
+
 ## 2026-12-09 - `[MAJOR]` Pivot Konteks Penelitian ke Speech Emotion Recognition (SER)
 
 - **Klasifikasi**: `Major` (penggantian topik, masalah riset, korpus literatur, rancangan eksperimen, dan arsitektur evaluasi).

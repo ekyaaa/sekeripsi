@@ -29,9 +29,10 @@ Baca dokumen dalam urutan berikut agar tidak terjadi tafsir ganda:
 4. [statistical-analysis.md](statistical-analysis.md): metrik kualitas dan efisiensi, unit analisis anti-pseudoreplikasi, perbandingan berpasangan, interval kepercayaan, non-inferiority yang harus ditetapkan di awal, dan pelaporan hasil negatif.
 5. [synthesis/research-gap.md](synthesis/research-gap.md): hipotesis gap sementara, kandidat pembanding terdekat, kontra-bukti yang harus dicari, dan batas klaim.
 6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): matriks bukti verbatim per halaman PDF fisik 1-based (saat ini kosong setelah reset).
-7. [literature-leads.md](literature-leads.md): daftar awal kandidat literatur dari sintesis pengguna (status `PENDING_FULLTEXT`, bukan sumber terverifikasi).
-8. [research-status.md](research-status.md): ringkasan status korpus, keputusan `DECIDED`/`PROPOSED`/`PENDING`, dan backlog validasi sebelum penulisan proposal.
-9. [search-log.md](search-log.md) dan [change-log.md](change-log.md): catatan provenance pencarian dan log perubahan substansial.
+7. [literature-leads.md](literature-leads.md): master katalog kandidat literatur terdeduplikasi (`PDF_ACQUIRED`, `PENDING_RIGHTS`, `PENDING_FULLTEXT`, `EXCLUDED`) dan pertanyaan audit Phase 3.
+8. [pdf-acquisition-report.md](pdf-acquisition-report.md): laporan akuisisi PDF legal, SHA-256, versi, lisensi redistribusi, status P0, cakupan `G1`–`G8`, serta audit awal checkpoint `Emotion2Vec+ Large` dan akses dataset.
+9. [research-status.md](research-status.md): ringkasan status korpus, keputusan `DECIDED`/`PROPOSED`/`PENDING`, dan backlog validasi sebelum penulisan proposal.
+10. [search-log.md](search-log.md) dan [change-log.md](change-log.md): catatan provenance pencarian dan log perubahan substansial.
 
 ## 3. Definisi Label Status
 
