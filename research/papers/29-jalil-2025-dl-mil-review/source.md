@@ -1,0 +1,21 @@
+# Source Access & Verification Notes
+
+- **Exact PDF File**: `articles/proposal/29 - Jalil (2025) - Deep Learning in Multiple Instance Learning.pdf`
+- **Access & Integrity Check**:
+  - Header `%PDF-`: terverifikasi
+  - SHA-256 aktual: `4acc295a27d703a8d67a0f90ac92400a566e37f2122729bcada267c335ff9738` (cocok 100% dengan `articles/proposal/article-list.md` dan `research/pdf-acquisition-report.md`)
+  - Jumlah halaman: `41` (terverifikasi 1-based PDF pages `1-41`; 0 halaman kosong)
+- **Text Extraction Quality & Visual Inspection**:
+  - Seluruh teks utama per section terbaca bersih via `PyMuPDF` dan `pdftotext`.
+  - Diagram dan tabel IEEE Access (`Fig. 1` p. 3, `Table 6-8` p. 29, `Fig. 10-11` p. 34) tersimpan sebagai grafis vektor tersemat, sehingga telah diinspeksi secara visual via render PNG halaman terkait.
+- **Map of Physical PDF Pages (1-based)**:
+  - **pp. 1-2**: Abstract & Section I Introduction.
+  - **pp. 2-5**: Section II Preliminaries (II-A definisi formal MIL / Eq. 1 / weak supervision / Standard vs Extended assumption & taxonomy `Fig. 1` p. 3; II-B perbandingan terhadap survei sebelumnya incl. Foulds & Frank [7], Carbonneau [8], Amores [9], Herrera [10], Fatima [11], Waqas [12]).
+  - **pp. 5-7**: Section III Systematic Literature Review Methodology (protokol 173 artikel periode 2016-2024).
+  - **pp. 6-20**: Section IV Deep Learning in MIL (IV-A taksonomi arsitektur: Discriminative [MLP incl. Mao et al. 2019 `[14]`, CNN, RNN], Generative [AE], Hybrid [CNN+RNN incl. audio `[84, 85]`, CNN+Attention 54 studi, ViT+Attention, LSTM+Attention, GNN, LLM/VLM, SSM]; IV-B task classification/regression/RL; IV-C taxonomy `Fig. 4` p. 20).
+  - **pp. 20-26**: Section V Applications (dominasi Medical Imaging/WSI; **V-D Audio Processing pada p. 25**).
+  - **pp. 26-31**: Section VI Resources & Datasets (Table 6-8 pada p. 29; Table 7 mencantumkan `IEMOCAP -> [14]`, `AudioSet -> [24,25,84,140]`, `DCASE2017-Task4 -> [84,140]`).
+  - **pp. 31-35**: Section VII Evolution & Future Challenges (Fig. 7-11 incl. pergeseran Standard vs Extended assumption pada `Fig. 10` p. 34; tren 2016-2024; tantangan adaptasi pooling dan biaya komputasi bag besar / fitur berdimensi tinggi pada pp. 33-34).
+  - **pp. 35-41**: Section VIII Conclusion & Bibliography (179 entri; `[14]` terverifikasi sebagai S. Mao, P. C. Ching, and T. Lee, Interspeech 2019).
+- **Important Editorial Notes**:
+  - Pada pp. 25-26 teks sumber terdapat placeholder editorial yang belum terisi (`"only X% of MIL-based DL models"`). Catat apa adanya tanpa mengarang angka persentase.

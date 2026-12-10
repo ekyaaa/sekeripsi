@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat perubahan substansial tingkat `Moderate` dan `Major` pada arah riset, metodologi, korpus literatur, dan artefak penelitian.
 
+## 2026-12-10 - `[MODERATE]` Phase 3H: Integrasi Bukti 6 Batch (A-F) & Validasi Independen Konteks Kanonis
+
+- **Klasifikasi**: `Moderate` (penggabungan dan verifikasi independen bukti full-text dari `batch-a` sampai `batch-f` ke `evidence-matrix.md`, penyusunan sintesis sementara `research-gap.md`, pembaruan `research-status.md`, serta laporan integrasi; tidak mengubah judul, metode, baseline final, `methodology.md`, `system-pipeline.md`, `statistical-analysis.md`, `research-requirements.md`, maupun status nonaktif `latex/proposal/`).
+- **Ringkasan perubahan**:
+  - Mengaudit secara independen seluruh `43` PDF fisik di `articles/proposal/` (`34` `PUBLIC_CC` + `9` `LOCAL_ONLY`, `0` SHA-256 drift) serta `38` folder telaah di `research/papers/` (`35` `COMPLETE`, `3` `PARTIAL`, `5` `PENDING` menunggu Batch G: `11, 30, 31, 32, 39`).
+  - Mengintegrasikan `288` baris kandidat bukti dari 6 batch (`batch-a` sampai `batch-f`) ke [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md) dengan verifikasi verbatim independen (`pdftotext` + `normalize_text` dari `verify_citations.py`): **`274` baris `VERIFIED`** (`0` collision Evidence ID / Claim ID, `0` multi-owner ID) dan **`14` baris Batch A diturunkan ke `PENDING`** (13 kutipan parafrase/ejaan pada `01` dan `04`, serta 1 kutipan lintas halaman pada `05`).
+  - Memperbarui [synthesis/research-gap.md](synthesis/research-gap.md) menjadi sintesis gap sementara berbasis Evidence IDs terverifikasi (bukan gap final) dan menyelaraskan [research-status.md](research-status.md) dengan angka aktual, open decisions, serta status audit dataset/checkpoint.
+  - Menambahkan artefak integrasi di `research/batches/integration/`: [completion-report.md](batches/integration/completion-report.md) (verdict: `PARTIAL`), [cross-batch-conflicts.md](batches/integration/cross-batch-conflicts.md), dan [coverage-matrix.md](batches/integration/coverage-matrix.md).
+
 ## 2026-12-09 - `[MODERATE]` Phase 2: Akuisisi PDF Legal, Deduplikasi Leads, & Audit Checkpoint Awal
 
 - **Klasifikasi**: `Moderate` (pengisian korpus PDF fisik yang lolos hak redistribusi, deduplikasi master lead catalog, pencatatan log pencarian sistematis, serta audit awal dokumentasi resmi `Emotion2Vec+ Large` dan lisensi dataset; tidak mengubah judul, metode, maupun status nonaktif `latex/proposal/`).
