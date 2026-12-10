@@ -27,11 +27,11 @@ Baca dokumen dalam urutan berikut agar tidak terjadi tafsir ganda:
 2. [system-pipeline.md](system-pipeline.md): alur teknis pipeline SER yang diusulkan, pemisahan training vs inference, kontrol backbone beku, serta peran aplikasi Luna/EVA sebagai motivasi deployment semata.
 3. [methodology.md](methodology.md): kandidat dataset, protokol chunking, formulasi MIL dan pembanding selector, baseline `B0-B6`, variasi budget, kontrol benchmark CPU, protokol split anti-leakage, serta matriks risiko.
 4. [statistical-analysis.md](statistical-analysis.md): metrik kualitas dan efisiensi, unit analisis anti-pseudoreplikasi, perbandingan berpasangan, interval kepercayaan, non-inferiority yang harus ditetapkan di awal, dan pelaporan hasil negatif.
-5. [synthesis/research-gap.md](synthesis/research-gap.md): hipotesis gap sementara, kandidat pembanding terdekat, kontra-bukti yang harus dicari, dan batas klaim.
-6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): matriks bukti verbatim per halaman PDF fisik 1-based (saat ini kosong setelah reset).
-7. [literature-leads.md](literature-leads.md): master katalog kandidat literatur terdeduplikasi (`PDF_ACQUIRED`, `PENDING_RIGHTS`, `PENDING_FULLTEXT`, `EXCLUDED`) dan pertanyaan audit Phase 3.
-8. [pdf-acquisition-report.md](pdf-acquisition-report.md): laporan akuisisi PDF legal, SHA-256, versi, lisensi redistribusi, status P0, cakupan `G1`–`G8`, serta audit awal checkpoint `Emotion2Vec+ Large` dan akses dataset.
-9. [research-status.md](research-status.md): ringkasan status korpus, keputusan `DECIDED`/`PROPOSED`/`PENDING`, dan backlog validasi sebelum penulisan proposal.
+5. [synthesis/research-gap.md](synthesis/research-gap.md): sintesis gap sementara berbasis bukti lintas batch (bukan gap final sebelum Phase 4), kandidat pembanding terdekat, kontra-bukti, dan batas klaim.
+6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): matriks bukti verbatim per halaman PDF fisik 1-based terintegrasi dari seluruh batch review (A-G) dengan verifikasi dual-engine `pypdf` + `pdftotext`.
+7. [literature-leads.md](literature-leads.md): master katalog kandidat literatur terdeduplikasi (`PDF_ACQUIRED`, `PDF_LOCAL_ONLY`, `PENDING_RIGHTS`, `PENDING_FULLTEXT`, `EXCLUDED`) dan pertanyaan audit.
+8. [pdf-acquisition-report.md](pdf-acquisition-report.md), [corpus-access.json](corpus-access.json), dan [parallel-review-assignment.md](parallel-review-assignment.md): laporan akuisisi PDF legal, SHA-256, manifest hak akses (`PUBLIC_ALLOWED` vs `LOCAL_ONLY`), cakupan `G1`–`G8`, dan kepemilikan review per ID.
+9. [research-status.md](research-status.md) dan [batches/recovery/readiness-report.md](batches/recovery/readiness-report.md): ringkasan status korpus aktual, keputusan `DECIDED`/`PROPOSED`/`PENDING`, verdict kesiapan ilmiah vs publikasi, dan backlog validasi.
 10. [search-log.md](search-log.md) dan [change-log.md](change-log.md): catatan provenance pencarian dan log perubahan substansial.
 
 ## 3. Definisi Label Status

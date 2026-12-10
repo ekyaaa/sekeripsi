@@ -88,7 +88,7 @@ Sangat relevan untuk *G4/G6/G8*: menjadi landasan teori *chunk-level SER*, bukti
 | `ev-lin-05-04` | `CLM-SER-05-04` | 7 | Section 5.1 | "Moreover, forcing data chunks to share the same sentence-level label is implausible, since emotions are not uniformly distributed in a sentence [51]." | `author statement` |
 | `ev-lin-05-05` | `CLM-SER-05-05` | 8 | Section 5.2 | "The results show that we cannot find a general combination of our frameworks which is able to reach the best performance for all different tasks and models (chunk-level feature representation and sentence-level temporal aggregation models)." | `author statement` |
 | `ev-lin-05-06` | `CLM-SER-05-06` | 9 | Section 5.4 | "The first observation is that the performance of the entire model degrades as we increase the duration of the sentences for all three emotional attributes. The result shows unstable performances for sentences of different durations, since zero padding introduces artifacts in the feature vector affecting the temporal model." | `author statement` |
-| `ev-lin-05-07` | `CLM-SER-05-07` | 9 | Section 5.3 | "For arousal and dominance, we observe a flat-shape with small deviations suggesting that the weights of chunks are similar without much variation across sentences." | `author statement` |
+| `ev-lin-05-07` | `CLM-SER-05-07` | 9 | Section 5.3 | "This result suggests that keeping the weights constant for arousal and dominance (i.e., NonAtten model) may be sufficient to obtain similar performance to the GatedVec model." | `author statement` |
 | `ev-lin-05-08` | `CLM-SER-05-08` | 10 | Section 5.5 | "All models are trained and tested under the same single NVIDIA GeForce RTX 2080 Ti GPU environment." | `author statement` |
 | `ev-lin-05-09` | `CLM-SER-05-09` | 10 | Section 5.6 | "The figure shows that the recognition performance decreases as we increase the length of wc to 1.5 secs or 2 secs." | `author statement` |
 | `ev-lin-05-10` | `CLM-SER-05-10` | 11 | Section 5.6 | "Based on the results, we believe that setting the chunk window length wc to 1 sec is a good balance to obtain reliable short-term chunk information and long-term sentence-level aggregation." | `author statement` |
@@ -96,8 +96,8 @@ Sangat relevan untuk *G4/G6/G8*: menjadi landasan teori *chunk-level SER*, bukti
 
 ## Verification Status
 
-`VERIFIED`
+`VERIFIED` (baris `ev-lin-05-07` diperbaiki ke halaman tunggal PDF p. 9 pada recovery `2026-12-10`; 11/11 lolos dual-engine `pypdf` + `pdftotext`)
 
 ## Last Updated
 
-2026-12-09
+2026-12-10

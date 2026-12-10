@@ -1369,6 +1369,32 @@ def clean_stale_outputs(
                 shutil.rmtree(child)
 
 
+def load_access_manifest(manifest_path: Path) -> Tuple[Optional[Dict[str, dict]], Optional[str]]:
+    """Load research/corpus-access.json keyed by exact pdf_filename (fail-closed)."""
+    if not manifest_path.is_file():
+        return None, f"Public packaging gate failed: access manifest missing at {manifest_path}."
+    try:
+        raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return None, f"Public packaging gate failed: invalid JSON in {manifest_path} ({exc})."
+    articles = raw.get("articles") if isinstance(raw, dict) else None
+    if not isinstance(articles, list):
+        return None, f"Public packaging gate failed: 'articles' list missing in {manifest_path}."
+    by_pdf: Dict[str, dict] = {}
+    for item in articles:
+        if isinstance(item, dict) and item.get("pdf_filename"):
+            by_pdf[item["pdf_filename"]] = item
+    return by_pdf, None
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync active latex/<doc-slug>/ manuscripts to structured web preview JSON.")
     parser.add_argument("--repo-root", default=".", help="Path to repository root.")
@@ -1376,6 +1402,16 @@ def main() -> int:
     parser.add_argument("--out-dir", default="web/src/generated", help="Output directory for generated JSON files.")
     parser.add_argument("--public-dir", default="web/public", help="Public directory for PDFs and document assets.")
     parser.add_argument("--no-pdf-copy", action="store_true", help="Skip copying PDFs into public-dir/pdfs.")
+    parser.add_argument(
+        "--public-mode",
+        action="store_true",
+        help="Enable fail-closed public packaging gate: only SHA-256-verified PUBLIC_ALLOWED PDFs from access manifest may enter public-dir/pdfs.",
+    )
+    parser.add_argument(
+        "--access-manifest",
+        default="research/corpus-access.json",
+        help="Relative path to corpus access manifest JSON used in --public-mode.",
+    )
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
@@ -1384,6 +1420,13 @@ def main() -> int:
     out_dir = (repo_root / args.out_dir).resolve()
     public_dir = (repo_root / args.public_dir).resolve()
     pdf_dir = public_dir / "pdfs"
+
+    access_by_pdf: Optional[Dict[str, dict]] = None
+    if args.public_mode:
+        access_by_pdf, manifest_err = load_access_manifest((repo_root / args.access_manifest).resolve())
+        if manifest_err:
+            print(f"SYNC ERROR: {manifest_err}", file=sys.stderr)
+            return 1
 
     all_configured = (
         sorted(d for d in latex_root.iterdir() if d.is_dir() and (d / "document.json").exists())
@@ -1432,10 +1475,61 @@ def main() -> int:
                     f"Referenced evidence PDF missing or empty in {args.corpus_dir}: {pdf_name}"
                 )
 
+    # Evaluate public packaging gate (fail-closed for unknown/hash mismatch; exclude LOCAL_ONLY with DOI fallback)
+    copy_pdfs: set = set(all_pdfs)
+    excluded_public_pdfs: Dict[str, dict] = {}
+    if args.public_mode and access_by_pdf is not None:
+        copy_pdfs = set()
+        for pdf_name in sorted(all_pdfs):
+            meta = access_by_pdf.get(pdf_name)
+            if meta is None:
+                all_errors.append(
+                    f"Public packaging gate denied unlisted/unknown PDF (default deny): {pdf_name}"
+                )
+                continue
+            scope = str(meta.get("access_scope", "UNKNOWN")).strip().upper()
+            if scope == "PUBLIC_ALLOWED":
+                src = articles_pdf_dir / pdf_name
+                expected_sha = str(meta.get("sha256", "")).strip().lower()
+                if not expected_sha:
+                    all_errors.append(
+                        f"Public packaging gate denied PUBLIC_ALLOWED PDF missing sha256 in manifest: {pdf_name}"
+                    )
+                    continue
+                if src.is_file() and sha256_file(src).lower() != expected_sha:
+                    all_errors.append(
+                        f"Public packaging gate SHA-256 mismatch for {pdf_name}: manifest={expected_sha}"
+                    )
+                    continue
+                copy_pdfs.add(pdf_name)
+            elif scope == "LOCAL_ONLY":
+                excluded_public_pdfs[pdf_name] = {
+                    "accessScope": "LOCAL_ONLY",
+                    "publicPdfAllowed": False,
+                    "publicFallbackUrl": meta.get("fallback_url") or meta.get("doi_url") or meta.get("source_url"),
+                }
+            else:
+                all_errors.append(
+                    f"Public packaging gate denied PDF with non-allowed/UNKNOWN scope '{scope}': {pdf_name}"
+                )
+
     if all_errors:
         for err in all_errors:
             print(f"SYNC ERROR: {err}", file=sys.stderr)
         return 1
+
+    # Annotate evidence records with public availability / DOI fallback when in --public-mode
+    if args.public_mode:
+        for _slug, payload in pending_payloads:
+            for _ev_id, ev in (payload.get("evidences") or {}).items():
+                if not isinstance(ev, dict):
+                    continue
+                pname = ev.get("pdf")
+                if pname in excluded_public_pdfs:
+                    ev.update(excluded_public_pdfs[pname])
+                elif pname in copy_pdfs:
+                    ev["accessScope"] = "PUBLIC_ALLOWED"
+                    ev["publicPdfAllowed"] = True
 
     for slug, payload in pending_payloads:
         (out_dir / f"{slug}.json").write_text(
@@ -1447,12 +1541,12 @@ def main() -> int:
         json.dumps({"documents": index_items}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    clean_stale_outputs(out_dir, public_dir, active_slugs, all_pdfs)
+    clean_stale_outputs(out_dir, public_dir, active_slugs, copy_pdfs)
 
     copied = 0
-    if not args.no_pdf_copy and all_pdfs:
+    if not args.no_pdf_copy and copy_pdfs:
         pdf_dir.mkdir(parents=True, exist_ok=True)
-        for pdf_name in sorted(all_pdfs):
+        for pdf_name in sorted(copy_pdfs):
             src = articles_pdf_dir / pdf_name
             dst = pdf_dir / pdf_name
             if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
@@ -1460,7 +1554,8 @@ def main() -> int:
                 copied += 1
 
     skipped_note = f" (skipped inactive: {', '.join(skipped)})" if skipped else ""
-    print(f"Synced {len(index_items)} active document(s) to {out_dir} ({copied} PDF(s) updated){skipped_note}.")
+    mode_note = f" [public-mode: {len(copy_pdfs)} allowed, {len(excluded_public_pdfs)} LOCAL_ONLY fallback]" if args.public_mode else ""
+    print(f"Synced {len(index_items)} active document(s) to {out_dir} ({copied} PDF(s) updated){skipped_note}{mode_note}.")
     return 0
 
 

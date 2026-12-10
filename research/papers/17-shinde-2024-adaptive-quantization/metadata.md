@@ -43,9 +43,9 @@ Pendukung
 ## Attribution Check Notes
 
 - Exact PDF SHA-256 verified against `research/pdf-acquisition-report.md`: `445789843a3f88c2a14ac3533a8188f76ef5477f6f88c967fd3e25e439cc98ae` (12 pages, 4,370,111 bytes).
-- **Author-list correction flagged for integrator**: `articles/proposal/article-list.md` currently lists `Shinde & Jain (2024)` (omitting 3rd author **Avinash Kumar Sharma**); PDF page 1 explicitly lists three authors: `Tushar Shinde, Ritika Jain, Avinash Kumar Sharma` -> APA citation should be `Shinde et al. (2024)` (reported to integrator; do not edit `article-list.md` from worker).
+- **Author-list correction resolved (`2026-12-10`, `ERR-04`)**: PDF page 1 explicitly lists three authors: `Tushar Shinde, Ritika Jain, Avinash Kumar Sharma` -> APA citation is `Shinde et al. (2024)`. Metadata penulis ketiga (*Avinash Kumar Sharma*) telah disinkronkan ke `articles/proposal/article-list.md`, `research/literature-leads.md`, dan `research/pdf-acquisition-report.md` tanpa mengubah nama berkas PDF permanen.
 - **Internal numerical inconsistency noted**: Tables 3, 4, and 5 (PDF p. 7-9) report TESS accuracy as **`99.29%`**, whereas Section 6 Conclusion (PDF p. 9) writes **`99.6%`**. Also Table 5 prose (p. 8) writes "outperforming various models such as ... DCNN (60) (82.1%)" even though Proposed LAQ SAVEE accuracy is `81.25%` (lower than `82.1%`).
 
 ## Last Updated
 
-2026-12-09
+2026-12-10

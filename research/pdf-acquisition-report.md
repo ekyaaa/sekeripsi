@@ -1,11 +1,11 @@
 # Laporan Akuisisi PDF, Lisensi, & Cakupan Korpus (Phase 2)
 
-Pembaruan: **2026-12-09** (setelah intake tambahan manual pengguna: `+11` PDF terverifikasi -> total `43` PDF). Dokumen ini mencatat hasil akuisisi PDF, verifikasi integritas berkas (`%PDF-`, parsing `pymupdf`, jumlah halaman, lapisan teks, SHA-256), audit lisensi dan cakupan redistribusi (`PUBLIC_CC` vs `LOCAL_ONLY`), status P0, cakupan kategori `G1`–`G8`, serta catatan audit awal checkpoint `Emotion2Vec+ Large` dan akses dataset.
+Pembaruan: **2026-12-10** (recovery Phase 2B: `+3` PDF primer dataset lokal `ID 44` IEMOCAP, `ID 45` Emo-DB, `ID 46` MSP-IMPROV -> total `46` PDF; koreksi penulis ketiga `ID 17`; manifest akses eksplisit di `research/corpus-access.json`). Dokumen ini mencatat hasil akuisisi PDF, verifikasi integritas berkas (`%PDF-`, parsing `pypdf`, jumlah halaman, lapisan teks, SHA-256), audit lisensi dan cakupan redistribusi (`PUBLIC_ALLOWED` [lama: `PUBLIC_CC`] vs `LOCAL_ONLY`), status P0, cakupan kategori `G1`–`G8`, serta catatan audit awal checkpoint `Emotion2Vec+ Large` dan akses dataset.
 
 > **Pemisahan Status & Peringatan Hak Redistribusi:**
-> - Seluruh 43 PDF di bawah berstatus fisik terverifikasi (`34` `PDF_ACQUIRED` / `PUBLIC_CC`, `9` `PDF_LOCAL_ONLY` / `LOCAL_ONLY`), **bukan** `VERIFIED`. Status `VERIFIED` hanya diberikan pada Phase 3 setelah telaah full-text per halaman fisik 1-based dan ekstraksi kutipan verbatim.
-> - Berkas `LOCAL_ONLY` (`33`–`36` dan `39`–`43`) adalah salinan unduhan manual pengguna yang tidak memiliki lisensi redistribusi Creative Commons (copyright Elsevier/ISCA/PMC NIHMS/arXiv non-exclusive). Gunakan hanya di workspace lokal/privat; **jangan di-push ke GitHub publik atau GitHub Pages**.
-> - Satu berkas unduhan manual yang tidak cocok (`Emofilt: the Simulation of Emotional Speech by Prosody-Transformation.pdf`, Burkhardt 2005 *Emofilt*, bukan *Emo-DB*) telah dikarantina keluar dari `articles/proposal/` agar tidak mencemari korpus SER.
+> - Seluruh 46 PDF di bawah berstatus fisik terverifikasi (`34` `PDF_ACQUIRED` / `PUBLIC_ALLOWED`, `12` `PDF_LOCAL_ONLY` / `LOCAL_ONLY`). Status `VERIFIED` pada evidence hanya diberikan setelah telaah full-text per halaman fisik 1-based dan verifikasi kutipan verbatim dual-engine.
+> - Berkas `LOCAL_ONLY` (`33`–`36`, `39`–`46`) tidak memiliki lisensi redistribusi Creative Commons (copyright Elsevier/ISCA/Springer/IEEE/PMC NIHMS/arXiv non-exclusive). Gunakan hanya di workspace lokal/privat; **jangan di-push ke GitHub publik atau GitHub Pages**.
+> - Satu berkas unduhan manual yang tidak cocok (`Emofilt: the Simulation of Emotional Speech by Prosody-Transformation.pdf`, Burkhardt 2005 *Emofilt*, bukan *Emo-DB*) telah dikarantina keluar dari `articles/proposal/`; berkas Emo-DB asli kini tersedia legal pada **`ID 45`**.
 
 ## 1. Ringkasan Statistik Akuisisi
 
@@ -14,14 +14,14 @@ Pembaruan: **2026-12-09** (setelah intake tambahan manual pengguna: `+11` PDF te
 | Total input kandidat mentah (gabungan 4 sumber + discovery) | `91` | 10 seed repo + 18 tabel 1 + 30 tabel 2 Consensus High + 12 P2 Audio-LLM + 21 tambahan terarah G1-G8/citation chasing |
 | Duplikat lintas daftar yang digabung | `15` | 10 tumpang tindih seed repo vs tabel 1; 5 tumpang tindih tabel 1 vs tabel 2 |
 | Total kandidat unik terdeduplikasi (`L01`–`L76`) | `76` | Seluruhnya diverifikasi metadata lewat Crossref/OpenAlex/penerbit/arXiv |
-| **Total PDF fisik valid di `articles/proposal/` (`01`–`43`)** | **`43`** | `24` Utama, `19` Pendukung; 100% ber-*text-layer*, `0` duplikat SHA-256 |
-| - **`PDF_ACQUIRED` (`PUBLIC_CC`, aman redistribusi publik)** | `34` | `01`–`32`, `37` (`L33` HAL CC BY 4.0), `38` (`L15` IOS Press CC BY-NC 4.0) |
-| - **`PDF_LOCAL_ONLY` (`LOCAL_ONLY`, unduhan manual non-CC)** | `9` | `33`–`36` (`L35, L02, L03, L37`) dan `39`–`43` (`L25, L73, L21, L26, L75`) |
-| **`PENDING_RIGHTS` (belum diunduh lokal, non-CC)** | `10` | `L08, L12, L18, L29, L32, L39, L40, L71` (Emo-DB), `L74, L76` |
-| **`PENDING_FULLTEXT` (paywalled, belum tersedia lokal)** | `10` | `L07` (P0), `L28` (P0), `L43` (P0), `L13` (IEMOCAP), `L22, L24, L30, L34, L42, L72` |
+| **Total PDF fisik valid di `articles/proposal/` (`01`–`46`)** | **`46`** | `26` Utama, `20` Pendukung; 100% ber-*text-layer*, `0` duplikat SHA-256 |
+| - **`PDF_ACQUIRED` (`PUBLIC_ALLOWED`, aman redistribusi publik)** | `34` | `01`–`32`, `37` (`L33` HAL CC BY 4.0), `38` (`L15` IOS Press CC BY-NC 4.0) |
+| - **`PDF_LOCAL_ONLY` (`LOCAL_ONLY`, non-CC khusus lokal)** | `12` | `33`–`36` (`L35, L02, L03, L37`), `39`–`43` (`L25, L73, L21, L26, L75`), `44`–`46` (`L13, L71, L72`) |
+| **`PENDING_RIGHTS` (belum diunduh lokal, non-CC)** | `9` | `L08, L12, L18, L29, L32, L39, L40, L74, L76` |
+| **`PENDING_FULLTEXT` (paywalled, belum tersedia lokal)** | `8` | `L07` (P0), `L28` (P0), `L43` (P0), `L22, L24, L30, L34, L42` |
 | **`EXCLUDED` (di luar ruang lingkup)** | `13` | `L44`–`L55` (Audio-LLM/Omni-LLM/AV captioning) + `L20` (SLAM-LLM) |
 
-## 2. Daftar 43 PDF di `articles/proposal/` & Verifikasi Integritas
+## 2. Daftar 46 PDF di `articles/proposal/` & Verifikasi Integritas
 
 | ID | Lead | Prio | Kat. | Grup | Penulis (Tahun) | Versi | Scope | Lisensi | Hal. | KB | Text | SHA-256 (16 awal) | Nama Berkas Eksak |
 | :---: | :---: | :---: | :---: | :---: | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -41,7 +41,7 @@ Pembaruan: **2026-12-09** (setelah intake tambahan manual pengguna: `+11` PDF te
 | `14` | `L65` | P1 | Utama | G4/G6 | Wang et al. (2026) | `publishedVersion` | `PUBLIC_CC` | CC BY 4.0 | 15 | 845 | Ya | `64c2a8ece4f315dc` | `14 - Wang (2026) - MelTrim Coarse-to-Fine Data Pruning for Speech Classification.pdf` |
 | `15` | `L16` | P1 | Pendukung | G6 | Lin et al. (2025) | `submittedVersion` | `PUBLIC_CC` | CC BY 4.0 | 6 | 1231 | Ya | `dd02e209b91f8cec` | `15 - Lin (2025) - SpeechPrune Context-Aware Token Pruning.pdf` |
 | `16` | `L17` | P1 | Utama | G6 | Someki et al. (2025) | `submittedVersion` | `PUBLIC_CC` | CC BY 4.0 | 5 | 2803 | Ya | `4c553a39f2fdbf82` | `16 - Someki (2025) - Context-Driven Dynamic Pruning for Large Speech Foundation Models.pdf` |
-| `17` | `L68` | P1 | Pendukung | G6 | Shinde & Jain (2024) | `publishedVersion` | `PUBLIC_CC` | CC BY 4.0 | 12 | 4268 | Ya | `445789843a3f88c2` | `17 - Shinde (2024) - Lightweight Neural Networks for SER Layer-wise Adaptive Quantization.pdf` |
+| `17` | `L68` | P1 | Pendukung | G6 | Shinde, Jain & Sharma (2024) | `publishedVersion` | `PUBLIC_CC` | CC BY 4.0 | 12 | 4268 | Ya | `445789843a3f88c2` | `17 - Shinde (2024) - Lightweight Neural Networks for SER Layer-wise Adaptive Quantization.pdf` |
 | `18` | `L66` | P1 | Pendukung | G6 | Bertero et al. (2016) | `publishedVersion` | `PUBLIC_CC` | CC BY 4.0 | 6 | 314 | Ya | `2339f3a1bc175142` | `18 - Bertero (2016) - Real-Time Speech Emotion and Sentiment Recognition.pdf` |
 | `19` | `L67` | P1 | Pendukung | G6 | Lech et al. (2020) | `publishedVersion` | `PUBLIC_CC` | CC BY 4.0 | 14 | 1524 | Ya | `7de53073dbff45ae` | `19 - Lech (2020) - Real-Time Speech Emotion Recognition Pre-trained Image Network.pdf` |
 | `20` | `L31` | P1 | Utama | G8 | Jain & Wallace (2019) | `publishedVersion` | `PUBLIC_CC` | CC BY 4.0 | 14 | 1177 | Ya | `3750735a8bfd5f7d` | `20 - Jain (2019) - Attention is not Explanation.pdf` |
@@ -68,6 +68,9 @@ Pembaruan: **2026-12-09** (setelah intake tambahan manual pengguna: `+11` PDF te
 | `41` | `L21` | P1 | Pendukung | G6 | Aftab et al. (2022) | `submittedVersion` | `LOCAL_ONLY` | arXiv nonexclusive-distrib/1.0 (Local-Only) | 5 | 695 | Ya | `2d123ee1adf4df34` | `41 - Aftab (2022) - LIGHT-SERNET Lightweight FCNN for Speech Emotion Recognition.pdf` |
 | `42` | `L26` | P1 | Pendukung | G2/G6 | Chen et al. (2024) | `submittedVersion` | `LOCAL_ONLY` | arXiv nonexclusive-distrib/1.0 (Local-Only) | 14 | 3460 | Ya | `a53f8137120497b6` | `42 - Chen (2024) - Vesper Compact and Effective Pretrained Model for SER.pdf` |
 | `43` | `L75` | P1 | Pendukung | G6 | Chang, Yang & Lee (2022) | `submittedVersion` | `LOCAL_ONLY` | arXiv nonexclusive-distrib/1.0 (Local-Only) | 5 | 503 | Ya | `42975b9b7e4b8941` | `43 - Chang (2022) - DistilHuBERT Layer-Wise Distillation of Hidden-Unit BERT.pdf` |
+| `44` | `L13` | P1 | Utama | G7 | Busso et al. (2008) | `acceptedVersion` | `LOCAL_ONLY` | Springer Copyright / USC SAIL Author Manuscript Oct 2007 (Local-Only) | 30 | 1502 | Ya | `960d9282b4ef98c2` | `44 - Busso (2008) - IEMOCAP Interactive Emotional Dyadic Motion Capture Database.pdf` |
+| `45` | `L71` | P1 | Utama | G7 | Burkhardt et al. (2005) | `publishedVersion` | `LOCAL_ONLY` | ISCA Copyright (Local-Only; free-to-read non-CC) | 4 | 215 | Ya | `6c6f797d23fca09f` | `45 - Burkhardt (2005) - A Database of German Emotional Speech Emo-DB.pdf` |
+| `46` | `L72` | P1 | Pendukung | G7 | Busso et al. (2017) | `acceptedVersion` | `LOCAL_ONLY` | IEEE Copyright / UT Dallas MSP Lab Author Manuscript Sep 2015 (Local-Only) | 16 | 4673 | Ya | `d227afc4836f5170` | `46 - Busso (2017) - MSP-IMPROV An Acted Corpus of Dyadic Interactions.pdf` |
 
 ### Tabel SHA-256 Lengkap & Sumber PDF
 
@@ -116,6 +119,9 @@ Pembaruan: **2026-12-09** (setelah intake tambahan manual pengguna: `+11` PDF te
 | `41` | `L21` | `LOCAL_ONLY` | `2d123ee1adf4df34259873d749a865b72e979198a60c91bed4e5aef3412eafa8` | https://arxiv.org/pdf/2110.03435 |
 | `42` | `L26` | `LOCAL_ONLY` | `a53f8137120497b617f3b8b7468992c2281b64937d2921a018826eda4952f7b2` | https://arxiv.org/pdf/2307.10757 |
 | `43` | `L75` | `LOCAL_ONLY` | `42975b9b7e4b8941e06ac7aeb0f687849a67b60c2ec260dc5291c55ac333e74b` | https://arxiv.org/pdf/2110.01900 |
+| `44` | `L13` | `LOCAL_ONLY` | `960d9282b4ef98c29e474fa0a9757ce2a6d896fbfd94a0f36f92c285f03fe0b3` | https://sail.usc.edu/publications/files/BussoLRE2008.pdf |
+| `45` | `L71` | `LOCAL_ONLY` | `6c6f797d23fca09fe4fb385548891309b2cdfb2708663b378847532c909fe3da` | https://www.isca-archive.org/interspeech_2005/burkhardt05b_interspeech.pdf |
+| `46` | `L72` | `LOCAL_ONLY` | `d227afc4836f5170f4dd7aa3a0b9fce1ff0954721aeec514cfe7aef62ce6f123` | https://lab-msp.com/MSP/publications/Busso_2017.pdf |
 
 ## 3. Audit Status Seluruh 14 Kandidat P0 (11 Tersedia Lokal, 3 Masih Paywalled)
 
@@ -146,7 +152,7 @@ Pembaruan: **2026-12-09** (setelah intake tambahan manual pengguna: `+11` PDF te
 | **G4** | SER segment selection, adaptive cropping, learned pre-selection, chunking | 6–10 | **7** (`01, 04, 05, 06, 11, 14` + `36`) | 3 (`L12, L28, L29`) | **Kuat (1 P0 paywalled tersisa)** | Pembanding terdekat lengkap kecuali `L28` (Gil-Pita 2025) |
 | **G5** | MFCC, prosody/F0, energy, ZCR, eGeMAPS/openSMILE, fitur akustik ringan | 4–6 | **4** (`12, 30, 32` + `25`) | 3 (`L34, L42, L74`) | **Memadai** | `GeMAPS` (`12`) dan survei fitur (`25`) tersedia |
 | **G6** | Efisiensi inferensi SER CPU/edge, latency, RTF, pruning/quantization/distillation | 4–7 | **11** (`13`–`19`, `38, 41, 42, 43` + `09`) | 4 (`L18, L22, L24, L30`) | **Sangat Memadai** | Kini mencakup `Token Pruning` (`38`), `LIGHT-SERNET` (`41`), `Vesper` (`42`), `DistilHuBERT` (`43`), kuantisasi (`17`) |
-| **G7** | Paper primer IEMOCAP, CREMA-D, Emo-DB, MSP-IMPROV; evaluasi UAR/Macro F1 | 4–6 | **5** (`08, 31, 32, 39, 40` + `25`) | 3 (`L13, L71, L72`) | **Membaik (kurang IEMOCAP & Emo-DB)** | `CREMA-D` (`39`) & `Interspeech 2009 UAR` (`40`) kini tersedia; tersisa `L13` IEMOCAP (paywalled) & `L71` Emo-DB (link terkoreksi: `burkhardt05b_interspeech.pdf`) |
+| **G7** | Paper primer IEMOCAP, CREMA-D, Emo-DB, MSP-IMPROV; evaluasi UAR/Macro F1 | 4–6 | **8** (`08, 31, 32, 39, 40, 44, 45, 46` + `25`) | 0 | **Lengkap (seluruh paper primer korpus tersedia lokal)** | `IEMOCAP` (`44`), `Emo-DB` (`45`), `MSP-IMPROV` (`46`), `CREMA-D` (`39`), `Interspeech 2009 UAR` (`40`), `EmoBox` (`08`), dan 2 korpus Indonesia (`31, 32`) seluruhnya tersedia lokal |
 | **G8** | Speaker/session-independent validation, leakage, paired/clustered stats, faithfulness | 4–6 | **6** (`07, 20, 21, 22, 23, 37`) | 1 (`L08`) | **Sangat Memadai** | Kini mencakup `Leygue 2025` (`37`, `CC BY 4.0`) |
 
 ## 5. Audit Awal Dokumentasi Resmi Checkpoint & Akses Dataset (Terpisah dari Korpus Paper)

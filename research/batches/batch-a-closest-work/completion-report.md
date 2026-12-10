@@ -2,13 +2,13 @@
 
 ## 1. Baseline Git & Ruang Lingkup Eksekusi
 
-- **Tanggal audit**: `2026-12-09`
-- **Workspace**: `/home/mashupsoat/College/Skripsi/sekeripsi`
+- **Tanggal audit awal / recovery**: `2026-12-09` (Batch A awal) / `2026-12-10` (Recovery repair 14 baris `PENDING` & paritas 1-ke-1)
+- **Workspace**: `<repo-root>` (worktree integrasi utama)
 - **Branch aktif**: `main`
-- **Commit baseline**: `8d5b2924652e95e2fcb573bb1a733da678f7c051` (`feat: add new article for citation`)
-- **Status awal working tree**: Bersih (`git status --short` kosong sebelum penulisan output Batch A).
+- **Commit baseline awal / recovery**: `8d5b2924652e95e2fcb573bb1a733da678f7c051` (awal) -> `85d29800758fa68aa05985bd0638d22708e8960a` (recovery)
+- **Status awal working tree**: Bersih (`git status --short` kosong sebelum penulisan output).
 - **Status worktree**: `git worktree list` mencatat entri `sekeripsi-batch-a [review/batch-a]` sebagai `prunable` (direktori worktree terpisah tidak ada di disk); eksekusi dilakukan pada workspace lokal aktif tanpa melakukan `checkout`, `reset`, `clean`, `stash`, `commit`, `merge`, atau `push`.
-- **Otoritas assignment (`02B`)**: File `research/parallel-review-assignment.md` **tidak tersedia secara lokal** pada commit `8d5b292` (`BLOCKED`). Worker mengeksekusi 5 ID awal yang ditetapkan eksplisit pada prompt Batch A (`01`, `04`, `05`, `06`, `33`) dan tidak mengambil alih ID batch lain.
+- **Otoritas assignment (`02B`)**: Direkonsiliasi pada `2026-12-10` di `research/parallel-review-assignment.md` yang mengonfirmasi assignment Batch A tepat 5 ID lokal (`01`, `04`, `05`, `06`, `33`) + 3 P0 paywalled (`L07`, `L43`, `L28`).
 
 ---
 
@@ -16,22 +16,22 @@
 
 | Article ID | Exact PDF Filename (`articles/proposal/`) | SHA-256 Aktual (Diverifikasi) | Hal. PDF | Versi / Hak | Status | Evidence `VERIFIED` |
 | :---: | :--- | :--- | :---: | :--- | :---: | :---: |
-| `01` | `01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf` | `20769a2c44530ff229fd4e94534982f84a8d2c6ef3cc9030f553bb575be65436` | 21 | `publishedVersion` / `PUBLIC_CC` (CC BY 4.0) | `COMPLETE` | 11 |
-| `04` | `04 - Mustaqeem (2020) - Clustering-Based Speech Emotion Recognition.pdf` | `c85778c8f5e0c392f22784621d2dc0630f734d76296901797e0a5d37523718d3` | 15 | `publishedVersion` / `PUBLIC_CC` (CC BY 4.0) | `COMPLETE` | 9 |
-| `33` | `33 - Li (2027) - SEAEI-MIL Sub-Emotion Aggregation and Emotion Interaction.pdf` | `023fd81b15572651f32200a58134bb000018a596a305212650ab2f999d669571` | 11 | `publishedVersion` / `LOCAL_ONLY` (Elsevier) | `COMPLETE` | 8 |
-| `05` | `05 - Lin (2023) - Chunk-Level Speech Emotion Recognition.pdf` | `209b329b6e0d2e24d6a87ecff522f2d275bf069641b25f84c961500f8bf92b7e` | 13 | `publishedVersion` / `PUBLIC_CC` (CC BY-NC-ND 4.0) | `COMPLETE` | 11 |
-| `06` | `06 - Xia (2020) - Learning Salient Segments for Speech Emotion Recognition.pdf` | `207bc5c627801dbcd44820410b95f50539535fa591a20e61d311a5d4b7c0078b` | 13 | `publishedVersion` / `PUBLIC_CC` (CC BY 4.0) | `COMPLETE` | 10 |
-| `L07` | *(Paywalled — tidak ada PDF lokal)* Li et al. (2025) `MSMF-MIL` | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
-| `L43` | *(Paywalled — tidak ada PDF lokal)* Zhang et al. (2026) Two-stage MIL | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
-| `L28` | *(Paywalled — tidak ada PDF lokal)* Gil-Pita et al. (2025) Adaptive Timeframe | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
+| `01` | `01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf` | `022a06d5e0adcbf410b9a619f480f5e3a2dd76cebfd12060c15462db171ebf23` | 21 | `publishedVersion` / `PUBLIC_ALLOWED` (CC BY 4.0) | `COMPLETE` | 13 |
+| `04` | `04 - Mustaqeem (2020) - Clustering-Based Speech Emotion Recognition.pdf` | `e3c9cc8def17fe1a8d943f966624bbb939b7695605574230d1c61de13547b8f5` | 15 | `publishedVersion` / `PUBLIC_ALLOWED` (CC BY 4.0) | `COMPLETE` | 11 |
+| `33` | `33 - Li (2027) - SEAEI-MIL Sub-Emotion Aggregation and Emotion Interaction.pdf` | `f43d8f93aa20e9a5ca561f010bb867d44f346343bd87c5687e905a43b09c28a8` | 11 | `publishedVersion` / `LOCAL_ONLY` (Elsevier) | `COMPLETE` | 8 |
+| `05` | `05 - Lin (2023) - Chunk-Level Speech Emotion Recognition.pdf` | `0387d3b92af88fc74228b6a87ad4ce2cea42aca21b73cef333051be702bbe153` | 13 | `publishedVersion` / `PUBLIC_ALLOWED` (CC BY-NC-ND 4.0) | `COMPLETE` | 11 |
+| `06` | `06 - Xia (2020) - Learning Salient Segments for Speech Emotion Recognition.pdf` | `a2acb3baec2df504ec91534d413fa191485b454b64eceb7492c52ad34784a52c` | 13 | `publishedVersion` / `PUBLIC_ALLOWED` (CC BY 4.0) | `COMPLETE` | 10 |
+| `L07` | *(Paywalled, tidak ada PDF lokal)* Li et al. (2025) `MSMF-MIL` | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
+| `L43` | *(Paywalled, tidak ada PDF lokal)* Zhang et al. (2026) Two-stage MIL | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
+| `L28` | *(Paywalled, tidak ada PDF lokal)* Gil-Pita et al. (2025) Adaptive Timeframe | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
 
-- **Status keseluruhan Batch A**: **`PARTIAL`** (5/5 artikel PDF lokal `COMPLETE` dengan **49 bukti verbatim `VERIFIED`** + 4 kandidat `inference`; tetapi 3 P0 paywalled `L07/L43/L28` dan manifest 02B `research/parallel-review-assignment.md` masih `BLOCKED`).
+- **Status keseluruhan Batch A**: **`COMPLETE` untuk 5/5 PDF lokal (`53/53` bukti verbatim `VERIFIED` dual-engine `pypdf` + `pdftotext`, 0 `PENDING`)**, namun **`PARTIAL` pada tingkat cakupan P0 global** karena 3 P0 paywalled (`L07`, `L43`, `L28`) tetap `PENDING_FULLTEXT` / `BLOCKED`.
 
 ---
 
 ## 3. Ringkasan Bukti & Metode Validasi
 
-- **Total bukti verbatim (`author statement`)**: **`49`** (`01`: 11, `04`: 9, `33`: 8, `05`: 11, `06`: 10).
+- **Total bukti verbatim (`author statement`)**: **`53`** (`01`: 13, `04`: 11, `33`: 8, `05`: 11, `06`: 10) setelah perbaikan 14 baris `PENDING` dan sinkronisasi paritas 1-ke-1 `analysis.md` <-> `evidence-candidates.md` pada `2026-12-10` (lihat `research/batches/recovery/batch-a-repair-log.md`).
 - **Total kandidat analitis (`inference`)**: **`4`** (`INF-A-01` sampai `INF-A-04`), dipisahkan secara eksplisit dari pernyataan penulis.
 - **Konvensi ID**: `ev-<firstauthor>-<article-id>-<nn>` dan `CLM-SER-<article-id>-<nn>`. Audit pada `.agents/skills/citation-evidence-verifier/scripts/verify_citations.py` mengonfirmasi bahwa parser menerima ID berbasis string bebas tersebut tanpa kendala kompatibilitas.
 - **Metode validasi yang dijalankan**:
