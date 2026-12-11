@@ -1,21 +1,21 @@
 # Parallel Review Assignment Manifest (Recovery Reconciliation)
 
-> **Catatan Provenance:** Manifest ini dibuat sebagai rekonsiliasi recovery pada **2026-12-10** (baseline commit `85d29800758fa68aa05985bd0638d22708e8960a`) karena artefak historis Phase 2B tidak ditemukan pada branch/worktree lokal. Manifest ini **bukan** klaim artefak historis Phase 2B, melainkan otoritas pembagian kepemilikan final untuk seluruh **`46` PDF fisik lokal** (`01`–`46`), tepat satu owner per ID, lengkap dengan status pasca-recovery (**`46/46` `COMPLETE`**, **`338/338` `VERIFIED`**).
+> **Catatan Provenance:** Manifest ini awalnya dibuat sebagai rekonsiliasi recovery pada **2026-12-10** (baseline `85d2980`) dan diperbarui secara inkremental pada **2026-12-10** (baseline `ad600a0fa5f07eae50cf274ac982d83a08eb05ca`) setelah intake serta telaah full-text 3 pembanding P0 terakhir (`47`, `48`, `49` -> `batch-a-closest-work`). Manifest ini menjadi otoritas pembagian kepemilikan final untuk seluruh **`49` PDF fisik lokal** (`01`–`49`), tepat satu owner per ID, lengkap dengan status terkini (**`49/49` `COMPLETE`**, **`374/374` `VERIFIED`**).
 
 ## 1. Ringkasan Kepemilikan per Batch
 
-| Batch Owner | Scope Tematik | Article IDs | Jumlah PDF | Tindakan Recovery | Status Akhir | Bukti `VERIFIED` |
+| Batch Owner | Scope Tematik | Article IDs | Jumlah PDF | Tindakan Recovery / Inkremental | Status Akhir | Bukti `VERIFIED` |
 | :--- | :--- | :--- | :---: | :--- | :---: | :---: |
-| `batch-a-closest-work` | Pembanding terdekat pra/pasca-backbone | `01, 04, 05, 06, 33` | 5 | `REPAIR` (`14` baris + `4` paritas diperbaiki) | `COMPLETE` | `53` |
+| `batch-a-closest-work` | Pembanding terdekat pra/pasca-backbone | `01, 04, 05, 06, 33, 47, 48, 49` | 8 | `REPAIR` (`01,04,05`) + `INCREMENTAL_P0` (`47,48,49` baru ditelaah) | `COMPLETE` | `89` |
 | `batch-b-mil` | Fondasi matematis MIL & kontrak train/inference | `03, 34, 35, 36` | 4 | `REUSE_VALID` | `COMPLETE` | `39` |
 | `batch-c-backbone` | Backbone SSL (`emotion2vec`, EmoBox, Vesper, IEMOCAP reality check) | `02, 07, 08, 09, 10, 42` | 6 | `REUSE_VALID` | `COMPLETE` | `50` |
 | `batch-d-efficiency` | Efisiensi CPU/edge, fitur GeMAPS, pruning, quantization | `12, 13, 14, 15, 16, 17, 18, 19, 38, 41, 43` | 11 | `REUSE_VALID` (+ sync penulis ke-3 ID `17`) | `COMPLETE` | `62` |
 | `batch-e-theory` | Survei SER & survei MIL untuk BAB II | `24, 25, 26, 27, 28, 29` | 6 | `REUSE_VALID` (+ fix `ERR-03` ID silang) | `COMPLETE` | `43` |
 | `batch-f-statistics` | Faithfulness attention, metrik SER (`UAR`/`Macro F1`), uji statistik | `20, 21, 22, 23, 37, 40` | 6 | `REUSE_VALID` | `COMPLETE` | `45` |
 | `batch-g-dataset` | Literatur korpus SER, anotasi kontinu, multi-skala, ID, & paper primer (`44, 45, 46` baru di-intake) | `11, 30, 31, 32, 39, 44, 45, 46` | 8 | `MISSING_EXECUTE` (ditelaah penuh di recovery) | `COMPLETE` | `46` |
-| **TOTAL** | **Seluruh Korpus PDF Lokal** | **`01`–`46`** | **`46`** | **`0` multi-owner, `0` unowned** | **`46/46 COMPLETE`** | **`338`** |
+| **TOTAL** | **Seluruh Korpus PDF Lokal** | **`01`–`49`** | **`49`** | **`0` multi-owner, `0` unowned** | **`49/49 COMPLETE`** | **`374`** |
 
-## 2. Tabel Indeks Lengkap per Article ID (`01`–`46`)
+## 2. Tabel Indeks Lengkap per Article ID (`01`–`49`)
 
 | Article ID | Lead ID | Exact PDF Filename (`articles/proposal/`) | SHA-256 (16 char prefix) | Hal. | Versi | Access Scope | Owner Batch | Status Pra-Recovery | Status Pasca-Recovery | `VERIFIED` |
 | :---: | :---: | :--- | :--- | :---: | :--- | :---: | :--- | :---: | :---: | :---: |
@@ -65,3 +65,6 @@
 | `44` | `L13` | `44 - Busso (2008) - IEMOCAP Interactive Emotional Dyadic Motion Capture Database.pdf` | `960d9282b4ef98c2` | 30 | `acceptedVersion` | `LOCAL_ONLY` | `batch-g-dataset` | `NEW_INTAKE` | `COMPLETE` | 6 |
 | `45` | `L71` | `45 - Burkhardt (2005) - A Database of German Emotional Speech Emo-DB.pdf` | `6c6f797d23fca09f` | 4 | `publishedVersion` | `LOCAL_ONLY` | `batch-g-dataset` | `NEW_INTAKE` | `COMPLETE` | 5 |
 | `46` | `L72` | `46 - Busso (2017) - MSP-IMPROV An Acted Corpus of Dyadic Interactions.pdf` | `d227afc4836f5170` | 16 | `acceptedVersion` | `LOCAL_ONLY` | `batch-g-dataset` | `NEW_INTAKE` | `COMPLETE` | 6 |
+| `47` | `L07` | `47 - Li (2025) - MSMF-MIL Multi-Scale Mixed Feature-Based MIL for SER.pdf` | `051dfb7d670a09cb` | 12 | `publishedVersion` | `LOCAL_ONLY` | `batch-a-closest-work` | `INCREMENTAL_P0` | `COMPLETE` | 13 |
+| `48` | `L28` | `48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf` | `01f1ecd1bbf682a3` | 6 | `publishedVersion` | `LOCAL_ONLY` | `batch-a-closest-work` | `INCREMENTAL_P0` | `COMPLETE` | 10 |
+| `49` | `L43` | `49 - Zhang (2026) - Two-Stage MIL Networks with Attention-Based Hybrid Aggregation for SER.pdf` | `7c6f0def88b62901` | 13 | `publishedVersion` | `LOCAL_ONLY` | `batch-a-closest-work` | `INCREMENTAL_P0` | `COMPLETE` | 13 |

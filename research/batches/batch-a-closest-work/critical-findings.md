@@ -1,6 +1,6 @@
 # Batch A Critical Findings: Counter-Evidence, Risks & Open Decisions
 
-Dokumen ini merangkum kontra-bukti terhadap klaim kebaruan awal, risiko metodologis yang terungkap dari telaah full-text 5 P0 lokal (`01`, `04`, `33`, `05`, `06`), serta pemisahan tegas antara **item yang dapat diperbaiki di desain eksperimen** dan **blocker yang membutuhkan tindakan eksternal/integrator**.
+Dokumen ini merangkum kontra-bukti terhadap klaim kebaruan awal, risiko metodologis yang terungkap dari telaah full-text **8 P0 lokal (`01`, `04`, `33`, `05`, `06`, plus incremental `47`, `48`, `49`)**, serta pemisahan tegas antara **item yang dapat diperbaiki di desain eksperimen** dan **blocker yang membutuhkan tindakan eksternal/pengguna**.
 
 ---
 
@@ -18,6 +18,11 @@ Dokumen ini merangkum kontra-bukti terhadap klaim kebaruan awal, risiko metodolo
    - Pada `05`, `CNN GatedVec` justru lebih lambat dari `CNN entire` (`3.0` vs `1.9 ms/uttr` di GPU). Pada `33`, `SEAEI-MIL` pasca-`WavLM` menggandakan FLOPs dan memotong throughput CPU dari `11.95` ke `6.25 samples/s`. Ini membuktikan secara empiris bahwa **hanya hard top-K pra-backbone dengan overhead ekstraksi fitur sangat ringan** yang berpotensi menghasilkan penghematan CPU nyata.
 5. **Fitur fungsional berat merusak efisiensi CPU (`06` Xia et al., 2020 — `ev-xia-06-03`)**:
    - Ekstraksi `6.902` fungsional openSMILE per segmen terlalu berat untuk pra-seleksi di `2 vCPU / 4 GB RAM`, memperkuat keharusan membatasi fitur selector `B5` ke fitur akustik ringan yang terukur `feature_ms`-nya.
+6. **Peringatan hilangnya konteks global saat hanya memakai subset terpilih (`49` Zhang et al., 2026 — `ev-zhang-49-13`)**:
+   - Meskipun `49` beroperasi 100% pasca-encoder (`0%` skipped compute), ablasi `beta` (Fig. 6 p. 11) membuktikan bahwa memakai pseudo-bag 3-embedding saja (`beta = 1.0`, membuang konteks `y_ins` seluruh segmen) menghasilkan akurasi **terburuk** dibanding menggabungkan 70% skor seluruh segmen (`beta = 0.3`). Ini memperingatkan risiko penurunan akurasi jika *hard top-K* pada `B5` memakai budget $r$ terlalu kecil.
+7. **Klaim sekunder yang terbantahkan / perlu dikualifikasi ketat (`47` & `48`)**:
+   - Klaim "top-K 30%" pada `47` (`MSMF-MIL`) adalah **`NOT_SUPPORTED_BY_REVIEWED_FULLTEXT`** (`ev-li-47-03`, `ev-li-47-12`); `47` adalah ensemble 3 cabang penuh (`14.0M` param, paling lambat di Table V, `ev-li-47-11`).
+   - Klaim "`~29%` lebih hemat" pada `48` (`Gil-Pita 2025`) adalah estimasi **FLOPs teoretis** (`ev-gilpita-48-06`, `ev-gilpita-48-08`, `ev-gilpita-48-09`) melawan baseline redundan `85%`-overlap `STS` (`13.19` jendela), bukan benchmark CPU dan tetap memproses `~2.76x` durasi `B0`.
 
 ---
 
@@ -37,9 +42,9 @@ Dokumen ini merangkum kontra-bukti terhadap klaim kebaruan awal, risiko metodolo
 
 | No | Blocker | Dampak | Tindakan yang Diperlukan |
 | :---: | :--- | :--- | :--- |
-| `BLK-1` | **3 P0 Paywalled (`L07` MSMF-MIL, `L43` Zhang 2026, `L28` Gil-Pita 2025)** belum memiliki PDF lokal | **Novelty & research gap final belum dapat dinyatakan selesai diaudit.** Khususnya klaim top-K 30% pada `MSMF-MIL` dan posisi seleksi pada `Zhang 2026` belum terverifikasi full-text. | Pengguna memperoleh PDF legal (akses institusi/author manuscript) atau Integrator mencatat ketiadaan akses sebagai batas cakupan eksplisit tanpa menyitasi ketiga paper sebagai bukti primer. |
-| `BLK-2` | **Manifest 02B (`research/parallel-review-assignment.md`) tidak ditemukan lokal** pada commit `8d5b292` | Worker tidak dapat memverifikasi apakah ada ID artikel tambahan di luar 5 ID awal (`01, 04, 05, 06, 33`) yang ditugaskan ke Batch A. | Integrator/pengguna menyediakan manifest 02B atau mengonfirmasi bahwa assignment Batch A memang hanya 5 ID tersebut. |
-| `BLK-3` | **Status lisensi `LOCAL_ONLY` pada artikel `33` (`SEAEI-MIL`, Elsevier)** | PDF `33` boleh ditelaah secara lokal tetapi **dilarang** di-push ke repositori GitHub publik atau di-deploy ke GitHub Pages. | Pastikan filter `.gitignore` / skrip deploy web mengecualikan berkas `LOCAL_ONLY` (atau gunakan repo privat) sebelum publikasi. |
+| `BLK-1` | **3 P0 Paywalled (`L07` MSMF-MIL, `L43` Zhang 2026, `L28` Gil-Pita 2025)** | **`RESOLVED` (`2026-12-10`)**: Ketiga PDF VoR lokal telah di-intake (`47`, `48`, `49`, `LOCAL_ONLY`) dan ditelaah full-text lengkap (`36/36` bukti `VERIFIED`). | Tidak lagi menjadi blocker akses literatur; lihat `research/batches/p0-incremental/novelty-delta.md`. |
+| `BLK-2` | **Manifest 02B (`research/parallel-review-assignment.md`)** | **`RESOLVED` (`2026-12-10`)**: Manifest assignment direkonsiliasi lengkap untuk seluruh `49/49` PDF lokal (`1` owner/ID). | Selesai. |
+| `BLK-3` | **Status lisensi `LOCAL_ONLY` pada artikel `33`, `47`, `48`, `49`** (Elsevier/IEEE) | PDF `33`, `47`, `48`, `49` sah ditelaah secara lokal tetapi **dilarang** di-push ke repositori GitHub publik atau di-deploy ke GitHub Pages (`47` & `48` sudah sempat ter-push pada `origin/main` `f2fd134`). | Remediasi manual pengguna (backup, untrack/ignore, pembersihan riwayat Git/Pages, dan aktivasi `--public-mode` di CI publik) sebelum publikasi. |
 
 ---
 

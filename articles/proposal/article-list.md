@@ -2,19 +2,19 @@
 
 Katalog ini adalah indeks resmi berkas PDF full-text lokal di direktori `articles/proposal/` untuk penelitian *Speech Emotion Recognition* (SER) berbasis seleksi segmen audio.
 
-> **Status Korpus (Phase 2B-3H Recovery Update - 2026-12-10):**
-> - **Total artikel terdaftar di katalog:** `46` (`26` Utama, `20` Pendukung)
-> - **PDF fisik terverifikasi di disk:** `46` (`100%` `[x]`, seluruhnya valid `%PDF-` dan ber-*text-layer*)
-> - **Rincian hak redistribusi (lihat `research/corpus-access.json`):** `34` `PUBLIC_ALLOWED` (Creative Commons dengan syarat atribusi/NC/ND masing-masing) dan `12` `LOCAL_ONLY` (ID `33`–`36` dan `39`–`46`: salinan non-CC/penerbit/author manuscript khusus telaah/verifikasi lokal, **jangan dipublikasikan di GitHub publik / GitHub Pages** tanpa izin pemegang hak cipta)
-> - **Status telaah full-text:** sedang disinkronkan pada Recovery Phase 2B-3H (lihat [research/parallel-review-assignment.md](../../research/parallel-review-assignment.md) dan [research/research-status.md](../../research/research-status.md))
+> **Status Korpus (Incremental P0 Full-Text Update - 2026-12-10):**
+> - **Total artikel terdaftar di katalog:** `49` (`29` Utama, `20` Pendukung)
+> - **PDF fisik terverifikasi di disk:** `49` (`100%` `[x]`, seluruhnya valid `%PDF-` dan ber-*text-layer*)
+> - **Rincian hak redistribusi (lihat `research/corpus-access.json`):** `34` `PUBLIC_ALLOWED` (Creative Commons dengan syarat atribusi/NC/ND masing-masing) dan `15` `LOCAL_ONLY` (ID `33`–`36` dan `39`–`49`: salinan non-CC/penerbit/author manuscript khusus telaah/verifikasi lokal, **jangan dipublikasikan di GitHub publik / GitHub Pages** tanpa izin pemegang hak cipta)
+> - **Status telaah full-text:** `49/49` `COMPLETE` (`14/14` P0 `COMPLETE`; lihat [research/parallel-review-assignment.md](../../research/parallel-review-assignment.md), [research/research-status.md](../../research/research-status.md), dan [research/batches/p0-incremental/completion-report.md](../../research/batches/p0-incremental/completion-report.md))
 > - **Kandidat tersisa (`PENDING_FULLTEXT`, `PENDING_RIGHTS`, `EXCLUDED`):** lihat [research/literature-leads.md](../../research/literature-leads.md) dan [research/pdf-acquisition-report.md](../../research/pdf-acquisition-report.md)
 
 ## Aturan Intake Korpus PDF
 
 1. **Gerbang PDF Lokal Ketat (*Strict PDF-Only Gate*)**: Hanya artikel yang berkas PDF fisiknya tersedia di `articles/proposal/` dan sudah dibaca langsung (Phase 3) yang boleh disitasi di naskah aktif `latex/` atau dimasukkan ke `references.bib`.
 2. **Proteksi Berkas**: Berkas PDF di `articles/proposal/` tidak boleh diubah, ditimpa, dihapus, atau diganti namanya tanpa instruksi eksplisit pengguna.
-3. **Penomoran ID Permanen**: Setiap artikel diberi ID numerik dua digit berurutan (`01`–`46`) untuk dipasangkan dengan folder telaah `research/papers/<ID>-<penulis>-<tahun>-<kata-kunci>/` pada Phase 3.
-4. **Disiplin Hak Redistribusi Publik**: Sebelum melakukan `git push` atau deploy ke repositori/halaman web publik, pastikan `12` PDF bertanda `LOCAL_ONLY` (`33`–`36`, `39`–`46`) tidak ikut dipublikasikan (patuhi [research/corpus-access.json](../../research/corpus-access.json) dan gate `--public-mode`).
+3. **Penomoran ID Permanen**: Setiap artikel diberi ID numerik dua digit berurutan (`01`–`49`) untuk dipasangkan dengan folder telaah `research/papers/<ID>-<penulis>-<tahun>-<kata-kunci>/` pada Phase 3.
+4. **Disiplin Hak Redistribusi Publik**: Sebelum melakukan `git push` atau deploy ke repositori/halaman web publik, pastikan `15` PDF bertanda `LOCAL_ONLY` (`33`–`36`, `39`–`49`) tidak ikut dipublikasikan (patuhi [research/corpus-access.json](../../research/corpus-access.json) dan gate `--public-mode`).
 
 ## 1. Pembanding Terdekat & Landasan Utama (P0 - Utama)
 
@@ -29,6 +29,9 @@ Katalog ini adalah indeks resmi berkas PDF full-text lokal di direktori `article
 - [x] **34. Mao, Ching & Lee (2019) - Deep Learning of Segment-Level Feature Representation with Multiple Instance Learning for Utterance-Level Speech Emotion Recognition** - Utama. [DOI](https://doi.org/10.21437/Interspeech.2019-1968) | [Sumber](https://www.isca-archive.org/interspeech_2019/mao19_interspeech.html). Interspeech 2019 (ISCA Archive); ISCA Copyright (Local-Only; free-to-read non-CC) (publishedVersion; `LOCAL_ONLY`; lead `L02`, G3). | **Status:** Tersedia (`34 - Mao (2019) - Deep Learning of Segment-Level Feature Representation with MIL.pdf`, 5 hal.)
 - [x] **35. Mao et al. (2020) - Advancing Multiple Instance Learning with Attention Modeling for Categorical Speech Emotion Recognition** - Utama. [DOI](https://doi.org/10.21437/Interspeech.2020-1779) | [Sumber](https://www.isca-archive.org/interspeech_2020/mao20d_interspeech.html). Interspeech 2020 (ISCA Archive / arXiv); ISCA Copyright / arXiv nonexclusive-distrib/1.0 (Local-Only) (submittedVersion; `LOCAL_ONLY`; lead `L03`, G3). | **Status:** Tersedia (`35 - Mao (2020) - Advancing MIL with Attention Modeling for Categorical SER.pdf`, 5 hal.)
 - [x] **36. Mao, Ching & Lee (2022) - Enhancing Segment-Based Speech Emotion Recognition by Iterative Self-Learning (preprint: Deep Self-Learning)** - Utama. [DOI](https://doi.org/10.1109/TASLP.2021.3133195) | [Sumber](https://arxiv.org/abs/2103.16456). IEEE/ACM TASLP (online 2021, issue 2022; arXiv:2103.16456); arXiv nonexclusive-distrib/1.0 (Local-Only) (submittedVersion; `LOCAL_ONLY`; lead `L37`, G3/G4). | **Status:** Tersedia (`36 - Mao (2022) - Enhancing Segment-Based SER by Iterative Self-Learning.pdf`, 12 hal.)
+- [x] **47. Li et al. (2025) - MSMF-MIL: Multi-Scale Mixed Feature-Based Multiple Instance Learning for Speech Emotion Recognition** - Utama. [DOI](https://doi.org/10.1109/TCE.2025.3596056) | [Sumber](https://doi.org/10.1109/TCE.2025.3596056). IEEE Trans. Consumer Electronics, Vol. 71, No. 3, Aug 2025, pp. 7539-7550; IEEE Copyright (Local-Only; tidak untuk redistribusi publik) (publishedVersion; `LOCAL_ONLY`; lead `L07`, G3/G4). | **Status:** Tersedia (`47 - Li (2025) - MSMF-MIL Multi-Scale Mixed Feature-Based MIL for SER.pdf`, 12 hal.)
+- [x] **48. Gil-Pita et al. (2025) - Speech Emotion Recognition Using Transfer Learning and Adaptive Timeframe Segmentation** - Utama. [DOI](https://doi.org/10.1109/ICSPCC66825.2025.11194503) | [Sumber](https://doi.org/10.1109/ICSPCC66825.2025.11194503). 2025 IEEE 15th ICSPCC; IEEE Copyright (Local-Only; tidak untuk redistribusi publik) (publishedVersion; `LOCAL_ONLY`; lead `L28`, G4/G6). | **Status:** Tersedia (`48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf`, 6 hal.)
+- [x] **49. Zhang et al. (2026) - Two-stage multiple instance learning networks with attention-based hybrid aggregation for speech emotion recognition** - Utama. [DOI](https://doi.org/10.1016/j.csl.2026.101946) | [Sumber](https://www.sciencedirect.com/science/article/pii/S0885230826000094). Computer Speech & Language, Vol. 99 (2026), Art. 101946 (Elsevier); Elsevier Copyright (Local-Only; tidak untuk redistribusi publik) (publishedVersion; `LOCAL_ONLY`; lead `L43`, G3/G4). | **Status:** Tersedia (`49 - Zhang (2026) - Two-Stage MIL Networks with Attention-Based Hybrid Aggregation for SER.pdf`, 13 hal.)
 
 ## 2. Backbone SSL, Benchmark, Fitur Akustik, Efisiensi/Pruning & Evaluasi (P1)
 

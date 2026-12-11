@@ -1,5 +1,7 @@
 # Phase 4 Readiness Gate Report (Separated Scientific & Public Verdicts)
 
+> **Catatan Snapshot Historis (`2026-12-10`):** Dokumen ini dipertahankan utuh sebagai rekaman snapshot saat eksekusi Recovery Phase 2B-3H (`46` PDF, `338` `VERIFIED`, `11/14` P0). Untuk status terkini pasca-intake & telaah full-text 3 P0 terakhir (`47`, `48`, `49` -> `49` PDF, `374` `VERIFIED`, `14/14` P0 `COMPLETE`), lihat [`../p0-incremental/readiness-report.md`](../p0-incremental/readiness-report.md).
+
 - **Tanggal evaluasi**: `2026-12-10`
 - **Baseline Git**: `85d29800758fa68aa05985bd0638d22708e8960a` (`main`, working tree belum di-commit untuk tinjauan pengguna)
 - **Status proposal LaTeX**: `latex/proposal/document.json` tetap `"active": false`, `"status": "inactive"`

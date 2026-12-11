@@ -2,13 +2,13 @@
 
 ## 1. Baseline Git & Ruang Lingkup Eksekusi
 
-- **Tanggal audit awal / recovery**: `2026-12-09` (Batch A awal) / `2026-12-10` (Recovery repair 14 baris `PENDING` & paritas 1-ke-1)
+- **Tanggal audit awal / recovery / incremental P0**: `2026-12-09` (Batch A awal) / `2026-12-10` (Recovery repair 14 baris) / `2026-12-10` (Incremental P0 review `47`, `48`, `49`)
 - **Workspace**: `<repo-root>` (worktree integrasi utama)
 - **Branch aktif**: `main`
-- **Commit baseline awal / recovery**: `8d5b2924652e95e2fcb573bb1a733da678f7c051` (awal) -> `85d29800758fa68aa05985bd0638d22708e8960a` (recovery)
+- **Commit baseline awal / recovery / incremental P0**: `8d5b292` -> `85d2980` -> `ad600a0fa5f07eae50cf274ac982d83a08eb05ca`
 - **Status awal working tree**: Bersih (`git status --short` kosong sebelum penulisan output).
 - **Status worktree**: `git worktree list` mencatat entri `sekeripsi-batch-a [review/batch-a]` sebagai `prunable` (direktori worktree terpisah tidak ada di disk); eksekusi dilakukan pada workspace lokal aktif tanpa melakukan `checkout`, `reset`, `clean`, `stash`, `commit`, `merge`, atau `push`.
-- **Otoritas assignment (`02B`)**: Direkonsiliasi pada `2026-12-10` di `research/parallel-review-assignment.md` yang mengonfirmasi assignment Batch A tepat 5 ID lokal (`01`, `04`, `05`, `06`, `33`) + 3 P0 paywalled (`L07`, `L43`, `L28`).
+- **Otoritas assignment**: Direkonsiliasi pada `2026-12-10` di `research/parallel-review-assignment.md` yang mengonfirmasi assignment Batch A tepat **8 ID lokal (`01`, `04`, `05`, `06`, `33`, `47`, `48`, `49`)**.
 
 ---
 
@@ -21,18 +21,18 @@
 | `33` | `33 - Li (2027) - SEAEI-MIL Sub-Emotion Aggregation and Emotion Interaction.pdf` | `f43d8f93aa20e9a5ca561f010bb867d44f346343bd87c5687e905a43b09c28a8` | 11 | `publishedVersion` / `LOCAL_ONLY` (Elsevier) | `COMPLETE` | 8 |
 | `05` | `05 - Lin (2023) - Chunk-Level Speech Emotion Recognition.pdf` | `0387d3b92af88fc74228b6a87ad4ce2cea42aca21b73cef333051be702bbe153` | 13 | `publishedVersion` / `PUBLIC_ALLOWED` (CC BY-NC-ND 4.0) | `COMPLETE` | 11 |
 | `06` | `06 - Xia (2020) - Learning Salient Segments for Speech Emotion Recognition.pdf` | `a2acb3baec2df504ec91534d413fa191485b454b64eceb7492c52ad34784a52c` | 13 | `publishedVersion` / `PUBLIC_ALLOWED` (CC BY 4.0) | `COMPLETE` | 10 |
-| `L07` | *(Paywalled, tidak ada PDF lokal)* Li et al. (2025) `MSMF-MIL` | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
-| `L43` | *(Paywalled, tidak ada PDF lokal)* Zhang et al. (2026) Two-stage MIL | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
-| `L28` | *(Paywalled, tidak ada PDF lokal)* Gil-Pita et al. (2025) Adaptive Timeframe | N/A | N/A | `PENDING_FULLTEXT` | `BLOCKED` | 0 |
+| `47` | `47 - Li (2025) - MSMF-MIL Multi-Scale Mixed Feature-Based MIL for SER.pdf` | `051dfb7d670a09cb839210d6dab1de6b82aaab68c445d579f3258e9733743796` | 12 | `publishedVersion` / `LOCAL_ONLY` (IEEE) | `COMPLETE` | 13 |
+| `48` | `48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf` | `01f1ecd1bbf682a3964c2306efbf9931aa70692e17a3432a2dad2f9979742ef3` | 6 | `publishedVersion` / `LOCAL_ONLY` (IEEE) | `COMPLETE` | 10 |
+| `49` | `49 - Zhang (2026) - Two-Stage MIL Networks with Attention-Based Hybrid Aggregation for SER.pdf` | `7c6f0def88b62901f012ce591b493ad1018d311e9080b8328c7e5185fb0dc383` | 13 | `publishedVersion` / `LOCAL_ONLY` (Elsevier) | `COMPLETE` | 13 |
 
-- **Status keseluruhan Batch A**: **`COMPLETE` untuk 5/5 PDF lokal (`53/53` bukti verbatim `VERIFIED` dual-engine `pypdf` + `pdftotext`, 0 `PENDING`)**, namun **`PARTIAL` pada tingkat cakupan P0 global** karena 3 P0 paywalled (`L07`, `L43`, `L28`) tetap `PENDING_FULLTEXT` / `BLOCKED`.
+- **Status keseluruhan Batch A**: **`COMPLETE` penuh untuk 8/8 PDF P0 yang ditugaskan (`89/89` bukti verbatim `VERIFIED` dual-engine `pypdf` + `pdftotext`, `0` `PENDING`, `0` P0 terblokir)**.
 
 ---
 
 ## 3. Ringkasan Bukti & Metode Validasi
 
-- **Total bukti verbatim (`author statement`)**: **`53`** (`01`: 13, `04`: 11, `33`: 8, `05`: 11, `06`: 10) setelah perbaikan 14 baris `PENDING` dan sinkronisasi paritas 1-ke-1 `analysis.md` <-> `evidence-candidates.md` pada `2026-12-10` (lihat `research/batches/recovery/batch-a-repair-log.md`).
-- **Total kandidat analitis (`inference`)**: **`4`** (`INF-A-01` sampai `INF-A-04`), dipisahkan secara eksplisit dari pernyataan penulis.
+- **Total bukti verbatim (`author statement`)**: **`89`** (`01`: 13, `04`: 11, `33`: 8, `05`: 11, `06`: 10, `47`: 13, `48`: 10, `49`: 13), seluruhnya lolos verifikasi dual-engine (`pypdf 6.21.2` + `pdftotext`) dan paritas 1-ke-1 `analysis.md` <-> `evidence-candidates.md` <-> `evidence-matrix.md`.
+- **Total kandidat analitis (`inference`)**: **`7`** (`INF-A-01` sampai `INF-A-07`), dipisahkan secara eksplisit dari pernyataan penulis.
 - **Konvensi ID**: `ev-<firstauthor>-<article-id>-<nn>` dan `CLM-SER-<article-id>-<nn>`. Audit pada `.agents/skills/citation-evidence-verifier/scripts/verify_citations.py` mengonfirmasi bahwa parser menerima ID berbasis string bebas tersebut tanpa kendala kompatibilitas.
 - **Metode validasi yang dijalankan**:
   1. Verifikasi hash SHA-256, header `%PDF-`, jumlah halaman, dan kecocokan nama berkas terhadap `articles/proposal/article-list.md` dan `research/pdf-acquisition-report.md` (5/5 cocok 100%).

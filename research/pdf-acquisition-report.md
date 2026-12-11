@@ -1,10 +1,10 @@
 # Laporan Akuisisi PDF, Lisensi, & Cakupan Korpus (Phase 2)
 
-Pembaruan: **2026-12-10** (recovery Phase 2B: `+3` PDF primer dataset lokal `ID 44` IEMOCAP, `ID 45` Emo-DB, `ID 46` MSP-IMPROV -> total `46` PDF; koreksi penulis ketiga `ID 17`; manifest akses eksplisit di `research/corpus-access.json`). Dokumen ini mencatat hasil akuisisi PDF, verifikasi integritas berkas (`%PDF-`, parsing `pypdf`, jumlah halaman, lapisan teks, SHA-256), audit lisensi dan cakupan redistribusi (`PUBLIC_ALLOWED` [lama: `PUBLIC_CC`] vs `LOCAL_ONLY`), status P0, cakupan kategori `G1`–`G8`, serta catatan audit awal checkpoint `Emotion2Vec+ Large` dan akses dataset.
+Pembaruan: **2026-12-10** (incremental P0 intake: `+3` PDF P0 lokal `ID 47` MSMF-MIL, `ID 48` Gil-Pita ATS, `ID 49` Zhang Two-Stage MIL -> total `49` PDF fisik, `14/14` P0 `COMPLETE`; manifest akses eksplisit di `research/corpus-access.json`). Dokumen ini mencatat hasil akuisisi PDF, verifikasi integritas berkas (`%PDF-`, parsing `pypdf`, jumlah halaman, lapisan teks, SHA-256), audit lisensi dan cakupan redistribusi (`PUBLIC_ALLOWED` [lama: `PUBLIC_CC`] vs `LOCAL_ONLY`), status P0, cakupan kategori `G1`–`G8`, serta catatan audit awal checkpoint `Emotion2Vec+ Large` dan akses dataset.
 
 > **Pemisahan Status & Peringatan Hak Redistribusi:**
-> - Seluruh 46 PDF di bawah berstatus fisik terverifikasi (`34` `PDF_ACQUIRED` / `PUBLIC_ALLOWED`, `12` `PDF_LOCAL_ONLY` / `LOCAL_ONLY`). Status `VERIFIED` pada evidence hanya diberikan setelah telaah full-text per halaman fisik 1-based dan verifikasi kutipan verbatim dual-engine.
-> - Berkas `LOCAL_ONLY` (`33`–`36`, `39`–`46`) tidak memiliki lisensi redistribusi Creative Commons (copyright Elsevier/ISCA/Springer/IEEE/PMC NIHMS/arXiv non-exclusive). Gunakan hanya di workspace lokal/privat; **jangan di-push ke GitHub publik atau GitHub Pages**.
+> - Seluruh 49 PDF di bawah berstatus fisik terverifikasi (`34` `PDF_ACQUIRED` / `PUBLIC_ALLOWED`, `15` `PDF_LOCAL_ONLY` / `LOCAL_ONLY`). Status `VERIFIED` pada evidence hanya diberikan setelah telaah full-text per halaman fisik 1-based dan verifikasi kutipan verbatim dual-engine.
+> - Berkas `LOCAL_ONLY` (`33`–`36`, `39`–`49`) tidak memiliki lisensi redistribusi Creative Commons (copyright Elsevier/ISCA/Springer/IEEE/PMC NIHMS/arXiv non-exclusive). Gunakan hanya di workspace lokal/privat; **jangan di-push ke GitHub publik atau GitHub Pages**.
 > - Satu berkas unduhan manual yang tidak cocok (`Emofilt: the Simulation of Emotional Speech by Prosody-Transformation.pdf`, Burkhardt 2005 *Emofilt*, bukan *Emo-DB*) telah dikarantina keluar dari `articles/proposal/`; berkas Emo-DB asli kini tersedia legal pada **`ID 45`**.
 
 ## 1. Ringkasan Statistik Akuisisi
@@ -14,14 +14,14 @@ Pembaruan: **2026-12-10** (recovery Phase 2B: `+3` PDF primer dataset lokal `ID 
 | Total input kandidat mentah (gabungan 4 sumber + discovery) | `91` | 10 seed repo + 18 tabel 1 + 30 tabel 2 Consensus High + 12 P2 Audio-LLM + 21 tambahan terarah G1-G8/citation chasing |
 | Duplikat lintas daftar yang digabung | `15` | 10 tumpang tindih seed repo vs tabel 1; 5 tumpang tindih tabel 1 vs tabel 2 |
 | Total kandidat unik terdeduplikasi (`L01`–`L76`) | `76` | Seluruhnya diverifikasi metadata lewat Crossref/OpenAlex/penerbit/arXiv |
-| **Total PDF fisik valid di `articles/proposal/` (`01`–`46`)** | **`46`** | `26` Utama, `20` Pendukung; 100% ber-*text-layer*, `0` duplikat SHA-256 |
+| **Total PDF fisik valid di `articles/proposal/` (`01`–`49`)** | **`49`** | `29` Utama, `20` Pendukung; 100% ber-*text-layer*, `0` duplikat SHA-256 |
 | - **`PDF_ACQUIRED` (`PUBLIC_ALLOWED`, aman redistribusi publik)** | `34` | `01`–`32`, `37` (`L33` HAL CC BY 4.0), `38` (`L15` IOS Press CC BY-NC 4.0) |
-| - **`PDF_LOCAL_ONLY` (`LOCAL_ONLY`, non-CC khusus lokal)** | `12` | `33`–`36` (`L35, L02, L03, L37`), `39`–`43` (`L25, L73, L21, L26, L75`), `44`–`46` (`L13, L71, L72`) |
+| - **`PDF_LOCAL_ONLY` (`LOCAL_ONLY`, non-CC khusus lokal)** | `15` | `33`–`36` (`L35, L02, L03, L37`), `39`–`43` (`L25, L73, L21, L26, L75`), `44`–`46` (`L13, L71, L72`), `47`–`49` (`L07, L28, L43`) |
 | **`PENDING_RIGHTS` (belum diunduh lokal, non-CC)** | `9` | `L08, L12, L18, L29, L32, L39, L40, L74, L76` |
-| **`PENDING_FULLTEXT` (paywalled, belum tersedia lokal)** | `8` | `L07` (P0), `L28` (P0), `L43` (P0), `L22, L24, L30, L34, L42` |
+| **`PENDING_FULLTEXT` (paywalled non-P0, belum tersedia lokal)** | `5` | `L22, L24, L30, L34, L42` (**0** P0 tersisa) |
 | **`EXCLUDED` (di luar ruang lingkup)** | `13` | `L44`–`L55` (Audio-LLM/Omni-LLM/AV captioning) + `L20` (SLAM-LLM) |
 
-## 2. Daftar 46 PDF di `articles/proposal/` & Verifikasi Integritas
+## 2. Daftar 49 PDF di `articles/proposal/` & Verifikasi Integritas
 
 | ID | Lead | Prio | Kat. | Grup | Penulis (Tahun) | Versi | Scope | Lisensi | Hal. | KB | Text | SHA-256 (16 awal) | Nama Berkas Eksak |
 | :---: | :---: | :---: | :---: | :---: | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -71,6 +71,9 @@ Pembaruan: **2026-12-10** (recovery Phase 2B: `+3` PDF primer dataset lokal `ID 
 | `44` | `L13` | P1 | Utama | G7 | Busso et al. (2008) | `acceptedVersion` | `LOCAL_ONLY` | Springer Copyright / USC SAIL Author Manuscript Oct 2007 (Local-Only) | 30 | 1502 | Ya | `960d9282b4ef98c2` | `44 - Busso (2008) - IEMOCAP Interactive Emotional Dyadic Motion Capture Database.pdf` |
 | `45` | `L71` | P1 | Utama | G7 | Burkhardt et al. (2005) | `publishedVersion` | `LOCAL_ONLY` | ISCA Copyright (Local-Only; free-to-read non-CC) | 4 | 215 | Ya | `6c6f797d23fca09f` | `45 - Burkhardt (2005) - A Database of German Emotional Speech Emo-DB.pdf` |
 | `46` | `L72` | P1 | Pendukung | G7 | Busso et al. (2017) | `acceptedVersion` | `LOCAL_ONLY` | IEEE Copyright / UT Dallas MSP Lab Author Manuscript Sep 2015 (Local-Only) | 16 | 4673 | Ya | `d227afc4836f5170` | `46 - Busso (2017) - MSP-IMPROV An Acted Corpus of Dyadic Interactions.pdf` |
+| `47` | `L07` | P0 | Utama | G3/G4 | Li et al. (2025) | `publishedVersion` | `LOCAL_ONLY` | IEEE Copyright (Local-Only; tidak untuk redistribusi publik) | 12 | 3564 | Ya | `051dfb7d670a09cb` | `47 - Li (2025) - MSMF-MIL Multi-Scale Mixed Feature-Based MIL for SER.pdf` |
+| `48` | `L28` | P0 | Utama | G4/G6 | Gil-Pita et al. (2025) | `publishedVersion` | `LOCAL_ONLY` | IEEE Copyright (Local-Only; tidak untuk redistribusi publik) | 6 | 935 | Ya | `01f1ecd1bbf682a3` | `48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf` |
+| `49` | `L43` | P0 | Utama | G3/G4 | Zhang et al. (2026) | `publishedVersion` | `LOCAL_ONLY` | Elsevier Copyright (Local-Only; tidak untuk redistribusi publik) | 13 | 1532 | Ya | `7c6f0def88b62901` | `49 - Zhang (2026) - Two-Stage MIL Networks with Attention-Based Hybrid Aggregation for SER.pdf` |
 
 ### Tabel SHA-256 Lengkap & Sumber PDF
 
@@ -122,8 +125,11 @@ Pembaruan: **2026-12-10** (recovery Phase 2B: `+3` PDF primer dataset lokal `ID 
 | `44` | `L13` | `LOCAL_ONLY` | `960d9282b4ef98c29e474fa0a9757ce2a6d896fbfd94a0f36f92c285f03fe0b3` | https://sail.usc.edu/publications/files/BussoLRE2008.pdf |
 | `45` | `L71` | `LOCAL_ONLY` | `6c6f797d23fca09fe4fb385548891309b2cdfb2708663b378847532c909fe3da` | https://www.isca-archive.org/interspeech_2005/burkhardt05b_interspeech.pdf |
 | `46` | `L72` | `LOCAL_ONLY` | `d227afc4836f5170f4dd7aa3a0b9fce1ff0954721aeec514cfe7aef62ce6f123` | https://lab-msp.com/MSP/publications/Busso_2017.pdf |
+| `47` | `L07` | `LOCAL_ONLY` | `051dfb7d670a09cb839210d6dab1de6b82aaab68c445d579f3258e9733743796` | User-supplied local VoR (IEEE Copyright, DOI 10.1109/TCE.2025.3596056) |
+| `48` | `L28` | `LOCAL_ONLY` | `01f1ecd1bbf682a3964c2306efbf9931aa70692e17a3432a2dad2f9979742ef3` | User-supplied local VoR (IEEE Copyright, DOI 10.1109/ICSPCC66825.2025.11194503) |
+| `49` | `L43` | `LOCAL_ONLY` | `7c6f0def88b62901f012ce591b493ad1018d311e9080b8328c7e5185fb0dc383` | User-supplied local VoR (Elsevier Copyright, DOI 10.1016/j.csl.2026.101946) |
 
-## 3. Audit Status Seluruh 14 Kandidat P0 (11 Tersedia Lokal, 3 Masih Paywalled)
+## 3. Audit Status Seluruh 14 Kandidat P0 (14/14 Tersedia Lokal & COMPLETE)
 
 | Lead | ID PDF | Kandidat P0 | Status | Scope / Lisensi | Catatan / Blocker |
 | :---: | :---: | :--- | :---: | :--- | :--- |
@@ -138,22 +144,22 @@ Pembaruan: **2026-12-10** (recovery Phase 2B: `+3` PDF primer dataset lokal `ID 
 | `L02` | `34` | Mao, Ching & Lee (2019) - Segment-Level MIL (Interspeech 2019) | `PDF_LOCAL_ONLY` | `LOCAL_ONLY` (ISCA VoR, 5 hal.) | Siap ditelaah lokal; non-CC |
 | `L03` | `35` | Mao et al. (2020) - MIL with Attention Modeling (Interspeech 2020) | `PDF_LOCAL_ONLY` | `LOCAL_ONLY` (ISCA/arXiv, 5 hal.) | Siap ditelaah lokal; non-CC |
 | `L37` | `36` | Mao, Ching & Lee (2022; preprint 2021) - Iterative Self-Learning (IEEE/ACM TASLP) | `PDF_LOCAL_ONLY` | `LOCAL_ONLY` (arXiv:2103.16456, 12 hal.) | Judul preprint: *Deep Self-Learning*; siap ditelaah lokal |
-| `L07` | `-` | Li et al. (2025) - MSMF-MIL (IEEE TCE) | `PENDING_FULLTEXT` | Paywalled IEEE Xplore | **Masih terblokir** (https://doi.org/10.1109/TCE.2025.3596056) |
-| `L43` | `-` | Zhang et al. (2026) - Two-Stage MIL Hybrid Aggregation (Elsevier CSL) | `PENDING_FULLTEXT` | Paywalled ScienceDirect | **Masih terblokir** (https://www.sciencedirect.com/science/article/pii/S0885230826000094) |
-| `L28` | `-` | Gil-Pita et al. (2025) - Adaptive Timeframe Segmentation (IEEE ICSPCC) | `PENDING_FULLTEXT` | Paywalled IEEE Xplore | **Masih terblokir** (https://doi.org/10.1109/ICSPCC66825.2025.11194503) |
+| `L07` | `47` | Li et al. (2025) - MSMF-MIL (IEEE TCE) | `PDF_LOCAL_ONLY` | `LOCAL_ONLY` (IEEE VoR, 12 hal.) | Ditelaah full-text (`COMPLETE`); klaim top-K 30% terbantahkan (`0%` hard pruning) |
+| `L43` | `49` | Zhang et al. (2026) - Two-Stage MIL Hybrid Aggregation (Elsevier CSL) | `PDF_LOCAL_ONLY` | `LOCAL_ONLY` (Elsevier VoR, 13 hal.) | Ditelaah full-text (`COMPLETE`); terkonfirmasi 100% pasca-encoder (`0%` skipped compute) |
+| `L28` | `48` | Gil-Pita et al. (2025) - Adaptive Timeframe Segmentation (IEEE ICSPCC) | `PDF_LOCAL_ONLY` | `LOCAL_ONLY` (IEEE VoR, 6 hal.) | Ditelaah full-text (`COMPLETE`); rule-based uniform spacing, `-29%` FLOPs teoretis vs 85%-overlap STS |
 
 ## 4. Ringkasan Cakupan Kategori `G1`–`G8`
 
-| Grup | Fokus Pencarian | Target Indikatif | PDF Lokal (`01`–`43`) | Pending | Status Cakupan | Catatan |
+| Grup | Fokus Pencarian | Target Indikatif | PDF Lokal (`01`–`49`) | Pending | Status Cakupan | Catatan |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
 | **G1** | Survei SER, keterbatasan label, variasi temporal & antarpenutur | 4–6 | **5** (`24, 25, 26, 27` + `11`) | 0 | **Memadai** | Lengkap |
-| **G2** | `emotion2vec`, SSL audio, dokumentasi checkpoint `Emotion2Vec+ Large` | 4–6 | **5** (`02, 08, 09, 10, 42`) + audit HF | 1 (`L29`) | **Memadai** | Termasuk `Vesper` (`42`) |
-| **G3** | MIL klasik, attention MIL, weakly supervised SER, hard/budget-aware MIL | 6–8 | **7** (`03, 28, 29, 33, 34, 35, 36`) | 5 (`L07, L32, L39, L40, L43`) | **Kuat (2 P0 paywalled tersisa)** | Fondasi MIL + 4 P0 MIL SER (`SEAEI-MIL`, `Mao 2019/2020/2022`) kini tersedia lokal; tinggal `L07` MSMF-MIL & `L43` Zhang 2026 |
-| **G4** | SER segment selection, adaptive cropping, learned pre-selection, chunking | 6–10 | **7** (`01, 04, 05, 06, 11, 14` + `36`) | 3 (`L12, L28, L29`) | **Kuat (1 P0 paywalled tersisa)** | Pembanding terdekat lengkap kecuali `L28` (Gil-Pita 2025) |
+| **G2** | `emotion2vec`, SSL audio, dokumentasi checkpoint `Emotion2Vec+ Large` | 4–6 | **6** (`02, 08, 09, 10, 26, 42`) + audit HF | 1 (`L29`) | **Memadai** | Termasuk `Vesper` (`42`) |
+| **G3** | MIL klasik, attention MIL, weakly supervised SER, hard/budget-aware MIL | 6–8 | **9** (`03, 28, 29, 33, 34, 35, 36, 47, 49`) | 3 (`L32, L39, L40`) | **Lengkap (seluruh P0 MIL tersedia & COMPLETE)** | Mencakup `MSMF-MIL` (`47`) dan `Zhang 2026` (`49`); nol P0 MIL tersisa |
+| **G4** | SER segment selection, adaptive cropping, learned pre-selection, chunking | 6–10 | **10** (`01, 04, 05, 06, 11, 14, 36, 47, 48, 49`) | 2 (`L12, L29`) | **Lengkap (seluruh P0 segment selection COMPLETE)** | Seluruh pembanding terdekat termasuk `47, 48, 49` telah diaudit full-text |
 | **G5** | MFCC, prosody/F0, energy, ZCR, eGeMAPS/openSMILE, fitur akustik ringan | 4–6 | **4** (`12, 30, 32` + `25`) | 3 (`L34, L42, L74`) | **Memadai** | `GeMAPS` (`12`) dan survei fitur (`25`) tersedia |
-| **G6** | Efisiensi inferensi SER CPU/edge, latency, RTF, pruning/quantization/distillation | 4–7 | **11** (`13`–`19`, `38, 41, 42, 43` + `09`) | 4 (`L18, L22, L24, L30`) | **Sangat Memadai** | Kini mencakup `Token Pruning` (`38`), `LIGHT-SERNET` (`41`), `Vesper` (`42`), `DistilHuBERT` (`43`), kuantisasi (`17`) |
-| **G7** | Paper primer IEMOCAP, CREMA-D, Emo-DB, MSP-IMPROV; evaluasi UAR/Macro F1 | 4–6 | **8** (`08, 31, 32, 39, 40, 44, 45, 46` + `25`) | 0 | **Lengkap (seluruh paper primer korpus tersedia lokal)** | `IEMOCAP` (`44`), `Emo-DB` (`45`), `MSP-IMPROV` (`46`), `CREMA-D` (`39`), `Interspeech 2009 UAR` (`40`), `EmoBox` (`08`), dan 2 korpus Indonesia (`31, 32`) seluruhnya tersedia lokal |
-| **G8** | Speaker/session-independent validation, leakage, paired/clustered stats, faithfulness | 4–6 | **6** (`07, 20, 21, 22, 23, 37`) | 1 (`L08`) | **Sangat Memadai** | Kini mencakup `Leygue 2025` (`37`, `CC BY 4.0`) |
+| **G6** | Efisiensi inferensi SER CPU/edge, latency, RTF, pruning/quantization/distillation | 4–7 | **13** (`09, 13`–`19`, `38, 41, 42, 43, 48`) | 4 (`L18, L22, L24, L30`) | **Sangat Memadai** | Mencakup `48` (FLOPs teoretis YAMNet), `38`, `41`, `42`, `43`, kuantisasi (`17`) |
+| **G7** | Paper primer IEMOCAP, CREMA-D, Emo-DB, MSP-IMPROV; evaluasi UAR/Macro F1 | 4–6 | **9** (`08, 25, 31, 32, 39, 40, 44, 45, 46`) | 0 | **Lengkap (seluruh paper primer korpus tersedia lokal)** | `IEMOCAP` (`44`), `Emo-DB` (`45`), `MSP-IMPROV` (`46`), `CREMA-D` (`39`), `Interspeech 2009 UAR` (`40`), `EmoBox` (`08`), dan 2 korpus Indonesia (`31, 32`) seluruhnya tersedia lokal |
+| **G8** | Speaker/session-independent validation, leakage, paired/clustered stats, faithfulness | 4–6 | **6** (`07, 20, 21, 22, 23, 37`) | 1 (`L08`) | **Sangat Memadai** | Mencakup `Leygue 2025` (`37`, `CC BY 4.0`) |
 
 ## 5. Audit Awal Dokumentasi Resmi Checkpoint & Akses Dataset (Terpisah dari Korpus Paper)
 

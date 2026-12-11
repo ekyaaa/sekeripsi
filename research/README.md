@@ -31,7 +31,7 @@ Baca dokumen dalam urutan berikut agar tidak terjadi tafsir ganda:
 6. [synthesis/evidence-matrix.md](synthesis/evidence-matrix.md): matriks bukti verbatim per halaman PDF fisik 1-based terintegrasi dari seluruh batch review (A-G) dengan verifikasi dual-engine `pypdf` + `pdftotext`.
 7. [literature-leads.md](literature-leads.md): master katalog kandidat literatur terdeduplikasi (`PDF_ACQUIRED`, `PDF_LOCAL_ONLY`, `PENDING_RIGHTS`, `PENDING_FULLTEXT`, `EXCLUDED`) dan pertanyaan audit.
 8. [pdf-acquisition-report.md](pdf-acquisition-report.md), [corpus-access.json](corpus-access.json), dan [parallel-review-assignment.md](parallel-review-assignment.md): laporan akuisisi PDF legal, SHA-256, manifest hak akses (`PUBLIC_ALLOWED` vs `LOCAL_ONLY`), cakupan `G1`–`G8`, dan kepemilikan review per ID.
-9. [research-status.md](research-status.md) dan [batches/recovery/readiness-report.md](batches/recovery/readiness-report.md): ringkasan status korpus aktual, keputusan `DECIDED`/`PROPOSED`/`PENDING`, verdict kesiapan ilmiah vs publikasi, dan backlog validasi.
+9. [research-status.md](research-status.md) dan [batches/p0-incremental/readiness-report.md](batches/p0-incremental/readiness-report.md) (serta arsip historis recovery [batches/recovery/readiness-report.md](batches/recovery/readiness-report.md)): ringkasan status korpus aktual (`49/49` PDF, `14/14` P0 `COMPLETE`, `374/374` `VERIFIED`), keputusan `DECIDED`/`PROPOSED`/`PENDING`, verdict kesiapan ilmiah vs publikasi, dan backlog validasi.
 10. [search-log.md](search-log.md) dan [change-log.md](change-log.md): catatan provenance pencarian dan log perubahan substansial.
 
 ## 3. Definisi Label Status

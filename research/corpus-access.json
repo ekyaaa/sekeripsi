@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated_date": "2026-12-10",
-  "baseline_commit": "85d29800758fa68aa05985bd0638d22708e8960a",
+  "baseline_commit": "ad600a0fa5f07eae50cf274ac982d83a08eb05ca",
   "policy": {
     "unknown_default": "DENY",
     "public_allowed_scopes": [
@@ -15,9 +15,9 @@
     "note": "Creative Commons licenses carry conditions (Attribution, and where noted NC/ND/SA). LOCAL_ONLY files are valid for local private review/verification only and MUST NOT be included in public web bundles or public GitHub history."
   },
   "summary": {
-    "total_local_pdfs": 46,
+    "total_local_pdfs": 49,
     "public_allowed": 34,
-    "local_only": 12,
+    "local_only": 15,
     "unknown": 0
   },
   "articles": [
@@ -986,6 +986,69 @@
       "availability_local": true,
       "owner_batch": "batch-g-dataset",
       "reason": "Non-CC license (Author Manuscript / IEEE Copyright (non-CC)); downloadability for private academic research does not grant public redistribution rights."
+    },
+    {
+      "article_id": "47",
+      "lead_id": "L07",
+      "priority": "Utama",
+      "title": "Li et al. (2025) - MSMF-MIL: Multi-Scale Mixed Feature-Based Multiple Instance Learning for Speech Emotion Recognition",
+      "pdf_filename": "47 - Li (2025) - MSMF-MIL Multi-Scale Mixed Feature-Based MIL for SER.pdf",
+      "version": "publishedVersion",
+      "doi_url": "https://doi.org/10.1109/TCE.2025.3596056",
+      "source_url": "https://doi.org/10.1109/TCE.2025.3596056",
+      "fallback_url": "https://doi.org/10.1109/TCE.2025.3596056",
+      "license": "IEEE Copyright (All rights reserved; personal local copy)",
+      "license_conditions": "Personal use only; republication/redistribution requires IEEE permission.",
+      "legacy_scope": "LOCAL_ONLY",
+      "access_scope": "LOCAL_ONLY",
+      "availability_local": true,
+      "owner_batch": "batch-a-closest-work",
+      "reason": "Publisher Version of Record (IEEE TCE 2025) supplied locally by user for private review; closed IEEE copyright without public redistribution license. MUST NOT be included in public web bundles or public GitHub history.",
+      "sha256": "051dfb7d670a09cb839210d6dab1de6b82aaab68c445d579f3258e9733743796",
+      "bytes": 3649040,
+      "pages": 12
+    },
+    {
+      "article_id": "48",
+      "lead_id": "L28",
+      "priority": "Utama",
+      "title": "Gil-Pita et al. (2025) - Speech Emotion Recognition Using Transfer Learning and Adaptive Timeframe Segmentation",
+      "pdf_filename": "48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf",
+      "version": "publishedVersion",
+      "doi_url": "https://doi.org/10.1109/ICSPCC66825.2025.11194503",
+      "source_url": "https://doi.org/10.1109/ICSPCC66825.2025.11194503",
+      "fallback_url": "https://doi.org/10.1109/ICSPCC66825.2025.11194503",
+      "license": "IEEE Copyright (All rights reserved; personal local copy)",
+      "license_conditions": "Personal use only; republication/redistribution requires IEEE permission.",
+      "legacy_scope": "LOCAL_ONLY",
+      "access_scope": "LOCAL_ONLY",
+      "availability_local": true,
+      "owner_batch": "batch-a-closest-work",
+      "reason": "Publisher Version of Record (IEEE ICSPCC 2025) supplied locally by user for private review; closed IEEE copyright without public redistribution license. MUST NOT be included in public web bundles or public GitHub history.",
+      "sha256": "01f1ecd1bbf682a3964c2306efbf9931aa70692e17a3432a2dad2f9979742ef3",
+      "bytes": 957255,
+      "pages": 6
+    },
+    {
+      "article_id": "49",
+      "lead_id": "L43",
+      "priority": "Utama",
+      "title": "Zhang et al. (2026) - Two-stage multiple instance learning networks with attention-based hybrid aggregation for speech emotion recognition",
+      "pdf_filename": "49 - Zhang (2026) - Two-Stage MIL Networks with Attention-Based Hybrid Aggregation for SER.pdf",
+      "version": "publishedVersion",
+      "doi_url": "https://doi.org/10.1016/j.csl.2026.101946",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0885230826000094",
+      "fallback_url": "https://doi.org/10.1016/j.csl.2026.101946",
+      "license": "Elsevier Copyright (All rights reserved; personal local copy)",
+      "license_conditions": "All rights reserved including TDM/AI training; no public redistribution permitted.",
+      "legacy_scope": "LOCAL_ONLY",
+      "access_scope": "LOCAL_ONLY",
+      "availability_local": true,
+      "owner_batch": "batch-a-closest-work",
+      "reason": "Publisher Version of Record (Elsevier Computer Speech & Language 2026) supplied locally by user for private review; closed Elsevier copyright without public redistribution license. MUST NOT be included in public web bundles or public GitHub history.",
+      "sha256": "7c6f0def88b62901f012ce591b493ad1018d311e9080b8328c7e5185fb0dc383",
+      "bytes": 1568652,
+      "pages": 13
     }
   ]
 }
