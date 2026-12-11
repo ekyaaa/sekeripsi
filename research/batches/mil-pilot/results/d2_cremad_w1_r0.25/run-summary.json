@@ -1,0 +1,51 @@
+{
+  "b4_seed": 101,
+  "cache_key_b0": "3ea6b55f3ee5fcf6ddb875ab0e0e9b98f7fa40ec4b6bfa8daa36ea13282de100",
+  "cache_key_chunks": "1e0d4ec0235d20c070822d5cef7cc9aa5b5f846a05e9996e3fed63206fff261a",
+  "dataset": "CREMA-D",
+  "folds": [
+    "cremad_f0",
+    "cremad_f1",
+    "cremad_f2"
+  ],
+  "git_head": "4b389cfacc6c2eded84a8e68ed6e95608130eef4",
+  "mil_cfg": {
+    "batch_size": 32,
+    "d_attn": 32,
+    "d_hidden": 64,
+    "d_in": 34,
+    "dropout": 0.1,
+    "gated": false,
+    "lr": 0.001,
+    "max_epochs": 50,
+    "patience": 8,
+    "threads": 4,
+    "weight_decay": 0.01
+  },
+  "n_speakers": 55,
+  "n_utts": 4491,
+  "overlap": 0.0,
+  "predictions_private_sha256": "d0cb33de58b5cf43229426f0eb6aff362b4424af9f12d4fd93b31e3aea39180e",
+  "r": 0.25,
+  "rand_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "run_id": "d2_cremad_w1_r0.25",
+  "sel_seeds": [
+    17,
+    42,
+    73
+  ],
+  "stratum_census": {
+    "K1_lt_N": 4433,
+    "K_eq_N": 0,
+    "N1": 0,
+    "eligible_1_lt_K_lt_N": 58
+  },
+  "w_c": 1.0,
+  "wall_s": 50.5
+}

@@ -1,0 +1,322 @@
+{
+  "d0_sanity_status": "PASS",
+  "exclusion_manifest_sha256": "7a0f844e0988433a4dcb29974fcbd18949915fe183a11212f4c62c3268e8f5dc",
+  "git_head": "4b389cfacc6c2eded84a8e68ed6e95608130eef4",
+  "pilot_config_sha256": "6d39161ff7a51f06f922e2dcd98070ff7f4613d67a8995e58af3238688e00c0a",
+  "runs": [
+    {
+      "cache_key_b0": "3ea6b55f3ee5fcf6ddb875ab0e0e9b98f7fa40ec4b6bfa8daa36ea13282de100",
+      "cache_key_chunks": "1e0d4ec0235d20c070822d5cef7cc9aa5b5f846a05e9996e3fed63206fff261a",
+      "dataset": "CREMA-D",
+      "n_speakers": 55,
+      "n_utts": 4491,
+      "overlap": 0.0,
+      "predictions_private_sha256": "e672d91d5512b6bad391bf80ee4a316be2c62191137eb68f38ae71d7f4b35587",
+      "r": 0.5,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d1_cremad_w1_r0.5",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D1",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 50.2
+    },
+    {
+      "cache_key_b0": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+      "cache_key_chunks": "9dd4fe75d3c567b03832b319982e9ac9bb7b4f92afb5be4cb1c7effa3b965e50",
+      "dataset": "Emo-DB",
+      "n_speakers": 8,
+      "n_utts": 429,
+      "overlap": 0.0,
+      "predictions_private_sha256": "65df5ae238426ea0041ea833d7651c2f7744d71db8cbcb6829210f28ca9bf465",
+      "r": 0.5,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d1_emodb_w1_r0.5",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D1",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 65.3
+    },
+    {
+      "cache_key_b0": "3ea6b55f3ee5fcf6ddb875ab0e0e9b98f7fa40ec4b6bfa8daa36ea13282de100",
+      "cache_key_chunks": "1e0d4ec0235d20c070822d5cef7cc9aa5b5f846a05e9996e3fed63206fff261a",
+      "dataset": "CREMA-D",
+      "n_speakers": 55,
+      "n_utts": 4491,
+      "overlap": 0.0,
+      "predictions_private_sha256": "d0cb33de58b5cf43229426f0eb6aff362b4424af9f12d4fd93b31e3aea39180e",
+      "r": 0.25,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_cremad_w1_r0.25",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 50.5
+    },
+    {
+      "cache_key_b0": "3ea6b55f3ee5fcf6ddb875ab0e0e9b98f7fa40ec4b6bfa8daa36ea13282de100",
+      "cache_key_chunks": "1e0d4ec0235d20c070822d5cef7cc9aa5b5f846a05e9996e3fed63206fff261a",
+      "dataset": "CREMA-D",
+      "n_speakers": 55,
+      "n_utts": 4491,
+      "overlap": 0.0,
+      "predictions_private_sha256": "cde9bb3c88ca90ea333ca8e7679934172c8ea2da5529214a479e4bc725d075f6",
+      "r": 0.75,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_cremad_w1_r0.75",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 47.9
+    },
+    {
+      "cache_key_b0": "3ea6b55f3ee5fcf6ddb875ab0e0e9b98f7fa40ec4b6bfa8daa36ea13282de100",
+      "cache_key_chunks": "1e0d4ec0235d20c070822d5cef7cc9aa5b5f846a05e9996e3fed63206fff261a",
+      "dataset": "CREMA-D",
+      "n_speakers": 55,
+      "n_utts": 4491,
+      "overlap": 0.0,
+      "predictions_private_sha256": "37f43ca8cbf5563df86ffb36c2853748e1a4b038d3512e876d0d26d79ff24847",
+      "r": 1.0,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_cremad_w1_r1",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 46.3
+    },
+    {
+      "cache_key_b0": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+      "cache_key_chunks": "495a93d72442921516194198b76983185d696cbbe6a33a69552c43ed80c38be4",
+      "dataset": "Emo-DB",
+      "n_speakers": 8,
+      "n_utts": 429,
+      "overlap": 0.0,
+      "predictions_private_sha256": "1864a54df488c9d9aa6a78542d41b22d36e7ebdc0822ff6176cecf99cfc86936",
+      "r": 0.5,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_emodb_w1.5_r0.5",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.5,
+      "wall_s": 26.4
+    },
+    {
+      "cache_key_b0": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+      "cache_key_chunks": "9dd4fe75d3c567b03832b319982e9ac9bb7b4f92afb5be4cb1c7effa3b965e50",
+      "dataset": "Emo-DB",
+      "n_speakers": 8,
+      "n_utts": 429,
+      "overlap": 0.0,
+      "predictions_private_sha256": "42a2cab968bf661e90e5a4d64f5b3eccc276b850e518de08c4bd1507604eaf16",
+      "r": 0.25,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_emodb_w1_r0.25",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 57.6
+    },
+    {
+      "cache_key_b0": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+      "cache_key_chunks": "9dd4fe75d3c567b03832b319982e9ac9bb7b4f92afb5be4cb1c7effa3b965e50",
+      "dataset": "Emo-DB",
+      "n_speakers": 8,
+      "n_utts": 429,
+      "overlap": 0.0,
+      "predictions_private_sha256": "a7001f5b77d14028e4ab69c5adc1ac5c1b154da659049d3cdd681251af5825ad",
+      "r": 0.75,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_emodb_w1_r0.75",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 60.3
+    },
+    {
+      "cache_key_b0": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+      "cache_key_chunks": "9dd4fe75d3c567b03832b319982e9ac9bb7b4f92afb5be4cb1c7effa3b965e50",
+      "dataset": "Emo-DB",
+      "n_speakers": 8,
+      "n_utts": 429,
+      "overlap": 0.0,
+      "predictions_private_sha256": "9125e30adbb8678c3f6c40ef99771fb9d08ea8fc2625190ae201d47f5e3973f9",
+      "r": 1.0,
+      "rand_seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "run_id": "d2_emodb_w1_r1",
+      "sel_seeds": [
+        17,
+        42,
+        73
+      ],
+      "stage": "D2",
+      "status": "EXECUTED",
+      "w_c": 1.0,
+      "wall_s": 54.9
+    },
+    {
+      "dataset": "CREMA-D",
+      "overlap": 0.0,
+      "r": 0.5,
+      "reason": "Deferred to local/Colab extended run (CPU compute budget prioritized D1 minimum + w=1.0 budget sweep + P2-full CPU benchmark)",
+      "run_id": "d2_cremad_w1.5_r0.5",
+      "stage": "D2",
+      "status": "NOT_RUN",
+      "w_c": 1.5
+    },
+    {
+      "dataset": "CREMA-D",
+      "overlap": 0.0,
+      "r": 0.5,
+      "reason": "Deferred to local/Colab extended run (CPU compute budget prioritized D1 minimum + w=1.0 budget sweep + P2-full CPU benchmark)",
+      "run_id": "d2_cremad_w2_r0.5",
+      "stage": "D2_optional",
+      "status": "NOT_RUN",
+      "w_c": 2.0
+    },
+    {
+      "dataset": "Emo-DB",
+      "overlap": 0.0,
+      "r": 0.5,
+      "reason": "Deferred to local/Colab extended run (CPU compute budget prioritized D1 minimum + w=1.0 budget sweep + P2-full CPU benchmark)",
+      "run_id": "d2_emodb_w2_r0.5",
+      "stage": "D2_optional",
+      "status": "NOT_RUN",
+      "w_c": 2.0
+    },
+    {
+      "bench_wall_s": 1586.47,
+      "conditions": [
+        "B0",
+        "B1",
+        "B5",
+        "B3",
+        "B4",
+        "B7",
+        "B_uniform",
+        "B2"
+      ],
+      "environment_id": "local_cgrp_2vcpu_4gb",
+      "environment_label": "HARD_LIMITED_CONTAINER_PROXY",
+      "raw_csv_sha256": "fcbd0f528eef89ea91f21b2dfdb4846621c830bc020e3aff3c1d6c952cd93123",
+      "real_dev_counts": {
+        "CREMA-D": 30,
+        "Emo-DB": 30
+      },
+      "repetitions": 5,
+      "run_id": "cpu_local_cgrp_2vcpu_4gb_w1_r0.5",
+      "stage": "6E_P2_FULL",
+      "status": "EXECUTED",
+      "synthetic_durations_s": [
+        1.0,
+        2.0,
+        3.0,
+        5.0,
+        8.0,
+        12.0
+      ],
+      "total_rows": 2621
+    },
+    {
+      "reason": "No separate Phase 6 authorization to touch shared production/EVA VPS host; proxy benchmark kept strictly separate from VPS claims.",
+      "run_id": "cpu_vps_2vcpu_4gb",
+      "stage": "6E_VPS_ACTUAL",
+      "status": "NOT_RUN"
+    }
+  ],
+  "split_manifest_sha256": "c07435ddc81bc7e0b3c54bf80c5e178dc031444f406094552d44afdd3ce0bec3",
+  "split_seed": 20261211
+}

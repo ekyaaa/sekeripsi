@@ -1,0 +1,59 @@
+{
+  "phase": "6",
+  "status": "PROPOSED (pilot defaults chosen by user-approved prompt/agent; not supervisor-approved)",
+  "split_seed": 20261211,
+  "audio": {"sample_rate": 16000, "channels": 1, "precision": "fp32"},
+  "backbone": {
+    "model": "emotion2vec/emotion2vec_plus_large",
+    "hf_revision": "6c303ba987b86b93193de93e34bb2b077a6bedc4",
+    "model_pt_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+    "loader": "Phase 5B safe loader (local torch.load weights_only=True + official Emotion2vec class, no deepcopy)",
+    "decoder_allowlist_exact": [
+      "modality_encoders.AUDIO.decoder.blocks.0.0.bias",
+      "modality_encoders.AUDIO.decoder.blocks.0.0.weight",
+      "modality_encoders.AUDIO.decoder.blocks.1.0.bias",
+      "modality_encoders.AUDIO.decoder.blocks.1.0.weight",
+      "modality_encoders.AUDIO.decoder.blocks.2.0.bias",
+      "modality_encoders.AUDIO.decoder.blocks.2.0.weight",
+      "modality_encoders.AUDIO.decoder.blocks.3.0.bias",
+      "modality_encoders.AUDIO.decoder.blocks.3.0.weight",
+      "modality_encoders.AUDIO.decoder.proj.bias",
+      "modality_encoders.AUDIO.decoder.proj.weight"
+    ],
+    "min_input_samples": 400,
+    "min_input_policy": "right zero-pad chunks with valid_len < 400 to exactly 400 samples; same processed chunk for features-independent embedding path of every selector",
+    "batching": "same-length buckets only, max batch 8 (quality path) / identical policy for all methods (efficiency path); mixed-length padded batches rejected"
+  },
+  "geometry": {
+    "d1_primary": {"w_c": 1.0, "overlap": 0.0, "r": 0.5},
+    "d2_planned": [
+      {"id": "w1p5_r0p5", "w_c": 1.5, "overlap": 0.0, "r": 0.5},
+      {"id": "w1p0_r0p25_stress", "w_c": 1.0, "overlap": 0.0, "r": 0.25},
+      {"id": "w1p0_r1p0_control", "w_c": 1.0, "overlap": 0.0, "r": 1.0}
+    ],
+    "d2_optional_if_compute_allows": [
+      {"id": "w1p0_r0p75_explore", "w_c": 1.0, "overlap": 0.0, "r": 0.75},
+      {"id": "w2p0_r0p5_ablation", "w_c": 2.0, "overlap": 0.0, "r": 0.5}
+    ]
+  },
+  "features": {"name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps", "dim": 34},
+  "mil": {
+    "d_hidden": 64, "d_attn": 32, "dropout": 0.1, "gated": false, "lr": 0.001, "weight_decay": 0.01,
+    "max_epochs": 50, "patience": 8, "batch_size": 32, "optimizer": "AdamW",
+    "early_stop_metric": "inner-validation cross-entropy", "refit": "none (selector trained on inner-train only)",
+    "note": "defaults chosen by the agent/prompt, not proven optimal; changes only via config + inner validation"
+  },
+  "seeds": {"selector": [17, 42, 73], "random_B2": [11, 23, 37, 53, 71], "B4_kmeans": 101},
+  "heads": {"type": "multinomial logistic regression on train-standardized 1024-d embeddings", "l2_grid": [0.0001, 0.001, 0.01, 0.1],
+            "l2_selection": "inner-validation Macro-F1, refit on outer train", "class_weights": "none"},
+  "cv": {"CREMA-D": "3 outer speaker folds (split folds 0,1,2); inner = ~20% of outer-train speakers",
+         "Emo-DB": "LOSO over 8 dev speakers; inner = 2 of the 7 remaining speakers"},
+  "duration_bins_s": [[0, 2.0], [2.0, 3.0], [3.0, "inf"]],
+  "timing": {
+    "proxy": "docker --cpus=2 --memory=4000000000b --memory-swap=4000000000b",
+    "threads": 2, "interop_threads": 1, "warmup": 2, "repetitions": 5, "interleaved_seeded_order": true,
+    "boundary": "waveform ndarray (already decoded, 16 kHz mono float32) -> label; WAV I/O excluded for all methods",
+    "per_corpus_min_utterances": 30
+  },
+  "holdout": "LOCKED: CREMA-D folds 3,4 and 2 Emo-DB speakers are never opened (dataio.HoldoutAccessError)"
+}

@@ -1,0 +1,123 @@
+{
+  "cgroup": {
+    "cgroup_version": "v2",
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 200000,
+    "effective_cpu_quota": 2.0,
+    "hard_cpu_limited": true,
+    "hard_memory_limited": true,
+    "memory_current_bytes": 1280544768,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_max_bytes": 3999997952,
+    "memory_peak_bytes": 3426500608,
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "memory_swap_peak_bytes": 0
+  },
+  "cpu": {
+    "affinity_count": 8,
+    "affinity_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "architecture": "x86_64",
+    "cores_per_socket": "4",
+    "flags_subset": [
+      "avx",
+      "avx2",
+      "fma",
+      "avx512f",
+      "avx512_vnni"
+    ],
+    "hypervisor": null,
+    "logical_cpus_visible": 8,
+    "model_name": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "sockets": "1",
+    "threads_per_core": "2"
+  },
+  "disk_root": {
+    "free_gb": 87.0,
+    "total_gb": 499.88
+  },
+  "environment_id": "local_cgrp_2vcpu_4gb",
+  "environment_label": "HARD_LIMITED_CONTAINER_PROXY",
+  "host_memory": {
+    "available_bytes": 3184779264,
+    "swap_free_bytes": 13401600000,
+    "swap_total_bytes": 34260848640,
+    "swap_used_bytes": 20859248640,
+    "total_bytes": 16542015488,
+    "used_bytes": 12401156096
+  },
+  "memory_definition": "4GB_DECIMAL_4000000000B",
+  "memory_definition_bytes": 4000000000,
+  "os": {
+    "distro": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+    "machine": "x86_64",
+    "release": "7.2.11-200.nobara.fc44.x86_64",
+    "system": "Linux",
+    "version": "#1 SMP PREEMPT_DYNAMIC Fri Oct 16 13:07:09 UTC 2026"
+  },
+  "provenance": {
+    "checkpoint_revision": "6c303ba987b86b93193de93e34bb2b077a6bedc4",
+    "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+    "git_commit": "4b389cfacc6c2eded84a8e68ed6e95608130eef4"
+  },
+  "runtime": {
+    "competing_workload": "local_workstation_host_with_cgroup_hard_limit",
+    "concurrency": 1,
+    "device": "cpu",
+    "dtype": "float32",
+    "packages": {
+      "PyYAML": "6.0.2",
+      "funasr": "1.2.6",
+      "huggingface-hub": "0.29.3",
+      "modelscope": "1.40.3",
+      "numpy": "1.26.4",
+      "psutil": "7.0.0",
+      "scipy": "1.15.2",
+      "soundfile": "0.13.1",
+      "torch": "2.5.1+cpu",
+      "torchaudio": "2.5.1+cpu"
+    },
+    "python_version": "3.11.18",
+    "torch": {
+      "config_summary": [
+        "PyTorch built with:",
+        "  - GCC 9.3",
+        "  - C++ Version: 201703",
+        "  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications",
+        "  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)",
+        "  - OpenMP 201511 (a.k.a. OpenMP 4.5)"
+      ],
+      "cuda_available": false,
+      "installed": true,
+      "mkldnn_enabled": true,
+      "num_interop_threads": 1,
+      "num_threads": 2,
+      "version": "2.5.1+cpu"
+    }
+  },
+  "threading": {
+    "MKL_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "torch_num_interop_threads": 1,
+    "torch_num_threads": 2
+  },
+  "timestamp_utc": "2026-12-11T09:09:05Z"
+}

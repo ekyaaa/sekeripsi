@@ -1,0 +1,56 @@
+{
+  "b4_seed": 101,
+  "cache_key_b0": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+  "cache_key_chunks": "9dd4fe75d3c567b03832b319982e9ac9bb7b4f92afb5be4cb1c7effa3b965e50",
+  "dataset": "Emo-DB",
+  "folds": [
+    "emodb_loso_03",
+    "emodb_loso_08",
+    "emodb_loso_09",
+    "emodb_loso_10",
+    "emodb_loso_11",
+    "emodb_loso_13",
+    "emodb_loso_14",
+    "emodb_loso_15"
+  ],
+  "git_head": "4b389cfacc6c2eded84a8e68ed6e95608130eef4",
+  "mil_cfg": {
+    "batch_size": 32,
+    "d_attn": 32,
+    "d_hidden": 64,
+    "d_in": 34,
+    "dropout": 0.1,
+    "gated": false,
+    "lr": 0.001,
+    "max_epochs": 50,
+    "patience": 8,
+    "threads": 2,
+    "weight_decay": 0.01
+  },
+  "n_speakers": 8,
+  "n_utts": 429,
+  "overlap": 0.0,
+  "predictions_private_sha256": "65df5ae238426ea0041ea833d7651c2f7744d71db8cbcb6829210f28ca9bf465",
+  "r": 0.5,
+  "rand_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "run_id": "d1_emodb_w1_r0.5",
+  "sel_seeds": [
+    17,
+    42,
+    73
+  ],
+  "stratum_census": {
+    "K1_lt_N": 111,
+    "K_eq_N": 0,
+    "N1": 0,
+    "eligible_1_lt_K_lt_N": 318
+  },
+  "w_c": 1.0,
+  "wall_s": 65.3
+}

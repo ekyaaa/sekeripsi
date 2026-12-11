@@ -1,0 +1,65 @@
+{
+  "b0_cache_vs_fresh_max_abs_diff": 9.298324584960938e-06,
+  "batch_parity_n_items": 5,
+  "batch_parity_pass": true,
+  "cache_parity_pass": true,
+  "cache_vs_fresh_sequential_max_abs_diff": 1.2874603271484375e-05,
+  "d0_pass": true,
+  "n1_real_short_clips_w2p0": [
+    {
+      "K": 1,
+      "N": 1,
+      "max_abs_diff_chunk_vs_B0": 0.0,
+      "proc_len": 20287,
+      "valid_len": 20287
+    },
+    {
+      "K": 1,
+      "N": 1,
+      "max_abs_diff_chunk_vs_B0": 0.0,
+      "proc_len": 21355,
+      "valid_len": 21355
+    },
+    {
+      "K": 1,
+      "N": 1,
+      "max_abs_diff_chunk_vs_B0": 0.0,
+      "proc_len": 21355,
+      "valid_len": 21355
+    }
+  ],
+  "same_length_batch_parity_max_abs_diff": 1.7881393432617188e-06,
+  "sample": {
+    "N_values": [
+      2,
+      3,
+      6
+    ],
+    "classes": 7,
+    "n_utts": 18,
+    "speakers": 6
+  },
+  "selection_K_unique_deterministic": true,
+  "stage": "D0",
+  "stats": {
+    "backbone_forward_calls": 79
+  },
+  "tail_1_sample": {
+    "N": 2,
+    "finite": true,
+    "proc_len_last": 400,
+    "valid_len_last": 1
+  },
+  "tolerance_max_abs_diff": 0.0001,
+  "train_sanity": {
+    "deterministic_same_seed": true,
+    "first_epoch_train_loss": 1.969820111455883,
+    "last_epoch_train_loss": 1.0838974729233746,
+    "loss_decreased": true,
+    "n_params": 4807,
+    "state_hash": "5ed2469ca37bf0f4",
+    "test_speaker_held_out": 1,
+    "train_utts": 279,
+    "val_utts": 101
+  }
+}

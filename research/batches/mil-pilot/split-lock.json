@@ -1,0 +1,354 @@
+{
+  "CREMA-D": {
+    "by_role": {
+      "dev": 4491,
+      "excluded": 7,
+      "holdout": 2944
+    },
+    "class_universe_native": [
+      "ANG",
+      "DIS",
+      "FEA",
+      "HAP",
+      "NEU",
+      "SAD"
+    ],
+    "classes_dev": {
+      "ANG": 767,
+      "DIS": 767,
+      "FEA": 767,
+      "HAP": 767,
+      "NEU": 656,
+      "SAD": 767
+    },
+    "classes_holdout": {
+      "ANG": 503,
+      "DIS": 503,
+      "FEA": 503,
+      "HAP": 503,
+      "NEU": 430,
+      "SAD": 502
+    },
+    "disjoint": {
+      "dev_speakers": 55,
+      "holdout_speakers": 36,
+      "intersection": 0
+    },
+    "duplicates": {
+      "dev_duplicate_cross_label_groups": 0,
+      "dev_duplicate_cross_speaker_groups": 0,
+      "dev_internal_duplicate_groups": 0,
+      "holdout_vs_dev_duplicates": "NOT_CHECKED_BY_CONTENT (holdout never opened); Phase 5A manifest lists only same-speaker pairs (1006,1013,1017) which cannot cross the speaker-disjoint split"
+    },
+    "exclusions_applied": [
+      "1006_TIE_HAP_XX.wav",
+      "1006_TIE_NEU_XX.wav",
+      "1013_WSI_DIS_XX.wav",
+      "1013_WSI_SAD_XX.wav",
+      "1017_IWW_ANG_XX.wav",
+      "1017_IWW_FEA_XX.wav",
+      "1076_MTI_SAD_XX.wav"
+    ],
+    "files": 7442,
+    "label_audit": {
+      "intended_vs_FaceVote_agreement_dev": "3086/4491 = 0.687",
+      "intended_vs_MultiModalVote_agreement_dev": "3365/4491 = 0.749",
+      "intended_vs_VoiceVote_agreement_dev": "2038/4491 = 0.454",
+      "label_policy": "intended (filename code) as PROPOSED default; perceived labels not mixed",
+      "summary_columns": [
+        "",
+        "FileName",
+        "VoiceVote",
+        "VoiceLevel",
+        "FaceVote",
+        "FaceLevel",
+        "MultiModalVote",
+        "MultiModalLevel"
+      ]
+    },
+    "provenance": {
+      "filename_aliases_mirror_to_official": {
+        "1040_ITH_SAD_X.wav": "1040_ITH_SAD_XX.wav"
+      },
+      "mirror": "HF myleslinder/crema-d (data/crema_d.tar.gz)",
+      "mirror_files": 7442,
+      "names_only_in_mirror": 0,
+      "names_only_in_official": 0,
+      "official_lfs_pointers": 7442,
+      "sha256_checked_holdout": "NOT_CHECKED (holdout content never opened; size-only comparison above)",
+      "sha256_match_dev_files": "4491/4491",
+      "sha256_mismatch_dev_examples": [],
+      "size_match": "7442/7442",
+      "status": "OFFICIAL_EQUIVALENT_ON_DEV_BY_SHA256_AND_ALL_BY_SIZE"
+    },
+    "speakers_by_role": {
+      "dev": 55,
+      "excluded": 4,
+      "holdout": 36
+    },
+    "support": {
+      "folds": [
+        {
+          "inner_val_speakers": 7,
+          "inner_val_utts": 574,
+          "missing_test_classes": [],
+          "outer_id": "cremad_f0",
+          "test_speakers": 19,
+          "test_support": {
+            "ANG": 265,
+            "DIS": 264,
+            "FEA": 265,
+            "HAP": 265,
+            "NEU": 227,
+            "SAD": 264
+          },
+          "test_utts": 1550,
+          "train_utts": 2941
+        },
+        {
+          "inner_val_speakers": 7,
+          "inner_val_utts": 573,
+          "missing_test_classes": [],
+          "outer_id": "cremad_f1",
+          "test_speakers": 18,
+          "test_support": {
+            "ANG": 252,
+            "DIS": 252,
+            "FEA": 252,
+            "HAP": 251,
+            "NEU": 215,
+            "SAD": 252
+          },
+          "test_utts": 1474,
+          "train_utts": 3017
+        },
+        {
+          "inner_val_speakers": 7,
+          "inner_val_utts": 570,
+          "missing_test_classes": [],
+          "outer_id": "cremad_f2",
+          "test_speakers": 18,
+          "test_support": {
+            "ANG": 250,
+            "DIS": 251,
+            "FEA": 250,
+            "HAP": 251,
+            "NEU": 214,
+            "SAD": 251
+          },
+          "test_utts": 1467,
+          "train_utts": 3024
+        }
+      ]
+    }
+  },
+  "Emo-DB": {
+    "by_role": {
+      "dev": 429,
+      "holdout": 106
+    },
+    "class_universe_native": [
+      "ANG",
+      "BOR",
+      "DIS",
+      "FEA",
+      "HAP",
+      "NEU",
+      "SAD"
+    ],
+    "classes_dev": {
+      "ANG": 101,
+      "BOR": 62,
+      "DIS": 33,
+      "FEA": 56,
+      "HAP": 58,
+      "NEU": 70,
+      "SAD": 49
+    },
+    "classes_holdout": {
+      "ANG": 26,
+      "BOR": 19,
+      "DIS": 13,
+      "FEA": 13,
+      "HAP": 13,
+      "NEU": 9,
+      "SAD": 13
+    },
+    "disjoint": {
+      "dev_speakers": 8,
+      "holdout_speakers": 2,
+      "intersection": 0
+    },
+    "duplicates": {
+      "dev_duplicate_cross_label_groups": 0,
+      "dev_duplicate_cross_speaker_groups": 0,
+      "dev_internal_duplicate_groups": 0,
+      "holdout_vs_dev_duplicates": "NOT_CHECKED_BY_CONTENT (holdout never opened); Phase 5A manifest lists only same-speaker pairs (1006,1013,1017) which cannot cross the speaker-disjoint split"
+    },
+    "exclusions_applied": [],
+    "files": 535,
+    "provenance": {
+      "source": "emodb.bilderbar.info download.zip (TU Berlin official distribution); 535 wav, no external checksum published",
+      "status": "OFFICIAL_SOURCE_DOWNLOAD"
+    },
+    "speakers_by_role": {
+      "dev": 8,
+      "holdout": 2
+    },
+    "support": {
+      "folds": [
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 130,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_03",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 14,
+            "BOR": 5,
+            "DIS": 1,
+            "FEA": 4,
+            "HAP": 7,
+            "NEU": 11,
+            "SAD": 7
+          },
+          "test_utts": 49,
+          "train_utts": 380
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 105,
+          "missing_test_classes": [
+            "DIS"
+          ],
+          "outer_id": "emodb_loso_08",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 12,
+            "BOR": 10,
+            "DIS": 0,
+            "FEA": 6,
+            "HAP": 11,
+            "NEU": 10,
+            "SAD": 9
+          },
+          "test_utts": 58,
+          "train_utts": 371
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 105,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_09",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 13,
+            "BOR": 4,
+            "DIS": 8,
+            "FEA": 1,
+            "HAP": 4,
+            "NEU": 9,
+            "SAD": 4
+          },
+          "test_utts": 43,
+          "train_utts": 386
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 98,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_10",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 10,
+            "BOR": 8,
+            "DIS": 1,
+            "FEA": 8,
+            "HAP": 4,
+            "NEU": 4,
+            "SAD": 3
+          },
+          "test_utts": 38,
+          "train_utts": 391
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 107,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_11",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 11,
+            "BOR": 8,
+            "DIS": 2,
+            "FEA": 10,
+            "HAP": 8,
+            "NEU": 9,
+            "SAD": 7
+          },
+          "test_utts": 55,
+          "train_utts": 374
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 81,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_13",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 12,
+            "BOR": 10,
+            "DIS": 8,
+            "FEA": 7,
+            "HAP": 10,
+            "NEU": 9,
+            "SAD": 5
+          },
+          "test_utts": 61,
+          "train_utts": 368
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 101,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_14",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 16,
+            "BOR": 8,
+            "DIS": 8,
+            "FEA": 12,
+            "HAP": 8,
+            "NEU": 7,
+            "SAD": 10
+          },
+          "test_utts": 69,
+          "train_utts": 360
+        },
+        {
+          "inner_val_speakers": 2,
+          "inner_val_utts": 81,
+          "missing_test_classes": [],
+          "outer_id": "emodb_loso_15",
+          "test_speakers": 1,
+          "test_support": {
+            "ANG": 13,
+            "BOR": 9,
+            "DIS": 5,
+            "FEA": 8,
+            "HAP": 6,
+            "NEU": 11,
+            "SAD": 4
+          },
+          "test_utts": 56,
+          "train_utts": 373
+        }
+      ]
+    }
+  },
+  "exclusion_manifest_sha256": "7a0f844e0988433a4dcb29974fcbd18949915fe183a11212f4c62c3268e8f5dc",
+  "git_head": "4b389cfacc6c2eded84a8e68ed6e95608130eef4",
+  "manifest_sha256": "c07435ddc81bc7e0b3c54bf80c5e178dc031444f406094552d44afdd3ce0bec3",
+  "split_manifest_csv_sha256": "283bf1c5ec80f754e82aadaa98a712b66813d9f79f2f19d53f512c354d23070e",
+  "split_seed": 20261211
+}

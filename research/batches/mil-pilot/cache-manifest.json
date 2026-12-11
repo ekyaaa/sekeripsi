@@ -1,0 +1,192 @@
+{
+  "entries": [
+    {
+      "dataset": "CREMA-D",
+      "key": {
+        "audio_set_sha256": "01091c739498396546a583d47b3d97eded65838d5b6cb10832e9abb9983eb926",
+        "batch_policy": "same_length_buckets_max8",
+        "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+        "code_hash": "f71d738477174349",
+        "dataset": "CREMA-D",
+        "feature_cfg": {
+          "f0_max_hz": 500.0,
+          "f0_min_hz": 65.0,
+          "f0_voicing_threshold": 0.35,
+          "feature_dim": 34,
+          "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+          "fmax": 7600.0,
+          "fmin": 65.0,
+          "hop_length": 160,
+          "n_fft": 512,
+          "n_mels": 40,
+          "n_mfcc": 13,
+          "sample_rate": 16000,
+          "win_length": 400
+        },
+        "geometry": null,
+        "kind": "b0",
+        "normalization": "F.layer_norm per input (official, applied inside backbone)",
+        "precision": "fp32",
+        "threads": 6
+      },
+      "key_hash": "3ea6b55f3ee5fcf6ddb875ab0e0e9b98f7fa40ec4b6bfa8daa36ea13282de100",
+      "kind": "b0",
+      "location": "PRIVATE (outside Git): $MIL_PILOT_PRIVATE_DIR/cache/<dataset>/<kind>/",
+      "n_shards": 23,
+      "total_bytes": 18687826
+    },
+    {
+      "dataset": "CREMA-D",
+      "key": {
+        "audio_set_sha256": "01091c739498396546a583d47b3d97eded65838d5b6cb10832e9abb9983eb926",
+        "batch_policy": "same_length_buckets_max8",
+        "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+        "code_hash": "f71d738477174349",
+        "dataset": "CREMA-D",
+        "feature_cfg": {
+          "f0_max_hz": 500.0,
+          "f0_min_hz": 65.0,
+          "f0_voicing_threshold": 0.35,
+          "feature_dim": 34,
+          "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+          "fmax": 7600.0,
+          "fmin": 65.0,
+          "hop_length": 160,
+          "n_fft": 512,
+          "n_mels": 40,
+          "n_mfcc": 13,
+          "sample_rate": 16000,
+          "win_length": 400
+        },
+        "geometry": {
+          "min_input": 400,
+          "overlap": 0.0,
+          "w_c": 1.0
+        },
+        "kind": "chunks_w1_ov0_min400",
+        "normalization": "F.layer_norm per input (official, applied inside backbone)",
+        "precision": "fp32",
+        "threads": 6
+      },
+      "key_hash": "1e0d4ec0235d20c070822d5cef7cc9aa5b5f846a05e9996e3fed63206fff261a",
+      "kind": "chunks_w1_ov0_min400",
+      "location": "PRIVATE (outside Git): $MIL_PILOT_PRIVATE_DIR/cache/<dataset>/<kind>/",
+      "n_shards": 23,
+      "total_bytes": 58992336
+    },
+    {
+      "dataset": "Emo-DB",
+      "key": {
+        "audio_set_sha256": "d27e3a649f76e6cd8d1f6d761579bf3d45208eabfc71ea89fe439a96200fa088",
+        "batch_policy": "same_length_buckets_max8",
+        "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+        "code_hash": "f71d738477174349",
+        "dataset": "Emo-DB",
+        "feature_cfg": {
+          "f0_max_hz": 500.0,
+          "f0_min_hz": 65.0,
+          "f0_voicing_threshold": 0.35,
+          "feature_dim": 34,
+          "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+          "fmax": 7600.0,
+          "fmin": 65.0,
+          "hop_length": 160,
+          "n_fft": 512,
+          "n_mels": 40,
+          "n_mfcc": 13,
+          "sample_rate": 16000,
+          "win_length": 400
+        },
+        "geometry": null,
+        "kind": "b0",
+        "normalization": "F.layer_norm per input (official, applied inside backbone)",
+        "precision": "fp32",
+        "threads": 6
+      },
+      "key_hash": "050f46c57557dac8dcb6baddc1f6af65cd2d3707d3e86318fee0e860dbf3e086",
+      "kind": "b0",
+      "location": "PRIVATE (outside Git): $MIL_PILOT_PRIVATE_DIR/cache/<dataset>/<kind>/",
+      "n_shards": 3,
+      "total_bytes": 1772226
+    },
+    {
+      "dataset": "Emo-DB",
+      "key": {
+        "audio_set_sha256": "d27e3a649f76e6cd8d1f6d761579bf3d45208eabfc71ea89fe439a96200fa088",
+        "batch_policy": "same_length_buckets_max8",
+        "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+        "code_hash": "f71d738477174349",
+        "dataset": "Emo-DB",
+        "feature_cfg": {
+          "f0_max_hz": 500.0,
+          "f0_min_hz": 65.0,
+          "f0_voicing_threshold": 0.35,
+          "feature_dim": 34,
+          "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+          "fmax": 7600.0,
+          "fmin": 65.0,
+          "hop_length": 160,
+          "n_fft": 512,
+          "n_mels": 40,
+          "n_mfcc": 13,
+          "sample_rate": 16000,
+          "win_length": 400
+        },
+        "geometry": {
+          "min_input": 400,
+          "overlap": 0.0,
+          "w_c": 1.5
+        },
+        "kind": "chunks_w1.5_ov0_min400",
+        "normalization": "F.layer_norm per input (official, applied inside backbone)",
+        "precision": "fp32",
+        "threads": 6
+      },
+      "key_hash": "495a93d72442921516194198b76983185d696cbbe6a33a69552c43ed80c38be4",
+      "kind": "chunks_w1.5_ov0_min400",
+      "location": "PRIVATE (outside Git): $MIL_PILOT_PRIVATE_DIR/cache/<dataset>/<kind>/",
+      "n_shards": 3,
+      "total_bytes": 4363624
+    },
+    {
+      "dataset": "Emo-DB",
+      "key": {
+        "audio_set_sha256": "d27e3a649f76e6cd8d1f6d761579bf3d45208eabfc71ea89fe439a96200fa088",
+        "batch_policy": "same_length_buckets_max8",
+        "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+        "code_hash": "f71d738477174349",
+        "dataset": "Emo-DB",
+        "feature_cfg": {
+          "f0_max_hz": 500.0,
+          "f0_min_hz": 65.0,
+          "f0_voicing_threshold": 0.35,
+          "feature_dim": 34,
+          "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+          "fmax": 7600.0,
+          "fmin": 65.0,
+          "hop_length": 160,
+          "n_fft": 512,
+          "n_mels": 40,
+          "n_mfcc": 13,
+          "sample_rate": 16000,
+          "win_length": 400
+        },
+        "geometry": {
+          "min_input": 400,
+          "overlap": 0.0,
+          "w_c": 1.0
+        },
+        "kind": "chunks_w1_ov0_min400",
+        "normalization": "F.layer_norm per input (official, applied inside backbone)",
+        "precision": "fp32",
+        "threads": 6
+      },
+      "key_hash": "9dd4fe75d3c567b03832b319982e9ac9bb7b4f92afb5be4cb1c7effa3b965e50",
+      "kind": "chunks_w1_ov0_min400",
+      "location": "PRIVATE (outside Git): $MIL_PILOT_PRIVATE_DIR/cache/<dataset>/<kind>/",
+      "n_shards": 3,
+      "total_bytes": 5885872
+    }
+  ],
+  "privacy_note": "All cache shards (.npz), trained model weights (.pt), and per-utterance prediction archives (.csv.gz) live strictly outside Git under $MIL_PILOT_PRIVATE_DIR."
+}
