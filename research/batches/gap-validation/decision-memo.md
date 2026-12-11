@@ -273,3 +273,16 @@ Sesuai instruksi Phase 4, perubahan substansial berikut **belum diterapkan** ke 
 2. **Sinkronisasi Patch Kanonis (Pasca-Persetujuan)**: Terapkan patch Bagian 9 ke `research-requirements.md`, `system-pipeline.md`, `methodology.md`, dan `statistical-analysis.md`.
 3. **Eksekusi Pilot Teknis CPU Phase 5B (Gate P1–P4)**: Siapkan virtualenv privat (`torch` CPU + `funasr` + `psutil`), inspeksi `state_dict` `emotion2vec_plus_large`, ukur `Peak RSS <= 4 GB` dan 5-stage CPU *break-even* (`sekuensial` vs `batched`), serta uji *ranking transfer* (`B5 top-K` vs `B2/B3/B4/B7/B5 bottom-K`) pada *validation fold* CREMA-D & Emo-DB.
 4. **Aktivasi Proposal (`latex/proposal/`)**: Hanya dilakukan **setelah** desain disetujui pembimbing dan Gate P1–P4 Pilot Phase 5B mengonfirmasi pilihan akhir Opsi A, B, atau C.
+
+---
+
+## Errata Phase 4B (2026-12-11, non-destruktif)
+
+Koreksi atas isi memo ini, ditetapkan di [../design-alignment/methodology-corrections.md](../design-alignment/methodology-corrections.md). Teks di atas tidak diubah.
+
+1. **Kontiguitas (Sec. 4.2, 5)**: syarat uji B5 vs B7 adalah `1 < K < N`, bukan `N >= 3`. Eligible terukur pada `w_c = 1,0 s, r = 0,50`: Emo-DB 76,45% dan CREMA-D bersih 88,23%; pada `r = 0,25`: 9,16% dan 1,13%; pada `w_c = 1,5 s, r = 0,50`: 34,58% dan 16,84%.
+2. **Kolom `unpadded` (Sec. 2.1)**: formula `min(K*w, L)` adalah batas atas berbasis jumlah chunk, bukan estimasi pemilihan aktual dan bukan batas atas penghematan.
+3. **CREMA-D 7.435 (Sec. 2.1, 4.1)**: terhitung dari manifest eksklusi 7 berkas (1 silent + 6 duplikat lintas label); alternatif 7.438 tidak dipilih (konservatif, `PROPOSED`). Provenance mirror vs distribusi resmi `PENDING`.
+4. **Head (Sec. 4.3)**: B0 memakai head yang dilatih pada representasi full-utterance; B1 sampai B7 memakai head frozen/shared dari embedding B1. "Identik" berarti arsitektur sama, bukan bobot sama.
+5. **Gate (Sec. 7)**: dipecah menjadi P1 dan P2-technical (Phase 5B) serta P2-full, P3, P4 (Phase 6); lihat [../design-alignment/pilot-contract.md](../design-alignment/pilot-contract.md).
+6. **Patch Sec. 9**: diterapkan sebagai `PROPOSED` pada empat dokumen kanonis pada Phase 4B; tidak berarti disetujui.

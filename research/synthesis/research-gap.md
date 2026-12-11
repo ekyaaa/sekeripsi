@@ -85,3 +85,9 @@ Apabila eksperimen hanya membandingkan `B5` terhadap `B0` pada `Emotion2Vec+ Lar
 3. **Batas Lineage Checkpoint (`POTENTIAL_OVERLAP`)**: `Emotion2Vec+ Large` (dokumentasi teknis HF `6c303ba9`, bukan paper `02` Ma 2024) memiliki keanggotaan korpus EmoBox (`08`) untuk IEMOCAP, CREMA-D, dan Emo-DB. Melatih *linear/MLP head* baru per fold tidak menghapus paparan hulu pada bobot backbone; oleh karena itu klaim *zero-shot* atau *unseen-to-backbone* dilarang, dan evaluasi dibatasi pada **perbandingan relatif berpasangan pada backbone frozen identik**.
 4. **Batas Pengukuran Empiris Saat Ini**: Smoke test CPU (`state_dict` parameter riil `12` vs `24` blok, `Peak RSS <= 4 GB`, latensi 5 tahap, *break-even* sekuensial vs batched) dan uji *cross-backbone ranking transfer* masih **`NOT_RUN`** dan menjadi agenda wajib Pilot Phase 5B (lihat kriteria Go/No-Go di [../batches/gap-validation/decision-memo.md](../batches/gap-validation/decision-memo.md)).
 5. **Batas Statistik Opsional**: Protokol default memakai estimasi $\Delta$ + 95% CI berklaster + kurva Pareto (`22`, `23`, `37`, `40`). Jika uji *non-inferiority* formal (TOST) atau teori *clustered bootstrap* formal dipilih pada tahap penulisan proposal, diperlukan akuisisi PDF OA primer tambahan (mis. Lakens 2017 untuk TOST) sebelum penulisan BAB III.
+
+---
+
+## Errata Phase 4B (2026-12-11)
+
+Batas kontiguitas B5 vs B7 adalah `1 < K < N` (bukan `N >= 3`) dan kolom `unpadded` pada simulasi Phase 5A adalah batas atas berbasis jumlah chunk. Lihat [../batches/design-alignment/methodology-corrections.md](../batches/design-alignment/methodology-corrections.md). Isi di atas tidak diubah; seluruh klaim tetap `PROPOSED` dan dibatasi pada 49 PDF yang ditelaah.

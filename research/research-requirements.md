@@ -38,18 +38,18 @@ Rekaman audio *utterance* yang lebih panjang dapat mengandung distribusi informa
 
 Penelitian ini menguji secara empiris apakah mekanisme seleksi segmen yang dipelajari dari data (*learned segment selection*) menggunakan fitur akustik ringan sebelum pemanggilan backbone dapat mempertahankan kualitas klasifikasi emosi sekaligus mengurangi biaya komputasi inferensi aktual. Rancangan ini **tidak** mengasumsikan sejak awal bahwa seleksi pasti meningkatkan akurasi, bahwa sebagian besar segmen tidak penting, atau bahwa durasi chunk 3 detik merupakan konfigurasi optimal.
 
-### 3.2 Kandidat Kontribusi (`PROPOSED`, belum terverifikasi sebagai gap final)
-Integrasi selector ringan berbasis *weak supervision* (*attention-based Multiple Instance Learning*) sebelum backbone `Emotion2Vec+ Large` yang dibekukan, disertai evaluasi terkontrol atas *trade-off* kualitas SER, biaya komputasi selector, dan pengurangan panggilan serta volume input backbone pada kondisi CPU terkontrol. Status kandidat kontribusi ini masih hipotesis awal yang wajib diuji melalui telaah full-text terhadap pembanding terdekat (lihat [synthesis/research-gap.md](synthesis/research-gap.md) dan [literature-leads.md](literature-leads.md)).
+### 3.2 Kandidat Kontribusi (`PROPOSED`, selaras Phase 4B, bukan klaim kebaruan)
+Fitur akustik ringan sebelum backbone, MIL, seleksi non-kontigu, dan *adaptive chunking* masing-masing sudah ada pada literatur yang ditelaah (lihat [synthesis/research-gap.md](synthesis/research-gap.md)); karena itu kontribusi kandidat dibatasi pada: *learned*, *budget-controlled* seleksi segmen pra-backbone dengan selector MIL ringan (*hard top-K*) untuk `Emotion2Vec+ Large` frozen, beserta pengujian (a) transfer *ranking* ke backbone frozen dibanding pembanding terdekat (`B2`, `B3`, `B4`, `B7`) pada budget setara, dan (b) titik *break-even* CPU aktual (`2 vCPU / 4 GB`) setelah *overhead* diperhitungkan. Klaim dibatasi pada korpus 49 PDF yang ditelaah, tanpa klaim "pertama", keunggulan pasti, atau *zero-shot*. Detail koreksi: [batches/design-alignment/](batches/design-alignment/decision-register.md).
 
 ## 4. Draft Rumusan Masalah (`PROPOSED`)
 
-1. **RQ1**: Bagaimana kinerja kualitas SER dari selector *Multiple Instance Learning* (MIL) ringan dibanding pemrosesan seluruh audio atau seluruh chunk serta seleksi non-learned pada budget yang sebanding?
-2. **RQ2**: Sejauh mana selector memengaruhi *latency*, *Real-Time Factor* (RTF), *peak RAM*, dan jumlah chunk yang diproses `Emotion2Vec+ Large` pada CPU terbatas setelah *overhead* selector diperhitungkan?
-3. **RQ3**: Bagaimana variasi budget dan karakteristik *candidate chunk* memengaruhi *trade-off* kualitas SER dan efisiensi komputasi?
+1. **RQ1**: Bagaimana kinerja kualitas SER (`Macro F1`, `UAR`, *per-class recall* termasuk kelas *low-arousal*) dari selector *Multiple Instance Learning* (MIL) ringan dengan *hard top-K* sebelum `Emotion2Vec+ Large` frozen dibanding pemrosesan utuh (`B0`), seluruh chunk (`B1`), serta seleksi ber-budget setara (`B2` acak, `B3` energi, `B4` klasterisasi, `B7` jendela kontigu *same-scorer*)?
+2. **RQ2**: Sejauh mana seleksi pra-backbone memengaruhi *end-to-end latency* (`p50`/`p95`), RTF, *peak memory*, dan input aktual ke `Emotion2Vec+ Large` pada CPU terbatas setelah *overhead* preprocessing, fitur, selector, dan kebijakan pemanggilan chunk (sekuensial vs batched) diperhitungkan?
+3. **RQ3**: Bagaimana variasi budget (`r`/`K`), durasi *candidate chunk* (`1,0 / 1,5 / 2,0 s` non-overlap; overlap sebagai ablasi), kontiguitas (pada stratum `1 < K < N`), dan panjang utterance memengaruhi *trade-off* kualitas, kehilangan konteks, dan *break-even* CPU?
 
 ## 5. Draft Tujuan Penelitian (`PROPOSED`, berpasangan 1-ke-1 dengan RQ)
 
-1. **T1 (menjawab RQ1)**: Mengevaluasi kinerja kualitas klasifikasi emosi (`Macro F1`, `UAR`, dan metrik pelengkap per kelas) dari selector MIL ringan dibandingkan pemrosesan utuh atau seluruh chunk (`B0`/`B1`) serta baseline seleksi non-learned dan pembanding learned lain pada budget setara.
+1. **T1 (menjawab RQ1)**: Mengevaluasi kinerja kualitas klasifikasi emosi (`Macro F1`, `UAR`, per-class recall, *confusion matrix*) dari selector MIL ringan dibandingkan `B0`/`B1` serta baseline seleksi `B2`, `B3`, `B4`, `B7` pada budget setara (K sama, bentuk input padded sama, selisih durasi valid dilaporkan).
 2. **T2 (menjawab RQ2)**: Mengukur dampak seleksi segmen terhadap *end-to-end latency* (`p50`/`p95`), RTF, *peak RSS/RAM*, utilisasi CPU, *throughput*, dan pengurangan beban pemrosesan `Emotion2Vec+ Large` pada lingkungan CPU terkontrol dengan menghitung *overhead* setiap tahap secara terpisah.
 3. **T3 (menjawab RQ3)**: Menganalisis sensitivitas *trade-off* kualitas SER dan efisiensi komputasi terhadap variasi budget seleksi dan parameter pembentukan *candidate chunk* (seperti durasi, *stride*, dan *overlap*).
 
@@ -57,9 +57,9 @@ Integrasi selector ringan berbasis *weak supervision* (*attention-based Multiple
 
 Ketiga hipotesis berikut bersifat tentatif dan belum diuji pada data eksperimen:
 
-- **H1**: Selector segmen berbasis *machine learning* (MIL ringan) dapat mengurangi volume pemrosesan backbone `Emotion2Vec+ Large` dengan degradasi kualitas klasifikasi emosi yang masih berada dalam batas yang dapat diterima.
-- **H2**: Pada budget seleksi yang identik, seleksi segmen yang dipelajari dari data dapat mengungguli seleksi acak (`B2`) dan seleksi berbasis aturan energi (`B3`).
-- **H3**: Variasi budget seleksi dan karakteristik *candidate chunk* menghasilkan kurva *trade-off* antara kualitas SER dan efisiensi komputasi yang bergantung pada budget dan karakteristik durasi utterance.
+- **H1**: Pada rezim durasi tertentu yang terukur, seleksi MIL ringan dapat menurunkan *wall-clock* end-to-end terhadap `B0` dengan selisih kualitas terhadap `B0`/`B1` yang dilaporkan sebagai estimasi efek + 95% CI berklaster dan kurva Pareto (tanpa klaim "setara" kecuali margin praktis ditetapkan pra-test).
+- **H2**: Pada budget dan bentuk input setara, ranking yang dipelajari MIL ringan menghasilkan `Macro F1`/`UAR` berbeda dari `B2`, `B3`, `B4`, dan `B7` (arah diuji dua sisi; hasil negatif sah).
+- **H3**: Kurva *trade-off* kualitas-efisiensi bergantung pada interaksi `w_c`, `r`, panjang utterance, dan stratum `1 < K < N`; pemangkasan agresif (`r = 0,25`) dan overlap 50% masing-masing berisiko *context loss* atau *overlap tax*.
 
 > Catatan disiplin metodologis: Apabila pendekatan *non-inferiority* digunakan untuk mendefinisikan batas degradasi yang dapat diterima pada H1, margin degradasi wajib ditetapkan dan dijustifikasi secara ilmiah sebelum melihat *test set*. Tidak boleh menetapkan angka margin secara arbitrer tanpa dasar.
 
@@ -89,8 +89,11 @@ Hal-hal berikut berada di luar ruang lingkup utama dan dilarang diklaim sebagai 
 | Backbone target | `Emotion2Vec+ Large` (frozen; detail checkpoint, lisensi, dimensi, CPU support perlu audit resmi) | `PROPOSED` / `PENDING` audit |
 | Model selector utama | Lightweight attention-based MIL selector dari fitur akustik ringan | `PROPOSED` |
 | Pembanding learned selector | Ablation-guided regressor (RF/XGBoost/MLP, target LOO dari teacher frozen pada train split) | `PROPOSED` (opsional jika feasible) |
-| Durasi chunk awal | 3 detik sebagai *starting point* untuk diuji bersama parameter *stride/overlap/padding* | `PROPOSED` |
-| Dataset utama & alternatif | IEMOCAP (kandidat utama); Emo-DB, CREMA-D (alternatif/eksternal); korpus Indonesia (opsional) | `PENDING` verifikasi akses & distribusi |
+| Durasi chunk | Grid non-overlap `1,0 / 1,5 / 2,0 s` (bukan produk Cartesian penuh); `3,0 s` hanya pembanding historis / stratum panjang; overlap 50% hanya ablasi (audit Phase 5A: `3,0 s` memberi `65,4%`/`83,2%` bag `N = 1`) | `PROPOSED` |
+| Budget | `r = 0,50` utama; `0,25` stress test (K=1 mayoritas); `0,75` eksploratif; `1,00` kontrol | `PROPOSED` |
+| Dataset | CREMA-D primer sementara (6 kelas *intended*, 7.435 klip bersih terhitung pasca eksklusi 7 berkas), Emo-DB pendukung; IEMOCAP sangat direkomendasikan bila rilis diperoleh; MSP-IMPROV opsional; korpus Indonesia ditolak sebagai benchmark utama | `PROPOSED` / `PENDING` akses IEMOCAP, MSP-IMPROV |
+| Opsi penelitian | Opsi A utama (MIL top-K pra-backbone); Opsi B kontinjensi (*budget-aware* / *teacher-aligned*); Opsi C fallback (studi diagnostik kelayakan) | `PROPOSED` |
 | Target benchmark CPU | 2 vCPU / 4 GB RAM terkontrol | `PROPOSED` |
-| RQ1-RQ3, tujuan T1-T3, hipotesis H1-H3 | Draf awal pada dokumen ini | `PROPOSED` |
+| RQ1-RQ3, tujuan T1-T3, hipotesis H1-H3 | Draf selaras Phase 4B pada dokumen ini | `PROPOSED` |
+| Register keputusan rinci & koreksi metodologi | [batches/design-alignment/decision-register.md](batches/design-alignment/decision-register.md), [methodology-corrections.md](batches/design-alignment/methodology-corrections.md), [pilot-contract.md](batches/design-alignment/pilot-contract.md) | `PROPOSED` |
 | Persetujuan pembimbing, penguji, & jadwal resmi | Belum disahkan | `PENDING` |

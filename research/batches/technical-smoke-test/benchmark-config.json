@@ -1,0 +1,96 @@
+{
+  "phase": "5B_technical_smoke_test",
+  "pinned_checkpoint": {
+    "repo_id": "emotion2vec/emotion2vec_plus_large",
+    "revision": "6c303ba987b86b93193de93e34bb2b077a6bedc4",
+    "model_pt_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4",
+    "loader": "safe_non_invasive_weights_only_true_official_Emotion2vec_class",
+    "dtype": "float32",
+    "device": "cpu",
+    "mode": "Mode_A_extract_embedding_1024d_frozen"
+  },
+  "runs": {
+    "local_cgrp_2vcpu_4gb": {
+      "run_id": "local_cgrp_2vcpu_4gb_20261211T062944Z",
+      "environment_id": "local_cgrp_2vcpu_4gb",
+      "environment_label": "HARD_LIMITED_CONTAINER_PROXY",
+      "threads": 2,
+      "interop_threads": 1,
+      "seed": 20261211,
+      "warmup_runs_per_shape_policy": 2,
+      "repetitions": 5,
+      "timeout_s": 180,
+      "sampler_interval_ms": 25.0,
+      "active_call_policies": [
+        "sequential_official",
+        "batched_validated"
+      ],
+      "batch_status_label": "BATCHING_SAME_LENGTH_BUCKET_ONLY",
+      "feature_config": {
+        "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+        "sample_rate": 16000,
+        "n_fft": 512,
+        "hop_length": 160,
+        "win_length": 400,
+        "n_mels": 40,
+        "n_mfcc": 13,
+        "fmin": 65.0,
+        "fmax": 7600.0,
+        "f0_min_hz": 65.0,
+        "f0_max_hz": 500.0,
+        "f0_voicing_threshold": 0.35,
+        "feature_dim": 34
+      },
+      "timing_boundaries": {
+        "inference_no_io_ms": "preprocess(contiguous+chunking) + optional_feature + det_select + backbone + proxy_mean_agg",
+        "end_to_end_ms": "inference_no_io_ms + wav_decode_io_ms (0.0 for in-memory synthetic)",
+        "mil_selector_ms": "NOT_MEASURED (Phase 5B has no trained MIL selector)",
+        "rtf_e2e": "end_to_end_ms / 1000 / original_utterance_duration_s",
+        "rtf_backbone": "backbone_ms / 1000 / original_utterance_duration_s"
+      },
+      "total_rows_written": 2483,
+      "total_suite_wall_s": 1798.03
+    },
+    "vps_2vcpu_4gb": {
+      "run_id": "vps_2vcpu_4gb_20261211T065500Z",
+      "environment_id": "vps_2vcpu_4gb",
+      "environment_label": "ACTUAL_TARGET_VPS",
+      "threads": 2,
+      "interop_threads": 1,
+      "seed": 20261211,
+      "warmup_runs_per_shape_policy": 2,
+      "repetitions": 5,
+      "timeout_s": 180,
+      "sampler_interval_ms": 25.0,
+      "active_call_policies": [
+        "sequential_official",
+        "batched_validated"
+      ],
+      "batch_status_label": "BATCHING_SAME_LENGTH_BUCKET_ONLY",
+      "feature_config": {
+        "feature_set_name": "lightweight_candidate_mfcc_f0_rms_zcr_v1_non_gemaps",
+        "sample_rate": 16000,
+        "n_fft": 512,
+        "hop_length": 160,
+        "win_length": 400,
+        "n_mels": 40,
+        "n_mfcc": 13,
+        "fmin": 65.0,
+        "fmax": 7600.0,
+        "f0_min_hz": 65.0,
+        "f0_max_hz": 500.0,
+        "f0_voicing_threshold": 0.35,
+        "feature_dim": 34
+      },
+      "timing_boundaries": {
+        "inference_no_io_ms": "preprocess(contiguous+chunking) + optional_feature + det_select + backbone + proxy_mean_agg",
+        "end_to_end_ms": "inference_no_io_ms + wav_decode_io_ms (0.0 for in-memory synthetic)",
+        "mil_selector_ms": "NOT_MEASURED (Phase 5B has no trained MIL selector)",
+        "rtf_e2e": "end_to_end_ms / 1000 / original_utterance_duration_s",
+        "rtf_backbone": "backbone_ms / 1000 / original_utterance_duration_s"
+      },
+      "total_rows_written": 361,
+      "total_suite_wall_s": 1160.84
+    }
+  }
+}

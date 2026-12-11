@@ -1,0 +1,523 @@
+{
+  "schema_version": "phase5b_env_v1",
+  "memory_definitions": {
+    "4GB_DECIMAL_4000000000B": 4000000000,
+    "4GIB_BINARY_4294967296B": 4294967296,
+    "vps_kernel_visible_ram_bytes": 4056002560,
+    "vps_swap_total_bytes": 3221217280
+  },
+  "environments": {
+    "local_cgrp_2vcpu_4gb": {
+      "fingerprint": {
+        "environment_id": "local_cgrp_2vcpu_4gb",
+        "environment_label": "HARD_LIMITED_CONTAINER_PROXY",
+        "timestamp_utc": "2026-12-11T06:29:58Z",
+        "memory_definition": "4GB_DECIMAL_4000000000B",
+        "memory_definition_bytes": 4000000000,
+        "os": {
+          "system": "Linux",
+          "release": "7.2.11-200.nobara.fc44.x86_64",
+          "version": "#1 SMP PREEMPT_DYNAMIC Fri Oct 16 13:07:09 UTC 2026",
+          "machine": "x86_64",
+          "distro": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\""
+        },
+        "cpu": {
+          "model_name": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+          "architecture": "x86_64",
+          "logical_cpus_visible": 8,
+          "sockets": "1",
+          "cores_per_socket": "4",
+          "threads_per_core": "2",
+          "hypervisor": null,
+          "affinity_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "affinity_count": 8,
+          "flags_subset": [
+            "avx",
+            "avx2",
+            "fma",
+            "avx512f",
+            "avx512_vnni"
+          ]
+        },
+        "cgroup": {
+          "cgroup_version": "v2",
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000,
+          "effective_cpu_quota": 2.0,
+          "memory_max_bytes": 3999997952,
+          "memory_swap_max_bytes": 0,
+          "memory_current_bytes": 1392291840,
+          "memory_peak_bytes": 3255177216,
+          "memory_swap_current_bytes": 0,
+          "memory_swap_peak_bytes": 0,
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "hard_cpu_limited": true,
+          "hard_memory_limited": true
+        },
+        "host_memory": {
+          "total_bytes": 16542015488,
+          "available_bytes": 3349790720,
+          "used_bytes": 12502261760,
+          "swap_total_bytes": 34260848640,
+          "swap_used_bytes": 19954561024,
+          "swap_free_bytes": 14306287616
+        },
+        "disk_root": {
+          "total_gb": 499.88,
+          "free_gb": 88.48
+        },
+        "threading": {
+          "OMP_NUM_THREADS": "2",
+          "MKL_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "2",
+          "torch_num_threads": 2,
+          "torch_num_interop_threads": 1
+        },
+        "runtime": {
+          "python_version": "3.11.18",
+          "device": "cpu",
+          "dtype": "float32",
+          "concurrency": 1,
+          "competing_workload": "host_workstation_background_isolated_by_cgroup_v2_2vcpu_4gb_0swap",
+          "torch": {
+            "installed": true,
+            "version": "2.5.1+cpu",
+            "cuda_available": false,
+            "num_threads": 2,
+            "num_interop_threads": 1,
+            "mkldnn_enabled": true,
+            "config_summary": [
+              "PyTorch built with:",
+              "  - GCC 9.3",
+              "  - C++ Version: 201703",
+              "  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications",
+              "  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)",
+              "  - OpenMP 201511 (a.k.a. OpenMP 4.5)"
+            ]
+          },
+          "packages": {
+            "torch": "2.5.1+cpu",
+            "torchaudio": "2.5.1+cpu",
+            "funasr": "1.2.6",
+            "modelscope": "1.40.3",
+            "huggingface-hub": "0.29.3",
+            "numpy": "1.26.4",
+            "scipy": "1.15.2",
+            "soundfile": "0.13.1",
+            "psutil": "7.0.0",
+            "PyYAML": "6.0.2"
+          }
+        },
+        "provenance": {
+          "git_commit": "d57d648b33c963125446a4da431326ab1926d673",
+          "checkpoint_revision": "6c303ba987b86b93193de93e34bb2b077a6bedc4",
+          "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4"
+        }
+      },
+      "cold_start": {
+        "run_id": "local_cgrp_2vcpu_4gb_20261211T062944Z",
+        "environment_id": "local_cgrp_2vcpu_4gb",
+        "mem_before_load": {
+          "ts_monotonic_s": 186277.312539,
+          "process_rss_bytes": 66306048,
+          "process_rss_mb": 63.234,
+          "process_vms_mb": 261.805,
+          "process_pss_mb": 63.219,
+          "process_ru_maxrss_mb": 62.184,
+          "process_tree_rss_mb": 63.234,
+          "child_process_count": 0,
+          "cgroup_current_mb": 130.828,
+          "cgroup_peak_mb": 130.828,
+          "cgroup_swap_current_mb": 0.0,
+          "cgroup_swap_peak_mb": 0.0,
+          "cgroup_oom_events": 0,
+          "cgroup_oom_kill_events": 0,
+          "host_mem_available_mb": 2759.855,
+          "host_mem_used_mb": 11960.203,
+          "host_swap_used_mb": 17194.797
+        },
+        "model_load_and_batch_validation_ms": 14554.613,
+        "load_mem_summary": {
+          "sampler_interval_ms": 25.0,
+          "sample_count": 340,
+          "peak_rss_mb": 2856.242,
+          "end_rss_mb": 1072.027,
+          "ru_maxrss_mb": 2859.191,
+          "peak_tree_rss_mb": 2856.242,
+          "peak_pss_mb": 2859.043,
+          "cgroup_peak_sampled_mb": 3094.328,
+          "cgroup_hwm_peak_mb": 3104.379,
+          "cgroup_swap_peak_mb": 0.0,
+          "cgroup_swap_end_mb": 0.0,
+          "host_swap_peak_mb": 19165.836,
+          "cgroup_oom_events": 0,
+          "cgroup_oom_kill_events": 0
+        },
+        "warm_resident_after_load": {
+          "ts_monotonic_s": 186291.877421,
+          "process_rss_bytes": 1124102144,
+          "process_rss_mb": 1072.027,
+          "process_vms_mb": 1775.793,
+          "process_pss_mb": 1072.012,
+          "process_ru_maxrss_mb": 2859.191,
+          "process_tree_rss_mb": 1072.027,
+          "child_process_count": 0,
+          "cgroup_current_mb": 1326.543,
+          "cgroup_peak_mb": 3104.379,
+          "cgroup_swap_current_mb": 0.0,
+          "cgroup_swap_peak_mb": 0.0,
+          "cgroup_oom_events": 0,
+          "cgroup_oom_kill_events": 0,
+          "host_mem_available_mb": 3195.148,
+          "host_mem_used_mb": 11922.312,
+          "host_swap_used_mb": 19030.691
+        },
+        "batch_status_label": "BATCHING_SAME_LENGTH_BUCKET_ONLY",
+        "batch_validation_report": {
+          "tolerance_max_abs_diff": 0.001,
+          "same_length": {
+            "max_abs_diff": 0.0,
+            "min_cosine": 0.9999999999999913,
+            "finite": true,
+            "passed": true
+          },
+          "mixed_length": {
+            "max_abs_diff_long": 0.0,
+            "max_abs_diff_short": 0.3102535605430603,
+            "cosine_short": 0.9833500108093329,
+            "finite": true,
+            "passed": false
+          },
+          "same_length_supported": true,
+          "mixed_length_supported": false
+        },
+        "first_forward_row": {
+          "run_id": "local_cgrp_2vcpu_4gb_20261211T062944Z",
+          "environment_id": "local_cgrp_2vcpu_4gb",
+          "environment_label": "HARD_LIMITED_CONTAINER_PROXY",
+          "workload_kind": "synthetic",
+          "dataset": "synthetic_technical",
+          "split_role": "synthetic",
+          "sample_id": "syn_d2p0s_v0",
+          "speaker_anon": "syn_none",
+          "duration_s": 2.0,
+          "L_samples": 32000,
+          "condition": "B0-tech",
+          "chunk_s": "N/A",
+          "overlap": "N/A",
+          "r": "N/A",
+          "N": 1,
+          "K": 1,
+          "stratum": "B0_full",
+          "selected_idx": "[0]",
+          "selected_valid_samples": 32000,
+          "selected_padded_samples": 32000,
+          "unique_samples": 32000,
+          "encoder_items": 1,
+          "forward_calls": 1,
+          "encoder_input_frames": 99,
+          "call_policy": "sequential_official",
+          "cold_or_warm": "cold_first_forward",
+          "repetition": 0,
+          "preprocess_ms": 0.0115,
+          "feature_ms": "N/A",
+          "selector_det_ms": "N/A",
+          "mil_selector_ms": "NOT_MEASURED",
+          "backbone_ms": 434.5773,
+          "aggregation_proxy_ms": 0.0548,
+          "stage_sum_ms": 434.6436,
+          "residual_ms": 0.0126,
+          "inference_no_io_ms": 434.6562,
+          "end_to_end_ms": 434.6562,
+          "rtf_e2e": 0.217328,
+          "rtf_backbone": 0.217289,
+          "peak_rss_mb": 1124.852,
+          "end_rss_mb": 1100.039,
+          "ru_maxrss_mb": 2859.191,
+          "peak_tree_rss_mb": 1124.852,
+          "cgroup_peak_sampled_mb": 1385.059,
+          "cgroup_hwm_peak_mb": 3104.379,
+          "cgroup_swap_peak_mb": 0.0,
+          "host_swap_peak_mb": 18994.234,
+          "status": "ok",
+          "error": ""
+        }
+      },
+      "stock_automodel_4gb_zero_swap_probe": {
+        "4GB_decimal_zero_swap": {
+          "exit_code": 137,
+          "outcome": "CGROUP_OOM_KILL"
+        },
+        "4GiB_binary_zero_swap": {
+          "exit_code": 137,
+          "outcome": "CGROUP_OOM_KILL"
+        },
+        "8GiB_diagnostic_load_peak_rss_mb": 4620.879,
+        "8GiB_diagnostic_load_cgroup_hwm_mb": 4646.449,
+        "8GiB_diagnostic_warm_rss_mb": 915.781
+      }
+    },
+    "vps_2vcpu_4gb": {
+      "fingerprint": {
+        "environment_id": "vps_2vcpu_4gb",
+        "environment_label": "ACTUAL_TARGET_VPS",
+        "timestamp_utc": "2026-12-11T06:56:06Z",
+        "memory_definition": "4GB_VPS_KERNEL_VISIBLE_4056002560B_PLUS_3GiB_SWAP",
+        "memory_definition_bytes": 4294967296,
+        "os": {
+          "system": "Linux",
+          "release": "6.8.0-147-generic",
+          "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+          "machine": "x86_64",
+          "distro": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\""
+        },
+        "cpu": {
+          "model_name": "Intel Core Processor (Broadwell, IBRS)",
+          "architecture": "x86_64",
+          "logical_cpus_visible": 2,
+          "sockets": "2",
+          "cores_per_socket": "1",
+          "threads_per_core": "1",
+          "hypervisor": "KVM",
+          "affinity_cpus": [
+            0,
+            1
+          ],
+          "affinity_count": 2,
+          "flags_subset": [
+            "avx",
+            "avx2",
+            "fma"
+          ]
+        },
+        "cgroup": {
+          "cgroup_version": "v2",
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000,
+          "effective_cpu_quota": 2.0,
+          "memory_max_bytes": 3200000000,
+          "memory_swap_max_bytes": 1999998976,
+          "memory_current_bytes": 1549635584,
+          "memory_peak_bytes": 2714984448,
+          "memory_swap_current_bytes": 82227200,
+          "memory_swap_peak_bytes": 771604480,
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "hard_cpu_limited": true,
+          "hard_memory_limited": true
+        },
+        "host_memory": {
+          "total_bytes": 4056002560,
+          "available_bytes": 2080305152,
+          "used_bytes": 1669173248,
+          "swap_total_bytes": 3221217280,
+          "swap_used_bytes": 1610371072,
+          "swap_free_bytes": 1610846208
+        },
+        "disk_root": {
+          "total_gb": 35.28,
+          "free_gb": 5.23
+        },
+        "threading": {
+          "OMP_NUM_THREADS": "2",
+          "MKL_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "2",
+          "torch_num_threads": 2,
+          "torch_num_interop_threads": 1
+        },
+        "runtime": {
+          "python_version": "3.11.18",
+          "device": "cpu",
+          "dtype": "float32",
+          "concurrency": 1,
+          "competing_workload": "active_eva_6_containers_plus_os_daemons_host_mem_used_approx_1609MiB_avail_2258MiB",
+          "torch": {
+            "installed": true,
+            "version": "2.5.1+cpu",
+            "cuda_available": false,
+            "num_threads": 2,
+            "num_interop_threads": 1,
+            "mkldnn_enabled": true,
+            "config_summary": [
+              "PyTorch built with:",
+              "  - GCC 9.3",
+              "  - C++ Version: 201703",
+              "  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications",
+              "  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)",
+              "  - OpenMP 201511 (a.k.a. OpenMP 4.5)"
+            ]
+          },
+          "packages": {
+            "torch": "2.5.1+cpu",
+            "torchaudio": "2.5.1+cpu",
+            "funasr": "1.2.6",
+            "modelscope": "1.40.3",
+            "huggingface-hub": "0.29.3",
+            "numpy": "1.26.4",
+            "scipy": "1.15.2",
+            "soundfile": "0.13.1",
+            "psutil": "7.0.0",
+            "PyYAML": "6.0.2"
+          }
+        },
+        "provenance": {
+          "git_commit": "d57d648b33c963125446a4da431326ab1926d673",
+          "checkpoint_revision": "6c303ba987b86b93193de93e34bb2b077a6bedc4",
+          "checkpoint_sha256": "be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4"
+        }
+      },
+      "cold_start": {
+        "run_id": "vps_2vcpu_4gb_20261211T065500Z",
+        "environment_id": "vps_2vcpu_4gb",
+        "mem_before_load": {
+          "ts_monotonic_s": 3872378.607666,
+          "process_rss_bytes": 64778240,
+          "process_rss_mb": 61.777,
+          "process_vms_mb": 261.789,
+          "process_pss_mb": 59.03,
+          "process_ru_maxrss_mb": 61.609,
+          "process_tree_rss_mb": 61.777,
+          "child_process_count": 0,
+          "cgroup_current_mb": 84.793,
+          "cgroup_peak_mb": 84.793,
+          "cgroup_swap_current_mb": 0.0,
+          "cgroup_swap_peak_mb": 0.0,
+          "cgroup_oom_events": 0,
+          "cgroup_oom_kill_events": 0,
+          "host_mem_available_mb": 2213.676,
+          "host_mem_used_mb": 1359.422,
+          "host_swap_used_mb": 933.328
+        },
+        "model_load_and_batch_validation_ms": 65181.051,
+        "load_mem_summary": {
+          "sampler_interval_ms": 25.0,
+          "sample_count": 646,
+          "peak_rss_mb": 2261.809,
+          "end_rss_mb": 904.473,
+          "ru_maxrss_mb": 2263.699,
+          "peak_tree_rss_mb": 2261.809,
+          "peak_pss_mb": 2241.827,
+          "cgroup_peak_sampled_mb": 2576.934,
+          "cgroup_hwm_peak_mb": 2589.211,
+          "cgroup_swap_peak_mb": 735.859,
+          "cgroup_swap_end_mb": 78.418,
+          "host_swap_peak_mb": 2286.02,
+          "cgroup_oom_events": 0,
+          "cgroup_oom_kill_events": 0
+        },
+        "warm_resident_after_load": {
+          "ts_monotonic_s": 3872443.840438,
+          "process_rss_bytes": 948629504,
+          "process_rss_mb": 904.684,
+          "process_vms_mb": 1748.621,
+          "process_pss_mb": 902.436,
+          "process_ru_maxrss_mb": 2263.699,
+          "process_tree_rss_mb": 904.684,
+          "child_process_count": 0,
+          "cgroup_current_mb": 1476.672,
+          "cgroup_peak_mb": 2589.211,
+          "cgroup_swap_current_mb": 78.418,
+          "cgroup_swap_peak_mb": 735.859,
+          "cgroup_oom_events": 0,
+          "cgroup_oom_kill_events": 0,
+          "host_mem_available_mb": 1984.055,
+          "host_mem_used_mb": 1591.629,
+          "host_swap_used_mb": 1535.77
+        },
+        "batch_status_label": "BATCHING_SAME_LENGTH_BUCKET_ONLY",
+        "batch_validation_report": {
+          "tolerance_max_abs_diff": 0.001,
+          "same_length": {
+            "max_abs_diff": 4.76837158203125e-07,
+            "min_cosine": 1.000000129558147,
+            "finite": true,
+            "passed": true
+          },
+          "mixed_length": {
+            "max_abs_diff_long": 4.76837158203125e-07,
+            "max_abs_diff_short": 0.3102527856826782,
+            "cosine_short": 0.9833502438519911,
+            "finite": true,
+            "passed": false
+          },
+          "same_length_supported": true,
+          "mixed_length_supported": false
+        },
+        "first_forward_row": {
+          "run_id": "vps_2vcpu_4gb_20261211T065500Z",
+          "environment_id": "vps_2vcpu_4gb",
+          "environment_label": "ACTUAL_TARGET_VPS",
+          "workload_kind": "synthetic",
+          "dataset": "synthetic_technical",
+          "split_role": "synthetic",
+          "sample_id": "syn_d2p0s_v0",
+          "speaker_anon": "syn_none",
+          "duration_s": 2.0,
+          "L_samples": 32000,
+          "condition": "B0-tech",
+          "chunk_s": "N/A",
+          "overlap": "N/A",
+          "r": "N/A",
+          "N": 1,
+          "K": 1,
+          "stratum": "B0_full",
+          "selected_idx": "[0]",
+          "selected_valid_samples": 32000,
+          "selected_padded_samples": 32000,
+          "unique_samples": 32000,
+          "encoder_items": 1,
+          "forward_calls": 1,
+          "encoder_input_frames": 99,
+          "call_policy": "sequential_official",
+          "cold_or_warm": "cold_first_forward",
+          "repetition": 0,
+          "preprocess_ms": 0.0364,
+          "feature_ms": "N/A",
+          "selector_det_ms": "N/A",
+          "mil_selector_ms": "NOT_MEASURED",
+          "backbone_ms": 3384.77,
+          "aggregation_proxy_ms": 1.3056,
+          "stage_sum_ms": 3386.112,
+          "residual_ms": 0.0435,
+          "inference_no_io_ms": 3386.1555,
+          "end_to_end_ms": 3386.1555,
+          "rtf_e2e": 1.693078,
+          "rtf_backbone": 1.692385,
+          "peak_rss_mb": 945.516,
+          "end_rss_mb": 920.531,
+          "ru_maxrss_mb": 2263.699,
+          "peak_tree_rss_mb": 945.516,
+          "cgroup_peak_sampled_mb": 1532.195,
+          "cgroup_hwm_peak_mb": 2589.211,
+          "cgroup_swap_peak_mb": 735.859,
+          "host_swap_peak_mb": 1535.77,
+          "status": "ok",
+          "error": ""
+        }
+      }
+    }
+  }
+}

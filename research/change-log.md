@@ -2,6 +2,25 @@
 
 Dokumen ini mencatat perubahan substansial tingkat `Moderate` dan `Major` pada arah riset, metodologi, korpus literatur, dan artefak penelitian.
 
+## 2026-12-11 - `[MODERATE]` Phase 5B: Emotion2Vec+ Large Technical Smoke Test & CPU Feasibility
+
+- **Klasifikasi**: `Moderate` (audit aktual checkpoint pinned `6c303ba9`, implementasi harness benchmark CPU reprodusibel + 10 uji unit, eksekusi terukur `2.483` run pada `HARD_LIMITED_CONTAINER_PROXY` `2 vCPU / 4,0 GB decimal / 0 swap` dan `361` run pada `ACTUAL_TARGET_VPS` Broadwell `2 vCPU / 3,777 GiB + 3 GiB swap`, tanpa melatih MIL, tanpa mengubah keputusan `PROPOSED`, korpus PDF, `latex/`, `web/`, atau layanan produksi EVA).
+- **Ringkasan perubahan**:
+  - Menyelesaikan diskrepansi checkpoint ([batches/technical-smoke-test/checkpoint-audit.md](batches/technical-smoke-test/checkpoint-audit.md)): `model.pt` (`1,95 GB`, SHA-256 cocok LFS OID) memuat **`162,14M` parameter FP32** (`618,5 MiB`, `4` prenet + `8` main blok Transformer; `164,05M` saat diinstansiasi FunASR bersama 10 kunci decoder tak terpakai) plus `~1,30 GB` `last_optimizer_state` Fairseq.
+  - Menemukan penyebab OOM stock `funasr.AutoModel` (`exit 137` pada `4,0 GB decimal` dan `4,0 GiB` zero-swap): `copy.deepcopy(ori_state)` memicu puncak `4.646 MiB` cgroup. Loader lokal non-invasif `weights_only=True` menurunkan puncak cgroup ke `3.104 MiB` (`0,0 MiB` swap, `0` OOM, `max_abs_diff = 3,58e-7` vs stock `AutoModel`) dengan warm resident RSS `905-1.072 MiB` (`1.381-1.675 MiB` saat inferensi hingga `12 s`).
+  - Memverifikasi kebijakan batching: `Emotion2vec.inference()` FunASR bersifat sekuensial 1-per-1; batching panjang sama ekuivalen (`max_abs_diff <= 5,96e-7`), sedangkan batching campuran ber-zero-padding mengalami drift `0,1538` pada item pendek akibat bleed Conv1D/posisional -> kebijakan terkunci `BATCHING_SAME_LENGTH_BUCKET_ONLY`.
+  - Menyusun artefak Phase 5B di [batches/technical-smoke-test/](batches/technical-smoke-test/completion-report.md) (`environment.{json,md}`, `checkpoint-audit.md`, `workload-manifest.{json,md}`, `benchmark-config.json`, `metrics-raw.csv`, `metrics-summary.csv`, `feature-profile.csv`, `cpu-feasibility-report.md`, `scripts/`, `docker/`, `tests/`).
+  - Verdict Gate Phase 5B: **P1 = `PASS_ON_PROXY`** (`PARTIAL` pada shared `ACTUAL_TARGET_VPS` karena `735,9 MiB` transient swap load bersama EVA), **P2-technical = `HEADROOM_OBSERVED_VS_B0`** (`+66,5` s.d. `+333,0 ms` real dev proxy; `+736` s.d. `+4.074 ms` pada `2-8 s` VPS batched; negatif pada `N=1` & `ov=50%`), **P2-full/P3/P4 = `PENDING_PHASE_6`**, Next Action = **`READY_FOR_MIL_PILOT_CONDITIONAL`**, Publikasi = **`NOT_READY`**.
+
+## 2026-12-11 - `[MODERATE]` Phase 4B: Research Design Alignment & Pilot Protocol Lock (`PROPOSED`)
+
+- **Klasifikasi**: `Moderate` (penerapan patch decision memo Sec. 9 sebagai `PROPOSED` pada `research-requirements.md`, `system-pipeline.md`, `methodology.md`, `statistical-analysis.md`; tidak mengubah judul kerja, status `DECIDED` (hanya pivot), korpus PDF, evidence matrix, `latex/`, `web/`).
+- **Ringkasan perubahan**:
+  - Koreksi material: kontiguitas B5 vs B7 hanya pada `1 < K < N` (bukan `N >= 3`); interpretasi kolom `unpadded` Phase 5A sebagai batas atas berbasis jumlah chunk; konstruksi bag integer (rounding, tail, mask, tie); B7 = *same-scorer contiguous constraint*; head B0 vs B1..B7; pemisahan tiga evaluasi MIL; CREMA-D 7.435 sebagai turunan manifest eksklusi 7 berkas; split development-only.
+  - Artefak baru di [batches/design-alignment/](batches/design-alignment/decision-register.md): register keputusan, koreksi metodologi, kontrak pilot (gate P1, P2-technical di Phase 5B; P2-full, P3, P4 di Phase 6), matriks eksperimen, skrip referensi `bag_budget.py` dengan 25 uji, audit eligibility, manifest eksklusi CREMA-D, laporan penyelesaian.
+  - Errata non-destruktif ditambahkan pada [batches/gap-validation/decision-memo.md](batches/gap-validation/decision-memo.md) dan [synthesis/research-gap.md](synthesis/research-gap.md).
+  - Verdict: `READY_FOR_TECHNICAL_SMOKE_TEST_CONDITIONAL`; publikasi publik tetap `NOT_READY`.
+
 ## 2026-12-11 - `[MODERATE]` Phase 4: Critical Research Gap Validation & Decision Memo
 
 - **Klasifikasi**: `Moderate` (validasi adversarial celah penelitian atas `49/49` PDF / `14/14` P0 / `374/374` `VERIFIED` dan audit fisik Phase 5A, penyusunan *decision memo* lengkap dengan opsi kontribusi A/B/C, protokol eksperimen 4-faktor, kriteria Go/No-Go pilot tanpa margin arbitrer, dan *patch recommendations* untuk 4 dokumen kanonis; seluruh keputusan tetap `PROPOSED` menunggu konfirmasi pengguna/pembimbing, tanpa mengubah langsung `research-requirements.md`, `system-pipeline.md`, `methodology.md`, `statistical-analysis.md`, maupun status nonaktif `latex/proposal/`).

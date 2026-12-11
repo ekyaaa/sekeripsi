@@ -53,3 +53,13 @@ Rantai *lineage* yang diaudit: `LibriSpeech 960h -> data2vec 2.0` -> `emotion2ve
   3. Jalankan smoke test *inference-only* (tanpa *test labels*, `OMP_NUM_THREADS=2`, `MKL_NUM_THREADS=2`, `torch.set_num_threads(2)`, dibatasi `cgroups` / `systemd-run --scope -p CPUQuota=200% -p MemoryMax=4G` bila tersedia) pada 20 sampel audio sintetis/publik berdurasi `1 s`, `2 s`, `3 s`, `5 s`, `8 s`, `12 s` untuk mengukur:
      - `p50` / `p95` wall-clock latency, `RTF`, dan `peak RSS` (verifikasi tidak OOM pada batas `4 GB RAM`);
      - Perbandingan 1 panggilan utuh (`B0`) vs $K$ panggilan sekuensial (`FunASR`) vs $K$ chunk ter-batch (`B1`/`B5`) untuk menentukan *break-even overhead* nyata.
+
+---
+
+## 4. Pembaruan Status Teknis Pasca-Phase 5B (`2026-12-11`, Non-Destruktif)
+
+Catatan historis Bagian 1-3 di atas dipertahankan apa adanya. Pengujian teknis aktual **Phase 5B (Gate P1 & P2-technical)** telah dijalankan dan didokumentasikan lengkap pada [../technical-smoke-test/checkpoint-audit.md](../technical-smoke-test/checkpoint-audit.md) serta [../technical-smoke-test/cpu-feasibility-report.md](../technical-smoke-test/cpu-feasibility-report.md):
+
+- **Status Smoke Test**: **`COMPLETED` (Phase 5B P1: `PASS_ON_PROXY`, `PARTIAL` pada shared `ACTUAL_TARGET_VPS`; P2-technical: `HEADROOM_OBSERVED_VS_B0`; P2-full/P3/P4: `PENDING_PHASE_6`)**.
+- **Resolusi Diskrepansi Parameter**: `model.pt` (`1.945.790.254` B, SHA-256 cocok LFS OID) memuat **`162.140.185` parameter FP32** (`618,52 MiB`, `4` prenet + `8` main blok Transformer; `164.048.921` saat diinstansiasi FunASR bersama `10` kunci decoder tak terpakai) plus `~1,30 GB` `last_optimizer_state` Fairseq.
+- **Temuan Kritis Loader & Batching**: Stock `funasr.AutoModel` mengalami OOM (`exit 137`) pada batas `4,0 GB decimal` dan `4,0 GiB` zero-swap akibat `copy.deepcopy(ori_state)`; loader lokal aman `weights_only=True` lolos batas `4,0 GB decimal / 0 swap` (`3.104 MiB` cgroup HWM peak, `1.072 MiB` warm RSS, `max_abs_diff = 3,58e-7`). Batching campuran ber-padding menghasilkan drift `0,1538` akibat bleed Conv1D, sehingga kebijakan yang divalidasi adalah `BATCHING_SAME_LENGTH_BUCKET_ONLY` (`<= 5,96e-7`).
