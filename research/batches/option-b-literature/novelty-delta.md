@@ -1,0 +1,37 @@
+# Delta kebaruan Opsi A → Opsi B
+
+[Phase 4](../gap-validation/decision-memo.md) menempatkan Opsi A pada kombinasi weak MIL, seleksi keras pra-backbone dan evaluasi CPU. [Pilot A dan B](pilot-6b-reconciliation.md) menunjukkan bahwa ranking dari cross-entropy utterance saja memiliki nilai tambah terbatas terhadap RMS, dan bahwa perbaikan Opsi B bergantung pada komposisi audio dan classifier. Delta utama B mempelajari ranking ringan dari perilaku teacher dan menguji apakah ranking memberi nilai tambah ketika RMS mendapat policy dan head yang sama.
+
+| Komponen | Verdict berdasarkan korpus | Bukti dan batas |
+| --- | --- | --- |
+| Intra-bag contextual self-attention | `ALREADY_ESTABLISHED` sebagai prinsip | `ev-shao-66-01`, `ev-shao-66-02` dalam MIL patologi, `ev-zhang-49-01`/ `ev-zhang-49-04` dan `ev-lin-05-05` pada SER setelah representasi. Penggunaan sebagai selector DSP pra-SSL tetap variasi penerapan. |
+| Fitur relatif bag dan tetangga | `PARTIALLY_EXPLORED` | `ev-eyben-12-03`, `ev-lin-05-05`, `ev-ye-67-01` memberi dasar akustik dan context dua arah. `ev-zhao-01-06` dan `ev-zhao-01-03` menunjukkan fitur temporal ringan dapat digunakan sebelum backbone. Nilai tambah kombinasi 174 dim masih perlu isolasi. |
+| Cached hybrid teacher utility LOO/logp/cosine | `POTENTIALLY_NOVEL` pada kombinasi dan transfer yang diuji | Rule removal `ev-covert-52-01`, confidence label `ev-korbar-50-01`, dan sufficient signal `ev-kelly-57-01` memiliki preseden. Dalam telaah ini belum ditemukan metode dengan proksi cached mean, label-confidence chunk dan cosine full-utterance, pada selector waveform SER sebelum backbone emosional beku. Literatur ini belum memberi dasar bobot, normalisasi atau superioritas hybrid. |
+| Ranking loss listwise + pairwise | `ALREADY_ESTABLISHED` untuk bentuk loss | `ev-cao-64-01`, `ev-burges-65-01` dan distilasi penjelasan `ev-situ-60-01`. Inovasi yang dapat diuji berada pada target dan kontrak inferensi, sedangkan skala dan bobot pilot tetap pilihan eksploratif. |
+| Lightweight selector dengan teacher tetap saat training | `ALREADY_ESTABLISHED` lintas domain | `ev-korbar-50-01`, `ev-korbar-50-02`, `ev-chen-51-01`, `ev-park-56-01`. Perbedaan letak encoder dan tugas, bukan prinsip distilasi ranking. |
+| Weak bag supervision | `ALREADY_ESTABLISHED` dalam SER | `ev-mao-34-02`, `ev-xia-06-01`, `ev-zhao-01-01`. Tidak ada anotasi emosi chunk pada pilot. |
+| Hard pre-backbone selection | `ALREADY_ESTABLISHED` dalam SER | `ev-zhao-01-03`, `ev-mustaqeem-04-02` dan silence handling `ev-atmaja-62-01`. Contoh seleksi setelah encoder tercatat pada `ev-zhang-49-04`, yang tidak menghemat encoder sebelumnya. |
+| Frozen SSL emotion encoder | `ALREADY_ESTABLISHED` untuk transfer | `ev-ma-02-02`, `ev-ma-02-06`, `ev-yamashita-63-01`. Memilih checkpoint Large memperjelas scope eksperimen. |
+| Learned contiguous selection | `ALREADY_ESTABLISHED` secara konseptual | `ev-zhao-01-03`, `ev-zhao-01-04`: crop MFCC kontigu adaptif bersama CNN. B7 mengevaluasi raw waveform crop di bawah budget eksplisit dengan ranking teacher, suatu kondisi protokol tambahan. |
+| Policy temporal dan single-forward | `PARTIALLY_EXPLORED` | `ev-quelennec-61-01` dan `ev-tatapudi-69-01` menguji support temporal dan robustness input parsial/acak pada setup lain. Gain stitch, efek seam, dan pemulihan prosodi jika backbone/selected subset/head dikontrol belum ditetapkan oleh keduanya. |
+| Pembandingan budget sampel dan CPU | `POTENTIALLY_NOVEL` sebagai pertanyaan evaluasi yang sempit | `ev-zhao-01-09`, `ev-gilpita-48-08`, `ev-gibier-55-02`; masing-masing memakai GPU/sintetik, FLOPs atau timing LALM. Nilai tambah studi adalah perbandingan uncached pada batas CPU yang sama dengan RMS kuat serta pelaporan rasio sampel sesungguhnya. |
+| Adaptasi head dan kontribusi selector | `PARTIALLY_EXPLORED` | `ev-ma-02-02`, `ev-quelennec-61-01`, `ev-zhang-49-12` memberi preseden klasifikasi downstream dan ablation. Protokol paired head0/shared/matched menjawab pertanyaan terpisah pada setup ini. |
+| Klaim superioritas CtxMIL atau kontiguitas universal | `INSUFFICIENT_EVIDENCE` | `ev-shen-54-01`, `ev-hjuler-68-01`, `ev-quelennec-61-02`: reliabilitas, shift, dan support bergantung kondisi. Data internal matched-contiguous memberi point estimate RMS lebih tinggi di kedua korpus, dan CI eligible Emo-DB seluruhnya negatif untuk learned. |
+
+## Rumusan gap yang dipertahankan
+
+- **Metode**. Adaptasi teacher-model utility ke hard selector berbasis fitur akustik sebelum frozen waveform encoder, dengan pengujian eksplisit apakah proksi dari mean embedding berlaku ketika audio diberi satu forward. Evidence `ev-covert-52-01`, `ev-korbar-50-02`, `ev-paissan-53-02`.
+- **Domain**. SCSampler menunjukkan mekanisme ranking pada video aksi dan Triage menunjukkan prior pada hidden audio token. Zhao paling dekat dalam SER, dengan crop MFCC adaptif sebelum CNN terlatih bersama. Dalam hasil yang diperiksa, resep kandidat B tetap berbeda pada posisi raw waveform, teacher train-only dan frozen emotion encoder. Evidence `ev-korbar-50-01`, `ev-park-56-01`, `ev-zhao-01-03`, `ev-zhao-01-04`.
+- **Evaluasi**. Klaim yang dapat diuji adalah trade-off kualitas/latensi berpasangan pada CPU terbatas dengan budget sampel, policy dan head sepadan. Kelompok data kecil, durasi pendek dan risiko upstream overlap membatasi generalisasi. Evidence `ev-zhao-01-09`, `ev-gilpita-48-08`, `ev-ma-02-08`.
+
+Kontra-argumen terkuat menggabungkan Zhao dan SCSampler: learned contiguous crop dan teacher-guided ranking sudah ada. Di pilot, RMS kontigu dengan head yang ikut beradaptasi mencapai skor lebih tinggi dan lebih cepat pada dua korpus pendek. Kontribusi yang masih terbuka ialah efek dan batas *teacher alignment* dalam evaluasi terkontrol. Prior art dengan mekanisme, tahap, input dan evaluasi ekuivalen akan menggugurkan klaim diferensiasi metode. RMS yang mendominasi dengan actual sample budget dan head setara menggeser framing ke studi empiris batas efisiensi. Jika perbaikan hilang pada head bersama, jangan atribusikan gain ke selector.
+
+## Koreksi lead Consensus
+
+Lampiran menyediakan seed dan catatan kesalahan, sementara laporan Consensus asli tidak ditemukan di workspace. Verifikasi berikut memakai [katalog fisik](../../../articles/proposal/article-list.md) serta matriks bukti. Tidak ada basis untuk mengutip caption asli atau merekonstruksi pasangan judul/caption yang tertukar.
+
+- Covert dkk. diterbitkan JMLR pada 2021; identifier arXiv berasal dari 2020. `ev-covert-52-01`.
+- Makalah emotion2vec ID 02 adalah Ma dkk. (ACL 2024); metadata PDF dan `ev-ma-02-02`/ `ev-ma-02-06` membedakan backbone yang dilaporkan dari checkpoint Large yang diaudit teknis. Lin & Busso ID 05 online-first 2021, issue 2023.
+- Tiga penulis Triage adalah Kyoungjun Park, Yunzhe Li dan Lili Qiu. Stage 1 sebelum LLM dan sesudah audio encoder, stage 2 di dalam LLM. `ev-park-56-01`, `ev-park-56-02`.
+- Caption/tabel yang dipakai dalam sintesis ditelusuri langsung ke PDF. Misalnya, SCSampler Table 1 adalah **Sports1M** dan Table 2 **Kinetics**, Gibier Tables 1–2 adalah **AF3/Q2A**, dan Table 4 milik AF3 pada **Clotho v2**. `ev-korbar-50-02`, `ev-gibier-55-02`; lihat page-level notes untuk konteks.
+- MSMF-MIL top-8 adalah visualisasi, dan ATS 29% mengacu biaya FLOPs komparatif, bukan wall-clock. `ev-li-47-12`, `ev-gilpita-48-09`. Paper spoof/attack/target-speaker extraction tetap di register screening. Skor “8/10” tidak dipakai karena rubric tidak tersedia.

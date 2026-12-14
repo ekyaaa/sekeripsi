@@ -1,6 +1,6 @@
 # Parallel Review Assignment Manifest (Recovery Reconciliation)
 
-> **Catatan Provenance:** Manifest ini awalnya dibuat sebagai rekonsiliasi recovery pada **2026-12-10** (baseline `85d2980`) dan diperbarui secara inkremental pada **2026-12-10** (baseline `ad600a0fa5f07eae50cf274ac982d83a08eb05ca`) setelah intake serta telaah full-text 3 pembanding P0 terakhir (`47`, `48`, `49` -> `batch-a-closest-work`). Manifest ini menjadi otoritas pembagian kepemilikan final untuk seluruh **`49` PDF fisik lokal** (`01`–`49`), tepat satu owner per ID, lengkap dengan status terkini (**`49/49` `COMPLETE`**, **`374/374` `VERIFIED`**).
+> **Catatan Provenance:** Manifest ini awalnya dibuat sebagai rekonsiliasi recovery pada **2026-12-10** (baseline `85d2980`) dan diperbarui secara inkremental pada **2026-12-10** (baseline `ad600a0fa5f07eae50cf274ac982d83a08eb05ca`) setelah intake serta telaah full-text 3 pembanding P0 terakhir (`47`, `48`, `49` -> `batch-a-closest-work`). Tabel §1–2 merekam pembagian historis untuk seluruh **`49` PDF fisik lokal** (`01`–`49`), tepat satu owner per ID, lengkap dengan status terkini (**`49/49` `COMPLETE`**, **`374/374` `VERIFIED`**).
 
 ## 1. Ringkasan Kepemilikan per Batch
 
@@ -68,3 +68,7 @@
 | `47` | `L07` | `47 - Li (2025) - MSMF-MIL Multi-Scale Mixed Feature-Based MIL for SER.pdf` | `051dfb7d670a09cb` | 12 | `publishedVersion` | `LOCAL_ONLY` | `batch-a-closest-work` | `INCREMENTAL_P0` | `COMPLETE` | 13 |
 | `48` | `L28` | `48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf` | `01f1ecd1bbf682a3` | 6 | `publishedVersion` | `LOCAL_ONLY` | `batch-a-closest-work` | `INCREMENTAL_P0` | `COMPLETE` | 10 |
 | `49` | `L43` | `49 - Zhang (2026) - Two-Stage MIL Networks with Attention-Based Hybrid Aggregation for SER.pdf` | `7c6f0def88b62901` | 13 | `publishedVersion` | `LOCAL_ONLY` | `batch-a-closest-work` | `INCREMENTAL_P0` | `COMPLETE` | 13 |
+
+## 3. Batch H — Phase 7A
+
+Owner `option-b-literature` menangani 20 paper baru, ID 50–69. Keseluruhan korpus **69 PDF COMPLETE oleh 8 batch owner**, dengan **409 VERIFIED**. Cakupan 14/14 P0 historis tetap berlaku. Daftar satu owner per ID, status dan bukti Batch H ada pada [assignment.md](batches/option-b-literature/assignment.md).

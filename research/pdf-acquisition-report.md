@@ -185,3 +185,7 @@ Bagian ini merupakan catatan teknis dari dokumentasi resmi (bukan artikel peer-r
 | **MSP-IMPROV** | Terbatas (EULA UT Dallas MSP Lab) | EULA akademik non-komersial | Ajukan EULA jika dijadikan korpus eksternal |
 | **IndoWaveSentiment** | Terbuka (Mendeley Data) | CC BY 4.0 | Perlu audit jenis label (sentimen vs emosi akustik), durasi, dan ID penutur |
 | **E-SERAVD** | Terbuka (Kaggle / tautan paper) | CC BY 4.0 | Perlu audit ukuran, durasi, ID penutur, dan kualitas anotasi |
+
+## 6. Akuisisi Batch H — Phase 7A
+
+Korpus pasca-intake mempunyai **69 PDF (43 PUBLIC_ALLOWED dan 26 LOCAL_ONLY)**. ID 50–69 menambah 20 PDF, termasuk delapan seed P0 dan satu pembanding temporal yang dipromosikan selama pencarian. L18 dan L46 diaktifkan kembali sebagai pembanding lintas tahap dan tetap LOCAL_ONLY. Hak versi, filename, hash, nomor halaman, sumber, serta lead pending/eksklusi tersedia di [laporan akuisisi Batch H](batches/option-b-literature/acquisition-report.md) dan [manifest](corpus-access.json). Angka 49 serta 14 P0 pada §1–4 adalah baseline historis.

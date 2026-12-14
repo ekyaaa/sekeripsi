@@ -4,6 +4,12 @@
 
 ---
 
+## Pembaruan Phase 7A — Opsi B
+
+Opsi B menjadi arah kerja pengguna. Tabel Phase 4 di bawah dapat dibaca sebagai baseline historis Opsi A. SCSampler sudah belajar ranking dari classifier dan Zhao sudah belajar memilih crop kontigu pada SER. Ini menyisakan pertanyaan tentang transfer utility teacher ke seleksi keras **raw audio sebelum encoder emosional beku**, serta kualitas dan biaya CPU dibanding RMS yang diberi head, kebijakan temporal dan budget sampel yang sama. `ev-korbar-50-01`, `ev-korbar-50-02`, `ev-zhao-01-03`, `ev-zhao-01-04`.
+
+Risiko utama ialah proksi teacher dari cached embedding tidak selaras dengan inference stitched, dan RMS kontigu menjadi pembanding kuat ketika head diadaptasi. Kelly dan Hjuler mendasari audit transfer/shift. Quelennec dan Tatapudi memperluas dasar kontrol panjang serta pengaruh training pada gangguan temporal. `ev-kelly-57-01`, `ev-hjuler-68-01`, `ev-quelennec-61-02`, `ev-tatapudi-69-01`. Lihat [matriks Phase 7A](../batches/option-b-literature/closest-work-matrix.md), [delta kebaruan](../batches/option-b-literature/novelty-delta.md) dan [errata pilot development](../batches/option-b-literature/pilot-6b-reconciliation.md).
+
 ## 1. Taksonomi Fungsional Literatur Efisiensi & Seleksi Segmen SER (49 PDF Terverifikasi)
 
 Agar pemosisian celah penelitian tidak mencampuradukkan mekanisme yang berbeda secara komputasi, korpus terverifikasi (`49` PDF, termasuk seluruh `14/14` P0) dipetakan ke dalam **enam kategori arsitektural yang saling terpisah**:

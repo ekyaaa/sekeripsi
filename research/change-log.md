@@ -2,6 +2,13 @@
 
 Dokumen ini mencatat perubahan substansial tingkat `Moderate` dan `Major` pada arah riset, metodologi, korpus literatur, dan artefak penelitian.
 
+## 2026-12-14 — Phase 7A, telaah literatur Opsi B
+
+- Arah kerja Opsi B dicatat `DECIDED` oleh pengguna. Opsi A menjadi baseline pendahuluan, Opsi C fallback. Judul, desain, split final, loss, dan pengesahan dosen tetap `PROPOSED`/`PENDING`.
+- Batch H menambah 20 PDF COMPLETE dan 35 bukti VERIFIED. Dua lead lama dipromosikan, 26 lead baru tercatat. Audit pasca-intake mencakup 69 PDF dan 409 bukti. [Provenance](batches/option-b-literature/acquisition-report.md).
+- Rumusan gap mempersempit kontribusi ke estimand nilai tambah teacher-aligned selection versus RMS matched-budget dan matched-head. Koreksi pilot dicatat sebagai errata, termasuk 0,9015 Emo-DB dari policy nonkontigu dan CI yang tidak menyimpulkan equivalence. [Delta](batches/option-b-literature/novelty-delta.md), [rekonsiliasi](batches/option-b-literature/pilot-6b-reconciliation.md).
+- Phase 7B siap dibahas secara bersyarat. [Patch desain usulan](batches/option-b-literature/canonical-patch-proposal.md). Status publikasi `NOT_READY`.
+
 ## 2026-12-12 - `[MODERATE]` Phase 6B: Option B Pilot (`CtxMIL-Distill` + *Context-Preserving Stitched Single-Forward*, Development-Only)
 
 - **Klasifikasi**: `Moderate` (implementasi kode modular Opsi B + 6 tes unit otomatis di `research/batches/mil-pilot-option-b/`, diagnostik *Teacher Oracle* `B6` Stage B0, probe *stitching* `w_c = 1,0 s` vs `0,5 s` Stage B1, ablasi `ContextMIL` Stage B1b, evaluasi *development* penuh Stage B2 pada seluruh `429` utt `Emo-DB` & `4.491` utt `CREMA-D` lintas `head0` / `head_aug` / `head_matched`, serta benchmark CPU end-to-end tanpa cache Stage B3 `2.880` baris pada `2 vCPU / 4,0 GB decimal / 0 swap`; holdout tetap terkunci keras, tanpa mengubah judul/status `PROPOSED`, korpus PDF, `latex/proposal/` (`inactive`), `web/`, atau VPS/EVA).
