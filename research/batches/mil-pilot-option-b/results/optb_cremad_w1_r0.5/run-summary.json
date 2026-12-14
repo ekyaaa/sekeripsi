@@ -1,0 +1,30 @@
+{
+  "cfg": {
+    "alpha_ce": 0.0,
+    "alpha_rank": 0.3,
+    "batch_size": 32,
+    "crossfade_samples": 160,
+    "d_in": 174,
+    "d_model": 64,
+    "d_raw": 34,
+    "dropout": 0.2,
+    "lr": 0.0015,
+    "max_epochs": 60,
+    "n_heads": 4,
+    "patience": 10,
+    "tau": 0.7,
+    "threads": 6,
+    "weight_decay": 0.02
+  },
+  "dataset": "CREMA-D",
+  "git_head": "3b69e95f8f1d111173ce27e983bcf7f05b86ebec",
+  "n_speakers": 55,
+  "n_utts": 4491,
+  "overlap": 0.0,
+  "predictions_private_sha256": "e30f5a6329aa0bd70e92670dafbef99293c4a11ba54a28a7abbee86c1baf45e9",
+  "r": 0.5,
+  "run_id": "optb_cremad_w1_r0.5",
+  "unique_stitched_waveforms": 14038,
+  "w_c": 1.0,
+  "wall_s": 4063.9
+}

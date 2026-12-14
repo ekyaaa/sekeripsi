@@ -1,0 +1,210 @@
+{
+  "probes": [
+    {
+      "dataset": "Emo-DB",
+      "n_utts": 429,
+      "results": {
+        "B0": {
+          "macro_f1": 0.9703,
+          "mean_audio_ratio": 1.0,
+          "sad_recall": 1.0,
+          "uar": 0.9705
+        },
+        "B1_unstitched_w1": {
+          "macro_f1": 0.8969,
+          "mean_audio_ratio": null,
+          "sad_recall": 0.9592,
+          "uar": 0.8965
+        },
+        "B3_contig_w0.5": {
+          "macro_f1": 0.762,
+          "mean_audio_ratio": 0.5929,
+          "sad_recall": 0.6735,
+          "uar": 0.7424
+        },
+        "B3_contig_w0.5_matched_head": {
+          "macro_f1": 0.8593,
+          "mean_audio_ratio": 0.5929,
+          "sad_recall": 0.9184,
+          "uar": 0.8569
+        },
+        "B3_contig_w1": {
+          "macro_f1": 0.8285,
+          "mean_audio_ratio": 0.6724,
+          "sad_recall": 0.6735,
+          "uar": 0.8109
+        },
+        "B3_stitch_raw_w1": {
+          "macro_f1": 0.8491,
+          "mean_audio_ratio": 0.6713,
+          "sad_recall": 0.7959,
+          "uar": 0.8347
+        },
+        "B3_stitch_xfade_w0.5": {
+          "macro_f1": 0.7809,
+          "mean_audio_ratio": 0.5911,
+          "sad_recall": 0.6327,
+          "uar": 0.7604
+        },
+        "B3_stitch_xfade_w0.5_matched_head": {
+          "macro_f1": 0.8473,
+          "mean_audio_ratio": 0.5911,
+          "sad_recall": 0.8571,
+          "uar": 0.8465
+        },
+        "B3_stitch_xfade_w1": {
+          "macro_f1": 0.8436,
+          "mean_audio_ratio": 0.6709,
+          "sad_recall": 0.7551,
+          "uar": 0.8289
+        },
+        "B3_stitch_xfade_w1_matched_head": {
+          "macro_f1": 0.8932,
+          "mean_audio_ratio": 0.6709,
+          "sad_recall": 0.9388,
+          "uar": 0.8919
+        },
+        "B3_unstitched_w1": {
+          "macro_f1": 0.8589,
+          "mean_audio_ratio": null,
+          "sad_recall": 0.898,
+          "uar": 0.8585
+        },
+        "B5_distill_contig_w1": {
+          "macro_f1": 0.8522,
+          "mean_audio_ratio": 0.6734,
+          "sad_recall": 0.7959,
+          "uar": 0.8384
+        },
+        "B5_distill_stitch_raw_w1": {
+          "macro_f1": 0.8524,
+          "mean_audio_ratio": 0.6719,
+          "sad_recall": 0.7755,
+          "uar": 0.8386
+        },
+        "B5_distill_stitch_xfade_w1": {
+          "macro_f1": 0.8497,
+          "mean_audio_ratio": 0.6713,
+          "sad_recall": 0.7551,
+          "uar": 0.8357
+        },
+        "B5_distill_stitch_xfade_w1_matched_head": {
+          "macro_f1": 0.8989,
+          "mean_audio_ratio": 0.6713,
+          "sad_recall": 0.9184,
+          "uar": 0.9007
+        },
+        "B5_distill_unstitched_w1": {
+          "macro_f1": 0.8534,
+          "mean_audio_ratio": null,
+          "sad_recall": 0.8571,
+          "uar": 0.8502
+        },
+        "B_uniform_stitch_xfade_w0.5": {
+          "macro_f1": 0.7369,
+          "mean_audio_ratio": 0.4819,
+          "sad_recall": 0.8367,
+          "uar": 0.7211
+        },
+        "B_uniform_stitch_xfade_w1": {
+          "macro_f1": 0.7489,
+          "mean_audio_ratio": 0.4924,
+          "sad_recall": 0.6939,
+          "uar": 0.7297
+        }
+      },
+      "wall_s": 597.4
+    },
+    {
+      "dataset": "CREMA-D",
+      "n_utts": 360,
+      "results": {
+        "B0": {
+          "macro_f1": 0.8676,
+          "mean_audio_ratio": 1.0,
+          "sad_recall": 0.8833,
+          "uar": 0.8667
+        },
+        "B1_unstitched_w1": {
+          "macro_f1": 0.6936,
+          "mean_audio_ratio": null,
+          "sad_recall": 0.7667,
+          "uar": 0.6944
+        },
+        "B3_contig_w0.5": {
+          "macro_f1": 0.7048,
+          "mean_audio_ratio": 0.6112,
+          "sad_recall": 0.65,
+          "uar": 0.7083
+        },
+        "B3_contig_w1": {
+          "macro_f1": 0.7882,
+          "mean_audio_ratio": 0.7496,
+          "sad_recall": 0.75,
+          "uar": 0.7889
+        },
+        "B3_stitch_raw_w1": {
+          "macro_f1": 0.7854,
+          "mean_audio_ratio": 0.7496,
+          "sad_recall": 0.75,
+          "uar": 0.7861
+        },
+        "B3_stitch_xfade_w0.5": {
+          "macro_f1": 0.7006,
+          "mean_audio_ratio": 0.6097,
+          "sad_recall": 0.6667,
+          "uar": 0.7056
+        },
+        "B3_stitch_xfade_w1": {
+          "macro_f1": 0.7854,
+          "mean_audio_ratio": 0.7496,
+          "sad_recall": 0.75,
+          "uar": 0.7861
+        },
+        "B3_unstitched_w1": {
+          "macro_f1": 0.68,
+          "mean_audio_ratio": null,
+          "sad_recall": 0.6333,
+          "uar": 0.6861
+        },
+        "B5_distill_contig_w1": {
+          "macro_f1": 0.7869,
+          "mean_audio_ratio": 0.7519,
+          "sad_recall": 0.8,
+          "uar": 0.7889
+        },
+        "B5_distill_stitch_raw_w1": {
+          "macro_f1": 0.7762,
+          "mean_audio_ratio": 0.7426,
+          "sad_recall": 0.7833,
+          "uar": 0.7778
+        },
+        "B5_distill_stitch_xfade_w1": {
+          "macro_f1": 0.779,
+          "mean_audio_ratio": 0.7422,
+          "sad_recall": 0.7833,
+          "uar": 0.7806
+        },
+        "B5_distill_unstitched_w1": {
+          "macro_f1": 0.6942,
+          "mean_audio_ratio": null,
+          "sad_recall": 0.6333,
+          "uar": 0.6972
+        },
+        "B_uniform_stitch_xfade_w0.5": {
+          "macro_f1": 0.5375,
+          "mean_audio_ratio": 0.493,
+          "sad_recall": 0.55,
+          "uar": 0.55
+        },
+        "B_uniform_stitch_xfade_w1": {
+          "macro_f1": 0.5111,
+          "mean_audio_ratio": 0.5301,
+          "sad_recall": 0.65,
+          "uar": 0.5167
+        }
+      },
+      "wall_s": 428.6
+    }
+  ]
+}

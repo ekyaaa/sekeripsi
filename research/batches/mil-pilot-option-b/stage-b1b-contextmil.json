@@ -1,0 +1,145 @@
+{
+  "ablations": [
+    {
+      "dataset": "Emo-DB",
+      "results": {
+        "B3": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_vs_B3": 0.0,
+          "macro_f1": 0.8589,
+          "sad_recall": 0.898,
+          "uar": 0.8585
+        },
+        "CtxMIL_cosB0_KL_rank": {
+          "ci95": [
+            -0.0212,
+            0.0212
+          ],
+          "delta_vs_B3": -0.0031,
+          "macro_f1": 0.8558,
+          "sad_recall": 0.8776,
+          "uar": 0.8529
+        },
+        "CtxMIL_hybrid_KL_rank": {
+          "ci95": [
+            0.0019,
+            0.0415
+          ],
+          "delta_vs_B3": 0.0202,
+          "macro_f1": 0.8791,
+          "sad_recall": 0.9048,
+          "uar": 0.877
+        },
+        "CtxMIL_hybrid_KL_rank_CE": {
+          "ci95": [
+            -0.0065,
+            0.0323
+          ],
+          "delta_vs_B3": 0.0105,
+          "macro_f1": 0.8694,
+          "sad_recall": 0.8776,
+          "uar": 0.8662
+        }
+      },
+      "w_c": 1.0,
+      "wall_s": 100.8
+    },
+    {
+      "dataset": "Emo-DB",
+      "results": {
+        "B3": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_vs_B3": 0.0,
+          "macro_f1": 0.9036,
+          "sad_recall": 0.898,
+          "uar": 0.9003
+        },
+        "CtxMIL_cosB0_KL_rank": {
+          "ci95": [
+            -0.0024,
+            0.0227
+          ],
+          "delta_vs_B3": 0.0107,
+          "macro_f1": 0.9143,
+          "sad_recall": 0.9252,
+          "uar": 0.9125
+        },
+        "CtxMIL_hybrid_KL_rank": {
+          "ci95": [
+            -0.0043,
+            0.0171
+          ],
+          "delta_vs_B3": 0.0082,
+          "macro_f1": 0.9118,
+          "sad_recall": 0.9184,
+          "uar": 0.9088
+        },
+        "CtxMIL_hybrid_KL_rank_CE": {
+          "ci95": [
+            -0.0052,
+            0.0168
+          ],
+          "delta_vs_B3": 0.0068,
+          "macro_f1": 0.9104,
+          "sad_recall": 0.932,
+          "uar": 0.9071
+        }
+      },
+      "w_c": 1.5,
+      "wall_s": 85.3
+    },
+    {
+      "dataset": "CREMA-D",
+      "results": {
+        "B3": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_vs_B3": 0.0,
+          "macro_f1": 0.6768,
+          "sad_recall": 0.528,
+          "uar": 0.6848
+        },
+        "CtxMIL_cosB0_KL_rank": {
+          "ci95": [
+            -0.0096,
+            0.0096
+          ],
+          "delta_vs_B3": 0.0,
+          "macro_f1": 0.6768,
+          "sad_recall": 0.5976,
+          "uar": 0.6806
+        },
+        "CtxMIL_hybrid_KL_rank": {
+          "ci95": [
+            -0.0018,
+            0.0128
+          ],
+          "delta_vs_B3": 0.0049,
+          "macro_f1": 0.6817,
+          "sad_recall": 0.5811,
+          "uar": 0.6875
+        },
+        "CtxMIL_hybrid_KL_rank_CE": {
+          "ci95": [
+            -0.0029,
+            0.0119
+          ],
+          "delta_vs_B3": 0.0041,
+          "macro_f1": 0.6809,
+          "sad_recall": 0.5937,
+          "uar": 0.6861
+        }
+      },
+      "w_c": 1.0,
+      "wall_s": 241.7
+    }
+  ]
+}

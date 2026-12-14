@@ -1,0 +1,30 @@
+{
+  "cfg": {
+    "alpha_ce": 0.0,
+    "alpha_rank": 0.3,
+    "batch_size": 32,
+    "crossfade_samples": 160,
+    "d_in": 174,
+    "d_model": 64,
+    "d_raw": 34,
+    "dropout": 0.2,
+    "lr": 0.0015,
+    "max_epochs": 60,
+    "n_heads": 4,
+    "patience": 10,
+    "tau": 0.7,
+    "threads": 6,
+    "weight_decay": 0.02
+  },
+  "dataset": "Emo-DB",
+  "git_head": "3b69e95f8f1d111173ce27e983bcf7f05b86ebec",
+  "n_speakers": 8,
+  "n_utts": 429,
+  "overlap": 0.0,
+  "predictions_private_sha256": "5c8fd618e10c886950de3a006986bc2fc5d0989ac5114669d5207e21eb1a910f",
+  "r": 0.5,
+  "run_id": "optb_emodb_w1_r0.5",
+  "unique_stitched_waveforms": 1625,
+  "w_c": 1.0,
+  "wall_s": 795.6
+}
