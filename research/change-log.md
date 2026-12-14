@@ -2,6 +2,11 @@
 
 Dokumen ini mencatat perubahan substansial tingkat `Moderate` dan `Major` pada arah riset, metodologi, korpus literatur, dan artefak penelitian.
 
+## 2026-12-14 — Phase 7B: konsolidasi konteks teacher-aligned
+
+- [Paket konteks](batches/context-finalization/README.md) dan [register](batches/context-finalization/decision-register.md) merekam rancangan Opsi B `PROPOSED`: cached LOO cross-fit/KL 34 fitur, estimand lawan RMS kontigu, exact sample cap dan classifier bersama v2. Opsi A menjadi studi pendahuluan dan baseline. Keputusan Phase 4B dipertahankan sebagai riwayat.
+- Empat dokumen inti diselaraskan dengan RQ, pipeline, split dan statistik aktual. [Preflight](batches/context-finalization/preflight-report.md) mencatat 69 PDF lokal, 58 tracked dan 409 evidence verified. [Handoff](batches/context-finalization/phase-8-handoff.md) memisahkan kesiapan draft privat dari persetujuan, holdout dan publikasi.
+
 ## 2026-12-14 — Phase 7A, telaah literatur Opsi B
 
 - Arah kerja Opsi B dicatat `DECIDED` oleh pengguna. Opsi A menjadi baseline pendahuluan, Opsi C fallback. Judul, desain, split final, loss, dan pengesahan dosen tetap `PROPOSED`/`PENDING`.

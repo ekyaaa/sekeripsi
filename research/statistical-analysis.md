@@ -1,59 +1,23 @@
-# Rencana Analisis Evaluasi dan Statistik (`PROPOSED` / `PENDING`)
+# Rencana analisis evaluasi dan statistik
 
-Dokumen ini menetapkan kerangka awal metrik kualitas SER, metrik efisiensi komputasi CPU, unit analisis, serta pendekatan perbandingan statistik yang diusulkan. Prosedur uji statistik final berstatus `PENDING` hingga audit distribusi data, jumlah fold, dan jumlah penutur pada dataset terpilih selesai dilakukan.
+Versi Phase 7B.1 · `PROPOSED`. Rujuk [matriks eksperimen](batches/context-finalization/experiment-matrix.md), [kontrak](batches/context-finalization/method-contract.md), dan [manifest split](batches/mil-pilot/split-lock.json).
 
-## 1. Metrik Kualitas Klasifikasi Emosi (`PROPOSED`)
+## 1. Satu estimand primer
 
-- **Metrik utama**:
-  - **Macro F1** (endpoint kualitas primer, `PROPOSED`): keseimbangan presisi dan recall antar kelas emosi tanpa bias dominasi kelas mayoritas.
-  - **UAR (*Unweighted Average Recall* / Macro Recall)** (pelengkap kunci): rata-rata recall per kelas untuk memastikan kelas ber-arousal rendah (seperti *sadness* atau *neutral*) tidak tertutup kelas dominan.
-- **Metrik pelengkap**:
-  - *Overall Accuracy* (= WA pada literatur; bukan *Weighted F1*, keduanya tidak boleh disamakan).
-  - *Confusion matrix* per kondisi dan per kelas emosi.
-  - Performa per kelas (*per-class Precision, Recall, F1*) serta stratifikasi performa berdasarkan rentang durasi utterance (pendek vs sedang vs panjang).
-- **Kontrol definisi label (`PENDING`)**: Himpunan kelas final, pemetaan label dari dataset maupun checkpoint, serta strategi penanganan ketidakseimbangan kelas (*class imbalance*) dikunci sebelum pengujian pada *test set*.
+Pada semua utterance valid CREMA-D holdout 36 penutur (2.944 utterance terdaftar), estimasi `ΔF1 = mean_seed[MacroF1(TA_MIL_MIN) − MacroF1(RMS_CONTIG)]`. Ambil Macro-F1 pooled dari confusion matrix dengan enam kelas native yang dikunci. Kedua metode menggunakan waveform 1 s nonoverlap, r=0,50, exact cap per utterance, crop kontigu satu forward, checkpoint frozen dan bobot `head_aug_contig_v2` yang identik. RMS deterministik dipasangkan pada prediksi seed 17/42/73 untuk utterance yang sama. Estimand membandingkan sistem seleksi atas distribusi utterance, termasuk bypass yang memberi kontribusi pada pooled score. Laporkan stratum K=1<N, 1<K<N, K=N>1 dan N=1 sekunder. Jangan memilih berdasarkan panjang setelah seleksi.
 
-## 2. Metrik Efisiensi Komputasi CPU (`PROPOSED`)
+Macro-F1 adalah rerata F1 kelas; UAR rerata recall kelas. Laporkan juga accuracy, confusion matrix, support, recall seluruh kelas (khususnya SAD/DIS/NEU bila ada), dan seed range. Untuk confusion matrix pooled gunakan class universe tetap, F1 dengan denominator nol diberi 0 dan kasusnya dihitung. Untuk laporan per speaker/stratum kecil, sebut kelas yang teramati, recall kelas tanpa support sebagai NA, dan label metrik atas kelas yang hadir bila ditampilkan; jangan samakan skornya dengan pooled fixed-universe. Kegagalan prediksi bukan penghapusan diam-diam: catat hitungan/penyebab dan hasil pada pasangan lengkap sebagai sensitivitas jika tidak ada hasil lengkap. Gagal pada kondisi primer harus dibahas sebelum menarik kesimpulan konfirmatori.
 
-Seluruh metrik efisiensi dilaporkan dengan satuan eksplisit pada lingkungan CPU terkontrol:
+## 2. Interval berpasangan dan unit analisis
 
-| Metrik | Definisi & Satuan | Catatan Interpretasi |
-| :--- | :--- | :--- |
-| **End-to-end latency (`p50`, `p95`)** | Waktu total dari input audio hingga prediksi label akhir (`ms` atau `s`), mencakup `preprocess + feature + selector + backbone + aggregation` | Dilaporkan bersama rincian waktu tiap tahap agar *overhead* selector transparan. |
-| **RTF (*Real-Time Factor*)** | $\text{RTF} = \frac{\text{waktu pemrosesan total (s)}}{\text{durasi audio asli (s)}}$ (tanpa satuan; lebih kecil lebih efisien) | Memungkinkan perbandingan efisiensi lintas durasi utterance yang berbeda. |
-| **Peak RSS / RAM** | Penggunaan memori residen puncak selama inferensi (`MB` atau `GB`) | Pengurangan chunk tidak otomatis menurunkan *peak RAM* karena bobot backbone tetap dimuat di memori. |
-| **CPU Utilization** | Persentase pemakaian CPU aktual (`%` terhadap alokasi vCPU) | Dilaporkan bersama jumlah thread dan konkurensi. |
-| **Throughput** | Jumlah utterance per detik (`utterances/s`) dan/atau detik audio diproses per detik waktu dinding (`audio-sec/s`) | Satuan wajib ditulis eksplisit pada setiap tabel dan grafik. |
-| **Segment Reduction Rate** | $1 - \frac{\text{selected chunks}}{\text{candidate chunks}}$ (`%` atau proporsi `0..1`) | Dilaporkan bersama jumlah chunk terpilih, jumlah panggilan backbone, durasi input backbone, dan token/frame bila tersedia. |
-| **Failure / OOM / Timeout Rate** | Proporsi utterance gagal karena OOM atau melampaui batas waktu (`%` dan hitungan absolut) | Dicatat terpisah, bukan dikonversi menjadi nilai *latency* buatan. |
+Usulan 10.000 draw percentile bootstrap dua sisi 95%, seed 20261211. Simpan confusion matrix per penutur × metode × seed. Dalam setiap draw, resample G penutur dengan replacement, pakai multiset penutur yang sama untuk semua metode/seed, jumlahkan confusion matrices sesuai multiplicity, hitung ulang Macro-F1 per seed, dan rata-ratakan selisih terhadap RMS. Ambil kuantil 2,5% dan 97,5%. Laporkan G aktual, dukungan kelas, jumlah klaster per stratum dan bootstrap yang kehilangan dukungan kelas. CI mengukur variasi sampling speaker secara kondisional pada model yang sudah dilatih. Seed dispersion dilaporkan terpisah; tidak menjadi n tambahan. Unit prediksi utterance, unit resampling penutur. Chunk, seed, fold, dan repeat CPU tidak dihitung sebagai unit independen.
 
-## 3. Unit Analisis dan Aturan Anti-Pseudoreplikasi
+CREMA-D development 55 penutur dan Emo-DB development 8 penutur hanya eksplorasi. Emo-DB holdout 2 penutur/106 utterance mendapat hasil per speaker dan pooled deskriptif dengan dukungan tujuh kelas native; tidak memakai sign-flip/CI konfirmatori. Bila IEMOCAP tersedia, unit independen adalah sesi dan jumlah sesi aktual dilaporkan. Jangan pool korpus sebagai sampel iid.
 
-- **Dilarang menjadikan chunk sebagai sampel independen**: Beberapa chunk dari satu utterance maupun beberapa utterance dari satu penutur/sesi bersifat berkorelasi (*clustered*).
-- **Hierarki pengamatan**:
-  1. **Fold / Sesi / Penutur (*speaker/session cluster*)**: unit pengelompokan independen utama pada evaluasi lintas fold.
-  2. **Utterance (*bag*)**: unit prediksi emosi dan pengukuran *latency* / RTF.
-  3. **Candidate chunk (*instance*)**: unit pemrosesan internal, bukan unit sampel independen untuk uji inferensi.
-- Seluruh ringkasan wajib menampilkan hasil per fold/penutur, ukuran variabilitas (mis. rata-rata +/- simpangan baku atau median/IQR lintas fold), serta jumlah sampel aktual (`n_utterances`, `n_speakers`, `n_folds`).
+Satu kontras primer, tanpa koreksi antarkontras primer. Secondary inference default eksploratif; jika sebelum test disepakati satu keluarga tes sekunder, cantumkan anggotanya dan gunakan Holm pada keluarga tersebut serta beri label interval deskriptif vs simultaneous. CI seluruhnya positif/negatif memberi bukti arah pada kontras yang diuji; CI melewati nol menandakan ketidakpastian arah, bukan kesetaraan. Margin manfaat praktis serta margin noninferiority/equivalence `PENDING`. Noninferiority memerlukan batas degradasi satu arah dan equivalence/TOST dua batas dengan justifikasi pra-test. Keduanya memerlukan kecukupan klaster dan bukti metodologis lokal yang relevan `[NEED_EXTRA_REF]` bila diaktifkan. Laporkan hasil negatif atau inkonklusif dengan CI dan Pareto.
 
-## 4. Rencana Perbandingan Statistik Berpasangan (`PROPOSED`, Final `PENDING` Audit Data)
+## 3. Latency, biaya dan Pareto
 
-- **Perbandingan berpasangan (*paired comparison*)**: Seluruh metode (`B0` hingga `B7`) dievaluasi pada himpunan utterance dan partisi fold/penutur yang identik, memakai prediksi *out-of-fold*.
-- **Estimasi ketidakpastian & inferensi per korpus (`PROPOSED`)**:
-  - **CREMA-D (`G = 91` penutur)**: *speaker-cluster paired bootstrap* ($B \ge 10.000$); metrik non-aditif (`Macro F1`, `UAR`) dihitung ulang dari kontingensi agregat hasil resampling. CI bersifat kondisional pada model/fold yang dilatih dan tidak menangkap seluruh variasi training.
-  - **Emo-DB (`G = 10`)**: deskriptif LOSO + *exact paired sign-flip* tingkat penutur (`2^10 = 1.024`); asumsi *exchangeability* dijelaskan; daya rendah diakui.
-  - **IEMOCAP (`G = 5`, bila tersedia)**: *per-session paired bootstrap* digabung `K_Bonferroni` secara konservatif; bukan pengganti generalisasi ke populasi penutur; tidak ada klaim p-value kuat dari 5 fold; tanpa *paired t-test* atas fold atau atas `Macro F1`/`UAR`.
-  - Keluarga kontras konfirmatori primer dan koreksi **Holm-Bonferroni** ditetapkan sebelum test ([experiment-matrix.md](batches/design-alignment/experiment-matrix.md) Sec. 4). Baseline acak (`B2`) dan seed selector dilaporkan sebagai variabilitas antar-seed dan tidak diperlakukan sebagai replikasi independen.
-  - Pilot bukan hasil konfirmatori.
-- **Pelaporan *effect size* dan *trade-off***:
-  - Laporkan selisih absolut dan relatif ($\Delta \text{Macro F1}$, $\Delta \text{UAR}$, $\Delta \text{Latency}$, $\Delta \text{RTF}$, $\Delta \text{Segment Reduction}$) beserta interval kepercayaan 95%.
-  - Latency: median per utterance dari $R$ repetisi sebagai agregasi (dilabeli); distribusi `p95` tingkat request dilaporkan terpisah dan dilabeli.
-  - Visualisasikan kurva Pareto lintas budget seleksi (`RQ3`), bersama stratum `N = 1`, `K = N`, `K = 1 < N`, dan eligible `1 < K < N`.
+Untuk tiap kondisi dan utterance dengan R≥5 repeat uncached, ambil median repeat `m_i`. Laporkan p50 dan p95 dari kumpulan `m_i`, dan p95 dari request individual yang diberi label terpisah. Delta latency berpasangan median `m_method−m_ref`; speedup median `m_ref/m_method`; keduanya berbeda dari selisih/rasio median marginal pada umumnya. RTF per utterance `m_i / (L/16000)` dalam satuan waktu konsisten. Laporkan juga elapsed time tiap tahap, warm RSS, peak RSS, cgroup HWM, swap/OOM/timeout dan jumlah gagal; throughput hanya dengan denominator dan concurrency terdefinisi. Untuk CI latency bila diperlukan, resample speaker dari utterance benchmark yang dipasangkan, dan ulangi agregasi statistik latency, bukan resample repeat terpisah.
 
-## 5. Disiplin Non-Inferiority dan Pelaporan Hasil Negatif
-
-- **Default H1 (`PROPOSED`)**: estimasi efek + 95% CI berklaster + kurva Pareto. Uji *non-inferiority* formal (TOST) bukan default. Bila diaktifkan, margin wajib ditetapkan dan dijustifikasi sebelum melihat *test set* (variabilitas baseline di *validation* + pertimbangan praktis), dan memerlukan PDF OA primer TOST (`[NEED_EXTRA_REF]`).
-- **Pra-spesifikasi margin *non-inferiority***: tidak ada angka margin yang ditetapkan pada dokumen ini. Tanpa margin praktis pra-test, istilah "setara" atau "non-inferior" tidak dipakai bila hanya `p >= 0,05` atau CI memuat nol; laporkan estimasi perubahan dan CI.
-- **Kewajiban melaporkan hasil negatif dan keterbatasan**:
-  - Jika selector MIL (`B5`) gagal mengungguli baseline acak (`B2`) atau aturan energi (`B3`), atau jika *overhead* fitur/selector melampaui penghematan backbone pada utterance pendek, hasil tersebut dilaporkan secara transparan sebagai temuan empiris.
-  - Hasil yang tidak berbeda secara statistik tidak ditafsirkan sebagai bukti kesetaraan performa kecuali berada dalam batas margin *non-inferiority* yang telah ditetapkan sebelumnya.
+Plot Macro-F1/latency dan trade-off RAM untuk B0, RMS dan learned pada protocol/head yang dijelaskan. Jika kualitas menggunakan seluruh holdout tetapi timing subset, labeli kedua denominasi dan tambahkan ringkasan kualitas pada subset jika interpretasinya perlu. Laporkan valid/tensor samples, retention terhadap input asli, pengurangan chunk `1−K/N`, jumlah call/item dan strata durasi pra-spesifikasi. Pareto berlaku pada kondisi yang diukur. Synthetic duration curve hanya profil biaya. [Kontrak benchmark](system-pipeline.md), [interpretasi RQ](batches/context-finalization/rq-traceability.md).

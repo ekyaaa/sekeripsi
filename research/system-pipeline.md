@@ -1,61 +1,23 @@
-# Arsitektur Sistem & Pipeline Teknis SER (`PROPOSED`)
+# Arsitektur dan pipeline teknis SER
 
-Dokumen ini mendefinisikan arsitektur teknis yang diusulkan untuk eksperimen seleksi segmen audio sebelum inferensi `Emotion2Vec+ Large`. Seluruh spesifikasi arsitektur, fitur, checkpoint, dan konfigurasi deployment berstatus `PROPOSED` atau `PENDING` hingga diverifikasi melalui audit dokumentasi resmi dan uji pilot.
+Versi Phase 7B.1 · `PROPOSED`. Opsi B menjadi rancangan yang dipertimbangkan. [Kontrak metode dan diagram](batches/context-finalization/method-contract.md), [matriks kondisi](batches/context-finalization/experiment-matrix.md).
 
-## 1. Alur Pipeline Inferensi yang Diusulkan (`PROPOSED`)
+## 1. Alur offline dan online
 
-```text
-Audio utterance (offline / utterance-level)
-    -> preprocessing yang konsisten (sample rate, kanal, normalisasi sesuai audit checkpoint)
-    -> pembentukan candidate chunks (grid non-overlap 1,0 / 1,5 / 2,0 s; N = 1 jika L <= w, selain itu N = 1 + ceil((L - w) / h); tail dipertahankan dengan valid_len; 3,0 s hanya pembanding historis)
-    -> ekstraksi fitur akustik ringan per chunk (MFCC, pitch/F0 + flag voiced, RMS, ZCR, dst.)
-    -> lightweight attention-based MIL selector (softmax bertopeng atas instance valid)
-    -> skor/ranking relevansi -> pemilihan subset hard top-K, K = min(N, max(1, ceil(r * N))), tie-break indeks terkecil, indeks diurutkan kronologis
-    -> Emotion2Vec+ Large frozen (dipanggil hanya pada chunk terpilih, tiap chunk terpisah, tanpa penyambungan waveform)
-    -> agregasi output / classifier yang dikendalikan
-    -> prediksi emosi utterance-level
-```
+- **Offline** — Split utterance menurut penutur, ekstrak DSP 34 dan embedding 1024 dari chunk dengan E frozen. Fit scaler hanya dari partisi fitting. Fit head teacher pada mean embedding dari speaker subfold lain, bentuk utility cached LOO OOF, dan train MLP skalar dengan KL. Inner-val memilih hyperparameter development dan early stopping. Refit konfigurasi yang dikunci hanya pada train/development, cross-fit ulang dan fit satu `head_aug_contig_v2` pada full dan exact-cap uniform crop dari data fitting.
+- **Online** — Waveform mono 16 kHz float32 → candidate chunk nonoverlap → DSP per chunk valid → skor per bag (174 fitur dan self-attention pada kandidat opsional) → hard window dari jumlah skor → exact-cap crop kontigu → satu forward E → embedding 1024 → classifier → label. Seluruh utterance sudah tersedia. Untuk N=1/K=N jalur crop melewati scorer. Padding kanan hanya untuk input <400 sampel. Branch independent memakai mean embedding dari forward terpisah, branch unrestricted dapat raw concat atau crossfade sebagai pembanding.
+- Hanya waveform dan parameter yang dibekukan diperlukan saat inferensi. Utility, full embedding tambahan, label, cache dan gradient berada di luar jalur inferensi. Perbandingan kualitas yang memakai cache perlu lineage; timing memakai jalur uncached. Biaya teacher dan student training dicatat terpisah. Head0, shared dan matched diperlakukan sebagai kondisi eksplisit.
 
-### Prinsip Desain Utama
-1. **Fixed-length chunking sebagai pembangkit kandidat**: Pembagian audio menjadi *candidate chunks* berdurasi tetap bukan kontribusi utama ML, melainkan cara sistematis menghasilkan himpunan instance. Model belajar memilih subset chunk terbaik, bukan belajar batas segmentasi temporal kontinu secara otomatis.
-2. **Pemisahan fitur selector dari backbone saat inferensi**: Fitur yang dipakai selector pada fase inferensi tidak boleh bergantung pada *embedding* atau *logits* `Emotion2Vec+ Large` dari seluruh chunk. Jika seluruh chunk harus melewati backbone lebih dahulu, penghematan inferensi menjadi batal.
-3. **Hard top-K untuk penghematan komputasi aktual**: *Soft attention* pada seluruh chunk semata tidak mengurangi biaya komputasi backbone. Saat inferensi, skor attention digunakan untuk memilih subset *hard top-K* sehingga `Emotion2Vec+ Large` hanya memproses chunk terpilih.
-4. **Mode operasi awal adalah *offline / utterance-level***: Seluruh utterance tersedia sebelum pemilihan top-K. Pipeline ini tidak boleh disebut *real-time causal streaming*. Perluasan ke *streaming* kausal bersifat opsional dan menuntut protokol keputusan tanpa melihat masa depan (*no future lookahead*) serta pengukuran *latency* end-to-end terpisah.
-5. **Budget bukan hanya K**: kondisi dilaporkan dengan `r` nominal, `K/N`, sampel valid dan padded terpilih, durasi unik (overlap), item encoder, jumlah forward call, dan overhead. `K` sama tidak otomatis berarti durasi sama. Cache embedding hanya untuk eksperimen kualitas yang ekuivalen, tidak untuk latency/RTF/RAM.
-6. **Kontiguitas**: B5 vs B7 hanya berbeda pada `1 < K < N`; untuk `N = 1` atau `K = N` fallback identik antar selector. Lihat [batches/design-alignment/methodology-corrections.md](batches/design-alignment/methodology-corrections.md).
+## 2. Checkpoint dan status audit
 
-## 2. Pemisahan Fase Training vs Fase Deployment/Inference
+Audit Phase 5B mengidentifikasi `emotion2vec/emotion2vec_plus_large` revisi `6c303ba987b86b93193de93e34bb2b077a6bedc4`, SHA-256 `model.pt` **`be501a01f26fcdc7663a062dff86af839afbaef7c4de32f5e42d7e1ad2784da4`**, 162.140.185 parameter FP32 checkpoint (4 prenet + 8 main blocks), embedding 1024, FunASR Model Open Source License v1.1. Mode A memakai embedding dan classifier ringan; paper Ma menjelaskan model base. Metadata alias dan optimizer state besar merupakan bagian audit historis. Stock FunASR loader pernah OOM di proxy 4 GB tanpa swap; gunakan loader aman yang diaudit dan batching hanya dalam bucket panjang sama untuk items independent. Catat normalisasi per input karena memengaruhi B0 vs B1. Potensi overlap hulu EmoBox/Emo-262 tetap berlaku. [Checkpoint 5B](batches/technical-smoke-test/checkpoint-audit.md), [lineage](batches/batch-c-backbone/checkpoint-lineage-and-risk.md), [profil proxy/VPS](batches/technical-smoke-test/cpu-feasibility-report.md).
 
-Pemisahan biaya dan informasi antara tahap pelatihan dan tahap inferensi wajib dijaga ketat:
+## 3. Kontrak benchmark usulan
 
-| Tahap | Komponen & Sumber Daya | Aturan Kontrol |
-| :--- | :--- | :--- |
-| **Training Selector (MIL `B5`)** | Encoder ringan per instance + *attention pooling* dilatih dengan *bag-level emotion classification loss* (1 bag = 1 utterance, instances = candidate chunks, label = label utterance). Dapat dijalankan pada GPU/Colab bila tersedia. | Dilarang menyalin label utterance sebagai *ground truth* masing-masing chunk. Parameter scaler, fitur, dan selector hanya dilatih pada *train split*. |
-| **Training Pembanding (`B6`, opsional)** | Regressor ringan (Random Forest / XGBoost / MLP) dengan target *leave-one-segment-out* (LOO) dari teacher `Emotion2Vec+ Large` frozen. | Target LOO dihitung secara *offline* hanya pada *train split*. Biaya komputasi teacher/ablation dicatat terpisah sebagai biaya training, bukan biaya inferensi deployment. |
-| **Inference & Benchmark CPU** | Preprocessing -> candidate chunks -> fitur akustik ringan -> selector -> hard top-K -> `Emotion2Vec+ Large` frozen (subset terpilih saja) -> agregasi/classifier. | Dijalankan pada lingkungan CPU terbatas terkontrol (target awal: 2 vCPU / 4 GB RAM, `PROPOSED`). Seluruh tahap diukur waktunya secara terpisah agar *overhead* selector transparan. |
+- CPU proxy terkontrol 2 vCPU, 4.000.000.000 byte, swap 0, FP32, intra-op 2, inter-op 1, concurrency 1. Catat CPU/ISA, library, pinning, batas cgroup, bucket batching, dan workload. Proxy AVX512 dengan batas terisolasi dan VPS shared Broadwell/EVA punya konteks berbeda. Benchmark VPS aktual membutuhkan izin terpisah.
+- Pilih subset audio nyata sebelum prediksi dan timing dengan strata penutur, kelas, durasi dan eligibility (batas durasi ditetapkan di dev). Semua kondisi memakai waveform yang sama; warmup ditetapkan dan urutan kondisi diinterleave dengan seed tercatat, R≥5. Cold load diprofil terpisah. B0 dijalankan pada audio penuh dan head bersama untuk pembandingan biaya; pasangan learned/RMS memakai cap serta head identik.
+- Mulai timer dari waveform decoded di memori sebelum preprocessing format/normalisasi yang menjadi kontrak bersama, akhiri pada prediksi kelas. Keluarkan decoding/I/O disk secara konsisten; laporkan preprocessing, fitur, scorer, seleksi, crop/stitch, backbone, agregasi/head, serta total wall-clock. Fail/timeout/OOM dicatat sebagai hasil, tanpa imputasi latensi. Synthetic scaling dilaporkan sebagai runtime-only. [Metrik](statistical-analysis.md).
 
-## 3. Audit Backbone `Emotion2Vec+ Large` (`PARTIAL`: dokumentasi diaudit, inspeksi `state_dict` dan smoke test CPU `PENDING`)
+## 4. Pemetaan historis dan batas penggunaan
 
-Ringkasan audit dokumentasi resmi (bukan bukti PDF; rinci di [batches/dataset-feasibility/checkpoint-audit.md](batches/dataset-feasibility/checkpoint-audit.md)): checkpoint `emotion2vec/emotion2vec_plus_large` revisi HF `6c303ba987b86b93193de93e34bb2b077a6bedc4`; bobot berlisensi FunASR Model Open Source License v1.1; input 16 kHz mono; `F.layer_norm` diterapkan per input audio (sehingga `B0` vs `B1` berbeda dalam normalisasi); `embed_dim` 1024; README menyebut `~300M` parameter sedangkan `config.yaml` menyebut `depth: 8 + prenet_depth: 4` (diskrepansi, diselesaikan lewat inspeksi `state_dict` pada Gate P1); `inference()` FunASR memproses daftar audio sekuensial; status lineage `POTENTIAL_OVERLAP` (EmoBox) sehingga tidak ada klaim *zero-shot*. Mode A (`extract_embedding=True` + head per fold train-only) diusulkan; bobot head 9-kelas bawaan tidak dipakai. Paper `02` Ma (2024) mendokumentasikan `emotion2vec` base, bukan `Plus Large`.
-
-Item yang tetap `PENDING` sebelum protokol dikunci:
-
-- Jumlah parameter dan blok aktual dari `state_dict`, serta kebutuhan memori pada inferensi CPU (belum diukur; jangan mengarang angka).
-- Panjang maksimum utterance tanpa OOM pada batas 4 GB dan kebutuhan padding/mask pada batch (apakah FunASR mendukung padding mask: `UNKNOWN`).
-- Dukungan CPU (`dtype`, *threading*, batching vs berurutan) diukur pada P2-technical ([batches/design-alignment/pilot-contract.md](batches/design-alignment/pilot-contract.md)).
-
-## 4. Kontrak Pengukuran Overhead per Tahap
-
-Untuk menjawab RQ2 secara akurat, pipeline benchmark wajib mencatat waktu eksekusi dan penggunaan sumber daya secara terpisah untuk lima komponen:
-
-1. `preprocess_ms`: pemuatan audio, resampling/normalisasi, dan pembentukan *candidate chunks*.
-2. `feature_ms`: ekstraksi fitur akustik ringan per chunk.
-3. `selector_ms`: inferensi selector dan operasi ranking/top-K.
-4. `backbone_ms`: inferensi `Emotion2Vec+ Large` frozen pada subset chunk terpilih (atau full utterance pada `B0`).
-5. `aggregation_ms`: agregasi representasi/skor dan prediksi label emosi akhir.
-
-Pengurangan jumlah chunk tidak otomatis setara dengan pengurangan waktu *end-to-end* atau *peak RAM* (karena bobot backbone besar tetap dimuat di memori dan *overhead* fitur/selector dapat signifikan pada utterance pendek).
-
-## 5. Posisi Aplikasi Luna/EVA
-
-Aplikasi Luna/EVA hanya berfungsi sebagai motivasi skenario deployment inferensi SER pada server CPU terbatas. Luna/EVA bukan objek evaluasi sistem dalam skripsi ini, tidak memerlukan data percakapan pengguna nyata, dan tidak ada angka benchmark historis Luna/EVA yang boleh dimasukkan sebagai hasil eksperimen skripsi tanpa log dan prosedur yang terverifikasi ulang.
+Phase 6A menggunakan CE-only dan encode chunk independent; Phase 6B membandingkan CtxMIL hybrid, independent/stitched/kontigu dan beberapa head pada development dengan natural-K. B0→B1 menggabungkan dampak fragmentasi, normalisasi input, agregasi dan perubahan head historis. Inferensi dengan crop sekali forward tetap dipengaruhi panjang sequence dan overhead. Phase 6B menguji CPU proxy; evaluasi Opsi B pada VPS produksi belum dijalankan. Luna/EVA adalah latar motivasi sistem. [Rekonsiliasi pilot](batches/option-b-literature/pilot-6b-reconciliation.md).

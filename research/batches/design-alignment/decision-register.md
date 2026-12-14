@@ -1,5 +1,7 @@
 # Decision Register (Phase 4B, status `PROPOSED`)
 
+> Register historis Phase 4B. Untuk rancangan proposal aktif, lihat [register Phase 7B](../context-finalization/decision-register.md).
+
 - **Tanggal**: 2026-12-11. **Baseline Git**: `d57d648` (`main`, sinkron `origin/main`, working tree bersih sebelum Phase 4B).
 - **Aturan**: hanya keputusan yang disetujui eksplisit berstatus `DECIDED`. Hingga saat ini satu-satunya `DECIDED` adalah arah pivot (pengguna, 2026-12-09). Persetujuan pembimbing atas judul, metode, dataset, baseline, dan parameter belum ada. Tidak ada konflik dengan persetujuan terdokumentasi yang ditemukan.
 - Sumber bukti dipisahkan: `E` = Evidence ID `VERIFIED` pada PDF, `A` = audit fisik/dokumentasi teknis, `D` = derivasi matematis, `R` = rekomendasi desain.
@@ -37,3 +39,7 @@
 ## 3. Batas Klaim Publikasi
 
 Target SINTA 2 atau Scopus Q3/Q4 adalah aspirasi kualitas, bukan klaim penerimaan. Kebaruan dibatasi pada 49 PDF dan 14 P0 yang ditelaah. Preselection, MIL, seleksi non-kontigu, dan adaptive chunking masing-masing sudah ada (`E` `ev-zhao-01-*`, `ev-mustaqeem-04-*`, `ev-ilse-03-*`, `ev-gilpita-48-*`). Kontribusi kandidat: learned budget-controlled pre-backbone selection beserta uji transfer ranking dan break-even CPU terhadap pembanding terdekat.
+
+## Catatan Phase 7B (ditambahkan 2026-12-14)
+
+Catatan di atas merekam keputusan pada Phase 4B. Untuk rancangan proposal terkini, gunakan [register Phase 7B](../context-finalization/decision-register.md). Pengguna menetapkan Opsi B sebagai arah kerja; D02 dan D09–D10 tetap berlaku untuk tafsir kontrak pilot historis, dengan usulan penerus P7B-02, P7B-05–07. D03 memiliki kandidat judul baru P7B-04. D14 memperoleh audit provenance development di [Phase 6](../mil-pilot/dataset-split-report.md). P7B-08–12 mencatat split, inferensi, margin, pengesahan dan gate unlock. Keputusan teknis dan pengesahan akademik tetap usulan atau pending.

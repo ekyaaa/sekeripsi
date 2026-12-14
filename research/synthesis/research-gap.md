@@ -10,6 +10,10 @@ Opsi B menjadi arah kerja pengguna. Tabel Phase 4 di bawah dapat dibaca sebagai 
 
 Risiko utama ialah proksi teacher dari cached embedding tidak selaras dengan inference stitched, dan RMS kontigu menjadi pembanding kuat ketika head diadaptasi. Kelly dan Hjuler mendasari audit transfer/shift. Quelennec dan Tatapudi memperluas dasar kontrol panjang serta pengaruh training pada gangguan temporal. `ev-kelly-57-01`, `ev-hjuler-68-01`, `ev-quelennec-61-02`, `ev-tatapudi-69-01`. Lihat [matriks Phase 7A](../batches/option-b-literature/closest-work-matrix.md), [delta kebaruan](../batches/option-b-literature/novelty-delta.md) dan [errata pilot development](../batches/option-b-literature/pilot-6b-reconciliation.md).
 
+## Posisi rancangan Phase 7B
+
+Rancangan `PROPOSED` menguji kontribusi teacher alignment melalui L1 cached LOO + KL-only vs RMS pada crop kontigu dengan exact sample cap dan shared augmented head; CE-only pada scorer yang sama menguji perbedaan prosedur supervisi. Frozen encoder, geometri dan panjang aktual dikendalikan. Efisiensi relatif ke full audio menjadi pertanyaan sekunder. Konteks, head matched dan hybrid dicatat sebagai kandidat eksperimen, dan hasil negatif pada perbandingan yang adil tetap menjawab batas metode. [Konteks](../batches/context-finalization/research-context-final.md), [peta klaim](../batches/context-finalization/claim-evidence-map.md). Bagian bernomor berikut menyimpan sintesis dan kontrak Phase 4 sebagai referensi Opsi A.
+
 ## 1. Taksonomi Fungsional Literatur Efisiensi & Seleksi Segmen SER (49 PDF Terverifikasi)
 
 Agar pemosisian celah penelitian tidak mencampuradukkan mekanisme yang berbeda secara komputasi, korpus terverifikasi (`49` PDF, termasuk seluruh `14/14` P0) dipetakan ke dalam **enam kategori arsitektural yang saling terpisah**:
