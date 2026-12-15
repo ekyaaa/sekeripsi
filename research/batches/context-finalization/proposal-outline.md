@@ -17,7 +17,7 @@ Versi 7B.1 · `PROPOSED`. Berdasarkan [audit template](../../../docs/proposal-te
 | 3.3 Dataset dan Persiapan Data | Dataset, kelas, akses, intended/perceived, eksklusi, split, data lineage dan geometri | Tabel kelas dan jumlah klaster, P7B-E12/E13/E16 serta P5-DATA. |
 | 3.4 Rancangan Eksperimen dan Pemodelan | Scorer CE/KL, target, head, cap, kondisi waktu, ladder minimum vs opsional | Tabel budget worked examples dan baseline, P7B-E01–E05/E09–E11. |
 | 3.5 Evaluasi dan Analisis Data | Hipotesis usulan, ΔF1 primer, statistik paired, latency/RTF/memori, criteria untuk hasil negatif | P7B-E06/E13/E14, tabel endpoint dan Pareto yang akan dibuat setelah penelitian. |
-| BAB IV Jadwal Penelitian | Jadwal fase dan dependensi dalam tabel aktivitas | Setelah seminar/persetujuan metode → setup/split → development/validasi → lock dan evaluasi → analisis/laporan. Tanggal resmi menunggu penetapan. |
+| BAB IV Jadwal Penelitian | Jadwal fase dan dependensi dalam tabel aktivitas | Usulan Januari–April 2027, dalam delapan periode seperti proposal sebelumnya. Setelah seminar dan persetujuan metode, kegiatan berlanjut ke persiapan data, pelatihan dan validasi, penetapan konfigurasi, evaluasi akhir, serta analisis dan laporan. Tanggal resmi menunggu penetapan. |
 | Daftar Pustaka | APA author-year, hanya referensi aktif dengan evidence PDF lokal | [Peta bukti](claim-evidence-map.md), aturan [verifier](../../../.agents/skills/citation-evidence-verifier/SKILL.md). |
 
 Bahan pengantar dari Phase 6A/6B ditandai hasil studi pendahuluan. BAB IV adalah jadwal; tidak memuat hasil akhir. Gunakan caption per bab, preset potret border-only, dan konfirmasi penempatan hipotesis serta metadata administratif sebelum pengesahan.

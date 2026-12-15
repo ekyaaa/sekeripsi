@@ -1,0 +1,74 @@
+% Gambar 2.4: Kerangka Evaluasi Kualitas Klasifikasi Berpasangan dan Cakupan Pengukuran Biaya Inferensi CPU
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    box/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=white, align=center, inner sep=6pt},
+    shadebox/.style={box, fill=black!7, line width=0.8pt},
+    arrow/.style={->, line width=0.8pt, draw=black}
+]
+
+% Top input box
+\node[shadebox, text width=11.6cm] (testin) at (0, 0) {%
+    \textbf{Rekaman Uji yang Sama untuk Semua Metode}\\[3pt]
+    {\footnotesize Pemilih Model Acuan \quad\textbar\quad Pembanding RMS \quad\textbar\quad Pemrosesan Audio Utuh}\\[2pt]
+    {\scriptsize (Diuji pada penutur uji yang terpisah dari data pelatihan)}%
+};
+
+% Left Axis: Evaluasi Kualitas Klasifikasi (explicitly taller minimum height so content fits comfortably inside)
+\node[box, text width=6.60cm, minimum height=5.95cm, anchor=north, align=left] (qual) at (-3.65, -1.55) {%
+    \begin{minipage}[t]{6.40cm}
+    \centering\textbf{Poros 1: Evaluasi Kualitas Klasifikasi}\\[5pt]
+    \rule{6.0cm}{0.4pt}\\[6pt]
+    \raggedright\footnotesize
+    \textbf{Metrik Utama:} Macro-F1 (rata-rata $F_{1,c}$ berbobot sama untuk setiap kelas emosi).\\[5pt]
+    \textbf{Metrik Pelengkap:} UAR (\textit{unweighted average recall}) dan hasil per kelas untuk memantau penurunan pada emosi tertentu.\\[5pt]
+    \textbf{Uji Ketidakpastian Berpasangan:} Pengambilan sampel ulang (\textit{bootstrap}) tingkat penutur pada CREMA-D; semua rekaman milik satu penutur diambil bersama. Hasil Emo-DB dilaporkan secara deskriptif.%
+    \end{minipage}
+};
+
+% Right Axis: Evaluasi Efisiensi Inferensi CPU (equal height 5.95cm)
+\node[box, text width=6.60cm, minimum height=5.95cm, anchor=north, align=left] (cpu) at (3.65, -1.55) {%
+    \begin{minipage}[t]{6.40cm}
+    \centering\textbf{Poros 2: Evaluasi Efisiensi Inferensi CPU}\\[5pt]
+    \rule{6.0cm}{0.4pt}\\[6pt]
+    \raggedright\footnotesize
+    \textbf{Cakupan Pengukuran Waktu Akhir-ke-Akhir:}\\[5pt]
+    {\centering\scriptsize\setlength{\fboxsep}{2.5pt}%
+    \fbox{\begin{tabular}{@{}c@{}}Audio di\\Memori\end{tabular}}\,$\rightarrow$\,%
+    \fbox{\begin{tabular}{@{}c@{}}Fitur \&\\Pilih\end{tabular}}\,$\rightarrow$\,%
+    \fbox{\begin{tabular}{@{}c@{}}\textit{Emotion2Vec}\\+ Large\end{tabular}}\,$\rightarrow$\,%
+    \fbox{\begin{tabular}{@{}c@{}}Klasifi-\\kasi\end{tabular}}\par}\vspace{6pt}
+    \raggedright\footnotesize
+    \textbf{Metrik Biaya:} Waktu median (p50), persentil ke-95 (p95), \textit{real-time factor} (RTF), penggunaan memori puncak, dan jumlah sampel audio aktual.%
+    \end{minipage}
+};
+
+% Bottom Synthesis Box positioned dynamically below the lower of qual and cpu
+\path let \p1=(qual.south), \p2=(cpu.south) in coordinate (axisBot) at (0, {min(\y1,\y2)});
+\node[shadebox, text width=13.90cm, anchor=north] (syn) at ($(axisBot)+(0,-0.65)$) {%
+    \textbf{Penilaian Terpadu Kualitas dan Biaya}\\[2pt]
+    {\footnotesize Menguji apakah pemilihan segmen mempercepat pemrosesan pada CPU terbatas sekaligus menjaga atau meningkatkan kualitas klasifikasi dibandingkan pembanding RMS dan pemrosesan audio utuh.}%
+};
+
+% Connecting Arrows
+\draw[arrow] (testin.south) -- ++(0, -0.40) -| (qual.north);
+\draw[arrow] (testin.south) -- ++(0, -0.40) -| (cpu.north);
+
+\draw[arrow] (qual.south) -- ($(qual.south |- syn.north)$);
+\draw[arrow] (cpu.south) -- ($(cpu.south |- syn.north)$);
+
+\end{tikzpicture}%
+}
+\endgroup
+% Text alternative used by the generated HTML preview.
+\iffalse
+\placeholderfigure{Kerangka evaluasi dua poros pada rekaman uji yang sama untuk pemilih model acuan, pembanding RMS, dan pemrosesan audio utuh. Poros 1 mengukur kualitas klasifikasi dengan Macro-F1 sebagai metrik utama, UAR dan skor per kelas sebagai pelengkap, serta bootstrap tingkat penutur. Poros 2 mengukur biaya inferensi CPU akhir-ke-akhir sejak audio tersedia di memori hingga klasifikasi, mencatat waktu p50 dan p95, RTF, memori puncak, dan jumlah sampel aktual.}
+\fi
+\caption{Kerangka Evaluasi Kualitas Klasifikasi Berpasangan dan Cakupan Pengukuran Biaya Inferensi CPU}
+\label{fig:kerangka-evaluasi}
+\end{figure}

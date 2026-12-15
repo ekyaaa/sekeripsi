@@ -1,0 +1,99 @@
+% Gambar 2.1: Pemetaan Posisi Penelitian Berdasarkan Tahap Pemilihan pada Alur Pemrosesan Audio
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    stage/.style={draw=black, line width=0.8pt, rounded corners=2pt, fill=black!8, text width=3.20cm, minimum height=1.35cm, align=center, inner sep=4pt, font=\footnotesize\bfseries},
+    card/.style={draw=black, line width=0.65pt, rounded corners=2pt, fill=white, align=left, inner sep=4.5pt, font=\footnotesize},
+    ourcard/.style={draw=black, line width=0.95pt, rounded corners=2pt, fill=black!10, align=left, inner sep=4.5pt, font=\footnotesize},
+    lane/.style={draw=black!65, dashed, line width=0.6pt, rounded corners=3pt, inner sep=9pt},
+    lanelbl/.style={fill=white, font=\footnotesize\bfseries, inner sep=2.5pt},
+    gate/.style={draw=black!75, densely dashed, line width=0.75pt},
+    gatelbl/.style={fill=white, draw=black!70, line width=0.55pt, rounded corners=1.5pt, font=\scriptsize\bfseries, inner sep=2.5pt, align=center},
+    arrow/.style={->, line width=0.8pt, draw=black}
+]
+
+% Stage column centers: 1.80, 5.75, 9.70, 13.65 (width 3.45 each, gap 0.50)
+\node[stage] (st1) at (1.80, 0) {Tahap 1:\\Audio Asli /\\Fitur Ringan};
+\node[stage] (st2) at (5.75, 0) {Tahap 2:\\Model Utama\\(\textit{Encoder})};
+\node[stage] (st3) at (9.70, 0) {Tahap 3:\\Representasi /\\Token};
+\node[stage] (st4) at (13.65, 0) {Tahap 4:\\Klasifikasi /\\Tahap Akhir};
+
+\draw[arrow] (st1.east) -- (st2.west);
+\draw[arrow] (st2.east) -- (st3.west);
+\draw[arrow] (st3.east) -- (st4.west);
+
+% Lane 1: Sebelum Model Utama (generous vertical spacing)
+\node[card, text width=3.15cm] (l1a_in) at (1.80, -2.80) {\textbf{AdaPre-Selection}\\{\scriptsize Pilih potongan MFCC sebelum CNN}};
+\node[card, fill=black!3, text width=7.10cm] (l1a_out) at (7.725, -2.80) {\textbf{Beban model utama berkurang:} CNN memproses potongan MFCC terpilih; waktu pemrosesan diukur pada GPU};
+\draw[arrow] (l1a_in.east) -- (l1a_out.west);
+
+\node[card, text width=3.15cm, below=0.35cm of l1a_in] (l1b_in) {\textbf{Klasterisasi Segmen}\\{\scriptsize Pilih segmen wakil tiap kelompok}};
+\node[card, fill=black!3, text width=7.10cm] (l1b_out) at (l1a_out |- l1b_in) {\textbf{Sebelum ekstraksi utama:} hanya segmen di dekat pusat kelompok yang diteruskan ke tahap fitur/jaringan};
+\draw[arrow] (l1b_in.east) -- (l1b_out.west);
+
+\coordinate (col2W) at (4.05, 0);
+\coordinate (col3W) at (8.00, 0);
+\coordinate (gate1X) at (3.775, 0);
+\coordinate (gate2X) at (7.725, 0);
+
+\node[ourcard, text width=3.15cm, below=0.35cm of l1b_in] (l1c_in) {\textbf{Penelitian Ini}\\{\scriptsize Pilih 1 potongan audio asli (34 fitur / RMS)}};
+\node[ourcard, text width=11.05cm, anchor=west] (l1c_out) at (col2W |- l1c_in) {\textbf{Satu potongan masuk \textit{Emotion2Vec+ Large} beku:} jumlah sampel dan model klasifikasi disamakan antara pemilih model acuan dan RMS, dengan pengukuran waktu CPU};
+\draw[arrow] (l1c_in.east) -- (l1c_out.west);
+
+\coordinate (g1top) at (3.775, -1.68);
+\coordinate (g1bot) at ($(gate1X |- l1c_in.south)+(0,-0.12)$);
+
+\begin{scope}[on background layer]
+    \node[lane, fit=(l1a_in)(l1c_in)(l1c_out)(g1top)(g1bot)] (lane1) {};
+    \draw[gate] (gate1X |- g1top) -- (gate1X |- g1bot);
+\end{scope}
+\node[lanelbl, anchor=west] at ($(lane1.north west)+(0.25,0)$) {Kelompok 1: Pemilihan Sebelum Model Utama (Menghemat Beban \textit{Encoder})};
+\node[gatelbl] at ($(gate1X |- g1top)+(0,-0.10)$) {Potong Sebelum Model Utama};
+
+% Lane 2: Setelah Representasi Model Utama (anchored clearly below lane1)
+\node[card, fill=black!3, text width=7.10cm, anchor=north west] (l2a_in) at ($(lane1.south west)+(0.32,-1.15)$) {\textbf{MIL Atensi \& Pembelajaran Mandiri:} seluruh segmen diproses terlebih dahulu untuk menghasilkan representasi};
+\node[card, text width=7.10cm, anchor=west] (l2a_out) at (col3W |- l2a_in) {\textbf{Bobot / pembaruan label setelahnya:} waktu komputasi untuk seluruh segmen tetap terpakai};
+\draw[arrow] (l2a_in.east) -- (l2a_out.west);
+
+\node[card, fill=black!3, text width=7.10cm, below=0.35cm of l2a_in] (l2b_in) {\textbf{SpeechPrune:} seluruh audio melewati \textit{audio encoder} lebih dulu menjadi token audio};
+\node[card, text width=7.10cm] (l2b_out) at (l2a_out |- l2b_in) {\textbf{Pemilihan token pasca-\textit{encoder}:} membandingkan token audio dengan token teks sebelum tahap akhir};
+\draw[arrow] (l2b_in.east) -- (l2b_out.west);
+
+\coordinate (g2top) at ($(l2a_in.north east)+(0.32,0.68)$);
+\coordinate (g2bot) at ($(l2b_in.south east)+(0.32,-0.12)$);
+
+\begin{scope}[on background layer]
+    \node[lane, fit=(l2a_in)(l2b_out)(g2top)(g2bot)] (lane2) {};
+    \draw[gate] (gate2X |- g2top) -- (gate2X |- g2bot);
+\end{scope}
+\node[lanelbl, anchor=west] at ($(lane2.north west)+(0.25,0)$) {Kelompok 2: Pemilihan Setelah Representasi Model Utama (Biaya \textit{Encoder} Penuh Sudah Terpakai)};
+\node[gatelbl] at ($(gate2X |- g2top)+(0,-0.08)$) {Pilih / Bobot Setelah Model Utama};
+
+% Lane 3: Jendela Tetap dan Preseden Domain Lain (anchored clearly below lane2)
+\node[card, text width=7.10cm, anchor=north west] (l3a) at ($(lane2.south west)+(0.32,-0.75)$) {\textbf{Segmentasi Adaptif (Jendela Tetap):} menempatkan sejumlah jendela dengan jarak merata pada rekaman; efisiensi diukur melalui jumlah operasi per kalimat};
+\node[card, text width=7.10cm] (l3b) at (l2a_out |- l3a) {\textbf{SCSampler (Domain Video):} mengurutkan klip video berdasarkan skor model pengenal aksi; menjadi inspirasi pemeringkatan dengan bantuan model acuan};
+
+\begin{scope}[on background layer]
+    \node[lane, fit=(l3a)(l3b)] (lane3) {};
+\end{scope}
+\node[lanelbl, anchor=west] at ($(lane3.north west)+(0.25,0)$) {Kelompok 3: Penempatan Jendela Tetap dan Preseden Pemeringkatan Domain Lain};
+
+% Bottom measurement span bar
+\draw[<->, line width=0.9pt] ($(lane3.south west)+(0,-0.45)$) -- ($(lane3.south east)+(0,-0.45)$);
+\node[fill=white, font=\footnotesize\bfseries, inner sep=3pt] at ($(lane3.south)+(0,-0.45)$) {Cakupan pengukuran waktu CPU penelitian ini: sejak audio tersedia di memori hingga kategori emosi dihasilkan};
+
+\end{tikzpicture}%
+}
+\endgroup
+% Text alternative used by the generated HTML preview.
+\iffalse
+\placeholderfigure{Diagram pemetaan posisi penelitian berdasarkan tahap pemilihan pada empat tahap alur audio. Kelompok 1 (AdaPre-Selection, klasterisasi segmen, dan penelitian ini) memilih bagian masukan sebelum model utama sehingga mengurangi beban encoder. Kelompok 2 (MIL atensi, pembelajaran mandiri, dan SpeechPrune) memproses seluruh audio melalui encoder sebelum memberi bobot atau memilih token. Kelompok 3 mencakup segmentasi adaptif berjarak merata dan SCSampler pada domain video.}
+\fi
+\caption{Pemetaan Posisi Penelitian Berdasarkan Tahap Pemilihan pada Alur Pemrosesan Audio}
+\label{fig:posisi-tahap-pemilihan}
+\end{figure}

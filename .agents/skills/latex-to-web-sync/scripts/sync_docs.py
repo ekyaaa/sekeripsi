@@ -1271,6 +1271,17 @@ def sync_document(doc_dir: Path, public_dir: Path, repo_root: Path) -> Tuple[dic
         compiled_pdf_rel = f"/compiled/{slug}.pdf"
         compiled_pagination = parse_compiled_pagination(compiled_src.parent, compiled_src)
         pdf_overlay = extract_pdf_overlay(compiled_src.parent, compiled_src, blocks, toc, evidences)
+        if cite_order and pdf_overlay is None:
+            sync_errors.append(
+                f"[{slug}] Could not read citation positions from the compiled PDF. "
+                "Install web/requirements.txt in the repository's .venv and rerun npm run sync. "
+                "Recompile the PDF if it cannot be opened."
+            )
+        elif cite_order and not pdf_overlay["citations"]:
+            sync_errors.append(
+                f"[{slug}] The compiled PDF has no citation links. Recompile the LaTeX document "
+                "with Biber and rerun npm run sync."
+            )
 
     # Sort bibliography alphabetically by author surname (matching APA/Harvard)
     def bib_sort_key(k: str) -> str:

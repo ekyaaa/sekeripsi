@@ -1,0 +1,5684 @@
+{
+  "meta": {
+    "slug": "proposal",
+    "active": true,
+    "status": "active",
+    "academicStatus": "draft-konsultasi",
+    "academicStatusLabel": "Draf Proposal (Belum Disahkan)",
+    "title": "Seleksi Segmen Audio Berbasis Teacher-Aligned Multiple Instance Learning untuk Efisiensi Inferensi Emotion2Vec+ Large pada Lingkungan CPU Terbatas",
+    "shortTitle": "Proposal Skripsi",
+    "type": "proposal",
+    "layoutPreset": "polinema-penelitian-proposal",
+    "author": "Ekya Muhammad Hasfi Fadlilurrahman",
+    "nim": "2341720111",
+    "programStudi": "PROGRAM STUDI TEKNIK INFORMATIKA",
+    "jurusan": "JURUSAN TEKNOLOGI INFORMASI",
+    "institution": "Politeknik Negeri Malang",
+    "year": 2026,
+    "order": 1,
+    "entry": "main.tex",
+    "bibliography": "references.bib",
+    "evidenceFile": "citations-evidence.json",
+    "logoUrl": "/assets/proposal/polinema-logo.png",
+    "compiledPdfUrl": "/compiled/proposal.pdf"
+  },
+  "sourceHash": "e49bf83457f37810",
+  "citationStyle": "harvard",
+  "layoutSpec": {
+    "id": "polinema-penelitian-proposal",
+    "name": "Polinema Proposal Skripsi Penelitian (Rev 3.1 Baseline + Proposal 2 Layout)",
+    "references": {
+      "technicalBaseline": "docs/templates/REV 3.1 TEMPLATE LAPORAN SKRIPSI/Template Skripsi Penelitian 2020-2021 Rev3.1.docx",
+      "proposalLayoutReference": "docs/templates/contoh proposal 2.pdf"
+    },
+    "paper": {
+      "name": "A4",
+      "widthMm": 210,
+      "heightMm": 297,
+      "widthPx96": 794,
+      "heightPx96": 1123
+    },
+    "marginsCm": {
+      "left": 4.0,
+      "right": 3.0,
+      "top": 3.0,
+      "bottom": 3.0,
+      "headerFromTop": 1.27,
+      "footerFromBottom": 1.27
+    },
+    "typography": {
+      "preferredFont": "Times New Roman",
+      "linuxFallbackFont": "Liberation Serif",
+      "bodySizePt": 12,
+      "bodyLineSpacingWord": 1.5,
+      "bodyBaselineStepPt": 20.7,
+      "latexSetstretch": 1.43,
+      "paragraphIndentCm": 1.0,
+      "paragraphAfterPt": 0,
+      "bodyAlign": "justify"
+    },
+    "cover": {
+      "titleSizePt": 14,
+      "titleBold": true,
+      "titleUppercase": true,
+      "subtitle": "PROPOSAL SKRIPSI",
+      "subtitleSizePt": 14,
+      "authorSizePt": 12,
+      "logoWidthCm": 4.0,
+      "institutionSizePt": 14,
+      "showPageNumber": false
+    },
+    "headings": {
+      "h1": {
+        "sizePt": 14,
+        "bold": true,
+        "uppercase": true,
+        "align": "center",
+        "beforePt": 0,
+        "afterPt": 18
+      },
+      "h2": {
+        "sizePt": 12,
+        "bold": true,
+        "align": "left",
+        "beforePt": 12,
+        "afterPt": 0,
+        "trailingPeriod": false
+      },
+      "h3": {
+        "sizePt": 12,
+        "bold": false,
+        "align": "left",
+        "indentCm": 0.0,
+        "beforePt": 6,
+        "afterPt": 0,
+        "trailingPeriod": false
+      }
+    },
+    "pageNumbering": {
+      "preliminaryFormat": "lowerRoman",
+      "preliminaryPosition": "bottom-center",
+      "coverCountsAsPage": 1,
+      "coverVisibleNumber": false,
+      "bodyFormat": "arabic",
+      "bodyStart": 1,
+      "bodyPosition": "top-right"
+    },
+    "toc": {
+      "lineSpacing": "single",
+      "chapterBold": false,
+      "levelIndentsCm": [
+        0.0,
+        0.65,
+        1.3
+      ],
+      "figureNumWidthCm": 2.25,
+      "tableNumWidthCm": 2.0
+    },
+    "captions": {
+      "numbering": "chapter",
+      "separator": "space",
+      "tablePosition": "top",
+      "figurePosition": "bottom",
+      "align": "center",
+      "sizePt": 12,
+      "bold": false
+    },
+    "bibliography": {
+      "style": "apa",
+      "hangingIndentCm": 1.0,
+      "lineSpacingWord": 1.5,
+      "entryGapPt": 0
+    }
+  },
+  "frontmatter": {
+    "hasApprovalPage": true,
+    "hasTocPage": true,
+    "hasListOfFiguresPage": true,
+    "hasListOfTablesPage": true,
+    "coverTitleNodes": [
+      {
+        "type": "text",
+        "value": "SELEKSI SEGMEN AUDIO BERBASIS "
+      },
+      {
+        "type": "italic",
+        "children": [
+          {
+            "type": "text",
+            "value": "TEACHER-ALIGNED MULTIPLE INSTANCE LEARNING"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": " UNTUK EFISIENSI INFERENSI "
+      },
+      {
+        "type": "italic",
+        "children": [
+          {
+            "type": "text",
+            "value": "EMOTION2VEC+ LARGE"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": " PADA LINGKUNGAN CPU TERBATAS"
+      }
+    ],
+    "approval": {
+      "examDate": "[Tanggal Ujian Belum Ditetapkan]",
+      "draftNotice": "Status naskah: Draf proposal untuk konsultasi (belum disahkan)",
+      "approvers": [
+        {
+          "number": "1",
+          "role": "Pembimbing Utama",
+          "name": "Candra Bella Vista, S.Kom., MT.",
+          "nip": "199412172019032020"
+        },
+        {
+          "number": "2",
+          "role": "Pembahas I",
+          "name": "[Nama Pembahas I]",
+          "nip": "[NIP Pembahas I]"
+        },
+        {
+          "number": "3",
+          "role": "Pembahas II",
+          "name": "[Nama Pembahas II]",
+          "nip": "[NIP Pembahas II]"
+        }
+      ],
+      "kajur": {
+        "titleLine1": "Ketua Jurusan",
+        "titleLine2": "Teknologi Informasi",
+        "name": "Mungki Astiningrum, S.T., M.Kom.",
+        "nip": "197710302005012001"
+      },
+      "kaprodi": {
+        "titleLine1": "Ketua Program Studi",
+        "titleLine2": "Teknik Informatika",
+        "name": "Dr. Ely Setyo Astuti, ST., MT.",
+        "nip": "197605152009122001"
+      }
+    }
+  },
+  "compiledPagination": {
+    "source": "latex",
+    "totalPages": 34,
+    "frontmatterPages": {
+      "approval": "ii",
+      "toc": "iii",
+      "lof": "iv",
+      "lot": "v",
+      "daftarPustaka": "27"
+    },
+    "idToPage": {
+      "sec:bab1-pendahuluan": "1",
+      "sec-bab1-pendahuluan": "1",
+      "subsec:latar-belakang": "1",
+      "subsec-latar-belakang": "1",
+      "fig:dilema-seleksi-audio": "2",
+      "fig-dilema-seleksi-audio": "2",
+      "fig:hasil-studi-pendahuluan": "3",
+      "fig-hasil-studi-pendahuluan": "3",
+      "subsec:rumusan-masalah": "4",
+      "subsec-rumusan-masalah": "4",
+      "subsec:batasan-masalah": "4",
+      "subsec-batasan-masalah": "4",
+      "subsec:tujuan": "5",
+      "subsec-tujuan": "5",
+      "subsec:manfaat": "6",
+      "subsec-manfaat": "6",
+      "sec:bab2-landasan-teori": "7",
+      "sec-bab2-landasan-teori": "7",
+      "subsec:studi-literatur": "7",
+      "subsec-studi-literatur": "7",
+      "tab:studi-literatur": "7",
+      "tab-studi-literatur": "7",
+      "fig:posisi-tahap-pemilihan": "9",
+      "fig-posisi-tahap-pemilihan": "9",
+      "subsec:dasar-teori": "10",
+      "subsec-dasar-teori": "10",
+      "subsubsec:ser": "10",
+      "subsubsec-ser": "10",
+      "subsubsec:fitur-emotion2vec": "10",
+      "subsubsec-fitur-emotion2vec": "10",
+      "fig:peran-fitur-representasi": "11",
+      "fig-peran-fitur-representasi": "11",
+      "subsubsec:mil-pemeringkatan": "12",
+      "subsubsec-mil-pemeringkatan": "12",
+      "fig:mekanisme-mil-loo-kl": "13",
+      "fig-mekanisme-mil-loo-kl": "13",
+      "subsubsec:metrik-ser": "13",
+      "subsubsec-metrik-ser": "13",
+      "fig:kerangka-evaluasi": "15",
+      "fig-kerangka-evaluasi": "15",
+      "sec:bab3-metodologi": "16",
+      "sec-bab3-metodologi": "16",
+      "subsec:waktu-tempat": "16",
+      "subsec-waktu-tempat": "16",
+      "subsec:tahapan-penelitian": "16",
+      "subsec-tahapan-penelitian": "16",
+      "fig:alur-pelatihan-inferensi": "17",
+      "fig-alur-pelatihan-inferensi": "17",
+      "subsec:dataset-persiapan": "17",
+      "subsec-dataset-persiapan": "17",
+      "subsubsec:dataset-label": "17",
+      "subsubsec-dataset-label": "17",
+      "subsubsec:pembagian-penutur": "17",
+      "subsubsec-pembagian-penutur": "17",
+      "tab:pembagian-data": "18",
+      "tab-pembagian-data": "18",
+      "subsubsec:prapemrosesan-audio": "18",
+      "subsubsec-prapemrosesan-audio": "18",
+      "subsec:rancangan-eksperimen": "19",
+      "subsec-rancangan-eksperimen": "19",
+      "subsubsec:pelatihan-pemilih": "19",
+      "subsubsec-pelatihan-pemilih": "19",
+      "subsubsec:potongan-setara": "20",
+      "subsubsec-potongan-setara": "20",
+      "subsubsec:kondisi-pembanding": "21",
+      "subsubsec-kondisi-pembanding": "21",
+      "tab:kondisi-eksperimen": "22",
+      "tab-kondisi-eksperimen": "22",
+      "subsec:evaluasi-analisis": "22",
+      "subsec-evaluasi-analisis": "22",
+      "subsubsec:evaluasi-kualitas": "22",
+      "subsubsec-evaluasi-kualitas": "22",
+      "subsubsec:evaluasi-cpu": "23",
+      "subsubsec-evaluasi-cpu": "23",
+      "subsubsec:analisis-berpasangan": "23",
+      "subsubsec-analisis-berpasangan": "23",
+      "sec:bab4-jadwal": "25",
+      "sec-bab4-jadwal": "25",
+      "tab:jadwal-penelitian": "25",
+      "tab-jadwal-penelitian": "25",
+      "daftar-pustaka-heading": "27"
+    }
+  },
+  "pdfOverlay": {
+    "totalPages": 34,
+    "citations": [
+      {
+        "instanceId": "pdf-cite-0",
+        "page": 6,
+        "citekey": "Latif2023",
+        "evidenceIds": [
+          "ev-latif-26-01"
+        ],
+        "left": 0.66582,
+        "top": 0.25552,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-1",
+        "page": 6,
+        "citekey": "Mao2021",
+        "evidenceIds": [
+          "ev-mao-36-01"
+        ],
+        "left": 0.62757,
+        "top": 0.3046,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-2",
+        "page": 6,
+        "citekey": "MartinezLucas2024",
+        "evidenceIds": [
+          "ev-martinezlucas-11-01"
+        ],
+        "left": 0.56958,
+        "top": 0.32913,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-3",
+        "page": 6,
+        "citekey": "Ma2024",
+        "evidenceIds": [
+          "ev-ma-02-02"
+        ],
+        "left": 0.37114,
+        "top": 0.5745,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-4",
+        "page": 6,
+        "citekey": "Aftab2021",
+        "evidenceIds": [
+          "ev-aftab-41-03"
+        ],
+        "left": 0.42268,
+        "top": 0.67265,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-5",
+        "page": 7,
+        "citekey": "Zhao2026",
+        "evidenceIds": [
+          "ev-zhao-01-03"
+        ],
+        "left": 0.33829,
+        "top": 0.51914,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-6",
+        "page": 7,
+        "citekey": "Zhao2026",
+        "evidenceIds": [
+          "ev-zhao-01-09"
+        ],
+        "left": 0.24512,
+        "top": 0.59275,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-7",
+        "page": 7,
+        "citekey": "Korbar2019",
+        "evidenceIds": [
+          "ev-korbar-50-01"
+        ],
+        "left": 0.69147,
+        "top": 0.66636,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-8",
+        "page": 7,
+        "citekey": "Korbar2019",
+        "evidenceIds": [
+          "ev-korbar-50-02"
+        ],
+        "left": 0.19048,
+        "top": 0.71544,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-9",
+        "page": 8,
+        "citekey": "Ilse2018",
+        "evidenceIds": [
+          "ev-ilse-03-01"
+        ],
+        "left": 0.54883,
+        "top": 0.6655,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-10",
+        "page": 8,
+        "citekey": "Mao2019",
+        "evidenceIds": [
+          "ev-mao-34-02"
+        ],
+        "left": 0.6874,
+        "top": 0.71458,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-11",
+        "page": 8,
+        "citekey": "Covert2021",
+        "evidenceIds": [
+          "ev-covert-52-01"
+        ],
+        "left": 0.68433,
+        "top": 0.78819,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-12",
+        "page": 10,
+        "citekey": "CaoCREMAD2014",
+        "evidenceIds": [
+          "ev-cao-39-04"
+        ],
+        "left": 0.75735,
+        "top": 0.10256,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-13",
+        "page": 10,
+        "citekey": "Antoniou2023",
+        "evidenceIds": [
+          "ev-antoniou-07-02"
+        ],
+        "left": 0.28975,
+        "top": 0.2007,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-14",
+        "page": 12,
+        "citekey": "Zhao2026",
+        "evidenceIds": [
+          "ev-zhao-01-03"
+        ],
+        "left": 0.57669,
+        "top": 0.47206,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-15",
+        "page": 12,
+        "citekey": "Zhao2026",
+        "evidenceIds": [
+          "ev-zhao-01-09"
+        ],
+        "left": 0.77363,
+        "top": 0.48815,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-16",
+        "page": 12,
+        "citekey": "Mustaqeem2020",
+        "evidenceIds": [
+          "ev-mustaqeem-04-02"
+        ],
+        "left": 0.48418,
+        "top": 0.57312,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-17",
+        "page": 12,
+        "citekey": "Korbar2019",
+        "evidenceIds": [
+          "ev-korbar-50-01"
+        ],
+        "left": 0.52896,
+        "top": 0.64199,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-18",
+        "page": 12,
+        "citekey": "Mao2021",
+        "evidenceIds": [
+          "ev-mao-36-03"
+        ],
+        "left": 0.52896,
+        "top": 0.74305,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-19",
+        "page": 12,
+        "citekey": "GilPita2025",
+        "evidenceIds": [
+          "ev-gilpita-48-04"
+        ],
+        "left": 0.59707,
+        "top": 0.81192,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-20",
+        "page": 12,
+        "citekey": "GilPita2025",
+        "evidenceIds": [
+          "ev-gilpita-48-08"
+        ],
+        "left": 0.7259,
+        "top": 0.82801,
+        "width": 0.03665,
+        "height": 0.01435
+      },
+      {
+        "instanceId": "pdf-cite-21",
+        "page": 13,
+        "citekey": "Zhao2026",
+        "evidenceIds": [
+          "ev-zhao-01-01"
+        ],
+        "left": 0.55021,
+        "top": 0.12709,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-22",
+        "page": 13,
+        "citekey": "LinSpeechPrune2025",
+        "evidenceIds": [
+          "ev-lin-15-02"
+        ],
+        "left": 0.3533,
+        "top": 0.66691,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-23",
+        "page": 15,
+        "citekey": "Latif2023",
+        "evidenceIds": [
+          "ev-latif-26-01"
+        ],
+        "left": 0.73611,
+        "top": 0.31475,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-24",
+        "page": 15,
+        "citekey": "CaoCREMAD2014",
+        "evidenceIds": [
+          "ev-cao-39-04"
+        ],
+        "left": 0.28351,
+        "top": 0.43743,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-25",
+        "page": 15,
+        "citekey": "Mao2021",
+        "evidenceIds": [
+          "ev-mao-36-01"
+        ],
+        "left": 0.80878,
+        "top": 0.56011,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-26",
+        "page": 15,
+        "citekey": "Eyben2016",
+        "evidenceIds": [
+          "ev-eyben-12-03"
+        ],
+        "left": 0.21978,
+        "top": 0.76436,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-27",
+        "page": 16,
+        "citekey": "Ma2024",
+        "evidenceIds": [
+          "ev-ma-02-01"
+        ],
+        "left": 0.58158,
+        "top": 0.34793,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-28",
+        "page": 16,
+        "citekey": "Ma2024",
+        "evidenceIds": [
+          "ev-ma-02-02"
+        ],
+        "left": 0.61439,
+        "top": 0.397,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-29",
+        "page": 17,
+        "citekey": "Ilse2018",
+        "evidenceIds": [
+          "ev-ilse-03-01"
+        ],
+        "left": 0.7621,
+        "top": 0.1552,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-30",
+        "page": 17,
+        "citekey": "Ilse2018",
+        "evidenceIds": [
+          "ev-ilse-03-05"
+        ],
+        "left": 0.68808,
+        "top": 0.22881,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-31",
+        "page": 17,
+        "citekey": "Covert2021",
+        "evidenceIds": [
+          "ev-covert-52-01"
+        ],
+        "left": 0.80878,
+        "top": 0.37603,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-32",
+        "page": 18,
+        "citekey": "Schuller2009",
+        "evidenceIds": [
+          "ev-schuller-40-02"
+        ],
+        "left": 0.31785,
+        "top": 0.77444,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-33",
+        "page": 19,
+        "citekey": "Dror2018",
+        "evidenceIds": [
+          "ev-dror-22-01"
+        ],
+        "left": 0.63391,
+        "top": 0.10256,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-34",
+        "page": 22,
+        "citekey": "CaoCREMAD2014",
+        "evidenceIds": [
+          "ev-cao-39-01"
+        ],
+        "left": 0.49172,
+        "top": 0.46385,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-35",
+        "page": 22,
+        "citekey": "Burkhardt2005",
+        "evidenceIds": [
+          "ev-burkhardt-45-01"
+        ],
+        "left": 0.80878,
+        "top": 0.63561,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-36",
+        "page": 22,
+        "citekey": "Antoniou2023",
+        "evidenceIds": [
+          "ev-antoniou-07-02"
+        ],
+        "left": 0.73523,
+        "top": 0.83985,
+        "width": 0.04017,
+        "height": 0.01573
+      },
+      {
+        "instanceId": "pdf-cite-37",
+        "page": 28,
+        "citekey": "Dror2018",
+        "evidenceIds": [
+          "ev-dror-22-01"
+        ],
+        "left": 0.24072,
+        "top": 0.6828,
+        "width": 0.04017,
+        "height": 0.01573
+      }
+    ],
+    "internalLinks": [
+      {
+        "page": 3,
+        "targetPage": 2,
+        "targetTopRatio": 0.101,
+        "dest": "section*.1",
+        "left": 0.19048,
+        "top": 0.14102,
+        "width": 0.24156,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 3,
+        "targetTopRatio": 0.101,
+        "dest": "section*.2",
+        "left": 0.19048,
+        "top": 0.16527,
+        "width": 0.1083,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 4,
+        "targetTopRatio": 0.101,
+        "dest": "section*.3",
+        "left": 0.19048,
+        "top": 0.18953,
+        "width": 0.17191,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 5,
+        "targetTopRatio": 0.101,
+        "dest": "section*.4",
+        "left": 0.19048,
+        "top": 0.21379,
+        "width": 0.14685,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 6,
+        "targetTopRatio": 0.101,
+        "dest": "section.1",
+        "left": 0.19048,
+        "top": 0.23805,
+        "width": 0.21478,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 6,
+        "targetTopRatio": 0.1511,
+        "dest": "subsection.1.1",
+        "left": 0.22143,
+        "top": 0.25876,
+        "width": 0.16942,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 9,
+        "targetTopRatio": 0.3778,
+        "dest": "subsection.1.2",
+        "left": 0.22143,
+        "top": 0.27947,
+        "width": 0.19512,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 9,
+        "targetTopRatio": 0.7367,
+        "dest": "subsection.1.3",
+        "left": 0.22143,
+        "top": 0.30018,
+        "width": 0.18282,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 10,
+        "targetTopRatio": 0.6431,
+        "dest": "subsection.1.4",
+        "left": 0.22143,
+        "top": 0.32089,
+        "width": 0.10175,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 11,
+        "targetTopRatio": 0.2073,
+        "dest": "subsection.1.5",
+        "left": 0.22143,
+        "top": 0.3416,
+        "width": 0.1131,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 12,
+        "targetTopRatio": 0.101,
+        "dest": "section.2",
+        "left": 0.19048,
+        "top": 0.36586,
+        "width": 0.24433,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 12,
+        "targetTopRatio": 0.1511,
+        "dest": "subsection.2.1",
+        "left": 0.22143,
+        "top": 0.38656,
+        "width": 0.16388,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 15,
+        "targetTopRatio": 0.2032,
+        "dest": "subsection.2.2",
+        "left": 0.22143,
+        "top": 0.40727,
+        "width": 0.14014,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 15,
+        "targetTopRatio": 0.236,
+        "dest": "subsubsection.2.2.1",
+        "left": 0.25238,
+        "top": 0.42443,
+        "width": 0.31578,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 15,
+        "targetTopRatio": 0.632,
+        "dest": "subsubsection.2.2.2",
+        "left": 0.25238,
+        "top": 0.44159,
+        "width": 0.42794,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 17,
+        "targetTopRatio": 0.101,
+        "dest": "subsubsection.2.2.3",
+        "left": 0.25238,
+        "top": 0.45875,
+        "width": 0.51326,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 18,
+        "targetTopRatio": 0.5439,
+        "dest": "subsubsection.2.2.4",
+        "left": 0.25238,
+        "top": 0.47591,
+        "width": 0.48311,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 21,
+        "targetTopRatio": 0.101,
+        "dest": "section.3",
+        "left": 0.19048,
+        "top": 0.50017,
+        "width": 0.33207,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 21,
+        "targetTopRatio": 0.1511,
+        "dest": "subsection.3.1",
+        "left": 0.22143,
+        "top": 0.52088,
+        "width": 0.28148,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 21,
+        "targetTopRatio": 0.3345,
+        "dest": "subsection.3.2",
+        "left": 0.22143,
+        "top": 0.54159,
+        "width": 0.19863,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 22,
+        "targetTopRatio": 0.3843,
+        "dest": "subsection.3.3",
+        "left": 0.22143,
+        "top": 0.56229,
+        "width": 0.26646,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 22,
+        "targetTopRatio": 0.4097,
+        "dest": "subsubsection.3.3.1",
+        "left": 0.25238,
+        "top": 0.57945,
+        "width": 0.27674,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 22,
+        "targetTopRatio": 0.7566,
+        "dest": "subsubsection.3.3.2",
+        "left": 0.25238,
+        "top": 0.59661,
+        "width": 0.36932,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 23,
+        "targetTopRatio": 0.6378,
+        "dest": "subsubsection.3.3.3",
+        "left": 0.25238,
+        "top": 0.61377,
+        "width": 0.39498,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 24,
+        "targetTopRatio": 0.2061,
+        "dest": "subsection.3.4",
+        "left": 0.22143,
+        "top": 0.63448,
+        "width": 0.36463,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 24,
+        "targetTopRatio": 0.236,
+        "dest": "subsubsection.3.4.1",
+        "left": 0.25238,
+        "top": 0.65164,
+        "width": 0.43462,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 25,
+        "targetTopRatio": 0.4198,
+        "dest": "subsubsection.3.4.2",
+        "left": 0.25238,
+        "top": 0.6688,
+        "width": 0.44077,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 26,
+        "targetTopRatio": 0.3462,
+        "dest": "subsubsection.3.4.3",
+        "left": 0.25238,
+        "top": 0.68596,
+        "width": 0.4168,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 27,
+        "targetTopRatio": 0.5428,
+        "dest": "subsection.3.5",
+        "left": 0.22143,
+        "top": 0.70666,
+        "width": 0.26315,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 27,
+        "targetTopRatio": 0.5727,
+        "dest": "subsubsection.3.5.1",
+        "left": 0.25238,
+        "top": 0.72382,
+        "width": 0.22323,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 28,
+        "targetTopRatio": 0.1499,
+        "dest": "subsubsection.3.5.2",
+        "left": 0.25238,
+        "top": 0.74098,
+        "width": 0.32089,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 28,
+        "targetTopRatio": 0.5995,
+        "dest": "subsubsection.3.5.3",
+        "left": 0.25238,
+        "top": 0.75814,
+        "width": 0.40265,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 30,
+        "targetTopRatio": 0.101,
+        "dest": "section.4",
+        "left": 0.19048,
+        "top": 0.7824,
+        "width": 0.27743,
+        "height": 0.01573
+      },
+      {
+        "page": 3,
+        "targetPage": 32,
+        "targetTopRatio": 0.101,
+        "dest": "section*.15",
+        "left": 0.19048,
+        "top": 0.80666,
+        "width": 0.17477,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 7,
+        "targetTopRatio": 0.0924,
+        "dest": "figure.caption.5",
+        "left": 0.19048,
+        "top": 0.14102,
+        "width": 0.61545,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 7,
+        "targetTopRatio": 0.0924,
+        "dest": "figure.caption.5",
+        "left": 0.29762,
+        "top": 0.15818,
+        "width": 0.32097,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 8,
+        "targetTopRatio": 0.3192,
+        "dest": "figure.caption.6",
+        "left": 0.19048,
+        "top": 0.17533,
+        "width": 0.6188,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 8,
+        "targetTopRatio": 0.3192,
+        "dest": "figure.caption.6",
+        "left": 0.29762,
+        "top": 0.19249,
+        "width": 0.36427,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 14,
+        "targetTopRatio": 0.2402,
+        "dest": "figure.caption.7",
+        "left": 0.19048,
+        "top": 0.20965,
+        "width": 0.61545,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 14,
+        "targetTopRatio": 0.2402,
+        "dest": "figure.caption.7",
+        "left": 0.29689,
+        "top": 0.22681,
+        "width": 0.193,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 16,
+        "targetTopRatio": 0.5651,
+        "dest": "figure.caption.8",
+        "left": 0.19048,
+        "top": 0.24397,
+        "width": 0.6188,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 16,
+        "targetTopRatio": 0.5651,
+        "dest": "figure.caption.8",
+        "left": 0.29762,
+        "top": 0.26113,
+        "width": 0.49583,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 18,
+        "targetTopRatio": 0.1508,
+        "dest": "figure.caption.9",
+        "left": 0.19048,
+        "top": 0.27829,
+        "width": 0.6188,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 18,
+        "targetTopRatio": 0.1508,
+        "dest": "figure.caption.9",
+        "left": 0.29762,
+        "top": 0.29544,
+        "width": 0.39639,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 20,
+        "targetTopRatio": 0.2686,
+        "dest": "figure.caption.10",
+        "left": 0.19048,
+        "top": 0.3126,
+        "width": 0.6188,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 20,
+        "targetTopRatio": 0.2686,
+        "dest": "figure.caption.10",
+        "left": 0.29762,
+        "top": 0.32976,
+        "width": 0.3023,
+        "height": 0.01573
+      },
+      {
+        "page": 4,
+        "targetPage": 22,
+        "targetTopRatio": 0.0924,
+        "dest": "figure.caption.11",
+        "left": 0.19048,
+        "top": 0.34692,
+        "width": 0.33339,
+        "height": 0.01573
+      },
+      {
+        "page": 5,
+        "targetPage": 12,
+        "targetTopRatio": 0.3762,
+        "dest": "table.2.1",
+        "left": 0.19048,
+        "top": 0.14102,
+        "width": 0.30273,
+        "height": 0.01573
+      },
+      {
+        "page": 5,
+        "targetPage": 23,
+        "targetTopRatio": 0.0924,
+        "dest": "table.caption.12",
+        "left": 0.19048,
+        "top": 0.15818,
+        "width": 0.36685,
+        "height": 0.01573
+      },
+      {
+        "page": 5,
+        "targetPage": 27,
+        "targetTopRatio": 0.0924,
+        "dest": "table.caption.13",
+        "left": 0.19048,
+        "top": 0.17533,
+        "width": 0.35458,
+        "height": 0.01573
+      },
+      {
+        "page": 5,
+        "targetPage": 30,
+        "targetTopRatio": 0.2762,
+        "dest": "table.caption.14",
+        "left": 0.19048,
+        "top": 0.19249,
+        "width": 0.34123,
+        "height": 0.01573
+      },
+      {
+        "page": 6,
+        "targetPage": 7,
+        "targetTopRatio": 0.0924,
+        "dest": "figure.caption.5",
+        "left": 0.50613,
+        "top": 0.84441,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 8,
+        "targetPage": 8,
+        "targetTopRatio": 0.3192,
+        "dest": "figure.caption.6",
+        "left": 0.80062,
+        "top": 0.29885,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 12,
+        "targetPage": 12,
+        "targetTopRatio": 0.3762,
+        "dest": "table.2.1",
+        "left": 0.30172,
+        "top": 0.32913,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 13,
+        "targetPage": 14,
+        "targetTopRatio": 0.2402,
+        "dest": "figure.caption.7",
+        "left": 0.26018,
+        "top": 0.78959,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 16,
+        "targetPage": 16,
+        "targetTopRatio": 0.5651,
+        "dest": "figure.caption.8",
+        "left": 0.26018,
+        "top": 0.54422,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 18,
+        "targetPage": 18,
+        "targetTopRatio": 0.1508,
+        "dest": "figure.caption.9",
+        "left": 0.78683,
+        "top": 0.12709,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 19,
+        "targetPage": 20,
+        "targetTopRatio": 0.2686,
+        "dest": "figure.caption.10",
+        "left": 0.51451,
+        "top": 0.51969,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 21,
+        "targetPage": 22,
+        "targetTopRatio": 0.0924,
+        "dest": "figure.caption.11",
+        "left": 0.30674,
+        "top": 0.83726,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 23,
+        "targetPage": 23,
+        "targetTopRatio": 0.0924,
+        "dest": "table.caption.12",
+        "left": 0.55035,
+        "top": 0.42157,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 26,
+        "targetPage": 27,
+        "targetTopRatio": 0.0924,
+        "dest": "table.caption.13",
+        "left": 0.28827,
+        "top": 0.60124,
+        "width": 0.0251,
+        "height": 0.01573
+      },
+      {
+        "page": 30,
+        "targetPage": 30,
+        "targetTopRatio": 0.2762,
+        "dest": "table.caption.14",
+        "left": 0.35579,
+        "top": 0.25248,
+        "width": 0.0251,
+        "height": 0.01573
+      }
+    ],
+    "bibAnchors": [
+      {
+        "citekey": "Aftab2021",
+        "page": 32,
+        "topRatio": 0.1521,
+        "evidenceIds": [
+          "ev-aftab-41-03"
+        ]
+      },
+      {
+        "citekey": "Antoniou2023",
+        "page": 32,
+        "topRatio": 0.2502,
+        "evidenceIds": [
+          "ev-antoniou-07-02"
+        ]
+      },
+      {
+        "citekey": "Burkhardt2005",
+        "page": 32,
+        "topRatio": 0.3729,
+        "evidenceIds": [
+          "ev-burkhardt-45-01"
+        ]
+      },
+      {
+        "citekey": "CaoCREMAD2014",
+        "page": 32,
+        "topRatio": 0.4494,
+        "evidenceIds": [
+          "ev-cao-39-04",
+          "ev-cao-39-01"
+        ]
+      },
+      {
+        "citekey": "Covert2021",
+        "page": 32,
+        "topRatio": 0.5447,
+        "evidenceIds": [
+          "ev-covert-52-01"
+        ]
+      },
+      {
+        "citekey": "Dror2018",
+        "page": 32,
+        "topRatio": 0.6212,
+        "evidenceIds": [
+          "ev-dror-22-01"
+        ]
+      },
+      {
+        "citekey": "Eyben2016",
+        "page": 32,
+        "topRatio": 0.7193,
+        "evidenceIds": [
+          "ev-eyben-12-03"
+        ]
+      },
+      {
+        "citekey": "GilPita2025",
+        "page": 32,
+        "topRatio": 0.842,
+        "evidenceIds": [
+          "ev-gilpita-48-04",
+          "ev-gilpita-48-08"
+        ]
+      },
+      {
+        "citekey": "Ilse2018",
+        "page": 33,
+        "topRatio": 0.1645,
+        "evidenceIds": [
+          "ev-ilse-03-01",
+          "ev-ilse-03-05"
+        ]
+      },
+      {
+        "citekey": "Korbar2019",
+        "page": 33,
+        "topRatio": 0.2624,
+        "evidenceIds": [
+          "ev-korbar-50-01",
+          "ev-korbar-50-02"
+        ]
+      },
+      {
+        "citekey": "Latif2023",
+        "page": 33,
+        "topRatio": 0.3608,
+        "evidenceIds": [
+          "ev-latif-26-01"
+        ]
+      },
+      {
+        "citekey": "LinSpeechPrune2025",
+        "page": 33,
+        "topRatio": 0.4589,
+        "evidenceIds": [
+          "ev-lin-15-02"
+        ]
+      },
+      {
+        "citekey": "Ma2024",
+        "page": 33,
+        "topRatio": 0.5599,
+        "evidenceIds": [
+          "ev-ma-02-02",
+          "ev-ma-02-01"
+        ]
+      },
+      {
+        "citekey": "Mao2019",
+        "page": 33,
+        "topRatio": 0.6581,
+        "evidenceIds": [
+          "ev-mao-34-02"
+        ]
+      },
+      {
+        "citekey": "Mao2021",
+        "page": 33,
+        "topRatio": 0.7562,
+        "evidenceIds": [
+          "ev-mao-36-01",
+          "ev-mao-36-03"
+        ]
+      },
+      {
+        "citekey": "MartinezLucas2024",
+        "page": 33,
+        "topRatio": 0.8298,
+        "evidenceIds": [
+          "ev-martinezlucas-11-01"
+        ]
+      },
+      {
+        "citekey": "Mustaqeem2020",
+        "page": 34,
+        "topRatio": 0.1399,
+        "evidenceIds": [
+          "ev-mustaqeem-04-02"
+        ]
+      },
+      {
+        "citekey": "Schuller2009",
+        "page": 34,
+        "topRatio": 0.2164,
+        "evidenceIds": [
+          "ev-schuller-40-02"
+        ]
+      },
+      {
+        "citekey": "Zhao2026",
+        "page": 34,
+        "topRatio": 0.29,
+        "evidenceIds": [
+          "ev-zhao-01-03",
+          "ev-zhao-01-09",
+          "ev-zhao-01-01"
+        ]
+      }
+    ],
+    "idToPhysicalPage": {
+      "sec:bab1-pendahuluan": 6,
+      "sec-bab1-pendahuluan": 6,
+      "subsec:latar-belakang": 6,
+      "subsec-latar-belakang": 6,
+      "fig:dilema-seleksi-audio": 7,
+      "fig-dilema-seleksi-audio": 7,
+      "fig:hasil-studi-pendahuluan": 8,
+      "fig-hasil-studi-pendahuluan": 8,
+      "subsec:rumusan-masalah": 9,
+      "subsec-rumusan-masalah": 9,
+      "subsec:batasan-masalah": 9,
+      "subsec-batasan-masalah": 9,
+      "subsec:tujuan": 10,
+      "subsec-tujuan": 10,
+      "subsec:manfaat": 11,
+      "subsec-manfaat": 11,
+      "sec:bab2-landasan-teori": 12,
+      "sec-bab2-landasan-teori": 12,
+      "subsec:studi-literatur": 12,
+      "subsec-studi-literatur": 12,
+      "tab:studi-literatur": 12,
+      "tab-studi-literatur": 12,
+      "fig:posisi-tahap-pemilihan": 14,
+      "fig-posisi-tahap-pemilihan": 14,
+      "subsec:dasar-teori": 15,
+      "subsec-dasar-teori": 15,
+      "subsubsec:ser": 15,
+      "subsubsec-ser": 15,
+      "subsubsec:fitur-emotion2vec": 15,
+      "subsubsec-fitur-emotion2vec": 15,
+      "subsubsec:metrik-ser": 18,
+      "subsubsec-metrik-ser": 18,
+      "fig:kerangka-evaluasi": 20,
+      "fig-kerangka-evaluasi": 20,
+      "sec:bab3-metodologi": 21,
+      "sec-bab3-metodologi": 21,
+      "subsec:waktu-tempat": 21,
+      "subsec-waktu-tempat": 21,
+      "subsec:tahapan-penelitian": 21,
+      "subsec-tahapan-penelitian": 21,
+      "fig:alur-pelatihan-inferensi": 22,
+      "fig-alur-pelatihan-inferensi": 22,
+      "subsec:dataset-persiapan": 22,
+      "subsec-dataset-persiapan": 22,
+      "subsubsec:dataset-label": 22,
+      "subsubsec-dataset-label": 22,
+      "subsubsec:pembagian-penutur": 22,
+      "subsubsec-pembagian-penutur": 22,
+      "tab:pembagian-data": 23,
+      "tab-pembagian-data": 23,
+      "subsubsec:prapemrosesan-audio": 23,
+      "subsubsec-prapemrosesan-audio": 23,
+      "subsec:rancangan-eksperimen": 24,
+      "subsec-rancangan-eksperimen": 24,
+      "subsubsec:pelatihan-pemilih": 24,
+      "subsubsec-pelatihan-pemilih": 24,
+      "subsubsec:potongan-setara": 25,
+      "subsubsec-potongan-setara": 25,
+      "subsubsec:kondisi-pembanding": 26,
+      "subsubsec-kondisi-pembanding": 26,
+      "tab:kondisi-eksperimen": 27,
+      "tab-kondisi-eksperimen": 27,
+      "subsec:evaluasi-analisis": 27,
+      "subsec-evaluasi-analisis": 27,
+      "subsubsec:evaluasi-kualitas": 27,
+      "subsubsec-evaluasi-kualitas": 27,
+      "subsubsec:evaluasi-cpu": 28,
+      "subsubsec-evaluasi-cpu": 28,
+      "subsubsec:analisis-berpasangan": 28,
+      "subsubsec-analisis-berpasangan": 28,
+      "sec:bab4-jadwal": 30,
+      "sec-bab4-jadwal": 30,
+      "tab:jadwal-penelitian": 30,
+      "tab-jadwal-penelitian": 30,
+      "halaman-pengesahan": 2,
+      "daftar-isi": 3,
+      "daftar-gambar": 4,
+      "daftar-tabel": 5,
+      "daftar-pustaka-heading": 32,
+      "subsubsec-mil-pemeringkatan": 17
+    }
+  },
+  "toc": [
+    {
+      "id": "sec-bab1-pendahuluan",
+      "level": 1,
+      "number": "",
+      "title": "BAB I. PENDAHULUAN"
+    },
+    {
+      "id": "subsec-latar-belakang",
+      "level": 2,
+      "number": "1.1",
+      "title": "Latar Belakang"
+    },
+    {
+      "id": "subsec-rumusan-masalah",
+      "level": 2,
+      "number": "1.2",
+      "title": "Rumusan Masalah"
+    },
+    {
+      "id": "subsec-batasan-masalah",
+      "level": 2,
+      "number": "1.3",
+      "title": "Batasan Masalah"
+    },
+    {
+      "id": "subsec-tujuan",
+      "level": 2,
+      "number": "1.4",
+      "title": "Tujuan"
+    },
+    {
+      "id": "subsec-manfaat",
+      "level": 2,
+      "number": "1.5",
+      "title": "Manfaat"
+    },
+    {
+      "id": "sec-bab2-landasan-teori",
+      "level": 1,
+      "number": "",
+      "title": "BAB II. LANDASAN TEORI"
+    },
+    {
+      "id": "subsec-studi-literatur",
+      "level": 2,
+      "number": "2.1",
+      "title": "Studi Literatur"
+    },
+    {
+      "id": "subsec-dasar-teori",
+      "level": 2,
+      "number": "2.2",
+      "title": "Dasar Teori"
+    },
+    {
+      "id": "subsubsec-ser",
+      "level": 3,
+      "number": "2.2.1",
+      "title": "Pengenalan Emosi dari Ucapan"
+    },
+    {
+      "id": "subsubsec-fitur-emotion2vec",
+      "level": 3,
+      "number": "2.2.2",
+      "title": "Fitur Akustik dan Representasi Emotion2Vec"
+    },
+    {
+      "id": "subsubsec-mil-pemeringkatan",
+      "level": 3,
+      "number": "2.2.3",
+      "title": "Multiple Instance Learning dan Pemeringkatan Segmen"
+    },
+    {
+      "id": "subsubsec-metrik-ser",
+      "level": 3,
+      "number": "2.2.4",
+      "title": "Evaluasi Kualitas Klasifikasi dan Efisiensi Inferensi"
+    },
+    {
+      "id": "sec-bab3-metodologi",
+      "level": 1,
+      "number": "",
+      "title": "BAB III. METODOLOGI PENELITIAN"
+    },
+    {
+      "id": "subsec-waktu-tempat",
+      "level": 2,
+      "number": "3.1",
+      "title": "Waktu dan Tempat Penelitian"
+    },
+    {
+      "id": "subsec-tahapan-penelitian",
+      "level": 2,
+      "number": "3.2",
+      "title": "Tahapan Penelitian"
+    },
+    {
+      "id": "subsec-dataset-persiapan",
+      "level": 2,
+      "number": "3.3",
+      "title": "Dataset dan Persiapan Data"
+    },
+    {
+      "id": "subsubsec-dataset-label",
+      "level": 3,
+      "number": "3.3.1",
+      "title": "Kumpulan Data dan Label"
+    },
+    {
+      "id": "subsubsec-pembagian-penutur",
+      "level": 3,
+      "number": "3.3.2",
+      "title": "Pembagian Data Berdasarkan Penutur"
+    },
+    {
+      "id": "subsubsec-prapemrosesan-audio",
+      "level": 3,
+      "number": "3.3.3",
+      "title": "Prapemrosesan dan Pembagian Rekaman"
+    },
+    {
+      "id": "subsec-rancangan-eksperimen",
+      "level": 2,
+      "number": "3.4",
+      "title": "Rancangan Eksperimen dan Pemodelan"
+    },
+    {
+      "id": "subsubsec-pelatihan-pemilih",
+      "level": 3,
+      "number": "3.4.1",
+      "title": "Skor dari Model Acuan dan Pelatihan Pemilih"
+    },
+    {
+      "id": "subsubsec-potongan-setara",
+      "level": 3,
+      "number": "3.4.2",
+      "title": "Memilih Potongan dengan Panjang yang Sama"
+    },
+    {
+      "id": "subsubsec-kondisi-pembanding",
+      "level": 3,
+      "number": "3.4.3",
+      "title": "Model Klasifikasi dan Kondisi Pembanding"
+    },
+    {
+      "id": "subsec-evaluasi-analisis",
+      "level": 2,
+      "number": "3.5",
+      "title": "Evaluasi dan Analisis Data"
+    },
+    {
+      "id": "subsubsec-evaluasi-kualitas",
+      "level": 3,
+      "number": "3.5.1",
+      "title": "Kualitas Klasifikasi"
+    },
+    {
+      "id": "subsubsec-evaluasi-cpu",
+      "level": 3,
+      "number": "3.5.2",
+      "title": "Pengukuran Waktu dan Memori"
+    },
+    {
+      "id": "subsubsec-analisis-berpasangan",
+      "level": 3,
+      "number": "3.5.3",
+      "title": "Analisis Berpasangan dan Hipotesis Kerja"
+    },
+    {
+      "id": "sec-bab4-jadwal",
+      "level": 1,
+      "number": "",
+      "title": "BAB IV. JADWAL PENELITIAN"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig:dilema-seleksi-audio",
+      "number": "1.1",
+      "title": "Perbandingan Alur Pemrosesan Audio Utuh dan Seleksi Satu Potongan Berurutan pada CPU Terbatas"
+    },
+    {
+      "id": "fig:hasil-studi-pendahuluan",
+      "number": "1.2",
+      "title": "Perbandingan Hasil Studi Pendahuluan pada Data Pengembangan (Macro-F1 dan Waktu Median CPU p50)"
+    },
+    {
+      "id": "fig:posisi-tahap-pemilihan",
+      "number": "2.1",
+      "title": "Pemetaan Posisi Penelitian Berdasarkan Tahap Pemilihan pada Alur Pemrosesan Audio"
+    },
+    {
+      "id": "fig:peran-fitur-representasi",
+      "number": "2.2",
+      "title": "Perbedaan Peran 34 Fitur Akustik Ringan untuk Pemilihan Segmen dan Representasi Emotion2Vec+ Large untuk Klasifikasi"
+    },
+    {
+      "id": "fig:mekanisme-mil-loo-kl",
+      "number": "2.3",
+      "title": "Mekanisme Multiple Instance Learning, Skor Kegunaan Leave-One-Out (LOO), dan Penyelarasan Distribusi KL"
+    },
+    {
+      "id": "fig:kerangka-evaluasi",
+      "number": "2.4",
+      "title": "Kerangka Evaluasi Kualitas Klasifikasi Berpasangan dan Cakupan Pengukuran Biaya Inferensi CPU"
+    },
+    {
+      "id": "fig:alur-pelatihan-inferensi",
+      "number": "3.1",
+      "title": "Alur Pelatihan dan Inferensi"
+    }
+  ],
+  "tables": [
+    {
+      "id": "tab:studi-literatur",
+      "number": "2.1",
+      "title": "Ringkasan Studi Literatur"
+    },
+    {
+      "id": "tab:pembagian-data",
+      "number": "3.1",
+      "title": "Pembagian Rekaman dan Penutur"
+    },
+    {
+      "id": "tab:kondisi-eksperimen",
+      "number": "3.2",
+      "title": "Metode Utama dan Pembanding"
+    },
+    {
+      "id": "tab:jadwal-penelitian",
+      "number": "4.1",
+      "title": "Jadwal Penelitian Tugas Akhir"
+    }
+  ],
+  "citationNumbers": {
+    "Aftab2021": 1,
+    "Antoniou2023": 2,
+    "Burkhardt2005": 3,
+    "CaoCREMAD2014": 4,
+    "Covert2021": 5,
+    "Dror2018": 6,
+    "Eyben2016": 7,
+    "GilPita2025": 8,
+    "Ilse2018": 9,
+    "Korbar2019": 10,
+    "Latif2023": 11,
+    "LinSpeechPrune2025": 12,
+    "Ma2024": 13,
+    "Mao2019": 14,
+    "Mao2021": 15,
+    "MartinezLucas2024": 16,
+    "Mustaqeem2020": 17,
+    "Schuller2009": 18,
+    "Zhao2026": 19
+  },
+  "citationLabels": {
+    "Aftab2021": {
+      "parenthetical": "Aftab et al., 2021",
+      "narrative": "Aftab et al. (2021)"
+    },
+    "Antoniou2023": {
+      "parenthetical": "Antoniou et al., 2023",
+      "narrative": "Antoniou et al. (2023)"
+    },
+    "Burkhardt2005": {
+      "parenthetical": "Burkhardt et al., 2005",
+      "narrative": "Burkhardt et al. (2005)"
+    },
+    "CaoCREMAD2014": {
+      "parenthetical": "Cao et al., 2014",
+      "narrative": "Cao et al. (2014)"
+    },
+    "Covert2021": {
+      "parenthetical": "Covert et al., 2021",
+      "narrative": "Covert et al. (2021)"
+    },
+    "Dror2018": {
+      "parenthetical": "Dror et al., 2018",
+      "narrative": "Dror et al. (2018)"
+    },
+    "Eyben2016": {
+      "parenthetical": "Eyben et al., 2016",
+      "narrative": "Eyben et al. (2016)"
+    },
+    "GilPita2025": {
+      "parenthetical": "Gil-Pita et al., 2025",
+      "narrative": "Gil-Pita et al. (2025)"
+    },
+    "Ilse2018": {
+      "parenthetical": "Ilse et al., 2018",
+      "narrative": "Ilse et al. (2018)"
+    },
+    "Korbar2019": {
+      "parenthetical": "Korbar et al., 2019",
+      "narrative": "Korbar et al. (2019)"
+    },
+    "Latif2023": {
+      "parenthetical": "Latif et al., 2023",
+      "narrative": "Latif et al. (2023)"
+    },
+    "LinSpeechPrune2025": {
+      "parenthetical": "Lin et al., 2025",
+      "narrative": "Lin et al. (2025)"
+    },
+    "Ma2024": {
+      "parenthetical": "Ma et al., 2024",
+      "narrative": "Ma et al. (2024)"
+    },
+    "Mao2019": {
+      "parenthetical": "Mao et al., 2019",
+      "narrative": "Mao et al. (2019)"
+    },
+    "Mao2021": {
+      "parenthetical": "Mao et al., 2021",
+      "narrative": "Mao et al. (2021)"
+    },
+    "MartinezLucas2024": {
+      "parenthetical": "Martinez-Lucas et al., 2024",
+      "narrative": "Martinez-Lucas et al. (2024)"
+    },
+    "Mustaqeem2020": {
+      "parenthetical": "Mustaqeem et al., 2020",
+      "narrative": "Mustaqeem et al. (2020)"
+    },
+    "Schuller2009": {
+      "parenthetical": "Schuller et al., 2009",
+      "narrative": "Schuller et al. (2009)"
+    },
+    "Zhao2026": {
+      "parenthetical": "Zhao et al., 2026",
+      "narrative": "Zhao et al. (2026)"
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-bab1-pendahuluan",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB I. PENDAHULUAN"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-latar-belakang",
+      "level": 2,
+      "number": "1.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Latar Belakang"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pengenalan emosi dari ucapan ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "speech emotion recognition"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", SER) dalam penelitian ini bertujuan menentukan satu kategori emosi untuk setiap rekaman berdasarkan suara yang terdengar. Intonasi dan cara seseorang berbicara bisa memberi petunjuk tentang emosi yang terdengar "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Latif2023"
+          ],
+          "evidenceIds": [
+            "ev-latif-26-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Kategori emosi yang dipilih mewakili seluruh ucapan, meskipun petunjuknya dapat muncul di bagian yang berbeda dalam satu rekaman "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Mao2021"
+          ],
+          "evidenceIds": [
+            "ev-mao-36-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Emosi dapat berubah sepanjang satu kalimat "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "MartinezLucas2024"
+          ],
+          "evidenceIds": [
+            "ev-martinezlucas-11-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Jika model hanya menerima sebagian rekaman, perubahan intonasi atau hubungan antara bagian-bagian ucapan bisa ikut hilang. Karena itu, penelitian ini menguji apakah potongan audio yang dipilih masih memberi cukup informasi bagi model untuk menentukan emosi dari rekaman tersebut."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Salah satu cara mengenali emosi dari ucapan adalah menggunakan model yang sudah dilatih sebelumnya untuk mengubah audio menjadi kumpulan angka yang disebut representasi audio. Representasi ini kemudian digunakan untuk melatih model klasifikasi emosi. Pada rancangan awal "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "emotion2vec"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", hanya model klasifikasi yang dilatih untuk tugas baru. Bobot model yang menghasilkan representasi audio tetap sama "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ma2024"
+          ],
+          "evidenceIds": [
+            "ev-ma-02-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Penelitian ini memakai cara yang sama dengan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Waktu yang dibutuhkan untuk memproses rekaman utuh menjadi acuan pengukuran pada CPU terbatas. Pada studi LIGHT-SERNET, model membutuhkan lebih banyak operasi untuk memproses audio tujuh detik dibandingkan audio tiga detik "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Aftab2021"
+          ],
+          "evidenceIds": [
+            "ev-aftab-41-03"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Untuk mengetahui apakah potongan yang lebih pendek juga mengurangi waktu pemrosesan pada CPU dalam penelitian ini, waktunya perlu diukur langsung. Namun, pemilihan itu sendiri membutuhkan waktu untuk menghitung fitur, mengurutkan segmen, dan memotong rekaman. Cara ini memberi penghematan jika waktu yang dihemat pada model utama lebih besar daripada waktu yang dibutuhkan untuk memilih potongan. Perbedaan alur pemrosesan audio utuh dan pemilihan satu potongan berurutan beserta keseimbangan biaya dan informasinya dirangkum pada Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:dilema-seleksi-audio",
+          "value": "1.1"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:dilema-seleksi-audio",
+      "number": "1.1",
+      "placeholderText": "Diagram perbandingan dua alur pemrosesan pada CPU terbatas. Jalur A memproses seluruh segmen rekaman 16 kHz ke Emotion2Vec+ Large berbobot tetap sehingga informasi ucapan utuh tetapi beban CPU paling besar. Jalur B menghitung fitur ringan dan skor untuk memilih satu potongan berurutan sebelum masuk ke Emotion2Vec+ Large, yang menghemat waktu model utama tetapi menimbulkan overhead pemilihan dan risiko hilangnya petunjuk emosi.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Perbandingan Alur Pemrosesan Audio Utuh dan Seleksi Satu Potongan Berurutan pada CPU Terbatas"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "narrative_citation",
+          "keys": [
+            "Zhao2026"
+          ],
+          "evidenceIds": [
+            "ev-zhao-01-03"
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menunjukkan bahwa model dapat memilih satu potongan berurutan dari representasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "mel-frequency cepstral coefficients"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (MFCC) sebelum tahap pengenalan emosi. Mereka mengukur waktu pemrosesan pada GPU "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Zhao2026"
+          ],
+          "evidenceIds": [
+            "ev-zhao-01-09"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Masih perlu diukur berapa waktu yang dibutuhkan jika audio asli dipotong sebelum diproses oleh "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " pada CPU. Dalam penelitian pengenalan aksi pada video, SCSampler mengurutkan klip berdasarkan skor yang diberikan model untuk label aksi yang benar "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Korbar2019"
+          ],
+          "evidenceIds": [
+            "ev-korbar-50-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Pemilih klip yang memakai suara juga dilatih dengan cara pemeringkatan tersebut "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Korbar2019"
+          ],
+          "evidenceIds": [
+            "ev-korbar-50-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Kedua studi ini menjadi dasar untuk menguji pemilihan satu potongan berurutan dengan bantuan model acuan pada pengenalan emosi dari ucapan."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pembanding yang sederhana adalah memilih potongan berdasarkan RMS ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "root mean square"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "), yaitu ukuran besar kecilnya amplitudo sinyal audio. Dalam studi pendahuluan, model klasifikasi dilatih sesuai dengan potongan yang dihasilkan oleh masing-masing metode. Pemilihan potongan berdasarkan RMS memperoleh Macro-F1 sebesar 0,7990 pada CREMA-D dan 0,9042 pada Emo-DB. Pemilih segmen yang mempertimbangkan bagian di sekitarnya dan dilatih dengan bantuan model acuan memperoleh 0,7955 dan 0,8950. Kedua metode mengambil satu potongan berurutan. Pada pengukuran di CPU, metode RMS juga lebih cepat pada kedua kumpulan data. Angka tersebut berasal dari data pengembangan dan berlaku untuk cara pemilihan serta model klasifikasi yang dipakai pada studi pendahuluan. Karena itu, RMS dipakai sebagai pembanding utama. Pada pengujian utama, kedua cara pemilihan akan memakai model klasifikasi yang sama dan mengirim jumlah sampel audio yang sama untuk setiap rekaman. Ringkasan nilai Macro-F1 dan waktu median CPU (p50) pada studi pendahuluan tersebut disajikan pada Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:hasil-studi-pendahuluan",
+          "value": "1.2"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:hasil-studi-pendahuluan",
+      "number": "1.2",
+      "placeholderText": "Grafik batang dua panel hasil eksploratif studi pendahuluan pada data pengembangan. Pada panel Macro-F1, CREMA-D mencatat 0,8648 untuk audio utuh, 0,7955 untuk pemilih model acuan, dan 0,7990 untuk RMS kontigu; Emo-DB mencatat 0,9703, 0,8950, dan 0,9042. Pada panel waktu median CPU p50, CREMA-D mencatat 626,44 ms, 551,40 ms, dan 505,35 ms; Emo-DB mencatat 684,53 ms, 555,54 ms, dan 500,77 ms.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Perbandingan Hasil Studi Pendahuluan pada Data Pengembangan (Macro-F1 dan Waktu Median CPU p50)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Dalam "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "multiple instance learning"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (MIL), satu label diberikan pada satu kelompok yang berisi beberapa bagian "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ilse2018"
+          ],
+          "evidenceIds": [
+            "ev-ilse-03-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Pendekatan MIL untuk mengenali emosi dari ucapan sudah menggunakan satu rekaman sebagai satu kelompok dan bagian-bagian rekaman sebagai anggotanya "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Mao2019"
+          ],
+          "evidenceIds": [
+            "ev-mao-34-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Penelitian ini menggunakan pembagian yang sama untuk menentukan segmen yang dapat dipilih. Salah satu cara menilai informasi yang digunakan model adalah mengamati perubahan hasil ketika sebagian informasi dikeluarkan "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Covert2021"
+          ],
+          "evidenceIds": [
+            "ev-covert-52-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Saat pelatihan, model acuan atau "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "teacher"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menilai seberapa besar nilai kesalahan klasifikasi berubah jika representasi satu segmen dikeluarkan dari gabungan representasi seluruh rekaman. Perubahan itu menjadi perkiraan seberapa berguna segmen tersebut bagi model. Model pemilih yang ringan belajar mengurutkan segmen berdasarkan fitur suara. Saat mengenali emosi pada rekaman baru, model pemilih mengambil satu potongan berurutan dari audio asli. Potongan itu lalu diproses oleh "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dan hasilnya dipakai oleh model klasifikasi."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pertanyaan utamanya adalah apakah cara memilih segmen dengan bantuan model acuan memberi hasil klasifikasi yang lebih baik daripada RMS jika jumlah sampel, aturan pemotongan, dan model klasifikasi disamakan. Segmen yang dianggap berguna saat representasinya digabung belum tentu sama bergunanya ketika audio asli dipotong lalu diproses langsung. Selain menguji hal tersebut, penelitian ini mengukur waktu dan penggunaan memori dibandingkan dengan pemrosesan audio utuh, serta menilai bagaimana cara segmen diproses dan cara model klasifikasi dilatih memengaruhi kualitas dan biaya inferensi."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-rumusan-masalah",
+      "level": 2,
+      "number": "1.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Rumusan Masalah"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "text",
+            "value": "Pada data CREMA-D, bagaimana perbedaan kualitas klasifikasi antara pemilihan segmen dengan bantuan model acuan ("
+          },
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "teacher-aligned"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": ") dan pemilihan berdasarkan RMS jika keduanya mengambil satu potongan berurutan, memakai jumlah sampel audio yang sama per rekaman, dan menggunakan model klasifikasi yang sama? Bagaimana hasil pemilih tersebut dibandingkan dengan pemilih yang susunan modelnya sama dan dilatih hanya dengan label tiap rekaman?"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Pada CPU terbatas, bagaimana perbandingan kualitas klasifikasi dan biaya pemrosesan dari awal hingga akhir antara pemilihan dengan bantuan model acuan, pemilihan berdasarkan RMS, dan pemrosesan audio utuh?"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Bagaimana cara segmen diproses dan cara model klasifikasi disesuaikan memengaruhi kualitas klasifikasi dan biaya pemrosesan?"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-batasan-masalah",
+      "level": 2,
+      "number": "1.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Batasan Masalah"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "text",
+            "value": "Model menghasilkan satu kategori emosi untuk setiap rekaman ucapan. Seluruh rekaman tersedia sebelum pemilihan segmen dimulai. Saat inferensi, model hanya menerima masukan berupa audio."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "CREMA-D merupakan kumpulan data utama. Labelnya mengikuti emosi yang ingin ditampilkan oleh pemeran. Emosi yang dimaksudkan pemeran dapat berbeda dari emosi yang didengar oleh penilai "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "CaoCREMAD2014"
+            ],
+            "evidenceIds": [
+              "ev-cao-39-04"
+            ]
+          },
+          {
+            "type": "text",
+            "value": ". Emo-DB dipakai sebagai data pendukung dan hasilnya dijelaskan secara deskriptif. Data pengembangan dan data uji akhir dipisahkan berdasarkan penutur agar model diuji pada suara orang yang belum digunakan saat pelatihan "
+          },
+          {
+            "type": "citation",
+            "keys": [
+              "Antoniou2023"
+            ],
+            "evidenceIds": [
+              "ev-antoniou-07-02"
+            ]
+          },
+          {
+            "type": "text",
+            "value": "."
+          }
+        ],
+        [
+          {
+            "type": "italic",
+            "children": [
+              {
+                "type": "text",
+                "value": "Emotion2Vec+ Large"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "value": " digunakan untuk menghasilkan representasi audio dengan bobot model yang tetap. Bantuan model acuan digunakan saat melatih model pemilih. Saat menerima rekaman baru, model pemilih bekerja dengan fitur suara dari rekaman tersebut."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Pada perbandingan utama, rekaman dibagi menjadi segmen kandidat satu detik yang tidak saling tumpang tindih. Model pemilih mengambil satu potongan berurutan dengan rasio pemilihan nominal 0,50. Rasio ini berlaku pada jumlah segmen kandidat, sehingga potongan yang diproses tidak selalu tepat separuh durasi rekaman. Jumlah sampel audio yang diteruskan ke model utama disamakan per rekaman untuk pemilihan dengan bantuan model acuan dan pemilihan berdasarkan RMS. Keduanya memakai model klasifikasi yang sama."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Efisiensi diukur pada lingkungan yang dikendalikan dengan alokasi 2 vCPU dan batas memori 4,0 GB. Pengukuran mencakup persiapan audio di memori, pemilihan segmen, pemrosesan oleh model utama, dan penentuan kategori emosi."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-tujuan",
+      "level": 2,
+      "number": "1.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Tujuan"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "text",
+            "value": "Memperkirakan selisih Macro-F1 antara pemilihan dengan bantuan model acuan dan pemilihan berdasarkan RMS pada data uji akhir CREMA-D. Jumlah sampel audio, aturan pemotongan, dan model klasifikasi dibuat sama. Pemilih yang dibantu model acuan juga dibandingkan dengan pemilih yang susunan modelnya sama dan dilatih hanya dengan label tiap rekaman untuk melihat pengaruh cara pelatihan."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Mengukur kualitas klasifikasi, waktu pemrosesan dari awal hingga akhir, dan penggunaan memori pada pemilihan dengan bantuan model acuan, pemilihan berdasarkan RMS, dan pemrosesan audio utuh."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Menilai perubahan kualitas dan biaya ketika segmen yang sama diproses secara terpisah atau digabung, ketika pemilihan dibatasi pada satu potongan berurutan, serta ketika model klasifikasi dipakai bersama atau dilatih sesuai dengan cara pemilihan segmen."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-manfaat",
+      "level": 2,
+      "number": "1.5",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Manfaat"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Secara akademik, penelitian ini diharapkan memberi bukti dari hasil pengujian tentang sejauh mana urutan segmen yang dipelajari dari model acuan dapat membantu memilih bagian audio sebelum pengenalan emosi. Perbandingan dengan RMS pada jumlah sampel dan model klasifikasi yang sama membantu menjelaskan kapan cara pelatihan tersebut memberi hasil klasifikasi yang lebih baik."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Secara praktis, hasil pengukuran kualitas, waktu, dan memori dapat menjadi dasar untuk memilih cara menjalankan model pengenalan emosi pada CPU dengan batas sumber daya serupa. Jika pemilih terlatih hanya bermanfaat pada kondisi tertentu, hasil penelitian juga dapat membantu menentukan kapan lebih sesuai memakai RMS atau memproses audio utuh."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-bab2-landasan-teori",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB II. LANDASAN TEORI"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-studi-literatur",
+      "level": 2,
+      "number": "2.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Studi Literatur"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Studi terdahulu dapat dibandingkan dengan melihat tiga hal. Pertama, bagian apa yang dipilih. Kedua, informasi apa yang dipakai untuk memilihnya. Ketiga, kapan pemilihan dilakukan. Jika potongan audio dipilih sebelum masuk ke model utama, model hanya memproses potongan tersebut. Jika pemilihan dilakukan setelah model menghasilkan representasi audio, waktu untuk membuat representasi itu sudah terpakai. Perbedaan ini menentukan bagian proses yang masih bisa dipersingkat. Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:studi-literatur",
+          "value": "2.1"
+        },
+        {
+          "type": "text",
+          "value": " merangkum cara yang digunakan dalam penelitian terdahulu."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:studi-literatur",
+      "number": "2.1",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Ringkasan Studi Literatur"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Pendekatan"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Bagian dan Tahap"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Cara Pemilihan"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Batas Perbandingan"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "AdaPre-Selection"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Potongan MFCC sebelum diproses model utama"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Memilih satu potongan berurutan dari MFCC "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "Zhao2026"
+              ],
+              "evidenceIds": [
+                "ev-zhao-01-03"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Memilih dari MFCC. Waktu pemrosesan diukur pada GPU "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "Zhao2026"
+              ],
+              "evidenceIds": [
+                "ev-zhao-01-09"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Klasterisasi segmen"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Segmen rekaman sebelum klasifikasi"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Mengambil satu segmen di dekat pusat tiap kelompok "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "Mustaqeem2020"
+              ],
+              "evidenceIds": [
+                "ev-mustaqeem-04-02"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Segmen dipilih untuk mewakili kelompoknya."
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "SCSampler"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Klip dalam video untuk pengenalan aksi"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Mengurutkan klip dari skor model untuk label yang benar "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "Korbar2019"
+              ],
+              "evidenceIds": [
+                "ev-korbar-50-01"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Model mengenali aksi dalam video."
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Pembelajaran mandiri"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Distribusi label emosi pada tingkat segmen"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Memperbarui target dari hasil putaran sebelumnya lalu melatih dengan divergensi KL "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "Mao2021"
+              ],
+              "evidenceIds": [
+                "ev-mao-36-03"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Model belajar memperkirakan label emosi tiap segmen."
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Segmentasi adaptif"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Jendela waktu pada rekaman"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Menempatkan sejumlah jendela dengan jarak merata pada rekaman "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "GilPita2025"
+              ],
+              "evidenceIds": [
+                "ev-gilpita-48-04"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Biaya dihitung dari jumlah operasi titik mengambang per kalimat "
+            },
+            {
+              "type": "citation",
+              "keys": [
+                "GilPita2025"
+              ],
+              "evidenceIds": [
+                "ev-gilpita-48-08"
+              ]
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "AdaPre-Selection belajar menentukan titik awal dan panjang satu potongan berdasarkan label tiap rekaman "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Zhao2026"
+          ],
+          "evidenceIds": [
+            "ev-zhao-01-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Dalam pendekatan klasterisasi, segmen dikelompokkan berdasarkan kemiripan, lalu satu segmen di dekat pusat kelompok dipakai sebagai perwakilan. Dengan demikian, ada pendekatan yang mengambil satu potongan berurutan dan ada yang mengambil beberapa bagian dari lokasi berbeda. Dalam penelitian ini, jumlah segmen yang boleh dipilih ditetapkan sebelum model memberi skor. Model pemilih mengambil satu potongan dari audio asli, lalu model utama memprosesnya sebagai satu masukan."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Cara melatih model pemilih juga berbeda pada tiap studi. SCSampler belajar mengurutkan klip dari skor yang diberikan model pengenal aksi. Pada penelitian pengenalan emosi dengan pembelajaran mandiri, hasil prediksi pada satu putaran pelatihan dipakai untuk memperbarui perkiraan label emosi tiap segmen pada putaran berikutnya. Dalam penelitian ini, model acuan memberi skor pada posisi segmen dalam satu rekaman. Skor itu digunakan untuk memilih bagian audio, sedangkan kategori emosi tetap ditentukan untuk rekaman secara keseluruhan. Manfaat bantuan model acuan diperiksa dengan membandingkannya terhadap dua cara lain: pemilih yang dilatih hanya dengan label tiap rekaman dan pemilih berdasarkan RMS."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Cara mengukur efisiensi juga perlu dilihat dari tahap pemilihannya. Penelitian yang membagi rekaman menjadi sejumlah jendela dapat membandingkan jumlah operasi per kalimat. Untuk mengetahui waktu inferensi pada CPU, penelitian ini mengukur waktu yang benar-benar dibutuhkan. SpeechPrune, misalnya, memilih bagian dari representasi audio yang disebut token dengan membandingkannya terhadap token teks "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "LinSpeechPrune2025"
+          ],
+          "evidenceIds": [
+            "ev-lin-15-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Cara itu bekerja dengan bentuk masukan yang berbeda dan pada tahap yang berbeda. Dalam penelitian ini, bagian yang dipilih adalah potongan audio sebelum masuk ke "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Waktu diukur sejak audio tersedia di memori hingga kategori emosi diperoleh. Pemetaan posisi penelitian ini terhadap pendekatan terdahulu berdasarkan tahap pemilihannya ditunjukkan pada Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:posisi-tahap-pemilihan",
+          "value": "2.1"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:posisi-tahap-pemilihan",
+      "number": "2.1",
+      "placeholderText": "Diagram pemetaan posisi penelitian berdasarkan tahap pemilihan pada empat tahap alur audio. Kelompok 1 (AdaPre-Selection, klasterisasi segmen, dan penelitian ini) memilih bagian masukan sebelum model utama sehingga mengurangi beban encoder. Kelompok 2 (MIL atensi, pembelajaran mandiri, dan SpeechPrune) memproses seluruh audio melalui encoder sebelum memberi bobot atau memilih token. Kelompok 3 mencakup segmentasi adaptif berjarak merata dan SCSampler pada domain video.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Pemetaan Posisi Penelitian Berdasarkan Tahap Pemilihan pada Alur Pemrosesan Audio"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penelitian ini menguji apakah bantuan model acuan dapat memperbaiki pemilihan satu potongan audio sebelum model utama memprosesnya. Untuk melihat manfaat cara memilih yang dipelajari, hasilnya dibandingkan dengan RMS pada jumlah sampel audio dan model klasifikasi yang sama. Perbandingan dengan pemrosesan audio utuh menjawab pertanyaan lain, yaitu berapa biaya yang dapat dihemat dengan mengurangi jumlah audio dan bagaimana pengurangan tersebut memengaruhi kualitas klasifikasi."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-dasar-teori",
+      "level": 2,
+      "number": "2.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Dasar Teori"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-ser",
+      "level": 3,
+      "number": "2.2.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Pengenalan Emosi dari Ucapan"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pengenalan emosi dari ucapan memanfaatkan petunjuk dari cara seseorang berbicara, misalnya intonasi atau keras lembutnya suara. Petunjuk di luar kata-kata yang diucapkan ini disebut informasi paralinguistik "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Latif2023"
+          ],
+          "evidenceIds": [
+            "ev-latif-26-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Dalam penelitian ini, model memilih satu kategori emosi untuk setiap rekaman dari daftar kategori yang tersedia pada kumpulan data. Arti label tersebut mengikuti cara pengumpulan datanya. Pada CREMA-D, emosi yang ingin ditampilkan oleh pemeran bisa berbeda dari emosi yang disepakati oleh orang yang menilai rekamannya "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "CaoCREMAD2014"
+          ],
+          "evidenceIds": [
+            "ev-cao-39-04"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Penelitian ini memakai label emosi yang ingin ditampilkan oleh pemeran sebagai acuan penilaian utama."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Satu rekaman dapat dibagi menjadi beberapa segmen agar model punya pilihan bagian audio. Label emosi tetap berlaku untuk rekaman secara keseluruhan. Jika label yang sama diberikan ke semua segmen, sebagian label dapat menjadi keliru karena petunjuk emosi belum tentu muncul di setiap bagian "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Mao2021"
+          ],
+          "evidenceIds": [
+            "ev-mao-36-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Untuk memperkirakan kegunaan tiap segmen, penelitian ini melihat perubahan respons model acuan saat representasi segmen tersebut tidak disertakan."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-fitur-emotion2vec",
+      "level": 3,
+      "number": "2.2.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Fitur Akustik dan Representasi Emotion2Vec"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Fitur untuk memilih segmen dan representasi untuk menentukan emosi punya fungsi yang berbeda. Model pemilih membutuhkan ciri suara yang bisa dihitung sebelum audio masuk ke model utama. GeMAPS merupakan salah satu contoh kumpulan ukuran yang merangkum ciri suara dengan sejumlah fitur dasar "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Eyben2016"
+          ],
+          "evidenceIds": [
+            "ev-eyben-12-03"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Penelitian ini memakai kumpulan 34 fitur yang disusun untuk pemilihan segmen. Rata-rata dan simpangan baku MFCC merangkum perubahan spektrum suara. Ringkasan RMS menunjukkan besar kecilnya amplitudo, sedangkan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "zero-crossing rate"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menghitung seberapa sering sinyal berganti tanda. Frekuensi dasar dan proporsi bagian bersuara membantu menggambarkan nada ucapan."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pada segmen dengan "
+        },
+        {
+          "type": "math_inline",
+          "value": "L_i"
+        },
+        {
+          "type": "text",
+          "value": " sampel yang benar-benar berasal dari rekaman dan amplitudo tiap sampel "
+        },
+        {
+          "type": "math_inline",
+          "value": "x_i[t]"
+        },
+        {
+          "type": "text",
+          "value": ", RMS dihitung sebagai "
+        },
+        {
+          "type": "math_inline",
+          "value": "\\sqrt{\\sum_{t=1}^{L_i} x_i[t]^2/L_i}"
+        },
+        {
+          "type": "text",
+          "value": ". Pada metode pembanding, nilai RMS langsung dipakai sebagai skor segmen. Pada metode yang dilatih, ringkasan RMS dipakai bersama fitur spektrum dan cara pengucapan, seperti nada. Karena model memakai beberapa ciri suara sekaligus, urutan segmen yang dihasilkan bisa berbeda dari urutan yang hanya memakai RMS. Pada perbandingan utama, kedua model pemilih memakai aturan pembagian rekaman dan pemilihan satu potongan yang sama."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Model "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "emotion2vec"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dikembangkan melalui pelatihan awal mandiri dengan distilasi daring, yaitu proses ketika model yang sedang belajar mengikuti keluaran model acuan selama pelatihan berlangsung "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ma2024"
+          ],
+          "evidenceIds": [
+            "ev-ma-02-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Saat digunakan untuk tugas baru, bobot model pralatih dapat dipertahankan, lalu hasil representasinya dipakai untuk melatih model klasifikasi tersendiri "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ma2024"
+          ],
+          "evidenceIds": [
+            "ev-ma-02-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Penelitian ini memakai cara tersebut dengan varian "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Dari setiap masukan audio, model menghasilkan representasi yang berisi 1024 nilai bagi model klasifikasi ringan. Ukuran ini diperoleh dari pemeriksaan teknis terhadap bobot dan konfigurasi model varian Large yang digunakan. Pemisahan peran antara 34 fitur suara ringan untuk memilih segmen dan representasi 1024 nilai untuk klasifikasi ditunjukkan pada Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:peran-fitur-representasi",
+          "value": "2.2"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:peran-fitur-representasi",
+      "number": "2.2",
+      "placeholderText": "Skema pemisahan peran fitur dan representasi. Pada Tahap 1 sebelum model utama, segmen 1 detik diubah menjadi 34 fitur suara ringan (26 MFCC, 3 RMS, 2 ZCR, serta 3 F0 dan bagian bersuara) untuk model pemilih atau dihitung RMS tunggalnya sebagai pembanding. Keduanya memakai aturan pemilihan yang sama untuk menghasilkan satu potongan berurutan berjumlah sampel setara. Pada Tahap 2, potongan diproses Emotion2Vec+ Large berbobot tetap menjadi representasi 1024 nilai bagi model klasifikasi untuk menentukan kategori emosi.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Perbedaan Peran 34 Fitur Akustik Ringan untuk Pemilihan Segmen dan Representasi "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " untuk Klasifikasi"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-mil-pemeringkatan",
+      "level": 3,
+      "number": "2.2.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Multiple Instance Learning"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dan Pemeringkatan Segmen"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Dalam "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "multiple instance learning"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (MIL), satu label berlaku untuk satu kelompok atau "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "bag"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " yang terdiri dari beberapa bagian atau instans "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ilse2018"
+          ],
+          "evidenceIds": [
+            "ev-ilse-03-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Satu cara merangkum kelompok adalah menghitung rata-rata berbobot dari representasi bagian-bagiannya. Pada cara berbasis atensi, model mempelajari bobot tiap bagian dan jumlah seluruh bobot dibuat sama dengan satu "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Ilse2018"
+          ],
+          "evidenceIds": [
+            "ev-ilse-03-05"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Dalam penelitian ini, satu rekaman adalah satu kelompok dan setiap segmen adalah satu instans. Model pemilih pembanding menggunakan rata-rata berbobot dan belajar dari label rekaman. Model pemilih usulan memakai susunan segmen yang sama dan belajar dari urutan kegunaan yang ditentukan oleh model acuan."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Covert dan rekan membedakan metode penjelasan berdasarkan cara fitur dikeluarkan dan respons model yang diamati setelahnya "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Covert2021"
+          ],
+          "evidenceIds": [
+            "ev-covert-52-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Dalam penelitian ini, yang dikeluarkan adalah representasi satu segmen dari perhitungan rata-rata. Pada rekaman yang mempunyai lebih dari satu segmen, "
+        },
+        {
+          "type": "math_inline",
+          "value": "m"
+        },
+        {
+          "type": "text",
+          "value": " adalah rata-rata representasi seluruh segmen, sedangkan "
+        },
+        {
+          "type": "math_inline",
+          "value": "m_{-i}"
+        },
+        {
+          "type": "text",
+          "value": " adalah rata-rata setelah representasi segmen ke-"
+        },
+        {
+          "type": "math_inline",
+          "value": "i"
+        },
+        {
+          "type": "text",
+          "value": " dikeluarkan. Dengan model klasifikasi acuan "
+        },
+        {
+          "type": "math_inline",
+          "value": "h"
+        },
+        {
+          "type": "text",
+          "value": " dan label rekaman "
+        },
+        {
+          "type": "math_inline",
+          "value": "y"
+        },
+        {
+          "type": "text",
+          "value": ", skor kegunaan segmen adalah "
+        },
+        {
+          "type": "math_inline",
+          "value": "u_i=\\mathrm{CE}(h(m_{-i}),y)-\\mathrm{CE}(h(m),y)"
+        },
+        {
+          "type": "text",
+          "value": ". Fungsi CE ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "cross-entropy"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") mengukur seberapa jauh prediksi model dari label yang benar. Jika skornya positif, nilai kesalahan meningkat setelah representasi segmen dikeluarkan. Skor tersebut bergantung pada cara representasi dirata-ratakan dan pada model acuannya. Pengaruh pemotongan audio sebelum masuk ke model tetap perlu diukur karena representasi yang dihasilkan bisa berbeda."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Selama pelatihan, skor kegunaan segmen dalam satu rekaman disetarakan skalanya lalu diubah dengan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "softmax"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menjadi distribusi target "
+        },
+        {
+          "type": "math_inline",
+          "value": "q"
+        },
+        {
+          "type": "text",
+          "value": ". Distribusi ini menunjukkan bobot relatif setiap posisi segmen menurut model acuan. Model pemilih menghasilkan distribusi "
+        },
+        {
+          "type": "math_inline",
+          "value": "p"
+        },
+        {
+          "type": "text",
+          "value": " untuk posisi segmen yang sama. Selisih antara kedua distribusi diukur dengan divergensi Kullback--Leibler, "
+        },
+        {
+          "type": "math_inline",
+          "value": "D_{\\mathrm{KL}}(q\\|p)=\\sum_i q_i\\log(q_i/p_i)"
+        },
+        {
+          "type": "text",
+          "value": ". Indeks "
+        },
+        {
+          "type": "math_inline",
+          "value": "i"
+        },
+        {
+          "type": "text",
+          "value": " pada penjumlahan menunjukkan posisi segmen dalam rekaman. Saat memproses rekaman baru, model memilih satu rentang berisi "
+        },
+        {
+          "type": "math_inline",
+          "value": "K"
+        },
+        {
+          "type": "text",
+          "value": " segmen berurutan yang jumlah skornya paling tinggi. Bagian-bagian ucapan dalam potongan itu tetap berada dalam urutan aslinya. Jumlah sampel audio tetap perlu disamakan saat membandingkan metode, karena segmen terakhir bisa lebih pendek daripada segmen lain. Alur perhitungan skor kegunaan dari model acuan, penyelarasan distribusi dengan divergensi KL, dan pemilihan rentang berurutan dirangkum pada Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:mekanisme-mil-loo-kl",
+          "value": "2.3"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:mekanisme-mil-loo-kl",
+      "number": "2.3",
+      "placeholderText": "Diagram mekanisme Multiple Instance Learning dan penyelarasan KL. Satu rekaman sebagai bag dibagi menjadi segmen. Saat pelatihan saja, model acuan menghitung skor kegunaan leave-one-out dari rata-rata representasi penuh dan tanpa segmen ke-i lalu mengubahnya menjadi distribusi target q. Model pemilih membaca 34 fitur suara untuk menghasilkan distribusi prediksi p, dan bobotnya dilatih memperkecil divergensi KL antara q dan p. Saat inferensi tanpa model acuan, model pemilih memilih satu rentang berisi K segmen berurutan dengan jumlah skor tertinggi untuk diproses Emotion2Vec+ Large.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Mekanisme "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Multiple Instance Learning"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ", Skor Kegunaan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Leave-One-Out"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (LOO), dan Penyelarasan Distribusi KL"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-metrik-ser",
+      "level": 3,
+      "number": "2.2.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Evaluasi Kualitas Klasifikasi dan Efisiensi Inferensi"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Ukuran utama kualitas klasifikasi adalah Macro-F1. Untuk setiap kelas emosi, skor F1 menggabungkan presisi "
+        },
+        {
+          "type": "math_inline",
+          "value": "P_c"
+        },
+        {
+          "type": "text",
+          "value": " dan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "recall"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " "
+        },
+        {
+          "type": "math_inline",
+          "value": "R_c"
+        },
+        {
+          "type": "text",
+          "value": " dengan rumus "
+        },
+        {
+          "type": "math_inline",
+          "value": "F_{1,c}=2P_cR_c/(P_c+R_c)"
+        },
+        {
+          "type": "text",
+          "value": " jika penyebutnya positif. Presisi menunjukkan berapa bagian dari prediksi suatu kelas yang benar. "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Recall"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " menunjukkan berapa bagian dari rekaman yang memang termasuk kelas tersebut berhasil dikenali. Macro-F1 merata-ratakan skor F1 dengan bobot yang sama untuk setiap kelas. Sebagai pelengkap, "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "unweighted average recall"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (UAR) merata-ratakan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "recall"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " setiap kelas. INTERSPEECH 2009 Emotion Challenge juga memakai ukuran ini saat jumlah contoh antar kelas tidak seimbang "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Schuller2009"
+          ],
+          "evidenceIds": [
+            "ev-schuller-40-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Hasil per kelas tetap dilaporkan agar penurunan pada emosi tertentu bisa terlihat meskipun skor keseluruhannya serupa."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Semua metode diuji pada rekaman yang sama, sehingga hasil prediksinya dapat dibandingkan berpasangan. Beberapa rekaman dari penutur yang sama dapat memiliki kemiripan. Jika tiap rekaman dianggap sebagai pengamatan yang berdiri sendiri, hubungan tersebut bisa terabaikan "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Dror2018"
+          ],
+          "evidenceIds": [
+            "ev-dror-22-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Pada evaluasi utama CREMA-D, interval kepercayaan untuk selisih Macro-F1 dihitung dengan mengambil sampel ulang pada tingkat penutur. Saat seorang penutur terambil, semua hasil prediksi dari setiap metode untuk rekaman penutur itu ikut diambil bersama. Hasil Emo-DB dijelaskan secara deskriptif karena jumlah penutur pada data uji akhir terbatas."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Waktu inferensi dihitung sejak audio tersedia di memori sampai model memberi kategori emosi. Pengukuran mencakup persiapan audio, perhitungan fitur, pemilihan segmen, pemrosesan oleh model utama, dan klasifikasi. Persentil ke-50 menunjukkan waktu tengah, sedangkan persentil ke-95 menunjukkan batas waktu yang mencakup sekitar 95 persen hasil pengukuran. "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Real-time factor"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " diperoleh dengan membagi waktu pemrosesan dengan durasi rekaman asli menggunakan satuan yang sama. Penggunaan memori tertinggi dan jumlah sampel yang benar-benar masuk ke model juga dicatat. Dengan memasukkan waktu yang dibutuhkan untuk memilih segmen, penelitian ini dapat menguji apakah audio yang lebih pendek benar-benar membuat pemrosesan pada CPU lebih cepat. Hubungan antara pengukuran kualitas berpasangan tingkat penutur dan cakupan pengukuran biaya inferensi CPU dirangkum pada Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:kerangka-evaluasi",
+          "value": "2.4"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:kerangka-evaluasi",
+      "number": "2.4",
+      "placeholderText": "Kerangka evaluasi dua poros pada rekaman uji yang sama untuk pemilih model acuan, pembanding RMS, dan pemrosesan audio utuh. Poros 1 mengukur kualitas klasifikasi dengan Macro-F1 sebagai metrik utama, UAR dan skor per kelas sebagai pelengkap, serta bootstrap tingkat penutur. Poros 2 mengukur biaya inferensi CPU akhir-ke-akhir sejak audio tersedia di memori hingga klasifikasi, mencatat waktu p50 dan p95, RTF, memori puncak, dan jumlah sampel aktual.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Kerangka Evaluasi Kualitas Klasifikasi Berpasangan dan Cakupan Pengukuran Biaya Inferensi CPU"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-bab3-metodologi",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB III. METODOLOGI PENELITIAN"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-waktu-tempat",
+      "level": 2,
+      "number": "3.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Waktu dan Tempat Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penelitian direncanakan setelah seminar proposal dan penyepakatan rancangan dengan dosen pembimbing. Pelatihan dan pengembangan model dilakukan di lingkungan komputasi penelitian. Pengukuran waktu dan memori dilakukan secara terpisah pada lingkungan uji dengan alokasi 2 vCPU dan batas memori 4,0 GB. Periode dan tempat pelaksanaan resmi diisi setelah ditetapkan. Urutan kegiatan dicantumkan pada BAB IV."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-tahapan-penelitian",
+      "level": 2,
+      "number": "3.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Tahapan Penelitian"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penelitian ini membandingkan beberapa cara memilih potongan audio untuk mengenali emosi. Semua metode diuji pada rekaman yang sama. Perbedaan utama yang ingin dilihat adalah apakah pemilih yang belajar dari model acuan menghasilkan klasifikasi yang lebih baik daripada pemilih berdasarkan RMS ketika panjang audio dan model klasifikasinya sama."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "text",
+            "value": "Memeriksa rekaman dan label, lalu memisahkan data pengembangan dan data uji akhir berdasarkan penutur."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Membagi rekaman menjadi segmen, menghitung fitur suara, dan membuat skor kegunaan segmen dari model acuan pada data pelatihan."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Melatih model pemilih serta model klasifikasi. Data validasi dipakai untuk memilih pengaturan sebelum model dilatih kembali pada data pengembangan."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Menetapkan metode, pembanding, dan cara analisis sebelum membuka data uji akhir. Model yang sudah ditetapkan digunakan untuk menilai kualitas klasifikasi dan mengukur biaya pemrosesan pada CPU."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "Membandingkan hasil untuk rekaman yang sama dan melihat apakah perbedaannya berubah menurut panjang rekaman, kelas emosi, atau cara segmen diproses."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Gambar "
+        },
+        {
+          "type": "ref",
+          "label": "fig:alur-pelatihan-inferensi",
+          "value": "3.1"
+        },
+        {
+          "type": "text",
+          "value": " menunjukkan bahwa skor dari model acuan diperlukan saat pelatihan. Saat model menerima rekaman baru, potongan dipilih dari fitur suara yang dihitung pada rekaman tersebut."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig:alur-pelatihan-inferensi",
+      "number": "3.1",
+      "placeholderText": "Pelatihan dimulai dari pemisahan data, penghitungan skor acuan, pelatihan model, dan validasi. Saat inferensi, model memilih potongan dari rekaman, memprosesnya dengan Emotion2Vec+ Large, lalu menentukan kategori emosi.",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Alur Pelatihan dan Inferensi"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-dataset-persiapan",
+      "level": 2,
+      "number": "3.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Dataset dan Persiapan Data"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-dataset-label",
+      "level": 3,
+      "number": "3.3.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Kumpulan Data dan Label"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "CREMA-D menjadi kumpulan data utama. Sumber aslinya memuat 7.442 rekaman dari 91 pemeran "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "CaoCREMAD2014"
+          ],
+          "evidenceIds": [
+            "ev-cao-39-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Enam kategori yang digunakan adalah marah, jijik, takut, gembira, netral, dan sedih. Label mengikuti emosi yang ingin ditampilkan oleh pemeran. Pemeriksaan data menemukan satu rekaman tanpa suara dan tiga pasang rekaman duplikat dengan label berbeda. Ketujuh berkas tersebut dikeluarkan dari daftar analisis, sehingga tersisa 7.435 rekaman. Identitas berkas dan alasan pengeluarannya disimpan dalam catatan pemeriksaan data."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Emo-DB digunakan sebagai data pendukung. Korpus ini berisi rekaman pemeragaan emosi dalam bahasa Jerman oleh sepuluh pemeran "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Burkhardt2005"
+          ],
+          "evidenceIds": [
+            "ev-burkhardt-45-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Data yang dipakai terdiri dari 535 rekaman dengan tujuh kategori. Enam kategori tersebut juga ada pada CREMA-D, sedangkan satu kategori tambahan adalah bosan. Pelatihan dan evaluasi dilakukan untuk masing-masing kumpulan data agar hasilnya mengikuti kategori pada kumpulan data yang bersangkutan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:pembagian-data",
+      "number": "3.1",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Pembagian Rekaman dan Penutur"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kumpulan data"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Total setelah diperiksa"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Data pengembangan"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Data uji akhir"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "CREMA-D"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "7.435 rekaman, 91 penutur"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "4.491 rekaman, 55 penutur"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "2.944 rekaman, 36 penutur"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Emo-DB"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "535 rekaman, 10 penutur"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "429 rekaman, 8 penutur"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "106 rekaman, 2 penutur"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-pembagian-penutur",
+      "level": 3,
+      "number": "3.3.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Pembagian Data Berdasarkan Penutur"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Penutur pada data uji akhir tidak boleh muncul pada data pelatihan. Pemisahan ini membantu mencegah hasil yang terlihat baik hanya karena model sebelumnya sudah mendengar suara dari orang yang sama "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Antoniou2023"
+          ],
+          "evidenceIds": [
+            "ev-antoniou-07-02"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Seluruh rekaman dan potongan dari satu penutur dimasukkan ke bagian yang sama. Pembagian mengikuti daftar penutur yang telah ditetapkan dengan bilangan awal acak ("
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "seed"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ") 20261211."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pada CREMA-D, penutur diacak secara tetap dan dibagi menjadi lima kelompok. Tiga kelompok pertama dipakai untuk pengembangan, sedangkan dua kelompok terakhir disimpan untuk pengujian akhir. Pada Emo-DB, dua penutur pertama dari urutan yang telah diacak disimpan untuk pengujian akhir. Delapan penutur lainnya dipakai untuk pengembangan. Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:pembagian-data",
+          "value": "3.1"
+        },
+        {
+          "type": "text",
+          "value": " menunjukkan jumlah rekaman dan penutur pada setiap bagian."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Selama pengembangan, satu kelompok penutur CREMA-D atau satu penutur Emo-DB ditahan secara bergantian untuk memeriksa hasil pengembangan. Dari penutur sisanya, sebagian dipisahkan untuk validasi pelatihan. Seluruh penyesuaian model hanya memakai data pengembangan. Pembagian tersebut mengendalikan tumpang tindih penutur dalam pelatihan dan pengujian penelitian ini. Kemungkinan bahwa model pralatih pernah melihat sebagian data serupa tetap diperhitungkan saat menafsirkan hasil."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-prapemrosesan-audio",
+      "level": 3,
+      "number": "3.3.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Prapemrosesan dan Pembagian Rekaman"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Audio diseragamkan menjadi satu saluran dengan laju 16.000 sampel per detik dan disimpan sebagai bilangan pecahan 32 bit. Pada perbandingan utama, rekaman dibagi menjadi segmen satu detik tanpa tumpang tindih. Segmen terakhir yang lebih pendek tetap digunakan. Panjang bagian yang benar-benar berasal dari rekaman dicatat sebelum penambahan nilai nol."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Dari setiap segmen dihitung 34 fitur suara, yaitu 26 nilai ringkasan MFCC, tiga ringkasan RMS, dua ringkasan laju perubahan tanda sinyal, serta tiga ringkasan nada dan bagian bersuara. Fitur dihitung pada jendela 400 sampel dengan langkah 160 sampel. Untuk segmen yang lebih pendek dari satu jendela, nilai nol ditambahkan di bagian akhir agar fitur dapat dihitung. Penambahan nol ini digunakan untuk menghitung fitur dan tidak dihitung sebagai sampel audio asli. Rata-rata dan simpangan baku untuk menyetarakan skala fitur dihitung pada bagian pelatihan, kemudian dipakai pada bagian validasi dan uji."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-rancangan-eksperimen",
+      "level": 2,
+      "number": "3.4",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Rancangan Eksperimen dan Pemodelan"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-pelatihan-pemilih",
+      "level": 3,
+      "number": "3.4.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Skor dari Model Acuan dan Pelatihan Pemilih"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Model acuan menggunakan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " dengan bobot tetap. Setiap segmen diubah menjadi representasi berisi 1024 nilai. Rata-rata representasi segmen dalam satu rekaman dipakai untuk melatih model klasifikasi acuan. Untuk membuat skor kegunaan, kesalahan prediksi dihitung dua kali. Pertama, dengan rata-rata dari semua segmen. Kedua, dengan rata-rata setelah satu segmen dikeluarkan. Jika nilai kesalahan naik pada perhitungan kedua, segmen yang dikeluarkan mendapat skor kegunaan positif. Cara ini dikenal sebagai "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "leave-one-out"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " (LOO). Yang dikeluarkan adalah representasi segmen yang telah disimpan. Model utama tidak perlu memproses ulang rekaman setiap kali satu segmen dikeluarkan."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Agar model acuan tidak menilai penutur yang sudah dipakai untuk melatihnya, penutur di dalam bagian pelatihan dibagi lagi menjadi tiga kelompok. Untuk menghitung skor pada satu kelompok, model acuan dilatih pada dua kelompok lainnya. Langkah ini diulang sampai seluruh rekaman pelatihan memiliki skor. Cara ini disebut "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "cross-fitting"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Model acuan untuk penutur validasi dilatih pada seluruh bagian pelatihan. Penyusunan skor acuan tidak memakai data uji akhir. Jika pembagian membuat bagian pelatihan kehilangan suatu kelas, pembagian diperiksa kembali dengan data pengembangan. Kondisi yang tidak dapat dijalankan tanpa melanggar pemisahan penutur akan dilaporkan."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Model pemilih menerima 34 fitur dan menghasilkan satu skor untuk setiap segmen. Lapisan awalnya berisi 64 unit, kemudian skor dihitung melalui 32 unit dan satu keluaran. Skor acuan disetarakan skalanya per rekaman dan diubah menjadi bobot relatif dengan "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "softmax"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Nilai suhu 0,70 mengatur seberapa tajam selisih bobotnya. Jika simpangan baku skor acuan lebih kecil dari "
+        },
+        {
+          "type": "math_inline",
+          "value": "10^{-4}"
+        },
+        {
+          "type": "text",
+          "value": ", semua segmen dalam rekaman itu diberi bobot target yang sama. Model dilatih dengan memperkecil divergensi Kullback--Leibler antara bobot yang diprediksi dan bobot dari model acuan. Rekaman dengan satu segmen tidak dipakai untuk melatih pemeringkatan karena hanya ada satu pilihan. Rekaman tersebut tetap disertakan saat melatih model klasifikasi dan saat evaluasi."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Sebagai pembanding cara pelatihan, satu model pemilih dengan susunan dan fitur yang sama dilatih langsung dengan label emosi rekaman. Model ini merangkum representasi segmen dengan bobot yang dipelajari, lalu menghitung kesalahan klasifikasi pada tingkat rekaman. Kedua cara pelatihan memakai bobot kelas yang sama berdasarkan banyaknya rekaman pelatihan. Pengaturan awal kedua model menggunakan AdamW, laju belajar 0,001, peluruhan bobot 0,01, dan kelompok pelatihan berisi 32 contoh. Pelatihan berjalan hingga 50 putaran dan dihentikan lebih awal bila hasil validasi tidak membaik dalam delapan putaran. Setelah pengaturan ditetapkan, model dilatih kembali pada data pengembangan dan skor acuan dihitung kembali dengan cara yang sama. Pemilih terlatih dijalankan dengan tiga bilangan awal acak, yaitu 17, 42, dan 73."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-potongan-setara",
+      "level": 3,
+      "number": "3.4.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Memilih Potongan dengan Panjang yang Sama"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Jika rekaman berisi "
+        },
+        {
+          "type": "math_inline",
+          "value": "N"
+        },
+        {
+          "type": "text",
+          "value": " segmen, jumlah segmen yang dipilih adalah "
+        },
+        {
+          "type": "math_inline",
+          "value": "K=\\min(N,\\max(1,\\lceil rN\\rceil))"
+        },
+        {
+          "type": "text",
+          "value": ", dengan "
+        },
+        {
+          "type": "math_inline",
+          "value": "r=0{,}50"
+        },
+        {
+          "type": "text",
+          "value": " pada perbandingan utama. Pemilih menjumlahkan skor untuk setiap rentang berisi "
+        },
+        {
+          "type": "math_inline",
+          "value": "K"
+        },
+        {
+          "type": "text",
+          "value": " segmen berurutan dan mengambil rentang dengan jumlah terbesar. Jika terdapat dua rentang atau lebih dengan skor tertinggi yang sama, rentang terawal dipilih. Pada pembanding RMS, aturan pemilihan rentangnya sama dan skor tiap segmen adalah RMS dari sampel audio aslinya."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Jumlah segmen yang sama belum tentu berarti jumlah sampel yang sama. Karena segmen terakhir bisa lebih pendek, batas pengiriman audio ditetapkan sebelum skor dihitung. Batas "
+        },
+        {
+          "type": "math_inline",
+          "value": "B"
+        },
+        {
+          "type": "text",
+          "value": " adalah jumlah sampel pada rentang "
+        },
+        {
+          "type": "math_inline",
+          "value": "K"
+        },
+        {
+          "type": "text",
+          "value": " segmen yang paling pendek. Jika rekaman berisi "
+        },
+        {
+          "type": "math_inline",
+          "value": "L"
+        },
+        {
+          "type": "text",
+          "value": " sampel dan ukuran segmen penuh ialah "
+        },
+        {
+          "type": "math_inline",
+          "value": "W=16000"
+        },
+        {
+          "type": "text",
+          "value": ", batasnya adalah "
+        },
+        {
+          "type": "math_inline",
+          "value": "B=L-(N-K)W"
+        },
+        {
+          "type": "text",
+          "value": ". Setelah pemilih menentukan rentang, model utama menerima "
+        },
+        {
+          "type": "math_inline",
+          "value": "B"
+        },
+        {
+          "type": "text",
+          "value": " sampel pertama dari rentang tersebut."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Sebagai contoh, rekaman 38.000 sampel dibagi menjadi segmen berisi 16.000, 16.000, dan 6.000 sampel. Rasio 0,50 menghasilkan pilihan dua segmen. Dua rentang yang mungkin berisi 32.000 atau 22.000 sampel. Karena itu, batasnya adalah 22.000 sampel. Jika model memilih rentang pertama, audio dipotong dari awal rentang hingga 22.000 sampel. Jika memilih rentang kedua, model menerima seluruh 22.000 sampelnya. Dengan aturan ini, kedua metode memproses panjang audio yang sama meskipun lokasinya berbeda."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Jika audio yang dikirim kurang dari 400 sampel, bagian akhir diisi dengan nol hingga panjangnya 400 sampel. Jumlah sampel audio asli dan panjang masukan setelah penambahan nol dicatat terpisah. Jika jumlah segmen yang dipilih sama dengan jumlah segmen dalam rekaman, seluruh rekaman diproses tanpa tahap pemeringkatan. Aturan batas ini dapat membuang sebagian akhir dari rentang yang dipilih. Pengaruhnya diperiksa dengan membandingkan pemotongan tersebut terhadap rentang yang dibiarkan utuh serta dengan melihat rekaman tanpa segmen akhir yang pendek."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-kondisi-pembanding",
+      "level": 3,
+      "number": "3.4.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Model Klasifikasi dan Kondisi Pembanding"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pada perbandingan utama, setiap potongan audio diproses sekali oleh "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "Emotion2Vec+ Large"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Representasi yang dihasilkan masuk ke model klasifikasi yang sama untuk pemilih berbasis model acuan dan pemilih berdasarkan RMS. Model klasifikasi ini menggunakan regresi logistik multikelas dengan regularisasi L2. Untuk setiap rekaman pelatihan, model menerima representasi dari dua bentuk masukan dengan bobot yang sama: rekaman utuh dan satu potongan berurutan yang dipilih secara acak merata dari semua rentang yang mungkin. Potongan mengikuti batas sampel yang sama dengan pengujian utama. Cara ini memberi model klasifikasi contoh rekaman utuh dan potongan tanpa mengikuti pilihan salah satu metode."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:kondisi-eksperimen",
+      "number": "3.2",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Metode Utama dan Pembanding"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Metode"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Audio yang diproses"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Peran"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "Pemilih dengan model acuan"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Satu potongan berurutan dari skor yang dipelajari"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Metode usulan"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Pemilih berdasarkan RMS"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Satu potongan berurutan dari skor amplitudo"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pembanding utama"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Pemilih dengan label rekaman"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Satu potongan berurutan dari skor model yang dilatih langsung dengan label emosi"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pembanding cara pelatihan"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Audio utuh"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Rekaman penuh, diproses sekali"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Acuan kualitas dan biaya"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Semua segmen terpisah"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Seluruh segmen diproses terpisah, lalu representasinya dirata-ratakan"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Acuan pemrosesan per segmen"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Pilihan tanpa pelatihan"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Rentang acak atau terdekat dari tengah rekaman"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pembanding aturan pemilihan"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "Rentang skor terendah"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Rentang yang jumlah skornya paling rendah"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pemeriksaan arah skor"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:kondisi-eksperimen",
+          "value": "3.2"
+        },
+        {
+          "type": "text",
+          "value": " merangkum metode yang akan dibandingkan. Pemilihan acak diulang dengan lima bilangan awal acak, yaitu 11, 23, 37, 53, dan 71. Metode tanpa pelatihan yang memilih rentang terdekat dari tengah memakai aturan jarak yang sama untuk semua rekaman. Untuk pembandingan efisiensi dengan audio utuh, model klasifikasi bersama juga digunakan agar selisihnya tidak dipengaruhi oleh perubahan model klasifikasi."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Untuk melihat pengaruh cara memproses segmen, bagian audio yang sama dapat diproses satu per satu atau digabung menurut urutan asal sebelum diproses sekali. Jika diproses terpisah, representasi yang dihasilkan dirata-ratakan sebelum klasifikasi. Pengaruh aturan pemilihan diperiksa dengan membandingkan rentang berurutan dan pilihan bebas dengan skor, jumlah sampel, serta model klasifikasi yang sama. Pengaruh pelatihan model klasifikasi diperiksa pada potongan audio yang sama dengan membandingkan model bersama, model yang hanya dilatih pada rekaman utuh, dan model yang dilatih sesuai dengan potongan tiap metode. Uji tambahan, seperti perubahan rasio pemilihan dan penyambungan antarsegmen, dipisahkan dari perbandingan utama."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsec-evaluasi-analisis",
+      "level": 2,
+      "number": "3.5",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Evaluasi dan Analisis Data"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-evaluasi-kualitas",
+      "level": 3,
+      "number": "3.5.1",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Kualitas Klasifikasi"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Ukuran utama adalah selisih Macro-F1 antara pemilih dengan model acuan dan pemilih berdasarkan RMS untuk seluruh rekaman valid pada data uji akhir CREMA-D. Untuk tiap bilangan awal acak, Macro-F1 dihitung dari gabungan prediksi seluruh rekaman yang diuji dengan enam kelas yang tetap sama. Hasil RMS pada rekaman yang sama dikurangkan dari hasil pemilih terlatih, lalu ketiga selisih dirata-ratakan. Analisis utama mencakup juga rekaman yang diproses utuh karena hanya memiliki satu segmen atau karena semua segmennya terpilih. Hasil per kelompok panjang dan jumlah segmen dilaporkan agar kondisi yang memungkinkan pemilihan dapat dilihat secara terpisah."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Kualitas juga dilaporkan dalam bentuk UAR, akurasi, "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "recall"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " tiap kelas, dan tabel perbandingan antara label asli dengan prediksi. Jumlah contoh tiap kelas dan prediksi yang gagal dicatat. Hasil pada Emo-DB disajikan secara gabungan dan per penutur sebagai data pendukung, karena data uji akhirnya hanya berisi dua penutur."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-evaluasi-cpu",
+      "level": 3,
+      "number": "3.5.2",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Pengukuran Waktu dan Memori"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pengukuran dilakukan pada CPU dengan 2 vCPU, batas memori 4,0 GB, dan satu permintaan pada satu waktu. Model menggunakan bilangan 32 bit, dua utas untuk operasi utama, dan satu utas untuk penjadwalan antaroperasi. Rekaman pengukuran dipilih terlebih dahulu menurut penutur, kelas, durasi, dan jumlah segmen. Rekaman yang sama dipakai pada semua metode. Setelah pemanasan, urutan metode diselang-seling dan setiap pengukuran diulang sekurang-kurangnya lima kali. Hasil perhitungan fitur, skor pemilih, dan representasi audio tidak diambil dari simpanan selama pengukuran."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pencatatan waktu dimulai saat audio tersedia di memori dan berhenti ketika kategori emosi dihasilkan. Waktu membaca berkas tidak dihitung sebagai waktu inferensi. Waktu memuat model pertama kali dicatat secara terpisah. Untuk setiap rekaman dan metode, nilai tengah pengulangan dipakai sebagai waktu per rekaman. Persentil ke-50 dan ke-95 dihitung dari waktu per rekaman tersebut. Pengukuran juga mencatat rasio waktu pemrosesan terhadap durasi audio asli, penggunaan memori puncak, jumlah sampel yang diproses, serta kegagalan seperti memori habis atau waktu yang melebihi batas. Jumlah sampel dan jumlah pemanggilan model utama dilaporkan agar perubahan waktu dapat dibaca bersama perubahan masukan."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "subsubsec-analisis-berpasangan",
+      "level": 3,
+      "number": "3.5.3",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "Analisis Berpasangan dan Hipotesis Kerja"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Rekaman dari penutur yang sama dapat memiliki kemiripan. Karena itu, analisis tidak menganggap semua rekaman sebagai pengamatan yang berdiri sendiri "
+        },
+        {
+          "type": "citation",
+          "keys": [
+            "Dror2018"
+          ],
+          "evidenceIds": [
+            "ev-dror-22-01"
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Interval kepercayaan 95 persen untuk selisih Macro-F1 dihitung dengan mengambil sampel penutur berulang kali dengan pengembalian atau "
+        },
+        {
+          "type": "italic",
+          "children": [
+            {
+              "type": "text",
+              "value": "bootstrap"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": ". Pada setiap pengulangan, penutur yang terambil dipakai untuk kedua metode dan semua bilangan awal acak. Semua rekaman dari penutur yang terambil ikut dihitung. Skor kedua metode dihitung kembali, kemudian selisihnya dicatat. Sebanyak 10.000 pengulangan digunakan untuk mendapatkan batas bawah dan atas interval. Selisih antarbilangan awal acak dilaporkan terpisah dari variasi antarpenutur."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Hipotesis kerja pertama adalah bahwa pemilihan dengan bantuan model acuan memberi Macro-F1 lebih tinggi daripada RMS pada perbandingan yang setara. Hipotesis kedua adalah bahwa pemilihan segmen dapat mengurangi waktu inferensi terhadap pemrosesan audio utuh pada sebagian rekaman yang memiliki beberapa segmen. Hipotesis ketiga adalah bahwa cara memproses segmen dan cara melatih model klasifikasi dapat mengubah kualitas dan biaya inferensi. Untuk hipotesis kedua dan ketiga, analisis juga memeriksa apakah penghematan waktu disertai perubahan kualitas. Jika interval pada perbandingan utama mencakup nol, arah selisih belum dipastikan. Untuk hasil pendukung, selisih ukuran kualitas dan biaya dilaporkan sebagai temuan yang perlu ditafsirkan bersama kondisi pengujiannya."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-bab4-jadwal",
+      "level": 1,
+      "number": "",
+      "unnumbered": false,
+      "children": [
+        {
+          "type": "text",
+          "value": "BAB IV. JADWAL PENELITIAN"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Rencana kegiatan disusun untuk empat bulan, dari Januari hingga April 2027. Setiap bulan dibagi menjadi dua periode. Periode pertama dimulai pada tanggal 1 dan berakhir pada tanggal 14, sedangkan periode kedua berlangsung dari tanggal 15 sampai akhir bulan. Pembagian ini memudahkan penentuan waktu untuk setiap kegiatan pada Tabel "
+        },
+        {
+          "type": "ref",
+          "label": "tab:jadwal-penelitian",
+          "value": "4.1"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "tab:jadwal-penelitian",
+      "number": "4.1",
+      "caption": [
+        {
+          "type": "text",
+          "value": "Jadwal Penelitian Tugas Akhir"
+        }
+      ],
+      "headers": [
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "No"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "Kegiatan"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "J1"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "J2"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "F1"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "F2"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "M1"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "M2"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "A1"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "children": [
+              {
+                "type": "text",
+                "value": "A2"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "1"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Peninjauan literatur dan persiapan seminar proposal"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "2"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pemeriksaan rekaman dan label, pembagian data, dan persiapan lingkungan uji"
+            }
+          ],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "3"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Penghitungan fitur suara dan skor kegunaan segmen"
+            }
+          ],
+          [],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "4"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pelatihan dan validasi model pada data pengembangan"
+            }
+          ],
+          [],
+          [],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "5"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Penetapan model, pembanding, dan cara analisis"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "6"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Pengujian akhir serta pengukuran waktu dan memori di CPU"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "7"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Analisis kualitas klasifikasi dan biaya pemrosesan"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          []
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "8"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "Penulisan laporan, bimbingan revisi, dan persiapan sidang"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ],
+          [
+            {
+              "type": "math_inline",
+              "value": "\\checkmark"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Kode J, F, M, dan A masing-masing menunjukkan bulan Januari, Februari, Maret, dan April. Angka 1 dan 2 menunjukkan periode dalam bulan tersebut. Tanda centang menunjukkan kapan kegiatan direncanakan berlangsung."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pada Januari, kegiatan dimulai dari peninjauan literatur dan persiapan seminar proposal. Setelah rancangan dibahas bersama pembimbing, rekaman, label, dan daftar penutur pada tiap bagian data diperiksa. Lingkungan pengujian juga disiapkan. Selama Februari, fitur suara dan skor dari model acuan dihitung pada data pelatihan. Model pemilih dan model klasifikasi kemudian dilatih dan diperiksa dengan data validasi seperti dijelaskan pada BAB III."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Pada awal Maret, pengaturan model, metode pembanding, dan cara analisis ditetapkan. Data uji akhir dibuka setelah pengaturan tersebut disepakati. Pengujian mencakup kualitas klasifikasi serta pengukuran waktu dan memori pada CPU. Setelah hasilnya lengkap, perbedaan antara metode usulan, RMS, dan audio utuh dianalisis. Pada April, kegiatan berfokus pada penulisan laporan, revisi bersama pembimbing, dan persiapan sidang."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "Jadwal ini merupakan rencana kerja. Tanggal seminar, bimbingan, dan sidang mengikuti jadwal yang kemudian ditetapkan."
+        }
+      ]
+    }
+  ],
+  "bibliography": [
+    {
+      "key": "Aftab2021",
+      "type": "misc",
+      "author": "Aftab, Arya and Morsali, Alireza and Ghaemmaghami, Shahrokh and Champagne, Benoit",
+      "title": "LIGHT-SERNET: A Lightweight Fully Convolutional Neural Network for Speech Emotion Recognition",
+      "year": "2021",
+      "note": "Preprint arXiv:2110.03435v1",
+      "url": "https://arxiv.org/abs/2110.03435v1",
+      "number": 1,
+      "harvardAuthors": "Aftab, A., Morsali, A., Ghaemmaghami, S., & Champagne, B.",
+      "harvardShort": "Aftab et al., 2021",
+      "harvardNarrative": "Aftab et al. (2021)",
+      "pdf": "41 - Aftab (2022) - LIGHT-SERNET Lightweight FCNN for Speech Emotion Recognition.pdf",
+      "defaultEvidenceId": "ev-aftab-41-03"
+    },
+    {
+      "key": "Antoniou2023",
+      "type": "inproceedings",
+      "author": "Antoniou, Nikolaos and Katsamanis, Athanasios and Giannakopoulos, Theodoros and Narayanan, Shrikanth",
+      "title": "Designing and Evaluating Speech Emotion Recognition Systems: A Reality Check Case Study with IEMOCAP",
+      "booktitle": "2023 IEEE International Conference on Acoustics, Speech and Signal Processing",
+      "year": "2023",
+      "doi": "10.1109/ICASSP49357.2023.10096808",
+      "number": 2,
+      "harvardAuthors": "Antoniou, N., Katsamanis, A., Giannakopoulos, T., & Narayanan, S.",
+      "harvardShort": "Antoniou et al., 2023",
+      "harvardNarrative": "Antoniou et al. (2023)",
+      "pdf": "07 - Antoniou (2023) - Designing and Evaluating SER Systems Reality Check IEMOCAP.pdf",
+      "defaultEvidenceId": "ev-antoniou-07-02"
+    },
+    {
+      "key": "Burkhardt2005",
+      "type": "inproceedings",
+      "author": "Burkhardt, F. and Paeschke, A. and Rolfes, M. and Sendlmeier, W. and Weiss, B.",
+      "title": "A Database of German Emotional Speech",
+      "booktitle": "Proceedings of INTERSPEECH 2005",
+      "year": "2005",
+      "pages": "1517-1520",
+      "doi": "10.21437/Interspeech.2005-446",
+      "number": 3,
+      "harvardAuthors": "Burkhardt, F., Paeschke, A., Rolfes, M., Sendlmeier, W., & Weiss, B.",
+      "harvardShort": "Burkhardt et al., 2005",
+      "harvardNarrative": "Burkhardt et al. (2005)",
+      "pdf": "45 - Burkhardt (2005) - A Database of German Emotional Speech Emo-DB.pdf",
+      "defaultEvidenceId": "ev-burkhardt-45-01"
+    },
+    {
+      "key": "CaoCREMAD2014",
+      "type": "article",
+      "author": "Cao, Houwei and Cooper, David G. and Keutmann, Michael K. and Gur, Ruben C. and Nenkova, Ani and Verma, Ragini",
+      "title": "CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset",
+      "journaltitle": "IEEE Transactions on Affective Computing",
+      "year": "2014",
+      "volume": "5",
+      "number": 4,
+      "pages": "377-390",
+      "doi": "10.1109/TAFFC.2014.2336244",
+      "harvardAuthors": "Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., & Verma, R.",
+      "harvardShort": "Cao et al., 2014",
+      "harvardNarrative": "Cao et al. (2014)",
+      "pdf": "39 - Cao (2014) - CREMA-D Crowd-Sourced Emotional Multimodal Actors Dataset.pdf",
+      "defaultEvidenceId": "ev-cao-39-04"
+    },
+    {
+      "key": "Covert2021",
+      "type": "article",
+      "author": "Covert, Ian C. and Lundberg, Scott M. and Lee, Su-In",
+      "title": "Explaining by Removing: A Unified Framework for Model Explanation",
+      "journaltitle": "Journal of Machine Learning Research",
+      "year": "2021",
+      "volume": "22",
+      "number": 5,
+      "pages": "1-90",
+      "url": "https://www.jmlr.org/papers/v22/20-1316.html",
+      "harvardAuthors": "Covert, I. C., Lundberg, S. M., & Lee, S. I.",
+      "harvardShort": "Covert et al., 2021",
+      "harvardNarrative": "Covert et al. (2021)",
+      "pdf": "52 - Covert (2021) - removal framework.pdf",
+      "defaultEvidenceId": "ev-covert-52-01"
+    },
+    {
+      "key": "Dror2018",
+      "type": "inproceedings",
+      "author": "Dror, Rotem and Baumer, Gili and Shlomov, Segev and Reichart, Roi",
+      "title": "The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing",
+      "booktitle": "Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics",
+      "year": "2018",
+      "pages": "1383-1392",
+      "publisher": "Association for Computational Linguistics",
+      "doi": "10.18653/v1/P18-1128",
+      "number": 6,
+      "harvardAuthors": "Dror, R., Baumer, G., Shlomov, S., & Reichart, R.",
+      "harvardShort": "Dror et al., 2018",
+      "harvardNarrative": "Dror et al. (2018)",
+      "pdf": "22 - Dror (2018) - The Hitchhikers Guide to Testing Statistical Significance in NLP.pdf",
+      "defaultEvidenceId": "ev-dror-22-01"
+    },
+    {
+      "key": "Eyben2016",
+      "type": "article",
+      "author": "Eyben, Florian and Scherer, Klaus R. and Schuller, Björn W. and Sundberg, Johan and André, Elisabeth and Busso, Carlos and Devillers, Laurence Y. and Epps, Julien and Laukka, Petri and Narayanan, Shrikanth S. and Truong, Khiet P.",
+      "title": "The Geneva Minimalistic Acoustic Parameter Set (GeMAPS) for Voice Research and Affective Computing",
+      "journaltitle": "IEEE Transactions on Affective Computing",
+      "year": "2016",
+      "volume": "7",
+      "number": 7,
+      "pages": "190-202",
+      "doi": "10.1109/TAFFC.2015.2457417",
+      "harvardAuthors": "Eyben, F., Scherer, K. R., Schuller, B. W., Sundberg, J., André, E., Busso, C., Devillers, L. Y., Epps, J., Laukka, P., Narayanan, S. S., & Truong, K. P.",
+      "harvardShort": "Eyben et al., 2016",
+      "harvardNarrative": "Eyben et al. (2016)",
+      "pdf": "12 - Eyben (2016) - The Geneva Minimalistic Acoustic Parameter Set GeMAPS.pdf",
+      "defaultEvidenceId": "ev-eyben-12-03"
+    },
+    {
+      "key": "GilPita2025",
+      "type": "inproceedings",
+      "author": "Gil-Pita, Roberto and López-Garrido, Beatriz and Zhu-Zhou, Fangfang and Utrilla-Manso, Manuel and Rosa-Zurera, Manuel",
+      "title": "Speech Emotion Recognition Using Transfer Learning and Adaptive Timeframe Segmentation",
+      "booktitle": "2025 IEEE 15th International Conference on Signal Processing, Communications and Computing",
+      "year": "2025",
+      "doi": "10.1109/ICSPCC66825.2025.11194503",
+      "number": 8,
+      "harvardAuthors": "Gil-Pita, R., López-Garrido, B., Zhu-Zhou, F., Utrilla-Manso, M., & Rosa-Zurera, M.",
+      "harvardShort": "Gil-Pita et al., 2025",
+      "harvardNarrative": "Gil-Pita et al. (2025)",
+      "pdf": "48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf",
+      "defaultEvidenceId": "ev-gilpita-48-04"
+    },
+    {
+      "key": "Ilse2018",
+      "type": "inproceedings",
+      "author": "Ilse, Maximilian and Tomczak, Jakub M. and Welling, Max",
+      "title": "Attention-based Deep Multiple Instance Learning",
+      "booktitle": "Proceedings of the 35th International Conference on Machine Learning",
+      "year": "2018",
+      "volume": "80",
+      "pages": "2127-2136",
+      "publisher": "PMLR",
+      "url": "https://proceedings.mlr.press/v80/ilse18a.html",
+      "number": 9,
+      "harvardAuthors": "Ilse, M., Tomczak, J. M., & Welling, M.",
+      "harvardShort": "Ilse et al., 2018",
+      "harvardNarrative": "Ilse et al. (2018)",
+      "pdf": "03 - Ilse (2018) - Attention-based Deep Multiple Instance Learning.pdf",
+      "defaultEvidenceId": "ev-ilse-03-01"
+    },
+    {
+      "key": "Korbar2019",
+      "type": "inproceedings",
+      "author": "Korbar, Bruno and Tran, Du and Torresani, Lorenzo",
+      "title": "SCSampler: Sampling Salient Clips From Video for Efficient Action Recognition",
+      "booktitle": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "year": "2019",
+      "doi": "10.1109/ICCV.2019.00633",
+      "number": 10,
+      "harvardAuthors": "Korbar, B., Tran, D., & Torresani, L.",
+      "harvardShort": "Korbar et al., 2019",
+      "harvardNarrative": "Korbar et al. (2019)",
+      "pdf": "50 - Korbar (2019) - scsampler.pdf",
+      "defaultEvidenceId": "ev-korbar-50-01"
+    },
+    {
+      "key": "Latif2023",
+      "type": "article",
+      "author": "Latif, Siddique and Rana, Rajib and Khalifa, Sara and Jurdak, Raja and Qadir, Junaid and Schuller, Björn W.",
+      "title": "Survey of Deep Representation Learning for Speech Emotion Recognition",
+      "journaltitle": "IEEE Transactions on Affective Computing",
+      "year": "2023",
+      "volume": "14",
+      "number": 11,
+      "pages": "1634-1654",
+      "doi": "10.1109/TAFFC.2021.3114365",
+      "harvardAuthors": "Latif, S., Rana, R., Khalifa, S., Jurdak, R., Qadir, J., & Schuller, B. W.",
+      "harvardShort": "Latif et al., 2023",
+      "harvardNarrative": "Latif et al. (2023)",
+      "pdf": "26 - Latif (2023) - Survey of Deep Representation Learning for SER.pdf",
+      "defaultEvidenceId": "ev-latif-26-01"
+    },
+    {
+      "key": "LinSpeechPrune2025",
+      "type": "inproceedings",
+      "author": "Lin, Yueqian and Fu, Yuzhe and Zhang, Jingyang and Liu, Yudong and Zhang, Jianyi and Sun, Jingwei and Li, Hai Helen and Chen, Yiran",
+      "title": "SPEECHPRUNE: Context-Aware Token Pruning for Speech Information Retrieval",
+      "booktitle": "2025 IEEE International Conference on Multimedia and Expo",
+      "year": "2025",
+      "doi": "10.1109/ICME59968.2025.11209113",
+      "number": 12,
+      "harvardAuthors": "Lin, Y., Fu, Y., Zhang, J., Liu, Y., Zhang, J., Sun, J., Li, H. H., & Chen, Y.",
+      "harvardShort": "Lin et al., 2025",
+      "harvardNarrative": "Lin et al. (2025)",
+      "pdf": "15 - Lin (2025) - SpeechPrune Context-Aware Token Pruning.pdf",
+      "defaultEvidenceId": "ev-lin-15-02"
+    },
+    {
+      "key": "Ma2024",
+      "type": "inproceedings",
+      "author": "Ma, Ziyang and Zheng, Zhisheng and Ye, Jiaxin and Li, Jinchao and Gao, Zhifu and Zhang, Shiliang and Chen, Xie",
+      "title": "emotion2vec: Self-Supervised Pre-Training for Speech Emotion Representation",
+      "booktitle": "Findings of the Association for Computational Linguistics: ACL 2024",
+      "year": "2024",
+      "pages": "15747-15760",
+      "publisher": "Association for Computational Linguistics",
+      "doi": "10.18653/v1/2024.findings-acl.931",
+      "number": 13,
+      "harvardAuthors": "Ma, Z., Zheng, Z., Ye, J., Li, J., Gao, Z., Zhang, S., & Chen, X.",
+      "harvardShort": "Ma et al., 2024",
+      "harvardNarrative": "Ma et al. (2024)",
+      "pdf": "02 - Ma (2024) - emotion2vec Self-Supervised Pre-Training for Speech Emotion Representation.pdf",
+      "defaultEvidenceId": "ev-ma-02-02"
+    },
+    {
+      "key": "Mao2019",
+      "type": "inproceedings",
+      "author": "Mao, Shuiyang and Ching, P. C. and Lee, Tan",
+      "title": "Deep Learning of Segment-Level Feature Representation with Multiple Instance Learning for Utterance-Level Speech Emotion Recognition",
+      "booktitle": "Proceedings of INTERSPEECH 2019",
+      "year": "2019",
+      "pages": "1686-1690",
+      "doi": "10.21437/Interspeech.2019-1968",
+      "number": 14,
+      "harvardAuthors": "Mao, S., Ching, P. C., & Lee, T.",
+      "harvardShort": "Mao et al., 2019",
+      "harvardNarrative": "Mao et al. (2019)",
+      "pdf": "34 - Mao (2019) - Deep Learning of Segment-Level Feature Representation with MIL.pdf",
+      "defaultEvidenceId": "ev-mao-34-02"
+    },
+    {
+      "key": "Mao2021",
+      "type": "misc",
+      "author": "Mao, Shuiyang and Ching, P. C. and Lee, Tan",
+      "title": "Enhancing Segment-Based Speech Emotion Recognition by Deep Self-Learning",
+      "year": "2021",
+      "note": "Preprint arXiv:2103.16456v1",
+      "url": "https://arxiv.org/abs/2103.16456v1",
+      "number": 15,
+      "harvardAuthors": "Mao, S., Ching, P. C., & Lee, T.",
+      "harvardShort": "Mao et al., 2021",
+      "harvardNarrative": "Mao et al. (2021)",
+      "pdf": "36 - Mao (2022) - Enhancing Segment-Based SER by Iterative Self-Learning.pdf",
+      "defaultEvidenceId": "ev-mao-36-01"
+    },
+    {
+      "key": "MartinezLucas2024",
+      "type": "article",
+      "author": "Martinez-Lucas, Luz and Lin, Wei-Cheng and Busso, Carlos",
+      "title": "Analyzing Continuous-Time and Sentence-Level Annotations for Speech Emotion Recognition",
+      "journaltitle": "IEEE Transactions on Affective Computing",
+      "year": "2024",
+      "volume": "15",
+      "number": 16,
+      "pages": "1754-1768",
+      "doi": "10.1109/TAFFC.2024.3372380",
+      "harvardAuthors": "Martinez-Lucas, L., Lin, W. C., & Busso, C.",
+      "harvardShort": "Martinez-Lucas et al., 2024",
+      "harvardNarrative": "Martinez-Lucas et al. (2024)",
+      "pdf": "11 - Martinez-Lucas (2024) - Analyzing Continuous-Time and Sentence-Level Annotations SER.pdf",
+      "defaultEvidenceId": "ev-martinezlucas-11-01"
+    },
+    {
+      "key": "Mustaqeem2020",
+      "type": "article",
+      "author": "Mustaqeem and Sajjad, Muhammad and Kwon, Soonil",
+      "title": "Clustering-Based Speech Emotion Recognition by Incorporating Learned Features and Deep BiLSTM",
+      "journaltitle": "IEEE Access",
+      "year": "2020",
+      "volume": "8",
+      "pages": "79861-79875",
+      "doi": "10.1109/ACCESS.2020.2990405",
+      "number": 17,
+      "harvardAuthors": "Mustaqeem, Sajjad, M., & Kwon, S.",
+      "harvardShort": "Mustaqeem et al., 2020",
+      "harvardNarrative": "Mustaqeem et al. (2020)",
+      "pdf": "04 - Mustaqeem (2020) - Clustering-Based Speech Emotion Recognition.pdf",
+      "defaultEvidenceId": "ev-mustaqeem-04-02"
+    },
+    {
+      "key": "Schuller2009",
+      "type": "inproceedings",
+      "author": "Schuller, Björn and Steidl, Stefan and Batliner, Anton",
+      "title": "The INTERSPEECH 2009 Emotion Challenge",
+      "booktitle": "Proceedings of INTERSPEECH 2009",
+      "year": "2009",
+      "pages": "312-315",
+      "doi": "10.21437/Interspeech.2009-103",
+      "number": 18,
+      "harvardAuthors": "Schuller, B., Steidl, S., & Batliner, A.",
+      "harvardShort": "Schuller et al., 2009",
+      "harvardNarrative": "Schuller et al. (2009)",
+      "pdf": "40 - Schuller (2009) - The INTERSPEECH 2009 Emotion Challenge.pdf",
+      "defaultEvidenceId": "ev-schuller-40-02"
+    },
+    {
+      "key": "Zhao2026",
+      "type": "article",
+      "author": "Zhao, Wei and Liu, Luyao and Liu, Wenzhe and Zhang, Yue and Wu, Aming",
+      "title": "Not All Segments Are Needed: Lightweight Adaptive Pre-Selection of Emotional Speech Segments",
+      "journaltitle": "Electronics",
+      "year": "2026",
+      "volume": "15",
+      "number": 19,
+      "eid": "2608",
+      "doi": "10.3390/electronics15122608",
+      "harvardAuthors": "Zhao, W., Liu, L., Liu, W., Zhang, Y., & Wu, A.",
+      "harvardShort": "Zhao et al., 2026",
+      "harvardNarrative": "Zhao et al. (2026)",
+      "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+      "defaultEvidenceId": "ev-zhao-01-03"
+    }
+  ],
+  "evidences": {
+    "ev-zhao-01-03": {
+      "citekey": "Zhao2026",
+      "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+      "page": 6,
+      "quote": "Finally, the seletive MFCC segment can be represented by X′ = X(nsp : nsp + N′ T), which is the input feature of the subsequent model extracting high-level emotional representations.",
+      "section": "Section 2.1.3"
+    },
+    "ev-zhao-01-09": {
+      "citekey": "Zhao2026",
+      "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+      "page": 10,
+      "quote": "As shown in Table 4, all four backbones equipped with AdaPre-Selection deliver low inference latency and high throughput on an NVIDIA RTX 5080 GPU. Despite the front-end adding only 0.218 GFLOPs and 0.568 M parameters, the adaptive temporal reduction allows even the smallest model, Improved-CNN, to achieve an inference time of just 0.896 ms and a throughput of 1116.07 FPS, confirming real-time capability.",
+      "section": "Section 3.3.1"
+    },
+    "ev-ma-02-02": {
+      "citekey": "Ma2024",
+      "pdf": "02 - Ma (2024) - emotion2vec Self-Supervised Pre-Training for Speech Emotion Representation.pdf",
+      "page": 3,
+      "quote": "When a specific downstream task is performed (right), the pre-trained emotion2vec is frozen and a lightweight downstream model is trained.",
+      "section": "Figure 1"
+    },
+    "ev-ilse-03-01": {
+      "citekey": "Ilse2018",
+      "pdf": "03 - Ilse (2018) - Attention-based Deep Multiple Instance Learning.pdf",
+      "page": 2,
+      "quote": "In the case of the MIL problem, however, instead of a single instance there is a bag of instances, X = {x1, ..., xK}, that exhibit neither dependency nor ordering among each other. We assume that K could vary for different bags. There is also a single binary label Y associated with the bag.",
+      "section": "Section 2.1"
+    },
+    "ev-martinezlucas-11-01": {
+      "citekey": "MartinezLucas2024",
+      "pdf": "11 - Martinez-Lucas (2024) - Analyzing Continuous-Time and Sentence-Level Annotations SER.pdf",
+      "page": 1,
+      "quote": "SL annotations are easier and quicker to create than CT annotations. However, emotions and their causes are not always static in a sentence or limited to the moment they occur, since they are affected by what is taking place around the speaker.",
+      "section": "Section I"
+    },
+    "ev-korbar-50-01": {
+      "citekey": "Korbar2019",
+      "pdf": "50 - Korbar (2019) - scsampler.pdf",
+      "page": 4,
+      "quote": "clips that produce a higher classification score under f for the correct label",
+      "section": "Sec. 3.2.2"
+    },
+    "ev-korbar-50-02": {
+      "citekey": "Korbar2019",
+      "pdf": "50 - Korbar (2019) - scsampler.pdf",
+      "page": 5,
+      "quote": "The audio sampler is trained with the saliency ranking loss",
+      "section": "Sec. 3.3.2"
+    },
+    "ev-zhao-01-01": {
+      "citekey": "Zhao2026",
+      "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+      "page": 4,
+      "quote": "It is important to note that AdaPre-Selection does not exploit any frame-level or segment-level emotion annotations. The IEIM module computes purely acoustic frame-wise spectral changes, and the subsequent TLS and STPS blocks are trained end-to-end with only the utterance-level emotion label.",
+      "section": "Section 2.1.1"
+    },
+    "ev-lin-15-02": {
+      "citekey": "LinSpeechPrune2025",
+      "pdf": "15 - Lin (2025) - SpeechPrune Context-Aware Token Pruning.pdf",
+      "page": 2,
+      "quote": "SPEECHPRUNE features a two-phase process, where it first removes semantically irrelevant speech tokens by examining the cosine similarity between speech and text token embeddings, and then further selects the most important tokens by approximating token importance with binarized attention weights from the first layer.",
+      "section": "Section I (Introduction)"
+    },
+    "ev-latif-26-01": {
+      "citekey": "Latif2023",
+      "pdf": "26 - Latif (2023) - Survey of Deep Representation Learning for SER.pdf",
+      "page": 2,
+      "quote": "The paralinguistic content of speech, on the other hand, provides an immense body of acoustic features that can be used to encode the emotional state of the speaker.",
+      "section": "Section 1"
+    },
+    "ev-cao-39-04": {
+      "citekey": "CaoCREMAD2014",
+      "pdf": "39 - Cao (2014) - CREMA-D Crowd-Sourced Emotional Multimodal Actors Dataset.pdf",
+      "page": 10,
+      "quote": "The resulting three subsets are matching, non-matching and ambiguous. The matching subset corresponds to group recognition and is typically treated as the gold-standard, however, there are a number of uses for clips where the intended emotion does not match the majority rating.",
+      "section": "Section 3.2"
+    },
+    "ev-mao-36-01": {
+      "citekey": "Mao2021",
+      "pdf": "36 - Mao (2022) - Enhancing Segment-Based SER by Iterative Self-Learning.pdf",
+      "page": 1,
+      "quote": "To supervisely train an emotion segment model, the most common way is to assign the utterance-level label to each segment [4, 8-10]. Such labeling practice, however, may introduce noisy (incorrect) labels, since emotional information are not uniformly distributed over all positions of an utterance [4, 7, 12].",
+      "section": "Section I"
+    },
+    "ev-eyben-12-03": {
+      "citekey": "Eyben2016",
+      "pdf": "12 - Eyben (2016) - The Geneva Minimalistic Acoustic Parameter Set GeMAPS.pdf",
+      "page": 4,
+      "quote": "The minimalistic acoustic parameter set contains the following compact set of 18 low-level descriptors (LLD), sorted by parameter groups:",
+      "section": "Section 3.1 (Minimalistic Parameter Set)"
+    },
+    "ev-ma-02-01": {
+      "citekey": "Ma2024",
+      "pdf": "02 - Ma (2024) - emotion2vec Self-Supervised Pre-Training for Speech Emotion Representation.pdf",
+      "page": 1,
+      "quote": "Self-supervised pre-training is performed on 262 hours of open-source emotion data with an online distillation paradigm to obtain emotion2vec.",
+      "section": "Introduction"
+    },
+    "ev-ilse-03-05": {
+      "citekey": "Ilse2018",
+      "pdf": "03 - Ilse (2018) - Attention-based Deep Multiple Instance Learning.pdf",
+      "page": 3,
+      "quote": "We propose to use a weighted average of instances (low-dimensional embeddings) where weights are determined by a neural network. Additionally, the weights must sum to 1 to be invariant to the size of a bag.",
+      "section": "Section 2.4"
+    },
+    "ev-covert-52-01": {
+      "citekey": "Covert2021",
+      "pdf": "52 - Covert (2021) - removal framework.pdf",
+      "page": 1,
+      "quote": "how the method removes features",
+      "section": "Abstract"
+    },
+    "ev-schuller-40-02": {
+      "citekey": "Schuller2009",
+      "pdf": "40 - Schuller (2009) - The INTERSPEECH 2009 Emotion Challenge.pdf",
+      "page": 2,
+      "quote": "As classes are unbalanced, the primary measure to optimise will be unweighted average (UA) recall, and secondly the weighted average (WA) recall (i. e. accuracy).",
+      "section": "Section 1"
+    },
+    "ev-dror-22-01": {
+      "citekey": "Dror2018",
+      "pdf": "22 - Dror (2018) - The Hitchhikers Guide to Testing Statistical Significance in NLP.pdf",
+      "page": 2,
+      "quote": "A particularly challenging problem is that while most significance tests assume the test set consists of independent observations, most NLP datasets consist of dependent data points.",
+      "section": "Section 1"
+    },
+    "ev-mustaqeem-04-02": {
+      "citekey": "Mustaqeem2020",
+      "pdf": "04 - Mustaqeem (2020) - Clustering-Based Speech Emotion Recognition.pdf",
+      "page": 2,
+      "quote": "We proposed a new strategy for SER by using sequence selections and extraction via non-linear RBFN based method to find similarity level in clustering. We select one key segment from the whole cluster which is near to the centroid of the cluster and represents the rest of the segments.",
+      "section": "Section I"
+    },
+    "ev-mao-36-03": {
+      "citekey": "Mao2021",
+      "pdf": "36 - Mao (2022) - Enhancing Segment-Based SER by Iterative Self-Learning.pdf",
+      "page": 4,
+      "quote": "We train the first network Cθ0 using conventional cross-entropy loss. We train each of the subsequent network Cθt for t ≥ 1 by minimizing the KL-divergence between its output q(θt, xi) and the updated labels g(q(θt-1, xi)) from the backbone DCNN Cθt-1 for t ≥ 1 in the previous iteration.",
+      "section": "Section IV.B"
+    },
+    "ev-gilpita-48-04": {
+      "citekey": "GilPita2025",
+      "pdf": "48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf",
+      "page": 3,
+      "quote": "We will equally distribute the windows along the sentence, so the first and last windows will get the first and last samples of the sentence.",
+      "section": "Section III"
+    },
+    "ev-gilpita-48-08": {
+      "citekey": "GilPita2025",
+      "pdf": "48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf",
+      "page": 5,
+      "quote": "To further analyze the trade-off between accuracy and efficiency, Figure 2 illustrates the relationship between the computational cost —measured in floating point operations per sentence— and the classification error.",
+      "section": "Section IV.B"
+    },
+    "ev-antoniou-07-02": {
+      "citekey": "Antoniou2023",
+      "pdf": "07 - Antoniou (2023) - Designing and Evaluating SER Systems Reality Check IEMOCAP.pdf",
+      "page": 2,
+      "quote": "In speech related applications with multiple speakers, it is crucial to guarantee that the speakers on test data are not present in the training set. Otherwise, the system may deceptively appear to be highly performing, whereas in reality it may be the case that it only learns to exploit spurious correlations in an optimal way.",
+      "section": "Section 3.2.1"
+    },
+    "ev-mao-34-02": {
+      "citekey": "Mao2019",
+      "pdf": "34 - Mao (2019) - Deep Learning of Segment-Level Feature Representation with MIL.pdf",
+      "page": 2,
+      "quote": "We formulate our segment-based approach for utterance-level speech emotion recognition as a MIL problem following the instance space paradigm [19]. Figure 1 shows the diagram of the MIL framework for our methods. Each utterance (bag) is first divided into a sequence of segments (instances).",
+      "section": "Section 2"
+    },
+    "ev-aftab-41-03": {
+      "citekey": "Aftab2021",
+      "pdf": "41 - Aftab (2022) - LIGHT-SERNET Lightweight FCNN for Speech Emotion Recognition.pdf",
+      "page": 4,
+      "quote": "The computational cost for the input length of 3 and 7 seconds is 322 and 760 million floating-point operations (MFLOPs), respectively, and the PMU for the input length of 3 and 7 seconds is 1610 and 3797 kilobytes, respectively.",
+      "section": "Section 3.3 (Impact of input length)"
+    },
+    "ev-cao-39-01": {
+      "citekey": "CaoCREMAD2014",
+      "pdf": "39 - Cao (2014) - CREMA-D Crowd-Sourced Emotional Multimodal Actors Dataset.pdf",
+      "page": 1,
+      "quote": "7,442 clips of 91 actors with diverse ethnic backgrounds were rated by multiple raters in three modalities: audio, visual, and audio-visual. Categorical emotion labels and real-value intensity values for the perceived emotion were collected using crowd-sourcing from 2,443 raters. The human recognition of intended emotion for the audio-only, visual-only, and audio-visual data are 40.9%, 58.2% and 63.6% respectively.",
+      "section": "Abstract"
+    },
+    "ev-burkhardt-45-01": {
+      "citekey": "Burkhardt2005",
+      "pdf": "45 - Burkhardt (2005) - A Database of German Emotional Speech Emo-DB.pdf",
+      "page": 1,
+      "quote": "Ten actors (5 female and 5 male) simulated the emotions, producing 10 German utterances (5 short and 5 longer sentences) which could be used in everyday communication and are interpretable in all applied emotions.",
+      "section": "Abstract"
+    }
+  }
+}

@@ -3,7 +3,7 @@
 % Template Proposal Skripsi Penelitian Polinema (Shared spec: docs/layout-presets/polinema-penelitian-proposal.json)
 % Acuan teknis utama: Template Skripsi Penelitian 2020-2021 Rev3.1.docx (A4, margin 4-3-3-3 cm, Times 12 pt, spasi 1,5, indent 1 cm, Romawi + Arab 1)
 % Acuan layout proposal: docs/templates/contoh proposal 2.pdf (cover 14 pt uppercase, logo 4 cm, pengesahan proposal, BAB III-IV penelitian)
-% Status akademik: DRAF TEMPLATE KOSONG (INACTIVE, JUDUL KERJA SEMENTARA BELUM DISAHKAN)
+% Status akademik: DRAF PROPOSAL UNTUK KONSULTASI (BELUM DISAHKAN)
 \input{config/packages.tex}
 \input{config/formatting.tex}
 \input{config/commands.tex}
@@ -17,7 +17,7 @@
     \singlespacing
     \centering
 
-    {\fontsize{14}{24}\selectfont\bfseries SELEKSI SEGMEN AUDIO BERBASIS \textit{MULTIPLE INSTANCE LEARNING} UNTUK OPTIMASI INFERENSI \textit{EMOTION2VEC+ LARGE} PADA LINGKUNGAN CPU TERBATAS\par}
+    {\fontsize{14}{24}\selectfont\bfseries SELEKSI SEGMEN AUDIO BERBASIS \textit{TEACHER-ALIGNED MULTIPLE INSTANCE LEARNING} UNTUK EFISIENSI INFERENSI \textit{EMOTION2VEC+ LARGE} PADA LINGKUNGAN CPU TERBATAS\par}
 
     \vspace{3.0cm}
 
@@ -52,12 +52,12 @@
 \singlespacing
 {\centering
     {\fontsize{14}{24}\selectfont\bfseries HALAMAN PENGESAHAN\par}
-    {\fontsize{14}{24}\selectfont\bfseries SELEKSI SEGMEN AUDIO BERBASIS \textit{MULTIPLE INSTANCE LEARNING} UNTUK OPTIMASI INFERENSI \textit{EMOTION2VEC+ LARGE} PADA LINGKUNGAN CPU TERBATAS\par}
+    {\fontsize{14}{24}\selectfont\bfseries SELEKSI SEGMEN AUDIO BERBASIS \textit{TEACHER-ALIGNED MULTIPLE INSTANCE LEARNING} UNTUK EFISIENSI INFERENSI \textit{EMOTION2VEC+ LARGE} PADA LINGKUNGAN CPU TERBATAS\par}
     \vspace{1.2cm}
     {\fontsize{12}{20.7}\selectfont\bfseries Disusun oleh:\par}
     {\fontsize{12}{20.7}\selectfont\bfseries Ekya Muhammad Hasfi Fadlilurrahman \quad NIM. 2341720111\par}
     \vspace{1.0cm}
-    {\fontsize{12}{18}\selectfont\bfseries Proposal Skripsi ini telah diuji pada tanggal [Tanggal Ujian]\par}
+    {\fontsize{12}{18}\selectfont\bfseries Proposal Skripsi ini telah diuji pada tanggal [Tanggal Ujian Belum Ditetapkan]\par}
     {\fontsize{12}{18}\selectfont\bfseries Disetujui oleh:\par}
 }
 
@@ -81,6 +81,11 @@ Teknologi Informasi & Teknik Informatika \\[2.2cm]
 \underline{Mungki Astiningrum, S.T., M.Kom.} & \underline{Dr. Ely Setyo Astuti, ST., MT.} \\
 NIP. 197710302005012001 & NIP. 197605152009122001
 \end{tabularx}\par
+}
+
+\vfill
+{\centering
+    {\fontsize{10}{13}\selectfont\textit{[Status naskah: Draf proposal untuk konsultasi (belum disahkan)]}\par}
 }
 \endgroup
 
@@ -111,8 +116,11 @@ NIP. 197710302005012001 & NIP. 197605152009122001
 \pagestyle{bodypage}
 
 \input{sections/01-pendahuluan.tex}
+\clearpage
 \input{sections/02-landasan-teori.tex}
+\clearpage
 \input{sections/03-metodologi.tex}
+\clearpage
 \input{sections/04-jadwal.tex}
 
 % ==================== DAFTAR PUSTAKA (SPASI 1,5, HANGING INDENT 1,00 CM) ====================
@@ -124,7 +132,7 @@ NIP. 197710302005012001 & NIP. 197605152009122001
     \addcontentsline{toc}{section}{DAFTAR PUSTAKA}
     {\centering\fontsize{14}{17}\selectfont\bfseries DAFTAR PUSTAKA\par}
     \vspace{18pt}
-    \noindent\textit{[Draft kosong: belum ada referensi aktif yang disitasi. Daftar pustaka gaya APA dengan hanging indent 1,00 cm dan spasi 1,5 akan tampil otomatis setelah sitasi berbasis PDF lokal ditambahkan.]}
+    \noindent\textit{[Daftar pustaka diisi saat sitasi ditambahkan ke naskah.]}
 \fi
 
 \end{document}

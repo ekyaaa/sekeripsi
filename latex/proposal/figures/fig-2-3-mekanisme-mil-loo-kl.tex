@@ -1,0 +1,115 @@
+% Gambar 2.3: Mekanisme MIL, Skor Kegunaan LOO, dan Penyelarasan Distribusi KL
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    box/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=white, align=center, inner sep=4.5pt},
+    shadebox/.style={box, fill=black!10, line width=0.85pt},
+    groupbox/.style={draw=black!70, dashed, line width=0.65pt, rounded corners=3pt, inner sep=9pt},
+    teachbox/.style={draw=black!70, dashed, line width=0.65pt, rounded corners=3pt, fill=black!3, inner sep=9pt},
+    grouplbl/.style={fill=white, font=\footnotesize\bfseries, inner sep=2.5pt},
+    arrow/.style={->, line width=0.8pt, draw=black},
+    dasharrow/.style={->, dashed, line width=0.75pt, draw=black!85}
+]
+
+% Left column: Bag & Instances
+\node[box, text width=2.85cm, minimum height=2.9cm] (bag) at (-5.85, 0.45) {%
+    \textbf{Satu Rekaman =\\Satu Kelompok\\(\textit{Bag})}\\[5pt]
+    {\footnotesize Label emosi: $y$\\[4pt]
+    Instans (segmen):\\
+    $x_1, x_2, \dots, x_N$}%
+};
+
+% Upper row: Teacher LOO (y = +2.85)
+\node[box, text width=2.95cm, minimum height=1.35cm] (erep) at (-1.95, 2.85) {%
+    \textbf{Representasi Tersimpan}\\
+    {\footnotesize $\mathbf{e}_1, \dots, \mathbf{e}_N \rightarrow$ rata-rata\\penuh $m$ vs tanpa $i$ ($m_{-i}$)}%
+};
+
+\node[box, text width=4.05cm, minimum height=1.35cm] (loo) at (2.25, 2.85) {%
+    \textbf{Skor Kegunaan LOO}\\
+    {\footnotesize $u_i = \mathrm{CE}(h(m_{-i}),y) - \mathrm{CE}(h(m),y)$}\\
+    {\scriptsize ($u_i>0$: kesalahan naik bila segmen $i$ keluar)}%
+};
+
+\node[box, text width=2.85cm, minimum height=1.35cm] (qdist) at (6.50, 2.85) {%
+    \textbf{Distribusi Target $q$}\\
+    {\footnotesize Penyetaraan skala\\lalu \textit{softmax}}%
+};
+
+\begin{scope}[on background layer]
+    \node[teachbox, fit=(erep)(loo)(qdist)] (gT) {};
+\end{scope}
+\node[grouplbl, fill=black!3, anchor=west] at ($(gT.north west)+(0.25,0)$) {Saat Pelatihan Saja: Model Acuan (\textit{Teacher})};
+
+% Middle Alignment box between q and p (y = +0.55) -> plenty of vertical gap above and below
+\node[box, fill=black!7, text width=3.55cm] (kl) at (6.50, 0.55) {%
+    \textbf{Divergensi Kullback--Leibler}\\
+    {\footnotesize $D_{\mathrm{KL}}(q\|p) = \sum_i q_i \log(q_i / p_i)$}%
+};
+
+% Lower row: Selector (y = -1.85)
+\node[box, text width=2.95cm, minimum height=1.20cm] (f34) at (-1.95, -1.85) {%
+    \textbf{34 Fitur Suara}\\
+    {\footnotesize Dihitung per segmen}%
+};
+
+\node[shadebox, text width=2.55cm, minimum height=1.20cm] (sel) at (1.55, -1.85) {%
+    \textbf{Model Pemilih}\\
+    {\footnotesize Menghasilkan skor\\tiap segmen}%
+};
+
+\node[box, text width=2.85cm, minimum height=1.20cm] (pdist) at (6.50, -1.85) {%
+    \textbf{Distribusi Prediksi $p$}\\
+    {\footnotesize \textit{Softmax} dari skor\\model pemilih}%
+};
+
+% Inference strip at bottom (y = -4.55) -> completely clear of sel and gInf border label
+\node[box, text width=4.65cm, minimum height=1.12cm] (crop) at (1.55, -4.55) {%
+    \textbf{Pilih 1 Rentang $K$ Segmen Berurutan}\\
+    {\footnotesize Jumlah skor tertinggi; urutan asli dipertahankan}%
+};
+
+\node[box, fill=black!4, text width=4.00cm, minimum height=1.12cm] (inf) at (6.50, -4.55) {%
+    \textbf{Masuk ke\\\textit{Emotion2Vec+ Large}}\\
+    {\footnotesize Potongan disamakan jumlah sampelnya}%
+};
+
+\begin{scope}[on background layer]
+    \node[groupbox, fit=(crop)(inf)] (gInf) {};
+\end{scope}
+\node[grouplbl, anchor=east] at ($(gInf.north east)+(-0.25,0)$) {Saat Inferensi (Tanpa Model Acuan)};
+
+% Connections
+\draw[arrow] (bag.east) -- ++(0.35,0) |- (erep.west);
+\draw[arrow] (bag.east) -- ++(0.35,0) |- (f34.west);
+
+\draw[arrow] (erep.east) -- (loo.west);
+\draw[arrow] (loo.east) -- (qdist.west);
+
+\draw[arrow] (f34.east) -- (sel.west);
+\draw[arrow] (sel.east) -- (pdist.west);
+
+\draw[arrow] (qdist.south) -- (kl.north);
+\draw[arrow] (pdist.north) -- (kl.south);
+
+\draw[dasharrow] (kl.west) -| (sel.north);
+\node[font=\scriptsize, fill=white, inner sep=2pt, align=center, anchor=south] at (2.85, 0.62) {Pembaruan bobot\\pemilih};
+
+\draw[arrow] (sel.south) -- (crop.north);
+\draw[arrow] (crop.east) -- (inf.west);
+
+\end{tikzpicture}%
+}
+\endgroup
+% Text alternative used by the generated HTML preview.
+\iffalse
+\placeholderfigure{Diagram mekanisme Multiple Instance Learning dan penyelarasan KL. Satu rekaman sebagai bag dibagi menjadi segmen. Saat pelatihan saja, model acuan menghitung skor kegunaan leave-one-out dari rata-rata representasi penuh dan tanpa segmen ke-i lalu mengubahnya menjadi distribusi target q. Model pemilih membaca 34 fitur suara untuk menghasilkan distribusi prediksi p, dan bobotnya dilatih memperkecil divergensi KL antara q dan p. Saat inferensi tanpa model acuan, model pemilih memilih satu rentang berisi K segmen berurutan dengan jumlah skor tertinggi untuk diproses Emotion2Vec+ Large.}
+\fi
+\caption{Mekanisme \textit{Multiple Instance Learning}, Skor Kegunaan \textit{Leave-One-Out} (LOO), dan Penyelarasan Distribusi KL}
+\label{fig:mekanisme-mil-loo-kl}
+\end{figure}

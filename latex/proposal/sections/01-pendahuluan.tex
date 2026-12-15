@@ -3,20 +3,56 @@
 
 \subsection{Latar Belakang}
 \label{subsec:latar-belakang}
-\textit{[Draft kosong: isi subbab Latar Belakang akan ditulis setelah verifikasi literatur full-text, audit dataset, audit checkpoint, dan finalisasi topik dengan pembimbing.]}
+
+Pengenalan emosi dari ucapan (\textit{speech emotion recognition}, SER) dalam penelitian ini bertujuan menentukan satu kategori emosi untuk setiap rekaman berdasarkan suara yang terdengar. Intonasi dan cara seseorang berbicara bisa memberi petunjuk tentang emosi yang terdengar \citeev{Latif2023}{ev-latif-26-01}. Kategori emosi yang dipilih mewakili seluruh ucapan, meskipun petunjuknya dapat muncul di bagian yang berbeda dalam satu rekaman \citeev{Mao2021}{ev-mao-36-01}. Emosi dapat berubah sepanjang satu kalimat \citeev{MartinezLucas2024}{ev-martinezlucas-11-01}. Jika model hanya menerima sebagian rekaman, perubahan intonasi atau hubungan antara bagian-bagian ucapan bisa ikut hilang. Karena itu, penelitian ini menguji apakah potongan audio yang dipilih masih memberi cukup informasi bagi model untuk menentukan emosi dari rekaman tersebut.
+
+Salah satu cara mengenali emosi dari ucapan adalah menggunakan model yang sudah dilatih sebelumnya untuk mengubah audio menjadi kumpulan angka yang disebut representasi audio. Representasi ini kemudian digunakan untuk melatih model klasifikasi emosi. Pada rancangan awal \textit{emotion2vec}, hanya model klasifikasi yang dilatih untuk tugas baru. Bobot model yang menghasilkan representasi audio tetap sama \citeev{Ma2024}{ev-ma-02-02}. Penelitian ini memakai cara yang sama dengan \textit{Emotion2Vec+ Large}. Waktu yang dibutuhkan untuk memproses rekaman utuh menjadi acuan pengukuran pada CPU terbatas. Pada studi LIGHT-SERNET, model membutuhkan lebih banyak operasi untuk memproses audio tujuh detik dibandingkan audio tiga detik \citeev{Aftab2021}{ev-aftab-41-03}. Untuk mengetahui apakah potongan yang lebih pendek juga mengurangi waktu pemrosesan pada CPU dalam penelitian ini, waktunya perlu diukur langsung. Namun, pemilihan itu sendiri membutuhkan waktu untuk menghitung fitur, mengurutkan segmen, dan memotong rekaman. Cara ini memberi penghematan jika waktu yang dihemat pada model utama lebih besar daripada waktu yang dibutuhkan untuk memilih potongan. Perbedaan alur pemrosesan audio utuh dan pemilihan satu potongan berurutan beserta keseimbangan biaya dan informasinya dirangkum pada Gambar~\ref{fig:dilema-seleksi-audio}.
+
+\input{figures/fig-1-1-dilema-seleksi-audio.tex}
+
+\citetev{Zhao2026}{ev-zhao-01-03} menunjukkan bahwa model dapat memilih satu potongan berurutan dari representasi \textit{mel-frequency cepstral coefficients} (MFCC) sebelum tahap pengenalan emosi. Mereka mengukur waktu pemrosesan pada GPU \citeev{Zhao2026}{ev-zhao-01-09}. Masih perlu diukur berapa waktu yang dibutuhkan jika audio asli dipotong sebelum diproses oleh \textit{Emotion2Vec+ Large} pada CPU. Dalam penelitian pengenalan aksi pada video, SCSampler mengurutkan klip berdasarkan skor yang diberikan model untuk label aksi yang benar \citeev{Korbar2019}{ev-korbar-50-01}. Pemilih klip yang memakai suara juga dilatih dengan cara pemeringkatan tersebut \citeev{Korbar2019}{ev-korbar-50-02}. Kedua studi ini menjadi dasar untuk menguji pemilihan satu potongan berurutan dengan bantuan model acuan pada pengenalan emosi dari ucapan.
+
+Pembanding yang sederhana adalah memilih potongan berdasarkan RMS (\textit{root mean square}), yaitu ukuran besar kecilnya amplitudo sinyal audio. % Sumber internal: research/batches/option-b-literature/pilot-6b-reconciliation.md, bagian Hasil kualitas development dan Efisiensi.
+Dalam studi pendahuluan, model klasifikasi dilatih sesuai dengan potongan yang dihasilkan oleh masing-masing metode. Pemilihan potongan berdasarkan RMS memperoleh Macro-F1 sebesar 0,7990 pada CREMA-D dan 0,9042 pada Emo-DB. Pemilih segmen yang mempertimbangkan bagian di sekitarnya dan dilatih dengan bantuan model acuan memperoleh 0,7955 dan 0,8950. Kedua metode mengambil satu potongan berurutan. Pada pengukuran di CPU, metode RMS juga lebih cepat pada kedua kumpulan data. Angka tersebut berasal dari data pengembangan dan berlaku untuk cara pemilihan serta model klasifikasi yang dipakai pada studi pendahuluan. Karena itu, RMS dipakai sebagai pembanding utama. Pada pengujian utama, kedua cara pemilihan akan memakai model klasifikasi yang sama dan mengirim jumlah sampel audio yang sama untuk setiap rekaman. Ringkasan nilai Macro-F1 dan waktu median CPU (p50) pada studi pendahuluan tersebut disajikan pada Gambar~\ref{fig:hasil-studi-pendahuluan}.
+
+\input{figures/fig-1-2-hasil-studi-pendahuluan.tex}
+
+Dalam \textit{multiple instance learning} (MIL), satu label diberikan pada satu kelompok yang berisi beberapa bagian \citeev{Ilse2018}{ev-ilse-03-01}. Pendekatan MIL untuk mengenali emosi dari ucapan sudah menggunakan satu rekaman sebagai satu kelompok dan bagian-bagian rekaman sebagai anggotanya \citeev{Mao2019}{ev-mao-34-02}. Penelitian ini menggunakan pembagian yang sama untuk menentukan segmen yang dapat dipilih. Salah satu cara menilai informasi yang digunakan model adalah mengamati perubahan hasil ketika sebagian informasi dikeluarkan \citeev{Covert2021}{ev-covert-52-01}. Saat pelatihan, model acuan atau \textit{teacher} menilai seberapa besar nilai kesalahan klasifikasi berubah jika representasi satu segmen dikeluarkan dari gabungan representasi seluruh rekaman. Perubahan itu menjadi perkiraan seberapa berguna segmen tersebut bagi model. Model pemilih yang ringan belajar mengurutkan segmen berdasarkan fitur suara. Saat mengenali emosi pada rekaman baru, model pemilih mengambil satu potongan berurutan dari audio asli. Potongan itu lalu diproses oleh \textit{Emotion2Vec+ Large} dan hasilnya dipakai oleh model klasifikasi.
+
+Pertanyaan utamanya adalah apakah cara memilih segmen dengan bantuan model acuan memberi hasil klasifikasi yang lebih baik daripada RMS jika jumlah sampel, aturan pemotongan, dan model klasifikasi disamakan. Segmen yang dianggap berguna saat representasinya digabung belum tentu sama bergunanya ketika audio asli dipotong lalu diproses langsung. Selain menguji hal tersebut, penelitian ini mengukur waktu dan penggunaan memori dibandingkan dengan pemrosesan audio utuh, serta menilai bagaimana cara segmen diproses dan cara model klasifikasi dilatih memengaruhi kualitas dan biaya inferensi.
 
 \subsection{Rumusan Masalah}
 \label{subsec:rumusan-masalah}
-\textit{[Draft kosong: rumusan masalah final akan disinkronkan dari dokumen kanonis riset setelah disetujui pembimbing.]}
+
+\begin{enumerate}
+    \item Pada data CREMA-D, bagaimana perbedaan kualitas klasifikasi antara pemilihan segmen dengan bantuan model acuan (\textit{teacher-aligned}) dan pemilihan berdasarkan RMS jika keduanya mengambil satu potongan berurutan, memakai jumlah sampel audio yang sama per rekaman, dan menggunakan model klasifikasi yang sama? Bagaimana hasil pemilih tersebut dibandingkan dengan pemilih yang susunan modelnya sama dan dilatih hanya dengan label tiap rekaman?
+    \item Pada CPU terbatas, bagaimana perbandingan kualitas klasifikasi dan biaya pemrosesan dari awal hingga akhir antara pemilihan dengan bantuan model acuan, pemilihan berdasarkan RMS, dan pemrosesan audio utuh?
+    \item Bagaimana cara segmen diproses dan cara model klasifikasi disesuaikan memengaruhi kualitas klasifikasi dan biaya pemrosesan?
+\end{enumerate}
 
 \subsection{Batasan Masalah}
 \label{subsec:batasan-masalah}
-\textit{[Draft kosong: batasan masalah akan dilengkapi setelah penetapan dataset, checkpoint, dan protokol eksperimen final.]}
+
+\begin{enumerate}
+    \item Model menghasilkan satu kategori emosi untuk setiap rekaman ucapan. Seluruh rekaman tersedia sebelum pemilihan segmen dimulai. Saat inferensi, model hanya menerima masukan berupa audio.
+    \item CREMA-D merupakan kumpulan data utama. Labelnya mengikuti emosi yang ingin ditampilkan oleh pemeran. Emosi yang dimaksudkan pemeran dapat berbeda dari emosi yang didengar oleh penilai \citeev{CaoCREMAD2014}{ev-cao-39-04}. Emo-DB dipakai sebagai data pendukung dan hasilnya dijelaskan secara deskriptif. Data pengembangan dan data uji akhir dipisahkan berdasarkan penutur agar model diuji pada suara orang yang belum digunakan saat pelatihan \citeev{Antoniou2023}{ev-antoniou-07-02}.
+    \item \textit{Emotion2Vec+ Large} digunakan untuk menghasilkan representasi audio dengan bobot model yang tetap. Bantuan model acuan digunakan saat melatih model pemilih. Saat menerima rekaman baru, model pemilih bekerja dengan fitur suara dari rekaman tersebut.
+    \item Pada perbandingan utama, rekaman dibagi menjadi segmen kandidat satu detik yang tidak saling tumpang tindih. Model pemilih mengambil satu potongan berurutan dengan rasio pemilihan nominal 0,50. Rasio ini berlaku pada jumlah segmen kandidat, sehingga potongan yang diproses tidak selalu tepat separuh durasi rekaman. Jumlah sampel audio yang diteruskan ke model utama disamakan per rekaman untuk pemilihan dengan bantuan model acuan dan pemilihan berdasarkan RMS. Keduanya memakai model klasifikasi yang sama.
+    \item Efisiensi diukur pada lingkungan yang dikendalikan dengan alokasi 2 vCPU dan batas memori 4,0 GB. Pengukuran mencakup persiapan audio di memori, pemilihan segmen, pemrosesan oleh model utama, dan penentuan kategori emosi.
+\end{enumerate}
 
 \subsection{Tujuan}
 \label{subsec:tujuan}
-\textit{[Draft kosong: tujuan penelitian berpasangan dengan rumusan masalah akan dilengkapi pada tahap penulisan proposal aktif.]}
+
+\begin{enumerate}
+    \item Memperkirakan selisih Macro-F1 antara pemilihan dengan bantuan model acuan dan pemilihan berdasarkan RMS pada data uji akhir CREMA-D. Jumlah sampel audio, aturan pemotongan, dan model klasifikasi dibuat sama. Pemilih yang dibantu model acuan juga dibandingkan dengan pemilih yang susunan modelnya sama dan dilatih hanya dengan label tiap rekaman untuk melihat pengaruh cara pelatihan.
+    \item Mengukur kualitas klasifikasi, waktu pemrosesan dari awal hingga akhir, dan penggunaan memori pada pemilihan dengan bantuan model acuan, pemilihan berdasarkan RMS, dan pemrosesan audio utuh.
+    \item Menilai perubahan kualitas dan biaya ketika segmen yang sama diproses secara terpisah atau digabung, ketika pemilihan dibatasi pada satu potongan berurutan, serta ketika model klasifikasi dipakai bersama atau dilatih sesuai dengan cara pemilihan segmen.
+\end{enumerate}
 
 \subsection{Manfaat}
 \label{subsec:manfaat}
-\textit{[Draft kosong: manfaat akademis dan praktis akan ditulis pada tahap penulisan proposal aktif.]}
+
+Secara akademik, penelitian ini diharapkan memberi bukti dari hasil pengujian tentang sejauh mana urutan segmen yang dipelajari dari model acuan dapat membantu memilih bagian audio sebelum pengenalan emosi. Perbandingan dengan RMS pada jumlah sampel dan model klasifikasi yang sama membantu menjelaskan kapan cara pelatihan tersebut memberi hasil klasifikasi yang lebih baik.
+
+Secara praktis, hasil pengukuran kualitas, waktu, dan memori dapat menjadi dasar untuk memilih cara menjalankan model pengenalan emosi pada CPU dengan batas sumber daya serupa. Jika pemilih terlatih hanya bermanfaat pada kondisi tertentu, hasil penelitian juga dapat membantu menentukan kapan lebih sesuai memakai RMS atau memproses audio utuh.

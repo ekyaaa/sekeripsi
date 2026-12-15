@@ -1,22 +1,30 @@
-% Tabel 2.1 Ringkasan Studi Literatur (kerangka kosong generik, border penuh tanpa warna latar)
+% Tabel 2.1 Ringkasan Studi Literatur
 \begingroup
 \singlespacing\small
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.4cm}|}
 \caption{Ringkasan Studi Literatur} \label{tab:studi-literatur} \\
 \hline
-\textbf{Peneliti (Tahun)} & \textbf{Metode} & \textbf{Temuan Utama} & \textbf{Keterbatasan} \\
+\textbf{Pendekatan} & \textbf{Bagian dan Tahap} & \textbf{Cara Pemilihan} & \textbf{Batas Perbandingan} \\
 \hline
 \endfirsthead
 \multicolumn{4}{c}{\textit{Lanjutan Tabel \thetable}} \\
 \hline
-\textbf{Peneliti (Tahun)} & \textbf{Metode} & \textbf{Temuan Utama} & \textbf{Keterbatasan} \\
+\textbf{Pendekatan} & \textbf{Bagian dan Tahap} & \textbf{Cara Pemilihan} & \textbf{Batas Perbandingan} \\
 \hline
 \endhead
 \hline
 \endfoot
 \hline
 \endlastfoot
-\textit{[Belum diisi]} & \textit{[Belum diisi]} & \textit{[Belum diisi]} & \textit{[Belum diisi]} \\
+AdaPre-Selection & Potongan MFCC sebelum diproses model utama & Memilih satu potongan berurutan dari MFCC \citeev{Zhao2026}{ev-zhao-01-03}. & Memilih dari MFCC. Waktu pemrosesan diukur pada GPU \citeev{Zhao2026}{ev-zhao-01-09}. \\
+\hline
+Klasterisasi segmen & Segmen rekaman sebelum klasifikasi & Mengambil satu segmen di dekat pusat tiap kelompok \citeev{Mustaqeem2020}{ev-mustaqeem-04-02}. & Segmen dipilih untuk mewakili kelompoknya. \\
+\hline
+SCSampler & Klip dalam video untuk pengenalan aksi & Mengurutkan klip dari skor model untuk label yang benar \citeev{Korbar2019}{ev-korbar-50-01}. & Model mengenali aksi dalam video. \\
+\hline
+Pembelajaran mandiri & Distribusi label emosi pada tingkat segmen & Memperbarui target dari hasil putaran sebelumnya lalu melatih dengan divergensi KL \citeev{Mao2021}{ev-mao-36-03}. & Model belajar memperkirakan label emosi tiap segmen. \\
+\hline
+Segmentasi adaptif & Jendela waktu pada rekaman & Menempatkan sejumlah jendela dengan jarak merata pada rekaman \citeev{GilPita2025}{ev-gilpita-48-04}. & Biaya dihitung dari jumlah operasi titik mengambang per kalimat \citeev{GilPita2025}{ev-gilpita-48-08}. \\
 \end{longtable}
 \endgroup

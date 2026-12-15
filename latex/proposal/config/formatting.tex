@@ -34,7 +34,7 @@
     urlcolor=black,
     filecolor=black,
     hidelinks,
-    pdftitle={Seleksi Segmen Audio Berbasis Multiple Instance Learning untuk Optimasi Inferensi Emotion2Vec+ Large pada Lingkungan CPU Terbatas},
+    pdftitle={Seleksi Segmen Audio Berbasis Teacher-Aligned Multiple Instance Learning untuk Efisiensi Inferensi Emotion2Vec+ Large pada Lingkungan CPU Terbatas},
     pdfauthor={Ekya Muhammad Hasfi Fadlilurrahman}
 }
 
@@ -44,7 +44,6 @@
 % - Heading 3 (2.2.1):     12 pt Regular (non-bold) Left-aligned flush at 0 cm, 6 pt before, 0 pt after
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
-\newcommand{\sectionbreak}{\clearpage}
 
 \titleformat{\section}[block]{\centering\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}{}{0pt}{\MakeUppercase}
 \titleformat{\subsection}[block]{\fontsize{12}{15}\selectfont\bfseries}{\thesubsection\quad}{0pt}{}
@@ -69,12 +68,12 @@
     \renewcommand{\refname}{DAFTAR PUSTAKA}
 }
 
-% TOC, LOF, LOT formatting (Rev 3.1 baseline: single spacing, 14 pt bold centered title with 18 pt after, 12 pt regular entries)
-\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}
+% TOC, LOF, LOT formatting. The Indonesian caption names above already supply uppercase titles.
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries}
 \renewcommand{\cftaftertoctitle}{\hfill\null}
-\renewcommand{\cftloftitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries}
 \renewcommand{\cftafterloftitle}{\hfill\null}
-\renewcommand{\cftlottitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries\MakeUppercase}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{14}{17}\selectfont\bfseries}
 \renewcommand{\cftafterlottitle}{\hfill\null}
 
 \setlength{\cftbeforetoctitleskip}{0pt}

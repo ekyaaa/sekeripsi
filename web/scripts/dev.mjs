@@ -10,21 +10,13 @@ const repoRoot = path.resolve(webDir, "..");
 function runSync() {
   return new Promise((resolve, reject) => {
     const syncProc = spawn(
-      "python3",
-      [
-        "../.agents/skills/latex-to-web-sync/scripts/sync_docs.py",
-        "--repo-root",
-        "..",
-        "--out-dir",
-        "web/src/generated",
-        "--public-dir",
-        "web/public",
-      ],
-      { cwd: webDir, stdio: "inherit", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } }
+      process.execPath,
+      [path.join(__dirname, "sync.mjs")],
+      { cwd: webDir, stdio: "inherit", env: process.env }
     );
     syncProc.on("exit", (code) => {
       if (code === 0) resolve();
-      else reject(new Error(`sync_docs.py keluar dengan kode ${code}`));
+      else reject(new Error(`Sinkronisasi dokumen keluar dengan kode ${code}`));
     });
     syncProc.on("error", reject);
   });

@@ -1,1 +1,191 @@
-{}
+{
+  "ev-zhao-01-03": {
+    "citekey": "Zhao2026",
+    "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+    "page": 6,
+    "quote": "Finally, the seletive MFCC segment can be represented by X′ = X(nsp : nsp + N′ T), which is the input feature of the subsequent model extracting high-level emotional representations.",
+    "section": "Section 2.1.3"
+  },
+  "ev-zhao-01-09": {
+    "citekey": "Zhao2026",
+    "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+    "page": 10,
+    "quote": "As shown in Table 4, all four backbones equipped with AdaPre-Selection deliver low inference latency and high throughput on an NVIDIA RTX 5080 GPU. Despite the front-end adding only 0.218 GFLOPs and 0.568 M parameters, the adaptive temporal reduction allows even the smallest model, Improved-CNN, to achieve an inference time of just 0.896 ms and a throughput of 1116.07 FPS, confirming real-time capability.",
+    "section": "Section 3.3.1"
+  },
+  "ev-ma-02-02": {
+    "citekey": "Ma2024",
+    "pdf": "02 - Ma (2024) - emotion2vec Self-Supervised Pre-Training for Speech Emotion Representation.pdf",
+    "page": 3,
+    "quote": "When a specific downstream task is performed (right), the pre-trained emotion2vec is frozen and a lightweight downstream model is trained.",
+    "section": "Figure 1"
+  },
+  "ev-ilse-03-01": {
+    "citekey": "Ilse2018",
+    "pdf": "03 - Ilse (2018) - Attention-based Deep Multiple Instance Learning.pdf",
+    "page": 2,
+    "quote": "In the case of the MIL problem, however, instead of a single instance there is a bag of instances, X = {x1, ..., xK}, that exhibit neither dependency nor ordering among each other. We assume that K could vary for different bags. There is also a single binary label Y associated with the bag.",
+    "section": "Section 2.1"
+  },
+  "ev-martinezlucas-11-01": {
+    "citekey": "MartinezLucas2024",
+    "pdf": "11 - Martinez-Lucas (2024) - Analyzing Continuous-Time and Sentence-Level Annotations SER.pdf",
+    "page": 1,
+    "quote": "SL annotations are easier and quicker to create than CT annotations. However, emotions and their causes are not always static in a sentence or limited to the moment they occur, since they are affected by what is taking place around the speaker.",
+    "section": "Section I"
+  },
+  "ev-korbar-50-01": {
+    "citekey": "Korbar2019",
+    "pdf": "50 - Korbar (2019) - scsampler.pdf",
+    "page": 4,
+    "quote": "clips that produce a higher classification score under f for the correct label",
+    "section": "Sec. 3.2.2"
+  },
+  "ev-korbar-50-02": {
+    "citekey": "Korbar2019",
+    "pdf": "50 - Korbar (2019) - scsampler.pdf",
+    "page": 5,
+    "quote": "The audio sampler is trained with the saliency ranking loss",
+    "section": "Sec. 3.3.2"
+  },
+  "ev-zhao-01-01": {
+    "citekey": "Zhao2026",
+    "pdf": "01 - Zhao (2026) - Not All Segments Are Needed Lightweight Adaptive Pre-Selection.pdf",
+    "page": 4,
+    "quote": "It is important to note that AdaPre-Selection does not exploit any frame-level or segment-level emotion annotations. The IEIM module computes purely acoustic frame-wise spectral changes, and the subsequent TLS and STPS blocks are trained end-to-end with only the utterance-level emotion label.",
+    "section": "Section 2.1.1"
+  },
+  "ev-lin-15-02": {
+    "citekey": "LinSpeechPrune2025",
+    "pdf": "15 - Lin (2025) - SpeechPrune Context-Aware Token Pruning.pdf",
+    "page": 2,
+    "quote": "SPEECHPRUNE features a two-phase process, where it first removes semantically irrelevant speech tokens by examining the cosine similarity between speech and text token embeddings, and then further selects the most important tokens by approximating token importance with binarized attention weights from the first layer.",
+    "section": "Section I (Introduction)"
+  },
+  "ev-latif-26-01": {
+    "citekey": "Latif2023",
+    "pdf": "26 - Latif (2023) - Survey of Deep Representation Learning for SER.pdf",
+    "page": 2,
+    "quote": "The paralinguistic content of speech, on the other hand, provides an immense body of acoustic features that can be used to encode the emotional state of the speaker.",
+    "section": "Section 1"
+  },
+  "ev-cao-39-04": {
+    "citekey": "CaoCREMAD2014",
+    "pdf": "39 - Cao (2014) - CREMA-D Crowd-Sourced Emotional Multimodal Actors Dataset.pdf",
+    "page": 10,
+    "quote": "The resulting three subsets are matching, non-matching and ambiguous. The matching subset corresponds to group recognition and is typically treated as the gold-standard, however, there are a number of uses for clips where the intended emotion does not match the majority rating.",
+    "section": "Section 3.2"
+  },
+  "ev-mao-36-01": {
+    "citekey": "Mao2021",
+    "pdf": "36 - Mao (2022) - Enhancing Segment-Based SER by Iterative Self-Learning.pdf",
+    "page": 1,
+    "quote": "To supervisely train an emotion segment model, the most common way is to assign the utterance-level label to each segment [4, 8-10]. Such labeling practice, however, may introduce noisy (incorrect) labels, since emotional information are not uniformly distributed over all positions of an utterance [4, 7, 12].",
+    "section": "Section I"
+  },
+  "ev-eyben-12-03": {
+    "citekey": "Eyben2016",
+    "pdf": "12 - Eyben (2016) - The Geneva Minimalistic Acoustic Parameter Set GeMAPS.pdf",
+    "page": 4,
+    "quote": "The minimalistic acoustic parameter set contains the following compact set of 18 low-level descriptors (LLD), sorted by parameter groups:",
+    "section": "Section 3.1 (Minimalistic Parameter Set)"
+  },
+  "ev-ma-02-01": {
+    "citekey": "Ma2024",
+    "pdf": "02 - Ma (2024) - emotion2vec Self-Supervised Pre-Training for Speech Emotion Representation.pdf",
+    "page": 1,
+    "quote": "Self-supervised pre-training is performed on 262 hours of open-source emotion data with an online distillation paradigm to obtain emotion2vec.",
+    "section": "Introduction"
+  },
+  "ev-ilse-03-05": {
+    "citekey": "Ilse2018",
+    "pdf": "03 - Ilse (2018) - Attention-based Deep Multiple Instance Learning.pdf",
+    "page": 3,
+    "quote": "We propose to use a weighted average of instances (low-dimensional embeddings) where weights are determined by a neural network. Additionally, the weights must sum to 1 to be invariant to the size of a bag.",
+    "section": "Section 2.4"
+  },
+  "ev-covert-52-01": {
+    "citekey": "Covert2021",
+    "pdf": "52 - Covert (2021) - removal framework.pdf",
+    "page": 1,
+    "quote": "how the method removes features",
+    "section": "Abstract"
+  },
+  "ev-schuller-40-02": {
+    "citekey": "Schuller2009",
+    "pdf": "40 - Schuller (2009) - The INTERSPEECH 2009 Emotion Challenge.pdf",
+    "page": 2,
+    "quote": "As classes are unbalanced, the primary measure to optimise will be unweighted average (UA) recall, and secondly the weighted average (WA) recall (i. e. accuracy).",
+    "section": "Section 1"
+  },
+  "ev-dror-22-01": {
+    "citekey": "Dror2018",
+    "pdf": "22 - Dror (2018) - The Hitchhikers Guide to Testing Statistical Significance in NLP.pdf",
+    "page": 2,
+    "quote": "A particularly challenging problem is that while most significance tests assume the test set consists of independent observations, most NLP datasets consist of dependent data points.",
+    "section": "Section 1"
+  },
+  "ev-mustaqeem-04-02": {
+    "citekey": "Mustaqeem2020",
+    "pdf": "04 - Mustaqeem (2020) - Clustering-Based Speech Emotion Recognition.pdf",
+    "page": 2,
+    "quote": "We proposed a new strategy for SER by using sequence selections and extraction via non-linear RBFN based method to find similarity level in clustering. We select one key segment from the whole cluster which is near to the centroid of the cluster and represents the rest of the segments.",
+    "section": "Section I"
+  },
+  "ev-mao-36-03": {
+    "citekey": "Mao2021",
+    "pdf": "36 - Mao (2022) - Enhancing Segment-Based SER by Iterative Self-Learning.pdf",
+    "page": 4,
+    "quote": "We train the first network Cθ0 using conventional cross-entropy loss. We train each of the subsequent network Cθt for t ≥ 1 by minimizing the KL-divergence between its output q(θt, xi) and the updated labels g(q(θt-1, xi)) from the backbone DCNN Cθt-1 for t ≥ 1 in the previous iteration.",
+    "section": "Section IV.B"
+  },
+  "ev-gilpita-48-04": {
+    "citekey": "GilPita2025",
+    "pdf": "48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf",
+    "page": 3,
+    "quote": "We will equally distribute the windows along the sentence, so the first and last windows will get the first and last samples of the sentence.",
+    "section": "Section III"
+  },
+  "ev-gilpita-48-08": {
+    "citekey": "GilPita2025",
+    "pdf": "48 - Gil-Pita (2025) - SER Using Transfer Learning and Adaptive Timeframe Segmentation.pdf",
+    "page": 5,
+    "quote": "To further analyze the trade-off between accuracy and efficiency, Figure 2 illustrates the relationship between the computational cost —measured in floating point operations per sentence— and the classification error.",
+    "section": "Section IV.B"
+  },
+  "ev-antoniou-07-02": {
+    "citekey": "Antoniou2023",
+    "pdf": "07 - Antoniou (2023) - Designing and Evaluating SER Systems Reality Check IEMOCAP.pdf",
+    "page": 2,
+    "quote": "In speech related applications with multiple speakers, it is crucial to guarantee that the speakers on test data are not present in the training set. Otherwise, the system may deceptively appear to be highly performing, whereas in reality it may be the case that it only learns to exploit spurious correlations in an optimal way.",
+    "section": "Section 3.2.1"
+  },
+  "ev-mao-34-02": {
+    "citekey": "Mao2019",
+    "pdf": "34 - Mao (2019) - Deep Learning of Segment-Level Feature Representation with MIL.pdf",
+    "page": 2,
+    "quote": "We formulate our segment-based approach for utterance-level speech emotion recognition as a MIL problem following the instance space paradigm [19]. Figure 1 shows the diagram of the MIL framework for our methods. Each utterance (bag) is first divided into a sequence of segments (instances).",
+    "section": "Section 2"
+  },
+  "ev-aftab-41-03": {
+    "citekey": "Aftab2021",
+    "pdf": "41 - Aftab (2022) - LIGHT-SERNET Lightweight FCNN for Speech Emotion Recognition.pdf",
+    "page": 4,
+    "quote": "The computational cost for the input length of 3 and 7 seconds is 322 and 760 million floating-point operations (MFLOPs), respectively, and the PMU for the input length of 3 and 7 seconds is 1610 and 3797 kilobytes, respectively.",
+    "section": "Section 3.3 (Impact of input length)"
+  },
+  "ev-cao-39-01": {
+    "citekey": "CaoCREMAD2014",
+    "pdf": "39 - Cao (2014) - CREMA-D Crowd-Sourced Emotional Multimodal Actors Dataset.pdf",
+    "page": 1,
+    "quote": "7,442 clips of 91 actors with diverse ethnic backgrounds were rated by multiple raters in three modalities: audio, visual, and audio-visual. Categorical emotion labels and real-value intensity values for the perceived emotion were collected using crowd-sourcing from 2,443 raters. The human recognition of intended emotion for the audio-only, visual-only, and audio-visual data are 40.9%, 58.2% and 63.6% respectively.",
+    "section": "Abstract"
+  },
+  "ev-burkhardt-45-01": {
+    "citekey": "Burkhardt2005",
+    "pdf": "45 - Burkhardt (2005) - A Database of German Emotional Speech Emo-DB.pdf",
+    "page": 1,
+    "quote": "Ten actors (5 female and 5 male) simulated the emotions, producing 10 German utterances (5 short and 5 longer sentences) which could be used in everyday communication and are interpretable in all applied emotions.",
+    "section": "Abstract"
+  }
+}

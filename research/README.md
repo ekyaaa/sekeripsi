@@ -16,8 +16,8 @@ web/ (pratinjau web interaktif hasil sinkronisasi deterministik)
 
 - **PDF lokal (`articles/proposal/`)** adalah satu-satunya sumber bukti ilmiah yang sah untuk sitasi naskah.
 - **Markdown (`research/`)** adalah sumber tunggal untuk keputusan arah riset, arsitektur pipeline, protokol eksperimen, dan status validasi.
-- **LaTeX (`latex/proposal/`)** saat ini berstatus `inactive` (scaffold kosong) dan belum berisi naskah BAB I sampai IV substantif.
-- **Website (`web/`)** adalah lapisan turunan otomatis dan menampilkan *empty state* selama nol dokumen LaTeX aktif.
+- **LaTeX (`latex/proposal/`)** memuat draf BAB I–IV untuk konsultasi, menggunakan judul kerja dari Phase 7B.
+- **Website (`web/`)** menampilkan draf melalui sinkronisasi dari LaTeX.
 
 ## 2. Urutan Baca Kanonis
 

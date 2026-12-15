@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "sync": "python3 ../.agents/skills/latex-to-web-sync/scripts/sync_docs.py --repo-root .. --out-dir web/src/generated --public-dir web/public",
+    "sync": "node scripts/sync.mjs",
     "export:revisions": "PYTHONDONTWRITEBYTECODE=1 python3 server/revision_server.py --export-static public/revisions-static",
     "dev": "node scripts/dev.mjs",
     "revisions:server": "PYTHONDONTWRITEBYTECODE=1 python3 server/revision_server.py",

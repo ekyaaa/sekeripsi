@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\singlespacing\small
+\renewcommand{\arraystretch}{1.22}
+\caption{Metode Utama dan Pembanding}
+\label{tab:kondisi-eksperimen}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.1cm}|}
+\hline
+\textbf{Metode} & \textbf{Audio yang diproses} & \textbf{Peran} \\
+\hline
+Pemilih dengan model acuan & Satu potongan berurutan dari skor yang dipelajari & Metode usulan \\
+\hline
+Pemilih berdasarkan RMS & Satu potongan berurutan dari skor amplitudo & Pembanding utama \\
+\hline
+Pemilih dengan label rekaman & Satu potongan berurutan dari skor model yang dilatih langsung dengan label emosi & Pembanding cara pelatihan \\
+\hline
+Audio utuh & Rekaman penuh, diproses sekali & Acuan kualitas dan biaya \\
+\hline
+Semua segmen terpisah & Seluruh segmen diproses terpisah, lalu representasinya dirata-ratakan & Acuan pemrosesan per segmen \\
+\hline
+Pilihan tanpa pelatihan & Rentang acak atau terdekat dari tengah rekaman & Pembanding aturan pemilihan \\
+\hline
+Rentang skor terendah & Rentang yang jumlah skornya paling rendah & Pemeriksaan arah skor \\
+\hline
+\end{tabularx}
+\end{table}

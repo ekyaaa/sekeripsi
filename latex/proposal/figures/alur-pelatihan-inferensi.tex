@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=5mm and 9mm,
+    box/.style={draw, align=center, text width=5.1cm, minimum height=1.0cm, inner sep=4pt},
+    flow/.style={-{Latex[length=2mm]}}
+]
+\node[font=\bfseries] (a) {Pelatihan};
+\node[box, below=3mm of a] (a1) {Pisahkan data menurut penutur};
+\node[box, below=of a1] (a2) {Hitung fitur, representasi segmen, dan skor acuan};
+\node[box, below=of a2] (a3) {Latih pemilih dan model klasifikasi};
+\node[box, below=of a3] (a4) {Pilih pengaturan dengan data validasi};
+\node[box, right=of a1] (b1) {Terima rekaman dan bagi menjadi segmen};
+\node[font=\bfseries, above=3mm of b1] (b) {Inferensi};
+\node[box, below=of b1] (b2) {Hitung fitur dan pilih satu potongan};
+\node[box, below=of b2] (b3) {Proses potongan dengan Emotion2Vec+ Large};
+\node[box, below=of b3] (b4) {Tentukan kategori emosi};
+\draw[flow] (a1) -- (a2);
+\draw[flow] (a2) -- (a3);
+\draw[flow] (a3) -- (a4);
+\draw[flow] (b1) -- (b2);
+\draw[flow] (b2) -- (b3);
+\draw[flow] (b3) -- (b4);
+\end{tikzpicture}
+% Text alternative used by the generated HTML preview.
+\iffalse
+\placeholderfigure{Pelatihan dimulai dari pemisahan data, penghitungan skor acuan, pelatihan model, dan validasi. Saat inferensi, model memilih potongan dari rekaman, memprosesnya dengan Emotion2Vec+ Large, lalu menentukan kategori emosi.}
+\fi
+\caption{Alur Pelatihan dan Inferensi}
+\label{fig:alur-pelatihan-inferensi}
+\end{figure}

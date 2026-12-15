@@ -5,7 +5,7 @@ Pembaruan 2026-12-14 · Phase 7B · baseline `acc5361`. [Completion](batches/con
 | Gate | Status dan kondisi |
 | --- | --- |
 | Arah penelitian | `DECIDED` pengguna: pivot SER, Opsi B teacher-aligned dan konsolidasi Phase 7B. |
-| Kesiapan draft privat | `READY_FOR_PHASE_8_DRAFT_CONDITIONAL`. RQ, rancangan, outline dan bukti tersedia. Instruksi Phase 8 dan gate naskah menunggu pengguna. |
+| Kesiapan draft privat | `READY_FOR_PHASE_8_DRAFT_CONDITIONAL`. RQ, rancangan, outline dan bukti tersedia. Phase 8 memuat draf BAB I–IV atas arahan pengguna. Usulan jadwal Januari–April 2027 mengikuti rentang empat bulan dari proposal sebelumnya. |
 | Persetujuan akademik | `PENDING`. Judul, metode, label, estimand, margin bila relevan, pengesahan dan jadwal resmi dibahas dengan pembimbing. |
 | Evaluasi akhir | `PENDING`. Holdout terkunci. Usulan CREMA-D 36 penutur primer, Emo-DB dua penutur pendukung deskriptif. IEMOCAP/MSP-IMPROV pending akses. |
 | Publikasi | `NOT_READY`. 15 PDF LOCAL_ONLY historis tracked dan aset lama terdeteksi pada gh-pages; public-mode belum teruji. [Preflight](batches/context-finalization/preflight-report.md). |
@@ -20,4 +20,4 @@ Pembaruan 2026-12-14 · Phase 7B · baseline `acc5361`. [Completion](batches/con
 
 ## Berikutnya
 
-Tinjau [brief](batches/context-finalization/supervisor-brief.md), [kontrak](batches/context-finalization/method-contract.md) serta [handoff](batches/context-finalization/phase-8-handoff.md) untuk keputusan desain, akses, jadwal dan otorisasi berikutnya. LaTeX proposal masih inactive. Penyiapan publikasi memerlukan keputusan terpisah atas akses, riwayat Git dan aset Pages.
+Tinjau [brief](batches/context-finalization/supervisor-brief.md), [kontrak](batches/context-finalization/method-contract.md) serta [handoff](batches/context-finalization/phase-8-handoff.md) untuk keputusan desain, akses, jadwal dan otorisasi berikutnya. Draf LaTeX proposal tersedia untuk konsultasi dengan status belum disahkan. Penyiapan publikasi memerlukan keputusan terpisah atas akses, riwayat Git dan aset Pages.

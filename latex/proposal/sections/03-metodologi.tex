@@ -3,20 +3,113 @@
 
 \subsection{Waktu dan Tempat Penelitian}
 \label{subsec:waktu-tempat}
-\textit{[Draft kosong: waktu dan tempat penelitian akan ditetapkan bersama pembimbing pada tahap penulisan proposal aktif.]}
+
+Penelitian direncanakan setelah seminar proposal dan penyepakatan rancangan dengan dosen pembimbing. Pelatihan dan pengembangan model dilakukan di lingkungan komputasi penelitian. Pengukuran waktu dan memori dilakukan secara terpisah pada lingkungan uji dengan alokasi 2 vCPU dan batas memori 4,0 GB. Periode dan tempat pelaksanaan resmi diisi setelah ditetapkan. Urutan kegiatan dicantumkan pada BAB IV.
 
 \subsection{Tahapan Penelitian}
 \label{subsec:tahapan-penelitian}
-\textit{[Draft kosong: rincian tahapan eksperimen dan diagram alur akan disusun setelah protokol penelitian difinalisasi.]}
+
+Penelitian ini membandingkan beberapa cara memilih potongan audio untuk mengenali emosi. Semua metode diuji pada rekaman yang sama. Perbedaan utama yang ingin dilihat adalah apakah pemilih yang belajar dari model acuan menghasilkan klasifikasi yang lebih baik daripada pemilih berdasarkan RMS ketika panjang audio dan model klasifikasinya sama.
+
+\begin{enumerate}
+    \item Memeriksa rekaman dan label, lalu memisahkan data pengembangan dan data uji akhir berdasarkan penutur.
+    \item Membagi rekaman menjadi segmen, menghitung fitur suara, dan membuat skor kegunaan segmen dari model acuan pada data pelatihan.
+    \item Melatih model pemilih serta model klasifikasi. Data validasi dipakai untuk memilih pengaturan sebelum model dilatih kembali pada data pengembangan.
+    \item Menetapkan metode, pembanding, dan cara analisis sebelum membuka data uji akhir. Model yang sudah ditetapkan digunakan untuk menilai kualitas klasifikasi dan mengukur biaya pemrosesan pada CPU.
+    \item Membandingkan hasil untuk rekaman yang sama dan melihat apakah perbedaannya berubah menurut panjang rekaman, kelas emosi, atau cara segmen diproses.
+\end{enumerate}
+
+Gambar~\ref{fig:alur-pelatihan-inferensi} menunjukkan bahwa skor dari model acuan diperlukan saat pelatihan. Saat model menerima rekaman baru, potongan dipilih dari fitur suara yang dihitung pada rekaman tersebut.
+
+\input{figures/alur-pelatihan-inferensi.tex}
 
 \subsection{Dataset dan Persiapan Data}
 \label{subsec:dataset-persiapan}
-\textit{[Draft kosong: deskripsi dataset terverifikasi, distribusi durasi, prapemrosesan audio, pembentukan candidate chunks, serta protokol split anti-leakage akan dilengkapi setelah audit data.]}
+
+\subsubsection{Kumpulan Data dan Label}
+\label{subsubsec:dataset-label}
+
+CREMA-D menjadi kumpulan data utama. Sumber aslinya memuat 7.442 rekaman dari 91 pemeran \citeev{CaoCREMAD2014}{ev-cao-39-01}. Enam kategori yang digunakan adalah marah, jijik, takut, gembira, netral, dan sedih. Label mengikuti emosi yang ingin ditampilkan oleh pemeran. Pemeriksaan data menemukan satu rekaman tanpa suara dan tiga pasang rekaman duplikat dengan label berbeda. Ketujuh berkas tersebut dikeluarkan dari daftar analisis, sehingga tersisa 7.435 rekaman. Identitas berkas dan alasan pengeluarannya disimpan dalam catatan pemeriksaan data.
+% Sumber internal: research/batches/design-alignment/crema-d-exclusion-manifest.csv dan research/batches/mil-pilot/dataset-split-report.md.
+
+Emo-DB digunakan sebagai data pendukung. Korpus ini berisi rekaman pemeragaan emosi dalam bahasa Jerman oleh sepuluh pemeran \citeev{Burkhardt2005}{ev-burkhardt-45-01}. Data yang dipakai terdiri dari 535 rekaman dengan tujuh kategori. Enam kategori tersebut juga ada pada CREMA-D, sedangkan satu kategori tambahan adalah bosan. Pelatihan dan evaluasi dilakukan untuk masing-masing kumpulan data agar hasilnya mengikuti kategori pada kumpulan data yang bersangkutan.
+% Sumber internal jumlah rekaman dan kelas: research/batches/mil-pilot/split-lock.json.
+
+\input{tables/pembagian-data.tex}
+
+\subsubsection{Pembagian Data Berdasarkan Penutur}
+\label{subsubsec:pembagian-penutur}
+
+Penutur pada data uji akhir tidak boleh muncul pada data pelatihan. Pemisahan ini membantu mencegah hasil yang terlihat baik hanya karena model sebelumnya sudah mendengar suara dari orang yang sama \citeev{Antoniou2023}{ev-antoniou-07-02}. Seluruh rekaman dan potongan dari satu penutur dimasukkan ke bagian yang sama. Pembagian mengikuti daftar penutur yang telah ditetapkan dengan bilangan awal acak (\textit{seed}) 20261211.
+
+Pada CREMA-D, penutur diacak secara tetap dan dibagi menjadi lima kelompok. Tiga kelompok pertama dipakai untuk pengembangan, sedangkan dua kelompok terakhir disimpan untuk pengujian akhir. Pada Emo-DB, dua penutur pertama dari urutan yang telah diacak disimpan untuk pengujian akhir. Delapan penutur lainnya dipakai untuk pengembangan. Tabel~\ref{tab:pembagian-data} menunjukkan jumlah rekaman dan penutur pada setiap bagian.
+
+Selama pengembangan, satu kelompok penutur CREMA-D atau satu penutur Emo-DB ditahan secara bergantian untuk memeriksa hasil pengembangan. Dari penutur sisanya, sebagian dipisahkan untuk validasi pelatihan. Seluruh penyesuaian model hanya memakai data pengembangan. Pembagian tersebut mengendalikan tumpang tindih penutur dalam pelatihan dan pengujian penelitian ini. Kemungkinan bahwa model pralatih pernah melihat sebagian data serupa tetap diperhitungkan saat menafsirkan hasil.
+% Sumber internal: research/batches/mil-pilot/dataset-split-report.md dan research/batches/batch-c-backbone/checkpoint-lineage-and-risk.md.
+
+\subsubsection{Prapemrosesan dan Pembagian Rekaman}
+\label{subsubsec:prapemrosesan-audio}
+
+Audio diseragamkan menjadi satu saluran dengan laju 16.000 sampel per detik dan disimpan sebagai bilangan pecahan 32 bit. Pada perbandingan utama, rekaman dibagi menjadi segmen satu detik tanpa tumpang tindih. Segmen terakhir yang lebih pendek tetap digunakan. Panjang bagian yang benar-benar berasal dari rekaman dicatat sebelum penambahan nilai nol.
+
+Dari setiap segmen dihitung 34 fitur suara, yaitu 26 nilai ringkasan MFCC, tiga ringkasan RMS, dua ringkasan laju perubahan tanda sinyal, serta tiga ringkasan nada dan bagian bersuara. Fitur dihitung pada jendela 400 sampel dengan langkah 160 sampel. Untuk segmen yang lebih pendek dari satu jendela, nilai nol ditambahkan di bagian akhir agar fitur dapat dihitung. Penambahan nol ini digunakan untuk menghitung fitur dan tidak dihitung sebagai sampel audio asli. Rata-rata dan simpangan baku untuk menyetarakan skala fitur dihitung pada bagian pelatihan, kemudian dipakai pada bagian validasi dan uji.
 
 \subsection{Rancangan Eksperimen dan Pemodelan}
 \label{subsec:rancangan-eksperimen}
-\textit{[Draft kosong: rincian arsitektur selector MIL ringan, kondisi baseline pembanding, variasi budget, dan kontrol backbone frozen akan dilengkapi setelah audit checkpoint dan pilot.]}
+
+\subsubsection{Skor dari Model Acuan dan Pelatihan Pemilih}
+\label{subsubsec:pelatihan-pemilih}
+
+Model acuan menggunakan \textit{Emotion2Vec+ Large} dengan bobot tetap. Setiap segmen diubah menjadi representasi berisi 1024 nilai. Rata-rata representasi segmen dalam satu rekaman dipakai untuk melatih model klasifikasi acuan. Untuk membuat skor kegunaan, kesalahan prediksi dihitung dua kali. Pertama, dengan rata-rata dari semua segmen. Kedua, dengan rata-rata setelah satu segmen dikeluarkan. Jika nilai kesalahan naik pada perhitungan kedua, segmen yang dikeluarkan mendapat skor kegunaan positif. Cara ini dikenal sebagai \textit{leave-one-out} (LOO). Yang dikeluarkan adalah representasi segmen yang telah disimpan. Model utama tidak perlu memproses ulang rekaman setiap kali satu segmen dikeluarkan.
+
+Agar model acuan tidak menilai penutur yang sudah dipakai untuk melatihnya, penutur di dalam bagian pelatihan dibagi lagi menjadi tiga kelompok. Untuk menghitung skor pada satu kelompok, model acuan dilatih pada dua kelompok lainnya. Langkah ini diulang sampai seluruh rekaman pelatihan memiliki skor. Cara ini disebut \textit{cross-fitting}. Model acuan untuk penutur validasi dilatih pada seluruh bagian pelatihan. Penyusunan skor acuan tidak memakai data uji akhir. Jika pembagian membuat bagian pelatihan kehilangan suatu kelas, pembagian diperiksa kembali dengan data pengembangan. Kondisi yang tidak dapat dijalankan tanpa melanggar pemisahan penutur akan dilaporkan.
+
+Model pemilih menerima 34 fitur dan menghasilkan satu skor untuk setiap segmen. Lapisan awalnya berisi 64 unit, kemudian skor dihitung melalui 32 unit dan satu keluaran. Skor acuan disetarakan skalanya per rekaman dan diubah menjadi bobot relatif dengan \textit{softmax}. Nilai suhu 0,70 mengatur seberapa tajam selisih bobotnya. Jika simpangan baku skor acuan lebih kecil dari $10^{-4}$, semua segmen dalam rekaman itu diberi bobot target yang sama. Model dilatih dengan memperkecil divergensi Kullback--Leibler antara bobot yang diprediksi dan bobot dari model acuan. Rekaman dengan satu segmen tidak dipakai untuk melatih pemeringkatan karena hanya ada satu pilihan. Rekaman tersebut tetap disertakan saat melatih model klasifikasi dan saat evaluasi.
+
+Sebagai pembanding cara pelatihan, satu model pemilih dengan susunan dan fitur yang sama dilatih langsung dengan label emosi rekaman. Model ini merangkum representasi segmen dengan bobot yang dipelajari, lalu menghitung kesalahan klasifikasi pada tingkat rekaman. Kedua cara pelatihan memakai bobot kelas yang sama berdasarkan banyaknya rekaman pelatihan. Pengaturan awal kedua model menggunakan AdamW, laju belajar 0,001, peluruhan bobot 0,01, dan kelompok pelatihan berisi 32 contoh. Pelatihan berjalan hingga 50 putaran dan dihentikan lebih awal bila hasil validasi tidak membaik dalam delapan putaran. Setelah pengaturan ditetapkan, model dilatih kembali pada data pengembangan dan skor acuan dihitung kembali dengan cara yang sama. Pemilih terlatih dijalankan dengan tiga bilangan awal acak, yaitu 17, 42, dan 73.
+
+\subsubsection{Memilih Potongan dengan Panjang yang Sama}
+\label{subsubsec:potongan-setara}
+
+Jika rekaman berisi $N$ segmen, jumlah segmen yang dipilih adalah $K=\min(N,\max(1,\lceil rN\rceil))$, dengan $r=0{,}50$ pada perbandingan utama. Pemilih menjumlahkan skor untuk setiap rentang berisi $K$ segmen berurutan dan mengambil rentang dengan jumlah terbesar. Jika terdapat dua rentang atau lebih dengan skor tertinggi yang sama, rentang terawal dipilih. Pada pembanding RMS, aturan pemilihan rentangnya sama dan skor tiap segmen adalah RMS dari sampel audio aslinya.
+
+Jumlah segmen yang sama belum tentu berarti jumlah sampel yang sama. Karena segmen terakhir bisa lebih pendek, batas pengiriman audio ditetapkan sebelum skor dihitung. Batas $B$ adalah jumlah sampel pada rentang $K$ segmen yang paling pendek. Jika rekaman berisi $L$ sampel dan ukuran segmen penuh ialah $W=16000$, batasnya adalah $B=L-(N-K)W$. Setelah pemilih menentukan rentang, model utama menerima $B$ sampel pertama dari rentang tersebut.
+
+Sebagai contoh, rekaman 38.000 sampel dibagi menjadi segmen berisi 16.000, 16.000, dan 6.000 sampel. Rasio 0,50 menghasilkan pilihan dua segmen. Dua rentang yang mungkin berisi 32.000 atau 22.000 sampel. Karena itu, batasnya adalah 22.000 sampel. Jika model memilih rentang pertama, audio dipotong dari awal rentang hingga 22.000 sampel. Jika memilih rentang kedua, model menerima seluruh 22.000 sampelnya. Dengan aturan ini, kedua metode memproses panjang audio yang sama meskipun lokasinya berbeda.
+
+Jika audio yang dikirim kurang dari 400 sampel, bagian akhir diisi dengan nol hingga panjangnya 400 sampel. Jumlah sampel audio asli dan panjang masukan setelah penambahan nol dicatat terpisah. Jika jumlah segmen yang dipilih sama dengan jumlah segmen dalam rekaman, seluruh rekaman diproses tanpa tahap pemeringkatan. Aturan batas ini dapat membuang sebagian akhir dari rentang yang dipilih. Pengaruhnya diperiksa dengan membandingkan pemotongan tersebut terhadap rentang yang dibiarkan utuh serta dengan melihat rekaman tanpa segmen akhir yang pendek.
+
+\subsubsection{Model Klasifikasi dan Kondisi Pembanding}
+\label{subsubsec:kondisi-pembanding}
+
+Pada perbandingan utama, setiap potongan audio diproses sekali oleh \textit{Emotion2Vec+ Large}. Representasi yang dihasilkan masuk ke model klasifikasi yang sama untuk pemilih berbasis model acuan dan pemilih berdasarkan RMS. Model klasifikasi ini menggunakan regresi logistik multikelas dengan regularisasi L2. Untuk setiap rekaman pelatihan, model menerima representasi dari dua bentuk masukan dengan bobot yang sama: rekaman utuh dan satu potongan berurutan yang dipilih secara acak merata dari semua rentang yang mungkin. Potongan mengikuti batas sampel yang sama dengan pengujian utama. Cara ini memberi model klasifikasi contoh rekaman utuh dan potongan tanpa mengikuti pilihan salah satu metode.
+
+\input{tables/kondisi-eksperimen.tex}
+
+Tabel~\ref{tab:kondisi-eksperimen} merangkum metode yang akan dibandingkan. Pemilihan acak diulang dengan lima bilangan awal acak, yaitu 11, 23, 37, 53, dan 71. Metode tanpa pelatihan yang memilih rentang terdekat dari tengah memakai aturan jarak yang sama untuk semua rekaman. Untuk pembandingan efisiensi dengan audio utuh, model klasifikasi bersama juga digunakan agar selisihnya tidak dipengaruhi oleh perubahan model klasifikasi.
+
+Untuk melihat pengaruh cara memproses segmen, bagian audio yang sama dapat diproses satu per satu atau digabung menurut urutan asal sebelum diproses sekali. Jika diproses terpisah, representasi yang dihasilkan dirata-ratakan sebelum klasifikasi. Pengaruh aturan pemilihan diperiksa dengan membandingkan rentang berurutan dan pilihan bebas dengan skor, jumlah sampel, serta model klasifikasi yang sama. Pengaruh pelatihan model klasifikasi diperiksa pada potongan audio yang sama dengan membandingkan model bersama, model yang hanya dilatih pada rekaman utuh, dan model yang dilatih sesuai dengan potongan tiap metode. Uji tambahan, seperti perubahan rasio pemilihan dan penyambungan antarsegmen, dipisahkan dari perbandingan utama.
 
 \subsection{Evaluasi dan Analisis Data}
 \label{subsec:evaluasi-analisis}
-\textit{[Draft kosong: definisi metrik kualitas, protokol benchmark CPU terbatas, serta rencana analisis statistik berpasangan akan disinkronkan dari dokumen metodologi dan statistik kanonis.]}
+
+\subsubsection{Kualitas Klasifikasi}
+\label{subsubsec:evaluasi-kualitas}
+
+Ukuran utama adalah selisih Macro-F1 antara pemilih dengan model acuan dan pemilih berdasarkan RMS untuk seluruh rekaman valid pada data uji akhir CREMA-D. Untuk tiap bilangan awal acak, Macro-F1 dihitung dari gabungan prediksi seluruh rekaman yang diuji dengan enam kelas yang tetap sama. Hasil RMS pada rekaman yang sama dikurangkan dari hasil pemilih terlatih, lalu ketiga selisih dirata-ratakan. Analisis utama mencakup juga rekaman yang diproses utuh karena hanya memiliki satu segmen atau karena semua segmennya terpilih. Hasil per kelompok panjang dan jumlah segmen dilaporkan agar kondisi yang memungkinkan pemilihan dapat dilihat secara terpisah.
+
+Kualitas juga dilaporkan dalam bentuk UAR, akurasi, \textit{recall} tiap kelas, dan tabel perbandingan antara label asli dengan prediksi. Jumlah contoh tiap kelas dan prediksi yang gagal dicatat. Hasil pada Emo-DB disajikan secara gabungan dan per penutur sebagai data pendukung, karena data uji akhirnya hanya berisi dua penutur.
+
+\subsubsection{Pengukuran Waktu dan Memori}
+\label{subsubsec:evaluasi-cpu}
+
+Pengukuran dilakukan pada CPU dengan 2 vCPU, batas memori 4,0 GB, dan satu permintaan pada satu waktu. Model menggunakan bilangan 32 bit, dua utas untuk operasi utama, dan satu utas untuk penjadwalan antaroperasi. Rekaman pengukuran dipilih terlebih dahulu menurut penutur, kelas, durasi, dan jumlah segmen. Rekaman yang sama dipakai pada semua metode. Setelah pemanasan, urutan metode diselang-seling dan setiap pengukuran diulang sekurang-kurangnya lima kali. Hasil perhitungan fitur, skor pemilih, dan representasi audio tidak diambil dari simpanan selama pengukuran.
+
+Pencatatan waktu dimulai saat audio tersedia di memori dan berhenti ketika kategori emosi dihasilkan. Waktu membaca berkas tidak dihitung sebagai waktu inferensi. Waktu memuat model pertama kali dicatat secara terpisah. Untuk setiap rekaman dan metode, nilai tengah pengulangan dipakai sebagai waktu per rekaman. Persentil ke-50 dan ke-95 dihitung dari waktu per rekaman tersebut. Pengukuran juga mencatat rasio waktu pemrosesan terhadap durasi audio asli, penggunaan memori puncak, jumlah sampel yang diproses, serta kegagalan seperti memori habis atau waktu yang melebihi batas. Jumlah sampel dan jumlah pemanggilan model utama dilaporkan agar perubahan waktu dapat dibaca bersama perubahan masukan.
+
+\subsubsection{Analisis Berpasangan dan Hipotesis Kerja}
+\label{subsubsec:analisis-berpasangan}
+
+Rekaman dari penutur yang sama dapat memiliki kemiripan. Karena itu, analisis tidak menganggap semua rekaman sebagai pengamatan yang berdiri sendiri \citeev{Dror2018}{ev-dror-22-01}. Interval kepercayaan 95 persen untuk selisih Macro-F1 dihitung dengan mengambil sampel penutur berulang kali dengan pengembalian atau \textit{bootstrap}. Pada setiap pengulangan, penutur yang terambil dipakai untuk kedua metode dan semua bilangan awal acak. Semua rekaman dari penutur yang terambil ikut dihitung. Skor kedua metode dihitung kembali, kemudian selisihnya dicatat. Sebanyak 10.000 pengulangan digunakan untuk mendapatkan batas bawah dan atas interval. Selisih antarbilangan awal acak dilaporkan terpisah dari variasi antarpenutur.
+
+Hipotesis kerja pertama adalah bahwa pemilihan dengan bantuan model acuan memberi Macro-F1 lebih tinggi daripada RMS pada perbandingan yang setara. Hipotesis kedua adalah bahwa pemilihan segmen dapat mengurangi waktu inferensi terhadap pemrosesan audio utuh pada sebagian rekaman yang memiliki beberapa segmen. Hipotesis ketiga adalah bahwa cara memproses segmen dan cara melatih model klasifikasi dapat mengubah kualitas dan biaya inferensi. Untuk hipotesis kedua dan ketiga, analisis juga memeriksa apakah penghematan waktu disertai perubahan kualitas. Jika interval pada perbandingan utama mencakup nol, arah selisih belum dipastikan. Untuk hasil pendukung, selisih ukuran kualitas dan biaya dilaporkan sebagai temuan yang perlu ditafsirkan bersama kondisi pengujiannya.

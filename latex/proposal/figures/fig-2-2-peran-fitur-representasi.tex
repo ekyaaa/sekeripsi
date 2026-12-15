@@ -1,0 +1,86 @@
+% Gambar 2.2: Perbedaan Peran 34 Fitur Akustik Ringan dan Representasi Emotion2Vec+ Large
+\begin{figure}[htbp]
+\centering
+\begingroup
+\singlespacing
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    box/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=white, align=center, inner sep=5pt},
+    shadebox/.style={box, fill=black!10, line width=0.85pt},
+    stagebox/.style={draw=black!70, dashed, line width=0.65pt, rounded corners=3pt, inner sep=10pt},
+    stagelbl/.style={fill=white, font=\footnotesize\bfseries, inner sep=2.5pt},
+    arrow/.style={->, line width=0.8pt, draw=black}
+]
+
+% Left Input
+\node[box, text width=2.35cm, minimum height=3.2cm] (inseg) at (0, 0) {\textbf{Segmen Audio Kandidat}\\[4pt]{\footnotesize 1 detik, 16 kHz,\\mono, $L_i$ sampel\\asli rekaman}};
+
+% Stage 1 Top Branch: 34 Fitur + Pemilih
+\node[box, text width=4.40cm, inner sep=5pt] (f34) at (4.10, 1.25) {%
+    \textbf{34 Fitur Suara Ringan}\\[3pt]
+    \begin{tabular}{@{}p{1.85cm}@{\hspace{6pt}}p{2.15cm}@{}}
+    \footnotesize$\bullet$ 26 MFCC & \footnotesize$\bullet$ 2 ZCR \\
+    \footnotesize$\bullet$ 3 RMS & \footnotesize$\bullet$ 3 F0 \& bersuara
+    \end{tabular}
+};
+
+\node[box, text width=2.15cm, minimum height=1.25cm] (sel) at (8.00, 1.25) {Model Pemilih\\Ringan};
+
+% Stage 1 Bottom Branch: RMS Tunggal
+\node[box, text width=4.40cm, minimum height=1.25cm] (rms) at (4.10, -1.25) {%
+    \textbf{RMS Tunggal (Pembanding)}\\[2pt]
+    {\footnotesize $\mathrm{RMS}_i = \sqrt{\sum_{t=1}^{L_i} x_i[t]^2 / L_i}$}%
+};
+
+\node[box, text width=2.15cm, minimum height=1.25cm] (rscore) at (8.00, -1.25) {Skor RMS\\Langsung};
+
+\begin{scope}[on background layer]
+    \node[stagebox, fit=(f34)(sel)(rms)(rscore)] (st1) {};
+\end{scope}
+\node[stagelbl, anchor=west] at ($(st1.north west)+(0.25,0)$) {Tahap 1: Pemilihan Segmen (Pra-Model Utama)};
+
+% Convergence node: Aturan Pemilihan Sama
+\node[shadebox, text width=2.45cm, minimum height=3.10cm] (rule) at (11.15, 0) {%
+    \textbf{Aturan Pemilihan\\yang Sama}\\[5pt]
+    {\footnotesize 1 potongan\\berurutan ($K$ segmen)\\[3pt]
+    Jumlah sampel\\audio setara}%
+};
+
+% Stage 2: Vertical Classification Chain on Right using relative positioning (zero overlaps)
+\node[box, text width=3.20cm] (rep) at (14.65, 0.65) {\textbf{Representasi}\\{\footnotesize 1024 Nilai per Potongan}};
+\node[shadebox, text width=3.20cm, above=0.40cm of rep] (e2v) {\textit{Emotion2Vec+ Large}\\{\footnotesize (Bobot Tetap / Beku)}};
+\node[box, text width=3.20cm, below=0.40cm of rep] (clf) {Model Klasifikasi\\Ringan};
+\node[box, fill=black!4, text width=3.20cm, below=0.40cm of clf] (out) {\textbf{Kategori Emosi}\\{\footnotesize Untuk Seluruh\\Rekaman}};
+
+\begin{scope}[on background layer]
+    \node[stagebox, fit=(e2v)(rep)(clf)(out)] (st2) {};
+\end{scope}
+\node[stagelbl, anchor=west] at ($(st2.north west)+(0.20,0)$) {Tahap 2: Klasifikasi Emosi};
+
+% Arrows
+\draw[arrow] (inseg.east) -- ++(0.32,0) |- (f34.west);
+\draw[arrow] (inseg.east) -- ++(0.32,0) |- (rms.west);
+
+\draw[arrow] (f34.east) -- (sel.west);
+\draw[arrow] (rms.east) -- (rscore.west);
+
+\draw[arrow] (sel.east) -- ++(0.35,0) |- ($(rule.west)+(0,0.70)$);
+\draw[arrow] (rscore.east) -- ++(0.35,0) |- ($(rule.west)+(0,-0.70)$);
+
+\draw[arrow] (rule.east) -- ++(0.30,0) |- (e2v.west);
+\draw[arrow] (e2v.south) -- (rep.north);
+\draw[arrow] (rep.south) -- (clf.north);
+\draw[arrow] (clf.south) -- (out.north);
+
+\end{tikzpicture}%
+}
+\endgroup
+% Text alternative used by the generated HTML preview.
+\iffalse
+\placeholderfigure{Skema pemisahan peran fitur dan representasi. Pada Tahap 1 sebelum model utama, segmen 1 detik diubah menjadi 34 fitur suara ringan (26 MFCC, 3 RMS, 2 ZCR, serta 3 F0 dan bagian bersuara) untuk model pemilih atau dihitung RMS tunggalnya sebagai pembanding. Keduanya memakai aturan pemilihan yang sama untuk menghasilkan satu potongan berurutan berjumlah sampel setara. Pada Tahap 2, potongan diproses Emotion2Vec+ Large berbobot tetap menjadi representasi 1024 nilai bagi model klasifikasi untuk menentukan kategori emosi.}
+\fi
+\caption{Perbedaan Peran 34 Fitur Akustik Ringan untuk Pemilihan Segmen dan Representasi \textit{Emotion2Vec+ Large} untuk Klasifikasi}
+\label{fig:peran-fitur-representasi}
+\end{figure}

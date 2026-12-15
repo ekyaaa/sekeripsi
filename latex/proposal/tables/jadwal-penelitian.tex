@@ -1,20 +1,30 @@
-% Tabel 4.1 Jadwal Penelitian Tugas Akhir (kerangka kosong generik, border penuh tanpa background)
+% Tabel 4.1 mengikuti delapan periode pada proposal sebelumnya (f9979df).
 \begin{table}[htbp]
 \centering
-\singlespacing\footnotesize
-\setlength{\tabcolsep}{4pt}
+\singlespacing\small
+\setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.28}
 \caption{Jadwal Penelitian Tugas Akhir}
 \label{tab:jadwal-penelitian}
-\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|c|c|c|c|}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|c|c|}
 \hline
-\textbf{No} & \textbf{Tahap dan Rincian Kegiatan} & \textbf{B1} & \textbf{B2} & \textbf{B3} & \textbf{B4} \\
+\textbf{No} & \textbf{Kegiatan} & \textbf{J1} & \textbf{J2} & \textbf{F1} & \textbf{F2} & \textbf{M1} & \textbf{M2} & \textbf{A1} & \textbf{A2} \\
 \hline
-1 & \textit{[Belum ditetapkan]} & & & & \\
+1 & Peninjauan literatur dan persiapan seminar proposal & $\checkmark$ & $\checkmark$ & & & & & & \\
+\hline
+2 & Pemeriksaan rekaman dan label, pembagian data, dan persiapan lingkungan uji & & $\checkmark$ & $\checkmark$ & & & & & \\
+\hline
+3 & Penghitungan fitur suara dan skor kegunaan segmen & & & $\checkmark$ & $\checkmark$ & & & & \\
+\hline
+4 & Pelatihan dan validasi model pada data pengembangan & & & & $\checkmark$ & $\checkmark$ & & & \\
+\hline
+5 & Penetapan model, pembanding, dan cara analisis & & & & & $\checkmark$ & & & \\
+\hline
+6 & Pengujian akhir serta pengukuran waktu dan memori di CPU & & & & & & $\checkmark$ & & \\
+\hline
+7 & Analisis kualitas klasifikasi dan biaya pemrosesan & & & & & & $\checkmark$ & $\checkmark$ & \\
+\hline
+8 & Penulisan laporan, bimbingan revisi, dan persiapan sidang & & & & & & & $\checkmark$ & $\checkmark$ \\
 \hline
 \end{tabularx}
-
-\vspace{4pt}
-\raggedright
-\scriptsize\textit{Keterangan}: B1--B4 menandai placeholder periode pelaksanaan penelitian yang akan diisi setelah disetujui dosen pembimbing.
 \end{table}
