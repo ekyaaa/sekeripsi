@@ -1,0 +1,65 @@
+name: Deploy to VPS (sekeripsi.ekyamuhammad.com)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r web/requirements.txt
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Verify citations strictly
+        run: PYTHONDONTWRITEBYTECODE=1 python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict
+
+      - name: Build VPS bundle without static revisions
+        working-directory: web
+        run: npm run build:vps
+
+      - name: Configure SSH key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+
+      - name: Deploy artifacts to VPS via rsync
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          PORT="${VPS_PORT:-22}"
+          TARGET="${VPS_USER}@${VPS_HOST}"
+          SSH_OPTS="-i ~/.ssh/id_deploy -p ${PORT} -o StrictHostKeyChecking=accept-new"
+          ssh $SSH_OPTS "$TARGET" 'mkdir -p /opt/sekeripsi/app/web/dist /opt/sekeripsi/app/web/server /opt/sekeripsi/app/web/src/generated /opt/sekeripsi/app/web/public/compiled'
+          rsync -az --delete -e "ssh $SSH_OPTS" web/dist/ "${TARGET}:/opt/sekeripsi/app/web/dist/"
+          rsync -az --delete --exclude='__pycache__' --exclude='*.pyc' -e "ssh $SSH_OPTS" web/server/ "${TARGET}:/opt/sekeripsi/app/web/server/"
+          rsync -az --delete -e "ssh $SSH_OPTS" web/src/generated/ "${TARGET}:/opt/sekeripsi/app/web/src/generated/"
+          rsync -az --delete -e "ssh $SSH_OPTS" web/public/compiled/ "${TARGET}:/opt/sekeripsi/app/web/public/compiled/"
+          ssh $SSH_OPTS "$TARGET" 'chmod 755 /opt/sekeripsi /opt/sekeripsi/app /opt/sekeripsi/app/web && chmod -R a+rX /opt/sekeripsi/app/web && systemctl restart sekeripsi-api.service && systemctl is-active --quiet sekeripsi-api.service'
+
+      - name: Smoke test health endpoint
+        run: |
+          curl -fsS https://sekeripsi.ekyamuhammad.com/api/health | grep -q '"authRequired":true'

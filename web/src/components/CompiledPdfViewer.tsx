@@ -21,10 +21,12 @@ import {
   extractTextInArea,
 } from "../utils/pdfSelection";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+const pdfWorkerUrl = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
   import.meta.url
-).toString();
+);
+pdfWorkerUrl.searchParams.set("mime", "js");
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl.toString();
 
 export interface PdfJumpRequest {
   page: number;
@@ -1028,7 +1030,10 @@ export const CompiledPdfViewer: React.FC<CompiledPdfViewerProps> = ({
     setErrorMsg(null);
     setPdfDoc(null);
 
-    const loadingTask = pdfjsLib.getDocument(compiledPdfUrl);
+    const loadingTask = pdfjsLib.getDocument({
+      url: compiledPdfUrl,
+      withCredentials: compiledPdfUrl.includes("/api/"),
+    });
     loadingTask.promise
       .then((loaded) => {
         if (cancelled) {
@@ -1177,7 +1182,8 @@ export const CompiledPdfViewer: React.FC<CompiledPdfViewerProps> = ({
         </div>
 
         <div className="pdf-controls-group">
-          <div ref={snapshotMenuRef} className="snapshot-menu-anchor">
+          {revisionMode !== "auth_required" && (
+            <div ref={snapshotMenuRef} className="snapshot-menu-anchor">
             <button
               ref={snapshotTriggerRef}
               type="button"
@@ -1193,7 +1199,7 @@ export const CompiledPdfViewer: React.FC<CompiledPdfViewerProps> = ({
             >
               <span className="snapshot-trigger-text">
                 {activeSnapshot
-                  ? `Snapshot: ${activeSnapshot.label || activeSnapshot.id}`
+                  ? `${activeSnapshot.versionTag ? `${activeSnapshot.versionTag}: ` : "Snapshot: "}${activeSnapshot.label || activeSnapshot.id}`
                   : `Live (#${doc.sourceHash.slice(0, 8)})`}
               </span>
               <span aria-hidden="true">▾</span>
@@ -1207,14 +1213,18 @@ export const CompiledPdfViewer: React.FC<CompiledPdfViewerProps> = ({
               >
                 <div className="snapshot-popover-head">
                   <span className={`snapshot-banner-tag${activeSnapshot ? " is-snapshot" : ""}`}>
-                    {activeSnapshot ? "SNAPSHOT BEKU" : "LIVE BUILD"}
+                    {activeSnapshot
+                      ? `SNAPSHOT ${activeSnapshot.versionTag || "BEKU"}`
+                      : "LIVE BUILD"}
                   </span>
                   <div className="snapshot-popover-sub">
                     {activeSnapshot ? (
                       <>
                         <strong>{activeSnapshot.label || activeSnapshot.id}</strong>
+                        {activeSnapshot.changelog && <div>{activeSnapshot.changelog}</div>}
                         <div>
                           {activeSnapshot.sessionDate} | #{activeSnapshot.sourceHash.slice(0, 8)}
+                          {activeSnapshot.gitCommit ? ` | ${activeSnapshot.gitCommit}` : ""}
                         </div>
                       </>
                     ) : (
@@ -1248,7 +1258,7 @@ export const CompiledPdfViewer: React.FC<CompiledPdfViewerProps> = ({
                       <option value="">Build Aktif (Live)</option>
                       {snapshots.map((s) => (
                         <option key={s.id} value={s.id}>
-                          {s.label || s.id} ({s.sessionDate})
+                          {s.versionTag ? `${s.versionTag} - ` : ""}{s.label || s.id} ({s.sessionDate})
                         </option>
                       ))}
                     </select>
@@ -1299,6 +1309,7 @@ export const CompiledPdfViewer: React.FC<CompiledPdfViewerProps> = ({
               </div>
             )}
           </div>
+          )}
 
           {canEditRevisions && (
             <div className="pdf-tool-toggle" role="group" aria-label="Alat highlight masukan dospem">

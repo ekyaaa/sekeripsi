@@ -1,0 +1,22 @@
+[Unit]
+Description=Sekeripsi Revision & Auth SQLite API
+After=network.target
+
+[Service]
+Type=simple
+User=sekeripsi
+Group=sekeripsi
+WorkingDirectory=/opt/sekeripsi/app/web
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/sekeripsi/api.env
+ExecStart=/usr/bin/python3 /opt/sekeripsi/app/web/server/revision_server.py --repo-root /opt/sekeripsi/app --data-dir /var/lib/sekeripsi/revisions --host 127.0.0.1 --port 5174 --auth-mode required --trust-proxy --secure-cookies
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sekeripsi
+
+[Install]
+WantedBy=multi-user.target

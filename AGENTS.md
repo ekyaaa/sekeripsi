@@ -33,9 +33,11 @@ sekeripsi/
 │   ├── research-status.md         # Status progres & daftar keputusan DECIDED/PROPOSED/PENDING
 │   ├── search-log.md              # Log provenance & pencarian aktual
 │   └── change-log.md              # Catatan migrasi & perubahan substansial
+├── deploy/                        # Skrip deploy VPS auto-versioning & pull revisi read-only
 ├── latex/
 │   └── proposal/                  # Scaffold Proposal Skripsi Polinema (status: inactive sampai penulisan resmi)
-├── revisions/                     # Basis data SQLite revisi & snapshot bimbingan
+├── revisions/                     # Skeleton SQLite revisi kosong (bukan data produksi VPS)
+├── .revisions-cache/              # Cache gitignored hasil npm run revisions:pull dari VPS
 ├── web/                           # Pratinjau web interaktif (derived layer dari naskah aktif di latex/)
 └── .agents/
     ├── rules/                     # Aturan modular domain (model_decision)
@@ -87,3 +89,10 @@ Setiap kali ada perubahan pada naskah aktif `latex/<doc-slug>/` atau kode `web/`
 2. **Verifikasi Sitasi Ketat**: jalankan `PYTHONDONTWRITEBYTECODE=1 python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict` dan pastikan nol error pada seluruh naskah aktif dan korpus.
 3. **Sinkronisasi & Build Website**: jalankan `cd web && npm run build` (otomatis menjalankan `sync_docs.py`, export revisi statis, menyalin PDF terbaru dari `output/<doc-slug>/main.pdf` ke `web/public/compiled/<doc-slug>.pdf`, memeriksa TypeScript `tsc --noEmit`, dan membangun bundle Vite), serta `npm run build:ci` untuk memastikan kesiapan build GitHub Pages.
 4. **Cek Kesamaan PDF**: untuk setiap dokumen aktif, pastikan `output/<doc-slug>/main.pdf` dan `web/public/compiled/<doc-slug>.pdf` identik (jumlah halaman dan SHA-256 sama). Pada kondisi nol dokumen aktif, pemeriksaan paritas PDF aktif bernilai `N/A`.
+
+## 5. Kontrol Versi Revisi Dosen & Sinkronisasi VPS (Anti-Halusinasi)
+
+Saat membaca atau menindaklanjuti catatan revisi pembimbing dari web produksi (`sekeripsi.ekyamuhammad.com` / VPS `172.93.219.133`), ikuti kontrak di [.agents/rules/revision-version-control-rules.md](.agents/rules/revision-version-control-rules.md):
+- Tarik data revisi terbaru secara read-only menggunakan `cd web && npm run revisions:pull` ke `.revisions-cache/vps-revisions.json` dan `.revisions-cache/open-revisions.md` sebelum merencanakan atau mengerjakan perbaikan. Jangan menebak isi revisi atau membaca `revisions/revisions.db` lokal yang hanya berupa skeleton kosong.
+- Komentar dosen tetap merupakan instruksi revisi, bukan bukti kutipan ilmiah; seluruh perubahan isi tetap tunduk pada rantai `articles/proposal/*.pdf` + `research/*.md` -> `latex/` -> `web/`.
+- Publikasi ke VPS memakai `cd web && npm run deploy:vps -- --changelog "Ringkasan perubahan"` untuk mengompilasi artefak VPS, menjalankan migrasi aman (`schema_migrations`), dan mem-pin snapshot versi baru (`v1`, `v2`, ...) di VPS.

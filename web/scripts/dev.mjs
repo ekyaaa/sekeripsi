@@ -25,9 +25,27 @@ function runSync() {
 async function main() {
   await runSync();
 
+  const useAuth = process.argv.includes("--auth") || process.env.SEKERIPSI_AUTH_MODE === "required";
+  const serverArgs = [
+    "server/revision_server.py",
+    "--repo-root",
+    repoRoot,
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "5174",
+  ];
+  if (useAuth) {
+    serverArgs.push("--auth-mode", "required");
+    const devDataDir = process.env.SEKERIPSI_DATA_DIR || path.join(repoRoot, ".tmp-auth-revisions");
+    serverArgs.push("--data-dir", devDataDir);
+  } else if (process.env.SEKERIPSI_DATA_DIR) {
+    serverArgs.push("--data-dir", process.env.SEKERIPSI_DATA_DIR);
+  }
+
   const apiProc = spawn(
     "python3",
-    ["server/revision_server.py", "--repo-root", repoRoot, "--host", "127.0.0.1", "--port", "5174"],
+    serverArgs,
     { cwd: webDir, stdio: "inherit", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } }
   );
 

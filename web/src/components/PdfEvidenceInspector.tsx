@@ -3,10 +3,12 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { ActiveCitationSelection, BibEntry, EvidenceRecord } from "../types";
 import { withBaseUrl } from "../utils/assetUrl";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+const pdfWorkerUrl = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
   import.meta.url
-).toString();
+);
+pdfWorkerUrl.searchParams.set("mime", "js");
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl.toString();
 
 interface PdfEvidenceInspectorProps {
   selection: ActiveCitationSelection;

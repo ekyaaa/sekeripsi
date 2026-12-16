@@ -1,15 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AuthRequiredError,
+  addHighlightComment,
   createHighlight,
   createPinnedSnapshot,
   deleteHighlight,
-  detectRevisionBackendMode,
+  detectRevisionSession,
   exportRevisionsMarkdown,
   fetchHighlights,
   fetchSnapshotDocument,
   fetchSnapshots,
+  fetchTimeline,
+  loginWithMagicToken,
+  loginWithPassword,
+  logoutSession,
+  restoreHighlight,
   updateHighlight,
 } from "./api/revisionApi";
+import { AccessManagerModal } from "./components/AccessManagerModal";
+import { AuthModal } from "./components/AuthModal";
 import { CompiledPdfViewer, type PdfJumpRequest } from "./components/CompiledPdfViewer";
 import { DocumentPaper } from "./components/DocumentPaper";
 import { HighlightComposer } from "./components/HighlightComposer";
@@ -19,6 +28,7 @@ import { SnapshotComparePane } from "./components/SnapshotComparePane";
 import { TocDrawer } from "./components/TocDrawer";
 import type {
   ActiveCitationSelection,
+  AuthUser,
   DocumentIndex,
   HighlightCategory,
   HighlightColor,
@@ -28,6 +38,7 @@ import type {
   RevisionStatus,
   SnapshotRecord,
   SyncedDocument,
+  TimelineEntry,
 } from "./types";
 import { withBaseUrl } from "./utils/assetUrl";
 
@@ -83,8 +94,18 @@ export const App: React.FC = () => {
     useState<ActiveCitationSelection | null>(null);
 
   const [revisionMode, setRevisionMode] = useState<RevisionBackendMode>("offline");
+  const [authRequired, setAuthRequired] = useState<boolean>(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
+  const [authSubmitting, setAuthSubmitting] = useState<boolean>(false);
+  const [authModalError, setAuthModalError] = useState<string | null>(null);
+  const [accessManagerOpen, setAccessManagerOpen] = useState<boolean>(false);
+  const [authToast, setAuthToast] = useState<string | null>(null);
+
   const [snapshots, setSnapshots] = useState<SnapshotRecord[]>([]);
   const [highlights, setHighlights] = useState<RevisionHighlightRecord[]>([]);
+  const [timelineEntries, setTimelineEntries] = useState<TimelineEntry[]>([]);
+  const [includeDeletedRevisions, setIncludeDeletedRevisions] = useState<boolean>(false);
   const [revisionsLoading, setRevisionsLoading] = useState<boolean>(false);
   const [activeSnapshotId, setActiveSnapshotId] = useState<string | null>(null);
   const [snapshotDoc, setSnapshotDoc] = useState<SyncedDocument | null>(null);
@@ -97,6 +118,20 @@ export const App: React.FC = () => {
 
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const tocBtnRef = useRef<HTMLButtonElement | null>(null);
+  const magicPromiseRef = useRef<Promise<void> | null>(null);
+  const magicHandledRef = useRef<boolean>(false);
+
+  const clearPrivateRevisionState = useCallback(() => {
+    setSnapshots([]);
+    setHighlights([]);
+    setTimelineEntries([]);
+    setActiveSnapshotId(null);
+    setSnapshotDoc(null);
+    setRevisionPanelOpen(false);
+    setCompareLiveOpen(false);
+    setActiveHighlightId(null);
+    setComposerDraft(null);
+  }, []);
 
   const liveDoc = useMemo(
     () => (activeSlug ? loadSyncedDocument(activeSlug) : null),
@@ -112,31 +147,82 @@ export const App: React.FC = () => {
   const hasCompiledPdf = Boolean(activeDoc?.meta.compiledPdfUrl || activeSnapshot?.pdfUrl);
   const effectiveViewMode: "pdf" | "html" = hasCompiledPdf ? viewMode : "html";
 
-  const reloadRevisions = useCallback(async (slug: string) => {
-    if (!slug) {
-      setSnapshots([]);
-      setHighlights([]);
-      return;
-    }
-    setRevisionsLoading(true);
-    try {
-      const mode = await detectRevisionBackendMode();
-      setRevisionMode(mode);
-      if (mode === "offline") {
-        setSnapshots([]);
-        setHighlights([]);
+  useEffect(() => {
+    if (magicHandledRef.current) return;
+    magicHandledRef.current = true;
+    const match = window.location.hash.match(/^#login_token=([^&]+)$/);
+    if (!match) return;
+    const rawToken = decodeURIComponent(match[1]);
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    const task = (async () => {
+      try {
+        const user = await loginWithMagicToken(rawToken);
+        setAuthUser(user);
+        setAuthModalError(null);
+        setAuthModalOpen(false);
+        setAuthToast(`Berhasil masuk sebagai ${user.displayName}.`);
+      } catch (err) {
+        setAuthModalError(
+          err instanceof Error ? err.message : "Tautan login cepat tidak valid atau sudah kedaluwarsa."
+        );
+        setAuthModalOpen(true);
+      } finally {
+        magicPromiseRef.current = null;
+      }
+    })();
+    magicPromiseRef.current = task;
+  }, []);
+
+  useEffect(() => {
+    if (!authToast) return;
+    const timer = window.setTimeout(() => setAuthToast(null), 4500);
+    return () => window.clearTimeout(timer);
+  }, [authToast]);
+
+  const reloadRevisions = useCallback(
+    async (slug: string) => {
+      if (magicPromiseRef.current) {
+        await magicPromiseRef.current;
+      }
+      if (!slug) {
+        clearPrivateRevisionState();
         return;
       }
-      const [snaps, hls] = await Promise.all([
-        fetchSnapshots(slug, mode),
-        fetchHighlights({ docSlug: slug, mode }),
-      ]);
-      setSnapshots(snaps);
-      setHighlights(hls);
-    } finally {
-      setRevisionsLoading(false);
-    }
-  }, []);
+      setRevisionsLoading(true);
+      try {
+        const session = await detectRevisionSession();
+        setRevisionMode(session.mode);
+        setAuthRequired(session.authRequired);
+        setAuthUser(session.user);
+        if (session.mode === "offline" || session.mode === "auth_required") {
+          clearPrivateRevisionState();
+          return;
+        }
+        const [snaps, hls, tl] = await Promise.all([
+          fetchSnapshots(slug, session.mode),
+          fetchHighlights({
+            docSlug: slug,
+            mode: session.mode,
+            includeDeleted: includeDeletedRevisions,
+          }),
+          fetchTimeline({ docSlug: slug, mode: session.mode }),
+        ]);
+        setSnapshots(snaps);
+        setHighlights(hls);
+        setTimelineEntries(tl);
+      } catch (err) {
+        if (err instanceof AuthRequiredError) {
+          clearPrivateRevisionState();
+          setAuthRequired(true);
+          setAuthUser(null);
+          setRevisionMode("auth_required");
+        }
+      } finally {
+        setRevisionsLoading(false);
+      }
+    },
+    [clearPrivateRevisionState, includeDeletedRevisions]
+  );
 
   useEffect(() => {
     void reloadRevisions(activeSlug);
@@ -183,11 +269,14 @@ export const App: React.FC = () => {
 
   const visiblePageHighlights = useMemo(() => {
     if (!displayedSnapshotId) return [];
-    return highlights.filter((h) => h.snapshotId === displayedSnapshotId);
+    return highlights.filter((h) => !h.deletedAt && h.snapshotId === displayedSnapshotId);
   }, [highlights, displayedSnapshotId]);
 
   const openRevisionCount = useMemo(
-    () => highlights.filter((h) => h.status === "open" || h.status === "in_progress").length,
+    () =>
+      highlights.filter(
+        (h) => !h.deletedAt && (h.status === "open" || h.status === "in_progress")
+      ).length,
     [highlights]
   );
 
@@ -290,6 +379,49 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  const handleAuthExpired = useCallback(
+    (message?: string) => {
+      clearPrivateRevisionState();
+      setAuthRequired(true);
+      setAuthUser(null);
+      setRevisionMode("auth_required");
+      setAccessManagerOpen(false);
+      setAuthModalError(message || "Sesi berakhir. Silakan masuk kembali.");
+      setAuthModalOpen(true);
+    },
+    [clearPrivateRevisionState]
+  );
+
+  const handleLoginSubmit = useCallback(
+    async (username: string, password: string) => {
+      setAuthSubmitting(true);
+      try {
+        const user = await loginWithPassword(username, password);
+        setAuthUser(user);
+        setAuthModalOpen(false);
+        setAuthModalError(null);
+        setAuthToast(`Berhasil masuk sebagai ${user.displayName}.`);
+        await reloadRevisions(activeSlug);
+      } finally {
+        setAuthSubmitting(false);
+      }
+    },
+    [activeSlug, reloadRevisions]
+  );
+
+  const handleLogout = useCallback(async () => {
+    try {
+      await logoutSession();
+    } catch {
+      // Ignore network errors when clearing local session state
+    }
+    clearPrivateRevisionState();
+    setAuthUser(null);
+    setAccessManagerOpen(false);
+    setRevisionMode("auth_required");
+    setAuthToast("Anda telah keluar dari sesi revisi.");
+  }, [clearPrivateRevisionState]);
+
   const handlePinSnapshot = useCallback(async () => {
     if (!liveDoc) return;
     try {
@@ -299,10 +431,12 @@ export const App: React.FC = () => {
       });
       await reloadRevisions(liveDoc.meta.slug);
       setActiveSnapshotId(snap.id);
-    } catch {
-      // Handled silently if API stopped
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        handleAuthExpired(err.message);
+      }
     }
-  }, [liveDoc, reloadRevisions]);
+  }, [liveDoc, reloadRevisions, handleAuthExpired]);
 
   const handleSubmitHighlight = useCallback(
     async (values: {
@@ -339,12 +473,16 @@ export const App: React.FC = () => {
         setCompareLiveOpen(false);
         setRevisionPanelOpen(true);
       } catch (err) {
+        if (err instanceof AuthRequiredError) {
+          handleAuthExpired(err.message);
+          return;
+        }
         setComposerError(err instanceof Error ? err.message : "Gagal menyimpan highlight.");
       } finally {
         setComposerSubmitting(false);
       }
     },
-    [composerDraft, activeDoc, activeSnapshotId, reloadRevisions]
+    [composerDraft, activeDoc, activeSnapshotId, reloadRevisions, handleAuthExpired]
   );
 
   const handleJumpToHighlight = useCallback(
@@ -376,56 +514,123 @@ export const App: React.FC = () => {
       payload: { status?: RevisionStatus; resolutionNote?: string; comment?: string }
     ) => {
       if (!activeSlug) return;
-      await updateHighlight(id, {
-        ...payload,
-        activeSourceHash: liveDoc?.sourceHash,
-      });
-      await reloadRevisions(activeSlug);
+      try {
+        await updateHighlight(id, {
+          ...payload,
+          activeSourceHash: liveDoc?.sourceHash,
+        });
+        await reloadRevisions(activeSlug);
+      } catch (err) {
+        if (err instanceof AuthRequiredError) {
+          handleAuthExpired(err.message);
+          return;
+        }
+        throw err;
+      }
     },
-    [activeSlug, liveDoc?.sourceHash, reloadRevisions]
+    [activeSlug, liveDoc?.sourceHash, reloadRevisions, handleAuthExpired]
   );
 
   const handleDeleteHighlight = useCallback(
     async (id: string) => {
       if (!activeSlug) return;
-      const res = await deleteHighlight(id);
-      if (activeHighlightId === id) {
-        setActiveHighlightId(null);
-      }
-      if (res.prunedSnapshot && activeSnapshotId) {
-        const stillExists = snapshots.some(
-          (s) => s.id === activeSnapshotId && highlights.some((h) => h.id !== id && h.snapshotId === s.id)
-        );
-        if (!stillExists) {
-          setActiveSnapshotId(null);
+      try {
+        const res = await deleteHighlight(id);
+        if (activeHighlightId === id && !includeDeletedRevisions) {
+          setActiveHighlightId(null);
         }
+        if (res.prunedSnapshot && activeSnapshotId) {
+          const stillExists = snapshots.some(
+            (s) => s.id === activeSnapshotId && highlights.some((h) => h.id !== id && h.snapshotId === s.id)
+          );
+          if (!stillExists) {
+            setActiveSnapshotId(null);
+          }
+        }
+        await reloadRevisions(activeSlug);
+      } catch (err) {
+        if (err instanceof AuthRequiredError) {
+          handleAuthExpired(err.message);
+          return;
+        }
+        throw err;
       }
-      await reloadRevisions(activeSlug);
     },
-    [activeSlug, activeHighlightId, activeSnapshotId, snapshots, highlights, reloadRevisions]
+    [
+      activeSlug,
+      activeHighlightId,
+      activeSnapshotId,
+      includeDeletedRevisions,
+      snapshots,
+      highlights,
+      reloadRevisions,
+      handleAuthExpired,
+    ]
+  );
+
+  const handleAddHighlightComment = useCallback(
+    async (highlightId: string, note: string) => {
+      if (!activeSlug) return;
+      try {
+        await addHighlightComment(highlightId, note, liveDoc?.sourceHash);
+        await reloadRevisions(activeSlug);
+      } catch (err) {
+        if (err instanceof AuthRequiredError) {
+          handleAuthExpired(err.message);
+          return;
+        }
+        throw err;
+      }
+    },
+    [activeSlug, liveDoc?.sourceHash, reloadRevisions, handleAuthExpired]
+  );
+
+  const handleRestoreHighlight = useCallback(
+    async (highlightId: string) => {
+      if (!activeSlug) return;
+      try {
+        await restoreHighlight(highlightId);
+        await reloadRevisions(activeSlug);
+      } catch (err) {
+        if (err instanceof AuthRequiredError) {
+          handleAuthExpired(err.message);
+          return;
+        }
+        throw err;
+      }
+    },
+    [activeSlug, reloadRevisions, handleAuthExpired]
   );
 
   const handleExportMarkdown = useCallback(async () => {
     if (!activeSlug) return;
-    const md = await exportRevisionsMarkdown(activeSlug, revisionMode);
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(md).catch(() => {});
+    try {
+      const md = await exportRevisionsMarkdown(activeSlug, revisionMode);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(md).catch(() => {});
+      }
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `revisi-${activeSlug}.md`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        handleAuthExpired(err.message);
+        return;
+      }
+      throw err;
     }
-    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `revisi-${activeSlug}.md`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  }, [activeSlug, revisionMode]);
+  }, [activeSlug, revisionMode, handleAuthExpired]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (composerDraft) {
+        if (composerDraft || authModalOpen || accessManagerOpen) {
           return;
         }
         if (tocOpen) {
@@ -443,6 +648,8 @@ export const App: React.FC = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
     composerDraft,
+    authModalOpen,
+    accessManagerOpen,
     tocOpen,
     activeSelection,
     compareLiveOpen,
@@ -511,18 +718,42 @@ export const App: React.FC = () => {
           )}
 
           {activeDoc && (
+            revisionMode === "auth_required" ? (
+              <button
+                type="button"
+                className="toolbar-btn"
+                onClick={() => {
+                  setAuthModalError(null);
+                  setAuthModalOpen(true);
+                }}
+              >
+                <span>Masuk Revisi</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`toolbar-btn${revisionPanelOpen ? " is-active" : ""}`}
+                aria-expanded={revisionPanelOpen}
+                onClick={handleToggleRevisionPanel}
+              >
+                <span>Revisi</span>
+                {openRevisionCount > 0 && (
+                  <span className="top-bar-count-badge" aria-label={`${openRevisionCount} revisi belum selesai`}>
+                    {openRevisionCount}
+                  </span>
+                )}
+              </button>
+            )
+          )}
+
+          {authRequired && authUser && (
             <button
               type="button"
-              className={`toolbar-btn${revisionPanelOpen ? " is-active" : ""}`}
-              aria-expanded={revisionPanelOpen}
-              onClick={handleToggleRevisionPanel}
+              className="toolbar-btn auth-account-btn"
+              onClick={() => setAccessManagerOpen(true)}
+              title="Kelola akun, password, dan tautan akses dosen"
             >
-              <span>Revisi</span>
-              {openRevisionCount > 0 && (
-                <span className="top-bar-count-badge" aria-label={`${openRevisionCount} revisi belum selesai`}>
-                  {openRevisionCount}
-                </span>
-              )}
+              <span>{authUser.displayName}</span>
             </button>
           )}
 
@@ -652,28 +883,77 @@ export const App: React.FC = () => {
           <RevisionPanel
             highlights={highlights}
             snapshots={snapshots}
+            timelineEntries={timelineEntries}
             activeHighlightId={activeHighlightId}
             revisionMode={revisionMode}
             loading={revisionsLoading}
+            includeDeleted={includeDeletedRevisions}
+            onToggleIncludeDeleted={setIncludeDeletedRevisions}
             onJumpToHighlight={handleJumpToHighlight}
+            onSwitchSnapshot={(sid) => {
+              if (sid) setViewMode("pdf");
+              handleSwitchSnapshot(sid);
+            }}
             onUpdateHighlight={handleUpdateHighlight}
+            onAddComment={handleAddHighlightComment}
             onDeleteHighlight={handleDeleteHighlight}
+            onRestoreHighlight={handleRestoreHighlight}
             onExportMarkdown={handleExportMarkdown}
+            onRequestLogin={() => {
+              setRevisionPanelOpen(false);
+              setAuthModalError(null);
+              setAuthModalOpen(true);
+            }}
             onClose={() => setRevisionPanelOpen(false)}
           />
         )}
       </main>
 
+      {authToast && (
+        <div className="auth-toast" role="status" aria-live="polite">
+          <span>{authToast}</span>
+          <button
+            type="button"
+            className="pdf-ctrl-btn"
+            onClick={() => setAuthToast(null)}
+            aria-label="Tutup notifikasi"
+          >
+            Tutup
+          </button>
+        </div>
+      )}
+
       {composerDraft && activeDoc && (
         <HighlightComposer
           draft={composerDraft}
           hasExistingSnapshotForBuild={Boolean(displayedSnapshotId)}
-          defaultReviewer={highlights[0]?.reviewer || "Dospem 1"}
+          defaultReviewer={authUser?.displayName || highlights[0]?.reviewer || "Dospem 1"}
           defaultSnapshotLabel={`Bimbingan ${snapshots.length + 1}`}
           submitting={composerSubmitting}
           errorMsg={composerError}
           onSubmit={handleSubmitHighlight}
           onCancel={() => setComposerDraft(null)}
+        />
+      )}
+
+      <AuthModal
+        open={authModalOpen}
+        initialError={authModalError}
+        submitting={authSubmitting}
+        onSubmit={handleLoginSubmit}
+        onClose={() => {
+          setAuthModalOpen(false);
+          setAuthModalError(null);
+        }}
+      />
+
+      {authUser && (
+        <AccessManagerModal
+          open={accessManagerOpen}
+          user={authUser}
+          onLogout={handleLogout}
+          onAuthExpired={handleAuthExpired}
+          onClose={() => setAccessManagerOpen(false)}
         />
       )}
     </>

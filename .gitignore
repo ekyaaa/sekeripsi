@@ -36,3 +36,6 @@ Thumbs.db
 web/node_modules/
 web/dist/
 web/public/revisions-static/
+web/src/generated/deploy-commit.txt
+.tmp-auth-revisions/
+.revisions-cache/

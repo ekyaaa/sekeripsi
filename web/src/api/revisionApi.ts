@@ -1,15 +1,21 @@
 import { getCategoryShortLabel, getStatusLabel } from "../constants/revisions";
 import type {
+  AuthUser,
   HighlightCategory,
   HighlightColor,
   HighlightMode,
   HighlightRect,
+  MagicLinkRecord,
+  ManagedUserRecord,
   RevisionBackendMode,
   RevisionHighlightRecord,
+  RevisionSessionDetection,
   RevisionStatus,
   SnapshotRecord,
   StaticRevisionsManifest,
   SyncedDocument,
+  TimelineEntry,
+  UserRole,
 } from "../types";
 import { withBaseUrl } from "../utils/assetUrl";
 
@@ -17,6 +23,13 @@ export class ApiUnavailableError extends Error {
   constructor(message = "Server revisi lokal belum berjalan (jalankan lewat npm run dev).") {
     super(message);
     this.name = "ApiUnavailableError";
+  }
+}
+
+export class AuthRequiredError extends Error {
+  constructor(message = "Sesi login diperlukan untuk mengakses catatan revisi.") {
+    super(message);
+    this.name = "AuthRequiredError";
   }
 }
 
@@ -28,8 +41,10 @@ async function requestJson<T>(input: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(input, {
       ...init,
+      credentials: "same-origin",
       headers: {
         "Content-Type": "application/json",
+        "X-Requested-With": "sekeripsi-web",
         ...(init?.headers ?? {}),
       },
     });
@@ -39,6 +54,9 @@ async function requestJson<T>(input: string, init?: RequestInit): Promise<T> {
 
   const contentType = res.headers.get("content-type") ?? "";
   if (!contentType.includes("application/json")) {
+    if (res.status === 401) {
+      throw new AuthRequiredError();
+    }
     if (!res.ok) {
       throw new ApiUnavailableError();
     }
@@ -46,6 +64,9 @@ async function requestJson<T>(input: string, init?: RequestInit): Promise<T> {
   }
 
   const data = (await res.json()) as T & { error?: string };
+  if (res.status === 401) {
+    throw new AuthRequiredError(data.error || "Sesi berakhir. Silakan masuk kembali.");
+  }
   if (!res.ok) {
     throw new Error(data.error || `Permintaan gagal (${res.status})`);
   }
@@ -82,22 +103,144 @@ async function loadStaticManifest(forceRefresh = false): Promise<StaticRevisions
   }
 }
 
-export async function detectRevisionBackendMode(): Promise<RevisionBackendMode> {
+export async function detectRevisionSession(): Promise<RevisionSessionDetection> {
   if (import.meta.env.VITE_READONLY === "1") {
     const manifest = await loadStaticManifest(true);
-    return manifest ? "readonly" : "offline";
+    return {
+      mode: manifest ? "readonly" : "offline",
+      authRequired: false,
+      user: null,
+    };
   }
   try {
-    const res = await requestJson<{ ok: boolean }>("/api/health");
+    const res = await requestJson<{
+      ok: boolean;
+      authRequired?: boolean;
+      authenticated?: boolean;
+      user?: AuthUser | null;
+    }>("/api/health");
     if (res.ok) {
       cachedStaticManifest = null;
-      return "readwrite";
+      if (res.authRequired && !res.authenticated) {
+        return {
+          mode: "auth_required",
+          authRequired: true,
+          user: null,
+        };
+      }
+      return {
+        mode: "readwrite",
+        authRequired: Boolean(res.authRequired),
+        user: res.user ?? null,
+      };
     }
   } catch {
     // Fall through to static manifest check
   }
   const manifest = await loadStaticManifest(true);
-  return manifest ? "readonly" : "offline";
+  return {
+    mode: manifest ? "readonly" : "offline",
+    authRequired: false,
+    user: null,
+  };
+}
+
+export async function detectRevisionBackendMode(): Promise<RevisionBackendMode> {
+  const session = await detectRevisionSession();
+  return session.mode;
+}
+
+export async function loginWithPassword(username: string, password: string): Promise<AuthUser> {
+  const data = await requestJson<{ user: AuthUser }>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+  return data.user;
+}
+
+export async function loginWithMagicToken(token: string): Promise<AuthUser> {
+  const data = await requestJson<{ user: AuthUser }>("/api/auth/magic", {
+    method: "POST",
+    body: JSON.stringify({ token }),
+  });
+  return data.user;
+}
+
+export async function logoutSession(): Promise<void> {
+  await requestJson<{ ok: boolean }>("/api/auth/logout", { method: "POST" });
+}
+
+export async function changeOwnPassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  await requestJson<{ ok: boolean }>("/api/auth/change-password", {
+    method: "POST",
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+}
+
+export async function fetchManagedUsers(): Promise<ManagedUserRecord[]> {
+  const data = await requestJson<{ users: ManagedUserRecord[] }>("/api/auth/users");
+  return data.users;
+}
+
+export async function createManagedUser(payload: {
+  username: string;
+  displayName: string;
+  role: UserRole;
+  password: string;
+  isAdmin?: boolean;
+}): Promise<ManagedUserRecord> {
+  const data = await requestJson<{ user: ManagedUserRecord }>("/api/auth/users", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return data.user;
+}
+
+export async function updateManagedUser(
+  userId: string,
+  payload: {
+    displayName?: string;
+    role?: UserRole;
+    active?: boolean;
+    password?: string;
+  }
+): Promise<ManagedUserRecord> {
+  const data = await requestJson<{ user: ManagedUserRecord }>(
+    `/api/auth/users/${encodeURIComponent(userId)}`,
+    {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }
+  );
+  return data.user;
+}
+
+export async function fetchMagicLinks(): Promise<MagicLinkRecord[]> {
+  const data = await requestJson<{ magicLinks: MagicLinkRecord[] }>("/api/auth/magic-links");
+  return data.magicLinks;
+}
+
+export async function createMagicLink(payload: {
+  userId: string;
+  label?: string;
+  expiresInDays?: number;
+  maxUses?: number | null;
+}): Promise<MagicLinkRecord> {
+  const data = await requestJson<{ magicLink: MagicLinkRecord }>("/api/auth/magic-links", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return data.magicLink;
+}
+
+export async function revokeMagicLink(linkId: string): Promise<{ revokedSessionsCount?: number }> {
+  return requestJson<{ magicLink: MagicLinkRecord; revokedSessionsCount?: number }>(
+    `/api/auth/magic-links/${encodeURIComponent(linkId)}`,
+    { method: "DELETE" }
+  );
 }
 
 export async function fetchSnapshots(
@@ -108,7 +251,7 @@ export async function fetchSnapshots(
     const manifest = await loadStaticManifest();
     return (manifest?.snapshots ?? []).filter((s) => s.docSlug === docSlug);
   }
-  if (mode === "offline") return [];
+  if (mode === "offline" || mode === "auth_required") return [];
   const data = await requestJson<{ snapshots: SnapshotRecord[] }>(
     `/api/snapshots?doc=${encodeURIComponent(docSlug)}`
   );
@@ -148,24 +291,106 @@ export async function fetchHighlights(params: {
   mode: RevisionBackendMode;
   snapshotId?: string;
   status?: RevisionStatus | "all";
+  reviewer?: string;
+  includeDeleted?: boolean;
 }): Promise<RevisionHighlightRecord[]> {
   if (params.mode === "readonly") {
     const manifest = await loadStaticManifest();
     return (manifest?.highlights ?? []).filter((h) => {
       if (h.docSlug !== params.docSlug) return false;
+      if (!params.includeDeleted && h.deletedAt) return false;
       if (params.snapshotId && h.snapshotId !== params.snapshotId) return false;
       if (params.status && params.status !== "all" && h.status !== params.status) return false;
+      if (params.reviewer && params.reviewer !== "all") {
+        const target = params.reviewer.toLowerCase();
+        const actor = (h.createdByName || h.reviewer || "").toLowerCase();
+        if (actor !== target && (h.reviewer || "").toLowerCase() !== target) return false;
+      }
       return true;
     });
   }
-  if (params.mode === "offline") return [];
+  if (params.mode === "offline" || params.mode === "auth_required") return [];
   const sp = new URLSearchParams({ doc: params.docSlug });
   if (params.snapshotId) sp.set("snapshotId", params.snapshotId);
   if (params.status && params.status !== "all") sp.set("status", params.status);
+  if (params.reviewer && params.reviewer !== "all") sp.set("reviewer", params.reviewer);
+  if (params.includeDeleted) sp.set("includeDeleted", "1");
   const data = await requestJson<{ highlights: RevisionHighlightRecord[] }>(
     `/api/highlights?${sp.toString()}`
   );
   return data.highlights;
+}
+
+export async function fetchTimeline(params: {
+  docSlug: string;
+  mode: RevisionBackendMode;
+  reviewer?: string;
+  limit?: number;
+}): Promise<TimelineEntry[]> {
+  if (params.mode === "readonly") {
+    const manifest = await loadStaticManifest();
+    if (!manifest) return [];
+    const snaps = (manifest.snapshots ?? []).filter((s) => s.docSlug === params.docSlug);
+    const snapEntries: TimelineEntry[] = snaps.map((s) => ({
+      kind: "snapshot",
+      id: `snap-${s.id}`,
+      snapshotId: s.id,
+      docSlug: s.docSlug,
+      versionNumber: s.versionNumber ?? 1,
+      versionTag: s.versionTag ?? `v${s.versionNumber ?? 1}`,
+      parentSnapshotId: s.parentSnapshotId ?? null,
+      label: s.label,
+      changelog: s.changelog ?? "",
+      gitCommit: s.gitCommit ?? null,
+      sourceHash: s.sourceHash,
+      sessionDate: s.sessionDate,
+      actorName: s.createdByName || s.reviewer || "",
+      counts: s.counts,
+      createdAt: s.createdAt,
+    }));
+    const eventEntries: TimelineEntry[] = [];
+    for (const h of manifest.highlights ?? []) {
+      if (h.docSlug !== params.docSlug) continue;
+      for (const ev of h.events ?? []) {
+        const actor = ev.actorName || h.reviewer || "";
+        if (params.reviewer && params.reviewer !== "all" && actor.toLowerCase() !== params.reviewer.toLowerCase()) {
+          continue;
+        }
+        eventEntries.push({
+          kind: "event",
+          id: `ev-${ev.id}`,
+          eventId: ev.id,
+          eventType: ev.eventType,
+          highlightId: h.id,
+          docSlug: h.docSlug,
+          page: h.page,
+          sectionLabel: h.sectionLabel,
+          quotedText: h.quotedText,
+          category: h.category,
+          color: h.color,
+          fromStatus: ev.fromStatus,
+          toStatus: ev.toStatus,
+          note: ev.note,
+          diff: ev.diff ?? null,
+          snapshotId: ev.snapshotId ?? h.snapshotId,
+          snapshotVersionTag: h.snapshot?.versionTag ?? null,
+          sourceHash: ev.sourceHash ?? h.snapshot?.sourceHash ?? null,
+          gitCommit: ev.gitCommit ?? h.snapshot?.gitCommit ?? null,
+          actorName: actor,
+          actorRole: ev.actorRole,
+          highlightDeleted: Boolean(h.deletedAt),
+          createdAt: ev.createdAt,
+        });
+      }
+    }
+    return [...snapEntries, ...eventEntries].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  if (params.mode === "offline" || params.mode === "auth_required") return [];
+  const sp = new URLSearchParams({ doc: params.docSlug });
+  if (params.reviewer && params.reviewer !== "all") sp.set("reviewer", params.reviewer);
+  if (params.limit) sp.set("limit", String(params.limit));
+  const data = await requestJson<{ entries: TimelineEntry[] }>(`/api/timeline?${sp.toString()}`);
+  return data.entries;
 }
 
 export async function createHighlight(payload: {
@@ -215,11 +440,37 @@ export async function updateHighlight(
 
 export async function deleteHighlight(
   highlightId: string
-): Promise<{ deletedId: string; prunedSnapshot: boolean }> {
-  return requestJson<{ deletedId: string; prunedSnapshot: boolean }>(
+): Promise<{ deletedId: string; softDeleted?: boolean; prunedSnapshot: boolean }> {
+  return requestJson<{ deletedId: string; softDeleted?: boolean; prunedSnapshot: boolean }>(
     `/api/highlights/${encodeURIComponent(highlightId)}`,
     { method: "DELETE" }
   );
+}
+
+export async function addHighlightComment(
+  highlightId: string,
+  note: string,
+  activeSourceHash?: string
+): Promise<RevisionHighlightRecord> {
+  const data = await requestJson<{ highlight: RevisionHighlightRecord }>(
+    `/api/highlights/${encodeURIComponent(highlightId)}/comments`,
+    {
+      method: "POST",
+      body: JSON.stringify({ note, activeSourceHash }),
+    }
+  );
+  return data.highlight;
+}
+
+export async function restoreHighlight(highlightId: string): Promise<RevisionHighlightRecord> {
+  const data = await requestJson<{ highlight: RevisionHighlightRecord }>(
+    `/api/highlights/${encodeURIComponent(highlightId)}/restore`,
+    {
+      method: "POST",
+      body: JSON.stringify({}),
+    }
+  );
+  return data.highlight;
 }
 
 export async function exportRevisionsMarkdown(
@@ -258,13 +509,28 @@ export async function exportRevisionsMarkdown(
     return lines.join("\n");
   }
 
+  if (mode === "auth_required") {
+    throw new AuthRequiredError();
+  }
+  if (mode === "offline") {
+    throw new ApiUnavailableError();
+  }
+
   const sp = new URLSearchParams({ doc: docSlug, format: "markdown" });
   if (status && status !== "all") sp.set("status", status);
   let res: Response;
   try {
-    res = await fetch(`/api/highlights/export?${sp.toString()}`);
+    res = await fetch(`/api/highlights/export?${sp.toString()}`, {
+      credentials: "same-origin",
+      headers: {
+        "X-Requested-With": "sekeripsi-web",
+      },
+    });
   } catch {
     throw new ApiUnavailableError();
+  }
+  if (res.status === 401) {
+    throw new AuthRequiredError();
   }
   if (!res.ok) {
     throw new Error(`Gagal mengekspor Markdown (${res.status})`);

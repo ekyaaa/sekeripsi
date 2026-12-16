@@ -314,7 +314,45 @@ export type HighlightMode = "text" | "area";
 export type HighlightColor = "red" | "amber" | "blue";
 export type HighlightCategory = "concept" | "clarity" | "typo" | "citation" | "layout";
 export type RevisionStatus = "open" | "in_progress" | "resolved" | "wont_fix";
-export type RevisionBackendMode = "readwrite" | "readonly" | "offline";
+export type RevisionBackendMode = "readwrite" | "auth_required" | "readonly" | "offline";
+
+export type UserRole = "student" | "supervisor";
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  displayName: string;
+  role: UserRole;
+  isAdmin: boolean;
+}
+
+export interface ManagedUserRecord extends AuthUser {
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MagicLinkRecord {
+  id: string;
+  userId: string;
+  username: string;
+  displayName: string;
+  role: UserRole;
+  label: string;
+  expiresAt: string;
+  maxUses: number | null;
+  useCount: number;
+  revokedAt: string | null;
+  createdAt: string;
+  lastUsedAt: string | null;
+  rawToken?: string;
+}
+
+export interface RevisionSessionDetection {
+  mode: RevisionBackendMode;
+  authRequired: boolean;
+  user: AuthUser | null;
+}
 
 export interface StaticRevisionsManifest {
   generatedAt: string;
@@ -328,13 +366,18 @@ export interface SnapshotCounts {
   in_progress: number;
   resolved: number;
   wont_fix: number;
+  deleted?: number;
 }
 
 export interface SnapshotRecord {
   id: string;
   docSlug: string;
+  versionNumber?: number;
+  versionTag?: string;
+  parentSnapshotId?: string | null;
   sourceHash: string;
   label: string;
+  changelog?: string;
   reviewer: string;
   sessionDate: string;
   gitCommit?: string | null;
@@ -342,23 +385,41 @@ export interface SnapshotRecord {
   pdfUrl: string;
   docUrl: string;
   pinned: boolean;
+  createdByName?: string;
   createdAt: string;
   counts: SnapshotCounts;
 }
 
+export type RevisionEventType =
+  | "created"
+  | "commented"
+  | "edited"
+  | "status_changed"
+  | "resolved"
+  | "reopened"
+  | "deleted"
+  | "restored";
+
 export interface RevisionEventRecord {
   id: number;
   highlightId: string;
-  eventType: "created" | "status_changed" | "edited" | "resolved";
+  eventType: RevisionEventType;
   fromStatus?: RevisionStatus | null;
   toStatus?: RevisionStatus | null;
   note: string;
+  diff?: Record<string, { from: string; to: string }> | null;
+  snapshotId?: string | null;
   sourceHash?: string | null;
+  gitCommit?: string | null;
+  actorName?: string;
+  actorRole?: string;
   createdAt: string;
 }
 
 export interface RevisionHighlightSnapshotSummary {
   id: string;
+  versionNumber?: number;
+  versionTag?: string;
   sourceHash: string;
   label: string;
   sessionDate: string;
@@ -381,12 +442,69 @@ export interface RevisionHighlightRecord {
   comment: string;
   status: RevisionStatus;
   resolutionNote: string;
+  resolvedSnapshotId?: string | null;
+  resolvedSnapshotVersionTag?: string | null;
   resolvedSourceHash?: string | null;
+  resolvedGitCommit?: string | null;
+  createdByUserId?: string | null;
+  createdByName?: string;
+  createdByRole?: string;
+  updatedByName?: string;
+  deletedAt?: string | null;
+  deletedByName?: string;
+  canDelete?: boolean;
+  canRestore?: boolean;
   createdAt: string;
   updatedAt: string;
   snapshot?: RevisionHighlightSnapshotSummary | null;
   events: RevisionEventRecord[];
 }
+
+export interface TimelineSnapshotEntry {
+  kind: "snapshot";
+  id: string;
+  snapshotId: string;
+  docSlug: string;
+  versionNumber: number;
+  versionTag: string;
+  parentSnapshotId?: string | null;
+  label: string;
+  changelog: string;
+  gitCommit?: string | null;
+  sourceHash: string;
+  sessionDate: string;
+  actorName: string;
+  counts: SnapshotCounts;
+  createdAt: string;
+}
+
+export interface TimelineEventEntry {
+  kind: "event";
+  id: string;
+  eventId: number;
+  eventType: RevisionEventType;
+  highlightId: string;
+  docSlug: string;
+  page: number;
+  sectionLabel?: string | null;
+  quotedText: string;
+  category: HighlightCategory;
+  color: HighlightColor;
+  fromStatus?: RevisionStatus | null;
+  toStatus?: RevisionStatus | null;
+  note: string;
+  diff?: Record<string, { from: string; to: string }> | null;
+  snapshotId?: string | null;
+  snapshotVersionTag?: string | null;
+  sourceHash?: string | null;
+  gitCommit?: string | null;
+  actorName: string;
+  actorRole?: string;
+  highlightDeleted: boolean;
+  createdAt: string;
+}
+
+export type TimelineEntry = TimelineSnapshotEntry | TimelineEventEntry;
 
 export interface PendingHighlightDraft {
   page: number;

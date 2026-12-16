@@ -35,11 +35,13 @@ The website (`web/`) exists strictly as a **derived interactive academic documen
 ## 4. PDF Serving & Integrity
 - Serve only verified local PDFs originating from `articles/proposal/` copied deterministically into `web/public/pdfs/` during sync.
 - Clean stale generated JSON files, compiled PDFs, and copied PDFs whenever a document is removed or marked inactive.
+- Keep PDF worker `.mjs` bundles served with `text/javascript` MIME type on Nginx (`?mime=js` / worker cache-busting) and keep runtime VPS data isolated in `/var/lib/sekeripsi/revisions/` (never include `revisions-static` in VPS `dist/`).
 
 ## 5. Verification & Mandatory Build Before Completion
 Every edit to an active `latex/<doc-slug>/` manuscript or any file under `web/` MUST finish with the full build chain in order so the website always reflects the latest compiled PDF and citation overlays:
 1. If any `latex/<doc-slug>/` file changed, recompile PDF first: `cd latex/<doc-slug> && latexmk -xelatex -outdir=../../output/<doc-slug> main.tex`.
 2. Run strict citation verification: `PYTHONDONTWRITEBYTECODE=1 python3 .agents/skills/citation-evidence-verifier/scripts/verify_citations.py --strict`.
-3. Run `cd web && npm run build` (which runs `npm run sync`, `tsc --noEmit`, and `vite build`) and confirm `web/public/compiled/<doc-slug>.pdf` matches `output/<doc-slug>/main.pdf` (same page count and SHA-256).
+3. Run `cd web && npm run build` (which runs `npm run sync`, `tsc --noEmit`, and `vite build`) and `npm run build:ci`, and confirm `web/public/compiled/<doc-slug>.pdf` matches `output/<doc-slug>/main.pdf` (same page count and SHA-256).
 4. Keep PDF URLs versioned (`?v=<sourceHash>-...`) so browsers never serve stale cached compiled PDFs after rebuilds.
-5. Verify the active state (or zero-active-document empty state when no active manuscript exists) and follow applicable `antislop` checks (contrast, keyboard, states, zero em dashes).
+5. For VPS production deployment, run `cd web && npm run deploy:vps -- --changelog "Ringkasan perubahan"` (which runs `npm run build:vps`, restarts the API, and pins the new `v1`/`v2` snapshot). To read live feedback locally before editing LaTeX, run `cd web && npm run revisions:pull` (writes to gitignored `.revisions-cache/`).
+6. Verify the active state (or zero-active-document empty state when no active manuscript exists) and follow applicable `antislop` checks (contrast, keyboard, states, zero em dashes).
